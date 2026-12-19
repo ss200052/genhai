@@ -1,7 +1,7 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { UserTextRule } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { UserTextRegistry } from '@deepseek-ai/dsh-client-ui-conversation/src/client/conversation/user-text-registry.ts'
+import type { UserTextRule } from '@ss200052/genhai-client-ui-conversation/client'
+import { UserTextRegistry } from '@ss200052/genhai-client-ui-conversation/src/client/conversation/user-text-registry.ts'
 import { skillReferenceRule } from '../src/client/user-text-rules.ts'
 
 function setup(rule: UserTextRule = skillReferenceRule) {

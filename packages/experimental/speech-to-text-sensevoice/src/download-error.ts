@@ -1,6 +1,6 @@
 /** Download failures retain their cause locally and expose only safe, structured diagnostics to clients. */
-import type { SpeechDownloadFailure } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
-import { TimeoutReason } from '@deepseek-ai/dsh-timeout'
+import type { SpeechDownloadFailure } from '@ss200052/genhai-experimental-speech-to-text/types'
+import { TimeoutReason } from '@ss200052/genhai-timeout'
 
 type FailureKind = Pick<SpeechDownloadFailure, 'reason' | 'code'>
 

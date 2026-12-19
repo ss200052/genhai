@@ -1,12 +1,12 @@
 /** Compiled worker for decoding one stored Conversation image through the production Client Session. */
 
 import { performance } from 'node:perf_hooks'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import type { SessionRemote } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionAttachmentValue } from '@deepseek-ai/dsh-api-session-controller/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import type { AttachmentId } from '@ss200052/genhai-attachment/types'
+import type { SessionRemote } from '@ss200052/genhai-api-session-controller/client'
+import type { SessionAttachmentValue } from '@ss200052/genhai-api-session-controller/types'
+import { brandString } from '@ss200052/genhai-brand'
+import type { SessionId } from '@ss200052/genhai-session/types'
 // The Client Session class has no plain-Node export; only this adapter is bundled.
 import { Session } from '../../packages/api/session-controller/src/client/sessions/session.ts'
 import type { SessionRemotes } from '../../packages/api/session-controller/src/client/sessions/remotes.ts'
@@ -90,7 +90,7 @@ function positiveInteger(value: string | undefined, name: string): number {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@deepseek-ai/dsh-util-crypto': import.meta.resolve('@deepseek-ai/dsh-util-crypto'),
+  '@ss200052/genhai-util-crypto': import.meta.resolve('@ss200052/genhai-util-crypto'),
 })
 const [bytesArgument, samplesArgument] = process.argv.slice(2)
 const bytes = positiveInteger(bytesArgument, 'bytes')

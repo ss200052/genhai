@@ -1,14 +1,14 @@
-/** API-key authentication, credential-gated discovery, and the official model listing for the official DeepSeek route. */
-import type { Context } from '@deepseek-ai/cordis'
-import { APP_IDENTITY, INVALID_CREDENTIAL_CODE, LlmError } from '@deepseek-ai/dsh-llm'
-import type { LlmModelBadge } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
+/** API-key authentication, credential-gated discovery, and the official model listing for the official ss200052 route. */
+import type { Context } from '@ss200052/cordis'
+import { APP_IDENTITY, INVALID_CREDENTIAL_CODE, LlmError } from '@ss200052/genhai-llm'
+import type { LlmModelBadge } from '@ss200052/genhai-llm'
+import type {} from '@ss200052/cordis-plugin-loader'
+import { DeepSeekAuthError } from '@ss200052/genhai-deepseek-auth'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
 import {
   catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveListedCatalog,
-} from '@deepseek-ai/dsh-llm-deepseek'
-import type { CatalogRefusal, DeepSeekCatalogModel, DeepSeekRequestAuth, ListingView, ModelListing } from '@deepseek-ai/dsh-llm-deepseek'
+} from '@ss200052/genhai-llm-deepseek'
+import type { CatalogRefusal, DeepSeekCatalogModel, DeepSeekRequestAuth, ListingView, ModelListing } from '@ss200052/genhai-llm-deepseek'
 import { Config, plainOptions, resolveAdapterOptions } from './config.ts'
 import type { ResolvedDeepSeekOptions } from './config.ts'
 
@@ -36,7 +36,7 @@ export function apply(ctx: Context, config: Config): void {
   const settingsNs = ctx.fiber.entry?.options.id ?? name
   const options = () => resolveAdapterOptions(plainOptions(config), launchEnvironmentOf(ctx))
   options()
-  // Every other DeepSeek consumer billed by the API key sends this route's key to this route's deployment.
+  // Every other ss200052 consumer billed by the API key sends this route's key to this route's deployment.
   ctx.effect(() => ctx.deepseekAuth.connect('api-key', PROVIDER, () => {
     const connection = options()
     return { baseURL: connection.baseURL, reference: connection.apiKeyEnv, owner: settingsNs }
@@ -87,10 +87,10 @@ export function apply(ctx: Context, config: Config): void {
     return { ...connection, models: catalog.resolution, offered: catalog.offered, refusals: catalog.refusals, badges: catalog.badges }
   }
   ctx.llm.registerConfigurableProviders([
-    { provider: PROVIDER, displayName: 'DeepSeek API', settingsNs, settingsPath: [] },
+    { provider: PROVIDER, displayName: 'ss200052 API', settingsNs, settingsPath: [] },
   ])
   registerDeepSeekProvider<OfficialConnection>(ctx, PROVIDER, {
-    providerName: 'DeepSeek API',
+    providerName: 'ss200052 API',
     options: () => {
       const connection = options()
       return connectionOf(connection, connection.listing === undefined ? undefined : listings.current())

@@ -3,14 +3,14 @@
  * read windows, formatting, and observation events, never a concrete provider. An optional
  * event policy supplies mutation guards; without one the tools use unconditional provider calls.
  * A call bound to a non-local execution host uses that host's files through the optional
- * `ctx.execHosts` service instead of `ctx.fs` (`ExecHostFiles` from `@deepseek-ai/dsh-fs-exec-host`).
- * @module @deepseek-ai/dsh-tool-fs
+ * `ctx.execHosts` service instead of `ctx.fs` (`ExecHostFiles` from `@ss200052/genhai-fs-exec-host`).
+ * @module @ss200052/genhai-tool-fs
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-user-approval'
+import type {} from '@ss200052/genhai-working-directory'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-user-approval'
 import { applyReadTool, READ_LIMIT, STREAM_MIN_SIZE } from './read.ts'
 import { applyWriteTool } from './write.ts'
 import { applyApplyPatchTool } from './apply-patch.ts'

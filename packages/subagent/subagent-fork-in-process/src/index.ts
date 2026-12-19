@@ -2,12 +2,12 @@
  * The in-process fork provider: a continuable provider whose children start
  * with the parent's completed turns. The subagent
  * manager selects and forks that history.
- * @module @deepseek-ai/dsh-subagent-fork-in-process
+ * @module @ss200052/genhai-subagent-fork-in-process
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { SubagentCapabilities, SubagentProvider } from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { SubagentCapabilities, SubagentProvider } from '@ss200052/genhai-subagent'
 
 export const name = 'subagent-fork-in-process'
 // `tools` is deliberately NOT injected — same rationale as subagent-spawn-in-process: the

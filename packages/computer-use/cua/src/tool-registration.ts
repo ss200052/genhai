@@ -1,15 +1,15 @@
 /** Agent-scoped raw CUA and persistent program tool registrations. */
 import { extname } from 'node:path'
-import type { Context, Fiber } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import NodePtcRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import { longEdgeDimensions, type ImageAttachmentRef, type ImageRequestTarget } from '@deepseek-ai/dsh-attachment'
-import type { PromptSection } from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context, Fiber } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { createScope, type Scope } from '@ss200052/genhai-scope'
+import NodePtcRuntime from '@ss200052/genhai-ptc-runtime-node'
+import { PtcToolRegistry } from '@ss200052/genhai-tool-registry-ptc'
+import type { ToolDefinition } from '@ss200052/genhai-tools'
+import { longEdgeDimensions, type ImageAttachmentRef, type ImageRequestTarget } from '@ss200052/genhai-attachment'
+import type { PromptSection } from '@ss200052/genhai-system-prompt'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import type {} from '@ss200052/genhai-working-directory'
 import type { CuaConfig } from './index.ts'
 import type { CuaScreenshotTargetConfig } from './config.ts'
 import { CUA_PROMPT_SECTION_NAME } from './guidance.ts'
@@ -50,7 +50,7 @@ export interface CuaPrograms {
   screenshotRequestTarget(image: ImageAttachmentRef): ImageRequestTarget | undefined
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Present while the CUA provider owns a dedicated program runtime. */
     cuaPrograms: CuaPrograms

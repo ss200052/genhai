@@ -1,25 +1,25 @@
 /**
- * Endpoint and credential of the Search and Fetch APIs: each capability's billing chooses its DeepSeek credential, by
+ * Endpoint and credential of the Search and Fetch APIs: each capability's billing chooses its ss200052 credential, by
  * default following the conversation, unless it has its own base URL or key reference, and readiness answers what the
  * operation would send.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { DeepSeekAccount } from '@ss200052/genhai-deepseek-account'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
-import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-deepseek-api'
+import { GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import WebRuntime from '@ss200052/genhai-web'
+import * as webApiPlugin from '@ss200052/genhai-web-deepseek-api'
 import { provideRoutes, type RouteRow } from './routes.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 
 type Operation = 'search' | 'fetch'
 
@@ -71,7 +71,7 @@ async function mount(setup: Setup): Promise<{ ctx: Context; sent: () => Sent[] }
   vi.stubGlobal('fetch', fetchMock)
   const ctx = new Context()
   mounted.push(ctx)
-  ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: setup.environment ?? {} }]))
+  ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: setup.environment ?? {} }]))
   if (setup.account !== undefined) ctx.provide('deepseekAccount', setup.account)
   if (setup.credentials !== undefined) ctx.provide('credentials', setup.credentials as never)
   await ctx.plugin(DeepSeekAuth)
@@ -86,7 +86,7 @@ async function mount(setup: Setup): Promise<{ ctx: Context; sent: () => Sent[] }
     ctx,
     sent: () => fetchMock.mock.calls.map(([endpoint, init]) => {
       const headers = new Headers(init?.headers)
-      return { endpoint, authorization: headers.get('authorization'), token: headers.get('x-dsh-auth-token') }
+      return { endpoint, authorization: headers.get('authorization'), token: headers.get('x-genhai-auth-token') }
     }),
   }
 }
@@ -129,7 +129,7 @@ const accountRoute = (config: Record<string, unknown> = { baseURL: 'https://acco
   ({ provider: 'deepseek-account', config })
 const bothRoutes = [officialRoute(), accountRoute()]
 
-describe.each(OPERATIONS)('%s in a conversation on the DeepSeek account route', (operation) => {
+describe.each(OPERATIONS)('%s in a conversation on the ss200052 account route', (operation) => {
   it('sends only the account token to the account route origin, asking for that endpoint', async () => {
     const asked: string[] = []
     const { ctx, sent } = await mount({ routes: bothRoutes, account: signedIn(asked), environment: { DEEPSEEK_API_KEY: 'chat-key' } })
@@ -174,9 +174,9 @@ describe.each(OPERATIONS)('%s in a conversation on the DeepSeek account route', 
     expect(await ready(ctx, operation, 'deepseek-account')).toBe(false)
     await expect(operate(ctx, operation, 'deepseek-account')).rejects.toMatchObject({
       code: 'WEB_PROVIDER_CREDENTIAL_MISSING',
-      message: `DeepSeek ${subject} API uses the DeepSeek account sign-in of this conversation, then the DeepSeek API key,`
-        + ' and neither is available: no signed-in DeepSeek account is available, and no key is configured for'
-        + ' "DEEPSEEK_API_KEY". Guide the user to sign in to DeepSeek, or to add the DeepSeek API key on the Models page or'
+      message: `ss200052 ${subject} API uses the ss200052 account sign-in of this conversation, then the ss200052 API key,`
+        + ' and neither is available: no signed-in ss200052 account is available, and no key is configured for'
+        + ' "DEEPSEEK_API_KEY". Guide the user to sign in to ss200052, or to add the ss200052 API key on the Models page or'
         + ' export "DEEPSEEK_API_KEY" in the launching environment.',
     })
     expect(sent()).toEqual([])
@@ -201,7 +201,7 @@ describe.each(OPERATIONS)('%s in a conversation on the DeepSeek account route', 
     expect(await ready(ctx, operation, 'deepseek-account')).toBe(false)
     await expect(operate(ctx, operation, 'deepseek-account')).rejects.toMatchObject({
       code: 'WEB_PROVIDER_MISCONFIGURED',
-      message: `DeepSeek ${subject} API sends the DeepSeek account sign-in to the origin of the DeepSeek account model`
+      message: `ss200052 ${subject} API sends the ss200052 account sign-in to the origin of the ss200052 account model`
         + ' provider, and that provider\'s settings do not resolve: llm-deepseek: only reasoningEffort "off" can be configured'
         + ` when thinking is disabled. ${subject} did not send the request. Guide the user to correct that provider's settings`
         + ' on the Models page or in the deployment configuration, or to set'
@@ -238,7 +238,7 @@ describe.each(OPERATIONS)('%s in a conversation on the DeepSeek account route', 
     })
     expect(await ready(ctx, operation, 'deepseek-account')).toBe(false)
     await expect(operate(ctx, operation, 'deepseek-account')).rejects.toMatchObject({
-      code: 'WEB_PROVIDER_ERROR', message: 'DeepSeek web credential resolution failed: Error: grant unreadable',
+      code: 'WEB_PROVIDER_ERROR', message: 'ss200052 web credential resolution failed: Error: grant unreadable',
     })
     expect(sent()).toEqual([])
   })
@@ -247,7 +247,7 @@ describe.each(OPERATIONS)('%s in a conversation on the DeepSeek account route', 
 describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
   const others = ['deepseek-official', 'moonshotai', undefined] as const
 
-  it.each(others)('sends the key of the DeepSeek API-key route to its origin for route %s, never the account token', async (route) => {
+  it.each(others)('sends the key of the ss200052 API-key route to its origin for route %s, never the account token', async (route) => {
     const asked: string[] = []
     const { ctx, sent } = await mount({ routes: bothRoutes, account: signedIn(asked), environment: { DEEPSEEK_API_KEY: 'chat-key' } })
     expect(await ready(ctx, operation, route)).toBe(true)
@@ -256,16 +256,16 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
     expect(asked).toEqual([])
   })
 
-  it('is not ready on the DeepSeek API-key route with only a sign-in, and names the account billing', async () => {
+  it('is not ready on the ss200052 API-key route with only a sign-in, and names the account billing', async () => {
     const subject = operation === 'search' ? 'Search' : 'Fetch'
     const asked: string[] = []
     const { ctx, sent } = await mount({ routes: bothRoutes, account: signedIn(asked) })
     expect(await ready(ctx, operation, 'deepseek-official')).toBe(false)
     await expect(operate(ctx, operation, 'deepseek-official')).rejects.toMatchObject({
       code: 'WEB_PROVIDER_CREDENTIAL_MISSING',
-      message: `DeepSeek ${subject} API uses the DeepSeek API key, as this conversation's model provider does, and no key is`
-        + ' configured for "DEEPSEEK_API_KEY". Guide the user to add the DeepSeek API key on the Models page or export'
-        + ' "DEEPSEEK_API_KEY" in the launching environment, or to sign in to DeepSeek and set'
+      message: `ss200052 ${subject} API uses the ss200052 API key, as this conversation's model provider does, and no key is`
+        + ' configured for "DEEPSEEK_API_KEY". Guide the user to add the ss200052 API key on the Models page or export'
+        + ' "DEEPSEEK_API_KEY" in the launching environment, or to sign in to ss200052 and set'
         + ` web-deepseek-api.${operation}Billing to "account" on the Web search and fetch settings page.`,
     })
     expect(sent()).toEqual([])
@@ -311,7 +311,7 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
     expect(await ready(neither.ctx, operation, route)).toBe(false)
     const failure = operate(neither.ctx, operation, route)
     await expect(failure).rejects.toMatchObject({ code: 'WEB_PROVIDER_CREDENTIAL_MISSING' })
-    await expect(failure).rejects.toThrow('uses the DeepSeek API key, then the DeepSeek account sign-in, and neither is available')
+    await expect(failure).rejects.toThrow('uses the ss200052 API key, then the ss200052 account sign-in, and neither is available')
   })
 
   it('is not ready and names both recoveries without a key and a sign-in', async () => {
@@ -321,10 +321,10 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
       expect(await ready(ctx, operation, 'moonshotai')).toBe(false)
       await expect(operate(ctx, operation, 'moonshotai')).rejects.toMatchObject({
         code: 'WEB_PROVIDER_CREDENTIAL_MISSING',
-        message: `DeepSeek ${subject} API uses the DeepSeek API key, then the DeepSeek account sign-in, and neither is available:`
-          + ' no key is configured for "DEEPSEEK_API_KEY", and no signed-in DeepSeek account is available. Guide the user to'
-          + ' add the DeepSeek API key on the Models page or export "DEEPSEEK_API_KEY" in the launching environment, or to'
-          + ' sign in to DeepSeek.',
+        message: `ss200052 ${subject} API uses the ss200052 API key, then the ss200052 account sign-in, and neither is available:`
+          + ' no key is configured for "DEEPSEEK_API_KEY", and no signed-in ss200052 account is available. Guide the user to'
+          + ' add the ss200052 API key on the Models page or export "DEEPSEEK_API_KEY" in the launching environment, or to'
+          + ' sign in to ss200052.',
       })
       expect(sent()).toEqual([])
     }
@@ -342,7 +342,7 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
     expect(await ready(withoutKey.ctx, operation, 'moonshotai')).toBe(false)
     await expect(operate(withoutKey.ctx, operation, 'moonshotai')).rejects.toMatchObject({
       code: 'WEB_PROVIDER_MISCONFIGURED',
-      message: `DeepSeek ${subject} API sends the DeepSeek account sign-in to the origin of the DeepSeek account model`
+      message: `ss200052 ${subject} API sends the ss200052 account sign-in to the origin of the ss200052 account model`
         + ' provider, and that provider\'s settings do not resolve: llm-deepseek: only reasoningEffort "off" can be configured'
         + ` when thinking is disabled. ${subject} did not send the request. Guide the user to correct that provider's settings`
         + ' on the Models page or in the deployment configuration, or to set'
@@ -360,7 +360,7 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
     })
     expect(await ready(ctx, operation, 'moonshotai')).toBe(false)
     await expect(operate(ctx, operation, 'moonshotai')).rejects.toMatchObject({
-      code: 'WEB_PROVIDER_ERROR', message: 'DeepSeek web credential resolution failed: Error: store locked',
+      code: 'WEB_PROVIDER_ERROR', message: 'ss200052 web credential resolution failed: Error: store locked',
     })
     expect(sent()).toEqual([])
     expect(asked).toEqual([])
@@ -410,7 +410,7 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
       expect(await ready(ctx, operation, route)).toBe(false)
       await expect(operate(ctx, operation, route)).rejects.toMatchObject({
         code: 'WEB_PROVIDER_MISCONFIGURED',
-        message: `DeepSeek ${subject} API sends that provider's API key to the origin of the DeepSeek API-key model provider,`
+        message: `ss200052 ${subject} API sends that provider's API key to the origin of the ss200052 API-key model provider,`
           + ` and that provider's settings do not resolve: ${reason}. ${subject} did not send the request. Guide the user to`
           + ' correct that provider\'s settings on the Models page or in the deployment configuration, or to set'
           + ` web-deepseek-api.${operation}BaseURL and web-deepseek-api.${operation}ApiKeyEnv so ${subject} uses its own endpoint.`,
@@ -447,10 +447,10 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
     const { ctx } = await mount({ routes: [officialRoute()], environment: { DEEPSEEK_API_KEY: 'chat-key' }, status: 404 })
     await expect(operate(ctx, operation)).rejects.toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'DeepSeek API error (HTTP 404)\n\n'
+      message: 'ss200052 API error (HTTP 404)\n\n'
         + `The web request used endpoint "${ROUTE}/${operation}". ${subject} derives this endpoint from the base URL of the`
-        + ' DeepSeek model provider whose credential it uses. If that endpoint is not intended, guide the user to check that'
-        + ` provider's base URL on the Models page, or to set web-deepseek-api.${operation}BaseURL to a trusted DeepSeek`
+        + ' ss200052 model provider whose credential it uses. If that endpoint is not intended, guide the user to check that'
+        + ` provider's base URL on the Models page, or to set web-deepseek-api.${operation}BaseURL to a trusted ss200052`
         + ` endpoint and web-deepseek-api.${operation}ApiKeyEnv to the credential reference of its API key. Only the user`
         + ' should choose or change the endpoint.',
     })
@@ -459,7 +459,7 @@ describe.each(OPERATIONS)('%s in any other conversation', (operation) => {
 
 const ROUTES = ['deepseek-account', 'deepseek-official', 'moonshotai', undefined] as const
 
-describe.each(OPERATIONS)('%s billed to the signed-in DeepSeek account', (operation) => {
+describe.each(OPERATIONS)('%s billed to the signed-in ss200052 account', (operation) => {
   const subject = operation === 'search' ? 'Search' : 'Fetch'
   const config = { [`${operation}Billing`]: 'account' }
 
@@ -493,8 +493,8 @@ describe.each(OPERATIONS)('%s billed to the signed-in DeepSeek account', (operat
       expect(await ready(ctx, operation, route)).toBe(false)
       await expect(operate(ctx, operation, route)).rejects.toMatchObject({
         code: 'WEB_PROVIDER_CREDENTIAL_MISSING',
-        message: `DeepSeek ${subject} API bills only the signed-in DeepSeek account, and no signed-in DeepSeek account is`
-          + ` available. ${subject} did not send the request. Guide the user to sign in to DeepSeek, or to set`
+        message: `ss200052 ${subject} API bills only the signed-in ss200052 account, and no signed-in ss200052 account is`
+          + ` available. ${subject} did not send the request. Guide the user to sign in to ss200052, or to set`
           + ` web-deepseek-api.${operation}Billing to "api-key" or "auto" on the Web search and fetch settings page.`,
       })
     }
@@ -510,7 +510,7 @@ describe.each(OPERATIONS)('%s billed to the signed-in DeepSeek account', (operat
     expect(await ready(ctx, operation, 'moonshotai')).toBe(false)
     const failure = operate(ctx, operation, 'moonshotai')
     await expect(failure).rejects.toMatchObject({ code: 'WEB_PROVIDER_MISCONFIGURED' })
-    await expect(failure).rejects.toThrow('DeepSeek account model provider, and that provider\'s settings do not resolve')
+    await expect(failure).rejects.toThrow('ss200052 account model provider, and that provider\'s settings do not resolve')
     expect(sent()).toEqual([])
     expect(asked).toEqual([])
   })
@@ -529,7 +529,7 @@ describe.each(OPERATIONS)('%s billed to the signed-in DeepSeek account', (operat
       expect(await ready(ctx, operation, undefined)).toBe(false)
       const failure = operate(ctx, operation)
       await expect(failure).rejects.toMatchObject({ code: 'WEB_PROVIDER_MISCONFIGURED' })
-      await expect(failure).rejects.toThrow(`DeepSeek ${subject} API sends the DeepSeek account sign-in to the origin of DEEPSEEK_BASE_URL,`
+      await expect(failure).rejects.toThrow(`ss200052 ${subject} API sends the ss200052 account sign-in to the origin of DEEPSEEK_BASE_URL,`
         + ' and that value does not resolve: ')
       await expect(failure).rejects.toThrow('Guide the user to correct DEEPSEEK_BASE_URL in the launching environment, or to set')
       expect(sent()).toEqual([])
@@ -555,7 +555,7 @@ describe.each(OPERATIONS)('%s billed to the signed-in DeepSeek account', (operat
   })
 })
 
-describe.each(OPERATIONS)('%s billed to the DeepSeek API key', (operation) => {
+describe.each(OPERATIONS)('%s billed to the ss200052 API key', (operation) => {
   const subject = operation === 'search' ? 'Search' : 'Fetch'
   const config = { [`${operation}Billing`]: 'api-key' }
 
@@ -581,8 +581,8 @@ describe.each(OPERATIONS)('%s billed to the DeepSeek API key', (operation) => {
       expect(await ready(ctx, operation, route)).toBe(false)
       await expect(operate(ctx, operation, route)).rejects.toMatchObject({
         code: 'WEB_PROVIDER_CREDENTIAL_MISSING',
-        message: `DeepSeek ${subject} API bills only the DeepSeek API key, and no key is configured for "DEEPSEEK_API_KEY".`
-          + ' Guide the user to add the DeepSeek API key on the Models page or export "DEEPSEEK_API_KEY" in the launching'
+        message: `ss200052 ${subject} API bills only the ss200052 API key, and no key is configured for "DEEPSEEK_API_KEY".`
+          + ' Guide the user to add the ss200052 API key on the Models page or export "DEEPSEEK_API_KEY" in the launching'
           + ` environment, or to set web-deepseek-api.${operation}Billing to "account" or "auto" on the Web search and fetch`
           + ' settings page.',
       })
@@ -599,7 +599,7 @@ describe.each(OPERATIONS)('%s billed to the DeepSeek API key', (operation) => {
     expect(await ready(ctx, operation, 'deepseek-account')).toBe(false)
     const failure = operate(ctx, operation, 'deepseek-account')
     await expect(failure).rejects.toMatchObject({ code: 'WEB_PROVIDER_MISCONFIGURED' })
-    await expect(failure).rejects.toThrow('DeepSeek API-key model provider, and that provider\'s settings do not resolve')
+    await expect(failure).rejects.toThrow('ss200052 API-key model provider, and that provider\'s settings do not resolve')
     expect(sent()).toEqual([])
   })
 })
@@ -649,7 +649,7 @@ describe.each(OPERATIONS)('%s with its own endpoint settings', (operation) => {
     expect(await ready(ctx, operation, 'deepseek-account')).toBe(false)
     await expect(operate(ctx, operation, 'deepseek-account')).rejects.toMatchObject({
       code: 'WEB_PROVIDER_CREDENTIAL_MISSING',
-      message: `DeepSeek ${subject} API sends the API key under "OWN_KEY" to its own endpoint, and no key is configured for`
+      message: `ss200052 ${subject} API sends the API key under "OWN_KEY" to its own endpoint, and no key is configured for`
         + ' "OWN_KEY". Guide the user to export "OWN_KEY" in the launching environment, or to correct'
         + ` web-deepseek-api.${operation}ApiKeyEnv.`,
     })

@@ -2,18 +2,18 @@
  * Validates dictionary and standalone provider profiles. Installed routes inherit catalog defaults. Keep
  * usable models alongside diagnostics on read, but validate every changed profile before saving.
  * @see [Configure provider routes](../README.md#configure-provider-routes)
- * @module dsh-llm-pi-ai/config
+ * @module genhai-llm-pi-ai/config
  */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@ss200052/cordis'
 
 import type { CacheRetention, ModelThinkingLevel, Provider, ThinkingBudgets, Transport } from '@earendil-works/pi-ai'
-import z from '@deepseek-ai/schemastery'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { resolveRetryPolicy, RetryPolicySchema } from '@deepseek-ai/dsh-llm'
-import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@deepseek-ai/dsh-llm'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import z from '@ss200052/schemastery'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type { CredentialRef } from '@ss200052/genhai-credentials'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
+import { resolveRetryPolicy, RetryPolicySchema } from '@ss200052/genhai-llm'
+import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@ss200052/genhai-llm'
+import { deepEqualJson } from '@ss200052/genhai-util-values'
 import {
   CACHE_CONTROL_FORMATS,
   CHAT_TEMPLATE_VARS,
@@ -459,7 +459,7 @@ function rejectRemovedFields(provider: string, source: PiAiProviderProfile): voi
   if ('maxRetries' in legacy || 'maxRetryDelayMs' in legacy) {
     throw new Error(
       `llm-pi-ai: provider "${provider}" sets maxRetries or maxRetryDelayMs, which were removed;`
-      + ' compose agent recovery with dsh-llm-retry',
+      + ' compose agent recovery with genhai-llm-retry',
     )
   }
 }

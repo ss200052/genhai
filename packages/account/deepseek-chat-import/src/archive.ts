@@ -1,12 +1,12 @@
 /**
- * Read-only view of one DeepSeek chat export ZIP archive in a file. Opening
+ * Read-only view of one ss200052 chat export ZIP archive in a file. Opening
  * reads the whole central directory; a pass reads only the entries it is
  * asked for, one at a time, and a by-name read serves a targeted fetch of one
  * entry. yauzl reads the archive through the caller's descriptor, so the
  * archive is never held in memory.
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@ss200052/genhai-error'
 import { fromFdPromise } from 'yauzl'
 import type { Entry, ZipFile } from 'yauzl'
 import type { DeepseekChatImportFailureReason } from './types.ts'

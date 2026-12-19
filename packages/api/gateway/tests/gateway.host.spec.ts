@@ -1,16 +1,16 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import * as Token from '@deepseek-ai/dsh-host-authentication-token'
-import { BrowserAuth } from '@deepseek-ai/dsh-host-authentication-token/src/browser-auth.ts'
+import * as Token from '@ss200052/genhai-host-authentication-token'
+import { BrowserAuth } from '@ss200052/genhai-host-authentication-token/src/browser-auth.ts'
 import type { AddressInfo } from 'node:net'
 import { describe, expect, it } from 'vitest'
-import { Context, Service, symbols } from '@deepseek-ai/cordis'
+import { Context, Service, symbols } from '@ss200052/cordis'
 import { z } from 'zod'
-import { apply as applyConnection, inject as connectionInject } from '@deepseek-ai/dsh-client-connection'
+import { apply as applyConnection, inject as connectionInject } from '@ss200052/genhai-client-connection'
 import type {
   ConnectionRpcHandler,
   PeerScope,
-} from '@deepseek-ai/dsh-client-connection'
-import type { WebServer, WebRoute } from '@deepseek-ai/dsh-host-webserver'
+} from '@ss200052/genhai-client-connection'
+import type { WebServer, WebRoute } from '@ss200052/genhai-host-webserver'
 import {
   bindTypertRemote,
   Remote,
@@ -20,10 +20,10 @@ import {
   type TypertContext,
   type TypertLookup,
   type TypertLookupProvider,
-} from '@deepseek-ai/dsh-typert-protocol'
-import TypertRegistry, { type TypertContribution } from '@deepseek-ai/dsh-typert-registry'
-import TypertGatewayService, { TypertGatewayError } from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
+} from '@ss200052/genhai-typert-protocol'
+import TypertRegistry, { type TypertContribution } from '@ss200052/genhai-typert-registry'
+import TypertGatewayService, { TypertGatewayError } from '@ss200052/genhai-api-gateway'
+import RemoteAccessService from '@ss200052/genhai-api-remote-access'
 import { provideBrowserCredentials } from './browser-credentials.ts'
 import { ownerPeer } from './peer.ts'
 
@@ -35,7 +35,7 @@ interface MarkedContext extends Context {
   readonly fixtureScope?: string
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface TypertLookupMap {
     gatewayFixture: TypertLookup<FixtureAgent, string>
     gatewayFixtureAlias: TypertLookup<FixtureAgent, string>

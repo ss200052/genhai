@@ -1,20 +1,20 @@
 /**
  * Default model selection for an Agent without a session-specific selection.
  *
- * @module @deepseek-ai/dsh-agent-default-model
+ * @module @ss200052/genhai-agent-default-model
  */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@ss200052/genhai-settings'
 
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@ss200052/cordis'
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { ModelSelection } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-config-editor'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { ModelSelection } from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ReasoningEffortId } from '@ss200052/genhai-llm'
+import type {} from '@ss200052/genhai-config-editor'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Default model selection for Agents created without an explicit model. */
     agentDefaultModel: AgentDefaultModelConfig

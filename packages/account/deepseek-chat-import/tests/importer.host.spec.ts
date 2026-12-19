@@ -4,12 +4,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { strToU8, zipSync } from 'fflate'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { FileAttachmentRef, ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@ss200052/cordis'
+import { AttachmentId } from '@ss200052/genhai-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef, SaveImageAttachment } from '@ss200052/genhai-attachment'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@ss200052/genhai-session'
+import { MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
 import { importDeepseekChatExport } from '../src/importer.ts'
 import type { DeepseekChatImportDependencies, DeepseekChatImportLimits, DeepseekChatImportWorkspace } from '../src/importer.ts'
 import type { ExportSessionFile } from '../src/format.ts'
@@ -47,7 +47,7 @@ const LIMITS: DeepseekChatImportLimits = { maxSessions: 1000, maxEntryBytes: 64 
 let root = ''
 let WORKSPACE_PATH = ''
 beforeAll(async () => {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-deepseek-importer-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-deepseek-importer-')))
   WORKSPACE_PATH = root
 })
 afterAll(async () => { await rm(root, { recursive: true, force: true }) })

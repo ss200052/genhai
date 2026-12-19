@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-market",
+  "name": "@ss200052/genhai-plugin-market",
   "description": "Configured plugin market indexes for the Web Discover page and the plugin_market agent tool",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/boot/plugin-market"
   },
   "type": "module",
@@ -55,15 +55,15 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-atomic-write": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-plugin-detail": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market-index": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-app-boot": "workspace:*",
+    "@ss200052/genhai-atomic-write": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-package-manifest": "workspace:*",
+    "@ss200052/genhai-plugin-detail": "workspace:*",
+    "@ss200052/genhai-plugin-market-index": "workspace:*",
+    "@ss200052/genhai-timeout": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "execa": "^10.0.1",
     "hosted-git-info": "^9.0.3",
     "minisearch": "^7.2.0",
@@ -71,40 +71,40 @@
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-plugin-manager": "workspace:*",
+    "@ss200052/genhai-settings": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-tools": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-settings": {
+    "@ss200052/genhai-settings": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/cosmokit": "workspace:~",
+    "@ss200052/genhai-app-boot": "workspace:*",
+    "@ss200052/genhai-client-connection": "workspace:*",
+    "@ss200052/genhai-config-editor": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-plugin-manager": "workspace:*",
+    "@ss200052/genhai-settings": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-tool-registry-native": "workspace:*",
+    "@ss200052/genhai-tool-testkit": "workspace:*",
+    "@ss200052/genhai-tools": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*",
     "@types/hosted-git-info": "^3.0.5",
     "@types/semver": "^7.8.0",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-session-data-persisted": "workspace:*"
   }
 }

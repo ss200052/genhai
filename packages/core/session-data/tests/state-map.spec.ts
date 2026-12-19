@@ -3,12 +3,12 @@
  * to `restoreFromCheckpoint` seed the cells of opened data through the
  * registered definitions, and the base service decodes no rows without a log.
  */
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { buildSessionHeader, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData, SessionStateRegistration, SessionStoredStateRows } from '@deepseek-ai/dsh-session-data'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import { MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import { buildSessionHeader, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionId } from '@ss200052/genhai-session'
+import type { SessionData, SessionStateRegistration, SessionStoredStateRows } from '@ss200052/genhai-session-data'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 

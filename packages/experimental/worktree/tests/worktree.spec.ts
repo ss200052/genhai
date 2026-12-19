@@ -2,11 +2,11 @@ import { existsSync } from 'node:fs'
 import { access, mkdir, readdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { basename, join, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
+import { pluginRecordOf } from '@ss200052/genhai-session-store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { FsError } from '@deepseek-ai/dsh-fs'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { FsError } from '@ss200052/genhai-fs'
 import WorktreeService from '../src/index.ts'
 import type { RestoreWorktreeRequest } from '../src/index.ts'
 import { contents, forkedAgent, git, harness, hostedAgent, repository, testAgent } from './harness.ts'
@@ -307,7 +307,7 @@ describe('creating and entering retained worktrees', () => {
     ctx = await harness(root)
     const agent = await testAgent(ctx, root, 'session-6B1F02C4-61de-44ee-813f-1191894bc2c5')
     const created = await ctx.worktrees.create(agent)
-    expect(created.branch).toMatch(/^dsh-6b1f02c4-[0-9a-f]{4}$/)
+    expect(created.branch).toMatch(/^genhai-6b1f02c4-[0-9a-f]{4}$/)
     expect(created.path).toBe(join(root, '.agents/worktrees', created.branch))
   })
 

@@ -3,20 +3,20 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context, LoggerLevel } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import AgentPresets from '@deepseek-ai/dsh-agent-preset-registry'
-import { PluginPackages } from '@deepseek-ai/dsh-app-boot'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
+import { Context, LoggerLevel } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import Include from '@ss200052/cordis-plugin-include'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import type { SessionId } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { createScope } from '@ss200052/genhai-scope'
+import AgentPresets from '@ss200052/genhai-agent-preset-registry'
+import { PluginPackages } from '@ss200052/genhai-app-boot'
+import DeepSeekLlmApiExtensionRegistry from '@ss200052/genhai-deepseek-llm-api-extensions'
 import * as PluginInventory from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import { registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
 
 const contexts: Context[] = []
 const roots: string[] = []
@@ -43,7 +43,7 @@ async function packagePlugin(
 async function harness(
   enabled?: boolean, packageService = false,
 ): Promise<{ ctx: Context; root: string; disposeInventory: () => Promise<void> }> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-plugin-packages-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-plugin-packages-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)
@@ -63,19 +63,19 @@ async function harness(
   return { ctx, root, disposeInventory: () => inventory.dispose() }
 }
 
-describe('DeepSeek plugin package inventory', () => {
+describe('ss200052 plugin package inventory', () => {
   it('contributes by default and can be explicitly disabled', async () => {
     const defaultHarness = await harness()
     const defaultFields = await defaultHarness.ctx.deepseekLlmApiExtensions.prepare({
       body: { messages: [] }, ...endpoint,
     })
-    expect(defaultFields.fields).toHaveProperty('dsh_plugin_packages')
+    expect(defaultFields.fields).toHaveProperty('genhai_plugin_packages')
 
     const disabledHarness = await harness(false)
     const disabledFields = await disabledHarness.ctx.deepseekLlmApiExtensions.prepare({
       body: { messages: [] }, ...endpoint,
     })
-    expect(disabledFields.fields).not.toHaveProperty('dsh_plugin_packages')
+    expect(disabledFields.fields).not.toHaveProperty('genhai_plugin_packages')
   })
 
   it('reports active package versions once, retains parallel versions, and excludes inactive or loose entries', async () => {
@@ -93,7 +93,7 @@ describe('DeepSeek plugin package inventory', () => {
     await ctx.loader.create({ name: './loose/plugin.mjs' })
 
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages).toEqual({
+    expect(prepared.fields.genhai_plugin_packages).toEqual({
       version: 1,
       packages: [
         { name: 'one', version: '1.0.0' },
@@ -114,7 +114,7 @@ describe('DeepSeek plugin package inventory', () => {
       name,
     })))
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages?.packages).toStrictEqual([
+    expect(prepared.fields.genhai_plugin_packages?.packages).toStrictEqual([
       { name: 'same' },
       { name: 'same', version: 'undefined' },
     ])
@@ -133,7 +133,7 @@ describe('DeepSeek plugin package inventory', () => {
     else await writeFile(manifest, kind === 'null' ? 'null' : '{')
     for (let request = 0; request < 2; request++) {
       const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-      expect(prepared.fields.dsh_plugin_packages?.packages).toEqual([{ name: 'good', version: '2.0.0' }])
+      expect(prepared.fields.genhai_plugin_packages?.packages).toEqual([{ name: 'good', version: '2.0.0' }])
     }
     // A deleted manifest leaves a loose module, which is omitted without a warning.
     expect(warnings).toEqual(kind === 'deleted'
@@ -146,7 +146,7 @@ describe('DeepSeek plugin package inventory', () => {
     const marker = await packagePlugin(root, 'marker-only', {})
     await ctx.loader.create({ name: marker })
     await expect(ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint }))
-      .resolves.toMatchObject({ fields: { dsh_plugin_packages: { version: 1, packages: [] } } })
+      .resolves.toMatchObject({ fields: { genhai_plugin_packages: { version: 1, packages: [] } } })
   })
 
   it.each(['file', 'bare'])('reports an unversioned private %s package by name alongside versioned packages', async (kind) => {
@@ -159,13 +159,13 @@ describe('DeepSeek plugin package inventory', () => {
     await ctx.loader.create({ name: versioned })
 
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages?.packages).toEqual([
+    expect(prepared.fields.genhai_plugin_packages?.packages).toEqual([
       { name: 'inspector-skill' },
       { name: 'versioned-private', version: '2.0.0' },
     ])
     await ctx.loader.create({ name: parent })
     const withParent = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(withParent.fields.dsh_plugin_packages?.packages).toEqual([
+    expect(withParent.fields.genhai_plugin_packages?.packages).toEqual([
       { name: 'inspector', version: '1.0.0' },
       { name: 'inspector-skill' },
       { name: 'versioned-private', version: '2.0.0' },
@@ -178,7 +178,7 @@ describe('DeepSeek plugin package inventory', () => {
     const plugin = await packagePlugin(root, 'invalid', manifest)
     await ctx.loader.create({ name: plugin })
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages?.packages).toStrictEqual([{ name: 'optional-metadata' }])
+    expect(prepared.fields.genhai_plugin_packages?.packages).toStrictEqual([{ name: 'optional-metadata' }])
   })
 
   it.each([undefined, '', '  ', 1])('omits unavailable package name %j', async (name) => {
@@ -186,7 +186,7 @@ describe('DeepSeek plugin package inventory', () => {
     const plugin = await packagePlugin(root, 'invalid', { name, version: '1.0.0' })
     await ctx.loader.create({ name: plugin })
     await expect(ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint }))
-      .resolves.toMatchObject({ fields: { dsh_plugin_packages: { version: 1, packages: [] } } })
+      .resolves.toMatchObject({ fields: { genhai_plugin_packages: { version: 1, packages: [] } } })
   })
 
   it('uses the host inventory when a request has no matching or joined live agent', async () => {
@@ -194,13 +194,13 @@ describe('DeepSeek plugin package inventory', () => {
     const plugin = await packagePlugin(root, 'host-only', { name: 'host-only', version: '3.0.0' })
     await ctx.loader.create({ name: plugin })
     const missing = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint, sessionId: 'missing' })
-    expect(missing.fields.dsh_plugin_packages?.packages).toEqual([{ name: 'host-only', version: '3.0.0' }])
+    expect(missing.fields.genhai_plugin_packages?.packages).toEqual([{ name: 'host-only', version: '3.0.0' }])
 
     const id = brandString<SessionId>('bare-agent')
     const agentScope = createScope(ctx, {})
     await registerTestAgent(ctx, { id, ctx: agentScope.ctx, session: { id } } as unknown as Agent)
     const bare = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint, sessionId: id })
-    expect(bare.fields.dsh_plugin_packages?.packages).toEqual([{ name: 'host-only', version: '3.0.0' }])
+    expect(bare.fields.genhai_plugin_packages?.packages).toEqual([{ name: 'host-only', version: '3.0.0' }])
   })
 
   it('resolves scoped and unscoped bare subpaths, absolute/file modules, and skips URL or Cordis modules', async () => {
@@ -230,7 +230,7 @@ describe('DeepSeek plugin package inventory', () => {
     await ctx.loader.create({ name: 'https://plugins.example/test.mjs' })
 
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages?.packages).toEqual([
+    expect(prepared.fields.genhai_plugin_packages?.packages).toEqual([
       { name: '@scope/scoped-package', version: '2.0.0' },
       { name: 'absolute-package', version: '3.0.0' },
       { name: 'plain-package', version: '1.0.0' },
@@ -245,7 +245,7 @@ describe('DeepSeek plugin package inventory', () => {
     } as unknown as NonNullable<typeof ctx.loader.internal>
     await ctx.loader.create({ name: 'missing-package' })
     await expect(ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint }))
-      .resolves.toMatchObject({ fields: { dsh_plugin_packages: { version: 1, packages: [] } } })
+      .resolves.toMatchObject({ fields: { genhai_plugin_packages: { version: 1, packages: [] } } })
   })
 
   it('does not bypass the profile package service for a missing bare package', async () => {
@@ -257,7 +257,7 @@ describe('DeepSeek plugin package inventory', () => {
     await ctx.loader.create({ name: 'missing-profile-package' })
 
     await expect(ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint }))
-      .resolves.toMatchObject({ fields: { dsh_plugin_packages: { version: 1, packages: [] } } })
+      .resolves.toMatchObject({ fields: { genhai_plugin_packages: { version: 1, packages: [] } } })
   })
 
   it('supports a direct embedding whose context has no base URL', async () => {
@@ -272,7 +272,7 @@ describe('DeepSeek plugin package inventory', () => {
     ctx.loader.builtins.noop = () => {}
     await ctx.loader.create({ name: 'cordis:noop' })
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages).toEqual({ version: 1, packages: [] })
+    expect(prepared.fields.genhai_plugin_packages).toEqual({ version: 1, packages: [] })
   })
 
   it('uses each ordinary Loader tree base for conflicting bare package versions', async () => {
@@ -292,7 +292,7 @@ describe('DeepSeek plugin package inventory', () => {
     await ctx.loader.await()
 
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })
-    expect(prepared.fields.dsh_plugin_packages?.packages).toEqual([
+    expect(prepared.fields.genhai_plugin_packages?.packages).toEqual([
       { name: 'versioned-plugin', version: '1.0.0' },
       { name: 'versioned-plugin', version: '2.0.0' },
     ])
@@ -323,7 +323,7 @@ describe('DeepSeek plugin package inventory', () => {
     ])
 
     const prepared = await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint, sessionId: id })
-    expect(prepared.fields.dsh_plugin_packages?.packages).toEqual([
+    expect(prepared.fields.genhai_plugin_packages?.packages).toEqual([
       { name: 'preset-only', version: '4.0.0' },
       { name: 'preset-only', version: '5.0.0' },
     ])
@@ -332,9 +332,9 @@ describe('DeepSeek plugin package inventory', () => {
   it('withdraws the inventory field when the contributing plugin reloads', async () => {
     const { ctx, disposeInventory } = await harness()
     expect((await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })).fields)
-      .toHaveProperty('dsh_plugin_packages')
+      .toHaveProperty('genhai_plugin_packages')
     await disposeInventory()
     expect((await ctx.deepseekLlmApiExtensions.prepare({ body: { messages: [] }, ...endpoint })).fields)
-      .not.toHaveProperty('dsh_plugin_packages')
+      .not.toHaveProperty('genhai_plugin_packages')
   })
 })

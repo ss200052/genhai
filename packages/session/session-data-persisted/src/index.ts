@@ -2,21 +2,21 @@
  * Resolves persistence and projection cache services per call. Validate each checkpoint by replaying its
  * suffix. Discard a failed row and rebuild that key on first read without failing the open.
  * @see [Open stored Session data](../README.md#open-stored-session-data)
- * @module @deepseek-ai/dsh-session-data-persisted
+ * @module @ss200052/genhai-session-data-persisted
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { checkSessionLog, interruptedTurnClosers, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import { appendInheritedSeedMarker, SESSION_DATA_CORRUPT, SessionDataService } from '@deepseek-ai/dsh-session-data'
+import { HarnessError } from '@ss200052/genhai-error'
+import { checkSessionLog, interruptedTurnClosers, SessionLogOffset } from '@ss200052/genhai-session'
+import type { CheckSessionLogResult, SessionHeader, SessionId } from '@ss200052/genhai-session'
+import { appendInheritedSeedMarker, SESSION_DATA_CORRUPT, SessionDataService } from '@ss200052/genhai-session-data'
 import type {
   ReadonlySessionData, SessionData, SessionDataCreateOptions, SessionDataReadOptions, SessionDataWriteOptions,
   SessionStateKeySelection, SessionStateSnapshot,
-} from '@deepseek-ai/dsh-session-data'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionAccess, SessionHandle, SessionHandleReadResult } from '@deepseek-ai/dsh-session-persistence'
-import type { CachedSnapshotOptions } from '@deepseek-ai/dsh-session-projection-cache'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
+} from '@ss200052/genhai-session-data'
+import { SessionPersistenceNotFoundError } from '@ss200052/genhai-session-persistence'
+import type { SessionAccess, SessionHandle, SessionHandleReadResult } from '@ss200052/genhai-session-persistence'
+import type { CachedSnapshotOptions } from '@ss200052/genhai-session-projection-cache'
+import { validateSessionLog } from '@ss200052/genhai-session-store'
 import { ReadonlyPersistedSessionData, PersistedSessionData } from './data.ts'
 
 /**

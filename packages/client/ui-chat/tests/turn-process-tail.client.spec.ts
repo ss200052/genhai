@@ -1,14 +1,14 @@
 /** Turn-node Locations and Assistant messages across partial windows and transient retirement. */
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createAssistantMessage, createToolResultMessage, type LlmAttemptId, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { AssistantStreamAccumulator } from '@deepseek-ai/dsh-llm/assistant-stream'
-import { SessionSeq, type SessionEvent } from '@deepseek-ai/dsh-session/types'
+import { brandString } from '@ss200052/genhai-brand'
+import { createAssistantMessage, createToolResultMessage, type LlmAttemptId, type ToolCallId } from '@ss200052/genhai-llm'
+import { AssistantStreamAccumulator } from '@ss200052/genhai-llm/assistant-stream'
+import { SessionSeq, type SessionEvent } from '@ss200052/genhai-session/types'
 import type {
   SessionAssistantSettlementEntry, SessionEventLikeEntry, SessionLiveEventEntry, SessionTransientEventEntry,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { ConversationNodeAssembler } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { ChatSnapshot } from '@deepseek-ai/dsh-client-ui-chat/client'
+} from '@ss200052/genhai-api-session-controller/client'
+import { ConversationNodeAssembler } from '@ss200052/genhai-client-ui-conversation/client'
+import type { ChatSnapshot } from '@ss200052/genhai-client-ui-chat/client'
 import { assistantDefinition } from '../src/client/conversation-nodes/assistant.ts'
 import { chatViewDefinition } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'
 import { turnProcessDefinition } from '../src/client/conversation-nodes/turn-process.ts'

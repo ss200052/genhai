@@ -9,14 +9,14 @@ import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { specTypeSchemas, type Client, type ImageContent, type JsonSchemaType, type Tool } from '@modelcontextprotocol/client'
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/client/validators/ajv'
-import type { Context } from '@deepseek-ai/cordis'
-import { isImageAdmissionError } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentStore, ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ToolDefinition, ToolExecution, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import { assertSupportedJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { JsonSchemaNode } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { isImageAdmissionError } from '@ss200052/genhai-attachment'
+import type { AttachmentStore, ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@ss200052/genhai-attachment'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import type { ToolDefinition, ToolExecution, ToolExecutionResult } from '@ss200052/genhai-tools'
+import { assertSupportedJsonSchema } from '@ss200052/genhai-tools'
+import type { JsonSchemaNode } from '@ss200052/genhai-tools'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import { describeError, McpLocalError, mcpRequestError, McpToolError } from './diagnostic.ts'
 import type { McpToolRegistrar } from './status.ts'
 import type { McpToolLoader } from './tool-loading.ts'
@@ -109,12 +109,12 @@ export type McpResult<Structured extends JsonValue = JsonValue> = {
 }
 
 /**
- * DeepSeek function-name contract: at most 64 characters. Wire-protocol
+ * ss200052 function-name contract: at most 64 characters. Wire-protocol
  * constant, not configuration.
  */
 const MAX_PUBLIC_NAME_LENGTH = 64
 
-/** DeepSeek function-name contract: only `[A-Za-z0-9_-]` is allowed. */
+/** ss200052 function-name contract: only `[A-Za-z0-9_-]` is allowed. */
 const INVALID_NAME_CHARS = /[^A-Za-z0-9_-]/g
 
 /** Hex chars of the SHA-256 identity hash appended on lossy normalization. */
@@ -136,7 +136,7 @@ const CANONICAL_BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9
  *
  * Deterministic pure function of `(serverName, rawName)`: the clean case is
  * `mcp__<serverName>__<rawName>` verbatim. When character replacement or
- * truncation to the DeepSeek function-name contract (64 chars,
+ * truncation to the ss200052 function-name contract (64 chars,
  * `[A-Za-z0-9_-]`) changes the name, a 12-hex-char SHA-256 hash of the
  * identity is appended so distinct MCP identities never collapse into the
  * same public name.

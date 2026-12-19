@@ -10,14 +10,14 @@
 import type { RefCallback } from 'react'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, SlotHookFactory,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { ProductEventMap } from '@deepseek-ai/dsh-client-product-analytics/client'
+} from '@ss200052/genhai-client-ui-slots/client'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
+import type { WorkspaceId } from '@ss200052/genhai-api-workspace-controller/client'
+import type { ShortcutCatalogEntry } from '@ss200052/genhai-client-shortcuts/client'
+import type { MainPanelId } from '@ss200052/genhai-client-ui-layout/client'
+import type { ProductEventMap } from '@ss200052/genhai-client-product-analytics/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotFactoryMap {
     /** Reuse a registered panel icon in navigation rows and menus. */
     'sidebar.panel.icon': {

@@ -4,18 +4,18 @@
  * catalog subscription. Saved drafts enter the model before the first lookup
  * returns; Session-scope disposal releases the shell and its resources.
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import type { PlanProjection } from '@deepseek-ai/dsh-plan-mode/types'
-import type { GoalProjection } from '@deepseek-ai/dsh-goal/types'
-import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@ss200052/genhai-client-product-analytics/client'
+import type { PlanProjection } from '@ss200052/genhai-plan-mode/types'
+import type { GoalProjection } from '@ss200052/genhai-goal/types'
+import type { Context } from '@ss200052/cordis'
 import type {
   ISessions, SessionBinding, SessionFace, SessionReference, SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId, SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { ModelSelectionProjection } from '@deepseek-ai/dsh-agent/types'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@ss200052/genhai-api-session-controller/client'
+import type { SessionId, SessionSeq } from '@ss200052/genhai-session/types'
+import type { TranslateNS } from '@ss200052/genhai-client-locale/client'
+import type { InboxState } from '@ss200052/genhai-agent/types'
+import type { ModelSelectionProjection } from '@ss200052/genhai-agent/types'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
 import type {
   DraftAttachmentId, DraftAttachmentSerializationResult, DraftInitializationOptions, DraftInitializationResult, InputState,
   InputTriggerController, SessionInputResolver, SessionInput, SubmitOutcome,
@@ -54,7 +54,7 @@ interface ConversationAttachmentFace {
   releaseDraftAttachment(id: DraftAttachmentId): void
 }
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@ss200052/genhai-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A Session whose composer draft holds attachments, kept without its event connection. */
     draft: unknown
@@ -67,7 +67,7 @@ function draftNeedsHold(input: InputState, session: SessionSnapshot): boolean {
 }
 
 /** Per-Session marker that a page unload discarded the draft's browser-owned attachments. */
-const UNLOAD_MARK_PREFIX = 'dsh.composer-draft-attachments-unloaded'
+const UNLOAD_MARK_PREFIX = 'genhai.composer-draft-attachments-unloaded'
 
 /** Record that an unloading page held draft attachments for these Sessions. */
 function writeUnloadMarks(sessionIds: readonly SessionId[]): void {

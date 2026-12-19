@@ -7,15 +7,15 @@
  * releases it once no share is left. Stopping a share stops the turn that admitted share-viewer input,
  * with the owner's own cancellation; an owner-started turn keeps running, and a turn this host cannot
  * attribute stops with the share.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/source-access
+ * @module @ss200052/genhai-experimental-liveshare/src/host/source-access
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId, Session } from '@deepseek-ai/dsh-session'
-import { scopeOf } from '@deepseek-ai/dsh-scope'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { Context } from '@ss200052/cordis'
+import type { SessionId, Session } from '@ss200052/genhai-session'
+import { scopeOf } from '@ss200052/genhai-scope'
+import type { SandboxPolicyService } from '@ss200052/genhai-sandbox-policy'
+import type { ShareRpcActor } from '@ss200052/genhai-experimental-liveshare-protocol'
+import { identityKeyOf } from '@ss200052/genhai-experimental-liveshare-protocol'
 import {
   installSourceSessionAccess,
   type ForkEnforcementFs,
@@ -24,7 +24,7 @@ import {
   type SourceSessionAccessInstallation,
 } from './fork-enforcement.ts'
 import type { ForkToolExecution } from './fork-tool-guard.ts'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import { errorMessage } from '@ss200052/genhai-error'
 import { isExpired, type ViewerSessionMode } from './fork-policy.ts'
 import { describeSharedTool, sharedToolProfile } from './shared-tools.ts'
 import type { ForkRegistry } from './fork-registry.ts'

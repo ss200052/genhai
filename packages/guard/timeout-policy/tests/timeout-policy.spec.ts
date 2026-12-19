@@ -1,27 +1,27 @@
 /**
- * Unit + real-load-path coverage for @deepseek-ai/dsh-tool-call-timeout-policy. The
+ * Unit + real-load-path coverage for @ss200052/genhai-tool-call-timeout-policy. The
  * timeout-wins cases drive the deadline under fake timers (deterministic — no
  * wall-clock race) and use a COOPERATIVE tool that settles only when its
  * `exec.signal` aborts, mirroring how a real capability forwards the signal and
  * reaches quiescence.
  */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
 
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeRoot from '@ss200052/genhai-tool-registry-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED, type ToolExecutionInput, type PostToolDecision } from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as timeoutPolicy from '@deepseek-ai/dsh-tool-call-timeout-policy'
-import { TOOL_TIMEOUT } from '@deepseek-ai/dsh-tool-call-timeout-policy'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
+import { HarnessError } from '@ss200052/genhai-llm'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { TOOL_ABORTED, type ToolExecutionInput, type PostToolDecision } from '@ss200052/genhai-tools'
+import { NativeToolRegistry } from '@ss200052/genhai-tools/pipeline'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as timeoutPolicy from '@ss200052/genhai-tool-call-timeout-policy'
+import { TOOL_TIMEOUT } from '@ss200052/genhai-tool-call-timeout-policy'
 
 const testToolSignal = new AbortController().signal
 
@@ -242,7 +242,7 @@ describe('timeout-policy disposal (HMR safety)', () => {
   })
 })
 
-describe('dsh-tool-call-timeout-policy real-load-path guard', () => {
+describe('genhai-tool-call-timeout-policy real-load-path guard', () => {
   it('has no default export and keeps name/inject through unwrapExports', () => {
     expect('default' in timeoutPolicy).toBe(false)
     const loader = Object.create(Loader.prototype) as Loader

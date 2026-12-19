@@ -7,9 +7,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { LlmDiscoveredModel } from '@deepseek-ai/dsh-api-remotes/client'
-import { AnimatedRows, Button, IconPlusOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import type { LlmDiscoveredModel } from '@ss200052/genhai-api-remotes/client'
+import { AnimatedRows, Button, IconPlusOutlineRegular, Modal } from '@ss200052/genhai-client-ui-primitives/client'
+import { TextSearchIndex } from '@ss200052/genhai-util-text-search'
 import { formatCapacity, modelRowFailures, parseCapacity } from './DeepSeekModelsEditor.tsx'
 import type { ModelsOperations } from './operations.ts'
 import type { DeepSeekModelDraft, ModelRowFailures } from './DeepSeekModelsEditor.tsx'
@@ -123,7 +123,7 @@ const CAPACITY_HINT: Readonly<Record<CapacityField, string>> = {
 
 /**
  * Spell a stored count for a field that may be unset. The spelling itself is
- * {@link formatCapacity}, shared with the DeepSeek catalog editor so both
+ * {@link formatCapacity}, shared with the ss200052 catalog editor so both
  * surfaces read and write one K/M vocabulary.
  * @param value - stored capacity, or `undefined` for an unset field.
  * @returns the field text, empty when unset.

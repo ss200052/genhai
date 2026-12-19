@@ -1,8 +1,8 @@
 // Pointer operations support window messages and foreground system input.
 using System.Text.Json;
-using DeepSeek.Cua.Protocol;
+using ss200052.Cua.Protocol;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal sealed partial class DesktopExecutor
 {

@@ -6,12 +6,12 @@ import { homedir } from 'node:os'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
-import type {} from '@deepseek-ai/dsh-agent-team'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import { abbreviateHomePath } from '@deepseek-ai/dsh-util-workspace-path'
+import type {} from '@ss200052/genhai-agent-team'
+import type { SessionId } from '@ss200052/genhai-session'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CommandId } from '@ss200052/genhai-commands/types'
+import { createMessage, createUserMessage } from '@ss200052/genhai-llm'
+import { abbreviateHomePath } from '@ss200052/genhai-util-workspace-path'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
@@ -86,8 +86,8 @@ async function settleDockProbe(page: Page): Promise<void> {
       const scroll = body?.querySelector<HTMLElement>('[data-conversation-scroll]')
       if (body === undefined || body === null || scroll === undefined || scroll === null) return false
       return document.querySelector('[data-sidebar-drawer]') === null
-        && body.style.getPropertyValue('--dsh-conversation-column-width') === `${Math.round(body.getBoundingClientRect().width)}px`
-        && body.style.getPropertyValue('--dsh-conversation-viewport-width') === `${scroll.clientWidth}px`
+        && body.style.getPropertyValue('--genhai-conversation-column-width') === `${Math.round(body.getBoundingClientRect().width)}px`
+        && body.style.getPropertyValue('--genhai-conversation-viewport-width') === `${scroll.clientWidth}px`
     }
     const frame = (): void => {
       requestAnimationFrame(settled() ? () => { resolve() } : frame)

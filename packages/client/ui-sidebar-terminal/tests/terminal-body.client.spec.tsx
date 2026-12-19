@@ -4,10 +4,10 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import type { ITheme } from '@xterm/xterm'
-import type { ThemeSnapshot } from '@deepseek-ai/dsh-client-ui-theme/client'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { TerminalViewState } from '@deepseek-ai/dsh-api-terminal-controller/client'
-import type { TerminalHandBackOutcome, WebTerminalId } from '@deepseek-ai/dsh-api-terminal-controller/types'
+import type { ThemeSnapshot } from '@ss200052/genhai-client-ui-theme/client'
+import { makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import type { TerminalViewState } from '@ss200052/genhai-api-terminal-controller/client'
+import type { TerminalHandBackOutcome, WebTerminalId } from '@ss200052/genhai-api-terminal-controller/types'
 import { TerminalBody, type TerminalBodyProps } from '../src/client/terminal.tsx'
 import { TerminalTitle } from '../src/client/TerminalTitle.tsx'
 import { en, zh } from '../src/client/locales.ts'
@@ -165,7 +165,7 @@ it('keeps one emulator across rename and locale updates, applies snapshots and o
   const h = mount(snapshot)
   const terminal = fake.terminals[0]!
   expect(terminal.textarea!.hasAttribute('data-terminal-input')).toBe(true)
-  terminal.textarea!.dispatchEvent(new Event('dsh-terminal-select-all'))
+  terminal.textarea!.dispatchEvent(new Event('genhai-terminal-select-all'))
   expect(terminal.selectAll).toHaveBeenCalledOnce()
   expect(h.model.write).not.toHaveBeenCalled()
   expect(terminal.reset).toHaveBeenCalledOnce()

@@ -3,23 +3,23 @@ requires = ["hatchling==1.32.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "deepseek-harness-sdk"
+name = "genhai-sdk"
 version = "0.0.0.dev0"
-description = "Python SDK for DeepSeek Harness"
+description = "Python SDK for genhai"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-authors = [{ name = "DeepSeek" }]
+authors = [{ name = "ss200052" }]
 dependencies = [
   "pydantic>=2.12,<3",
-  "deepseek-harness-runtime-bin==0.0.0.dev0",
+  "genhai-runtime-bin==0.0.0.dev0",
 ]
 
 [project.urls]
-Homepage = "https://github.com/deepseek-ai/deepseek-harness"
-Documentation = "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/python-sdk.md"
-Issues = "https://github.com/deepseek-ai/deepseek-harness/issues"
-Source = "https://github.com/deepseek-ai/deepseek-harness"
+Homepage = "https://github.com/ss200052/genhai"
+Documentation = "https://github.com/ss200052/genhai/blob/master/docs/user/guide/python-sdk.md"
+Issues = "https://github.com/ss200052/genhai/issues"
+Source = "https://github.com/ss200052/genhai"
 
 [dependency-groups]
 test = ["pytest>=8.0", "Pillow==12.3.0"]
@@ -36,4 +36,4 @@ core-metadata-version = "2.4"
 # Editable installs see runtime executables injected after installation instead
 # of freezing a wheel snapshot.
 [tool.uv.sources]
-deepseek-harness-runtime-bin = { path = "../sdk-runtime", editable = true }
+genhai-runtime-bin = { path = "../sdk-runtime", editable = true }

@@ -1,5 +1,5 @@
 // A queued UIA unsubscription reports only faults from the removal itself.
-using DeepSeek.Cua.Windows;
+using ss200052.Cua.Windows;
 
 internal static class NotificationCleanupChecks
 {

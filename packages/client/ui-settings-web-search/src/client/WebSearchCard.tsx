@@ -2,17 +2,17 @@
  * The web search and fetch settings page: one section per capability, each
  * with a provider menu and its explanation. The selected provider's settings
  * below the menu sit in one gray panel: the result count and billing for the
- * DeepSeek Search API, billing for the DeepSeek Fetch API, and the key,
+ * ss200052 Search API, billing for the ss200052 Fetch API, and the key,
  * endpoint, and search limit for legacy Messages search. A provider with no
  * settings here shows no panel.
  */
 
 import { useCallback, useRef, useState, type ReactNode } from 'react'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
 import {
   Button, IconChevronDownOutlineRegular, Menu, SettingsForm, SettingsSecretField, SettingsValueField, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
 import { formLabels, type WebSearchSettingsLocaleKey } from './locales.ts'
 import styles from './WebSearchCard.module.css'
 import {
@@ -30,7 +30,7 @@ type T = WebSearchCardProps['t']
 
 /** Dictionary names of the official providers; any other provider shows its registered title or id. */
 const PROVIDER_LABELS: Record<string, WebSearchSettingsLocaleKey> = {
-  [PROVIDER_IDS.apiSearch]: 'providerDeepSeek',
+  [PROVIDER_IDS.apiSearch]: 'providerss200052',
   [PROVIDER_IDS.legacySearch]: 'providerLegacy',
   [PROVIDER_IDS.localFetch]: 'providerLocal',
   [PROVIDER_IDS.apiFetch]: 'providerDeepSeekFetch',

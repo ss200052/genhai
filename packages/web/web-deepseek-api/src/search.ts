@@ -1,9 +1,9 @@
 /**
- * DeepSeek Search API provider: one direct request per search, without an
+ * ss200052 Search API provider: one direct request per search, without an
  * auxiliary model request.
- * @module @deepseek-ai/dsh-web-deepseek-api/search
+ * @module @ss200052/genhai-web-deepseek-api/search
  */
-import type { WebSearchProvider, WebSearchRequest, WebSearchResult } from '@deepseek-ai/dsh-web'
+import type { WebSearchProvider, WebSearchRequest, WebSearchResult } from '@ss200052/genhai-web'
 import {
   dispatchDeepSeekWeb, hasDeepSeekWebCredential, invalidResponse, isRecord, searchAborted,
   type DeepSeekWebAuth, type DeepSeekWebGuidance,
@@ -64,7 +64,7 @@ export function mapSearchResponse(response: unknown): WebSearchResult {
 }
 
 /**
- * Search through the DeepSeek Search API. HTTP redirects fail as `WEB_PROVIDER_ERROR`;
+ * Search through the ss200052 Search API. HTTP redirects fail as `WEB_PROVIDER_ERROR`;
  * failures after dispatch name the endpoint and tell the model how the user can configure it.
  */
 export class DeepSeekSearchApiProvider implements WebSearchProvider {

@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import type {
   ISessions, SessionListState, SessionReference, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { IWorkspaces, WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionPendingInteraction } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@ss200052/genhai-api-session-controller/client'
+import type { IWorkspaces, WorkspaceSnapshot } from '@ss200052/genhai-api-workspace-controller/client'
+import type { SessionStatus, SessionStatusSnapshot } from '@ss200052/genhai-client-ui-session-status/client'
+import type { SessionPendingInteraction } from '@ss200052/genhai-client-ui-session/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { brandString } from '@ss200052/genhai-brand'
 import { RecentSessionViews } from '../src/client/recent-views.ts'
 
 const sid = (id: string): SessionId => brandString<SessionId>(id)

@@ -10,7 +10,7 @@
   --plugin-page-inset: clamp(24px, 4vw, 48px);
   --plugin-page-content-max: 960px;
   --plugin-market-inset: 20px;
-  --plugin-mine-row-inset: var(--dsh-sidebar-row-padding, 6px);
+  --plugin-mine-row-inset: var(--genhai-sidebar-row-padding, 6px);
   container: plugin-page / inline-size;
   /* Every head row's top inset; the collapsed page bar narrows it. */
   --plugin-page-top-inset: 28px;
@@ -140,7 +140,7 @@
 /* A collapsed sidebar moves those controls over the page; the header clears them inline and keeps
    8px of air before the first tab. */
 :global([data-platform='darwin']) :global([data-sidebar-collapsed]) .pageBody > .pageBar.pageBarWorkspace {
-  padding-inline-start: calc(var(--dsh-frame-leading-clearance, 0px) + 8px);
+  padding-inline-start: calc(var(--genhai-frame-leading-clearance, 0px) + 8px);
 }
 
 .pageBarWorkspace .pageHeading {
@@ -296,7 +296,7 @@
    owns the window drag over its own box — clearance included — so this page's
    top strip drags without a frame band. */
 :global([data-platform='darwin']) .pageHead {
-  padding-top: calc(var(--plugin-page-top-inset) + var(--dsh-frame-top-clearance, 0px));
+  padding-top: calc(var(--plugin-page-top-inset) + var(--genhai-frame-top-clearance, 0px));
 }
 
 .pageHeading {
@@ -499,10 +499,10 @@
 
 /* The package an install just enabled: a ring that fades while the list scrolls to it. */
 .card[data-plugin-highlight] {
-  animation: dsh-plugin-highlight 2400ms ease-out;
+  animation: genhai-plugin-highlight 2400ms ease-out;
 }
 
-@keyframes dsh-plugin-highlight {
+@keyframes genhai-plugin-highlight {
   0%,
   55% {
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 40%, transparent);
@@ -545,8 +545,8 @@
   border-radius: var(--dsw-radius-xl);
   /* The page itself scrolls on the base surface. Anything that scrolls inside
      a card draws the l2 thumb (ui-theme styles/scrollbar.css rebinding contract). */
-  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --genhai-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --genhai-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 .cardHead {
@@ -668,7 +668,7 @@
 /* Match Session search's pulse without coupling the two feature packages. */
 .skeletonFill {
   background: var(--dsw-alias-bg-skeleton);
-  animation: dsh-plugin-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+  animation: genhai-plugin-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
 }
 
 /* Keep each real text line's height; center the shorter painted bar within it. */
@@ -695,7 +695,7 @@
   height: 20px;
 }
 
-@keyframes dsh-plugin-skeleton {
+@keyframes genhai-plugin-skeleton {
   0% { opacity: 1; }
   40% { opacity: 0.6; }
   80%, 100% { opacity: 1; }
@@ -815,7 +815,7 @@
    and the outline hover rebinds to a red wash instead of the gray one. */
 .danger {
   color: var(--dsw-alias-state-error-primary);
-  --dsh-button-outline-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 30%, transparent);
+  --genhai-button-outline-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 30%, transparent);
   --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);
 }
 
@@ -1166,17 +1166,17 @@
   box-shadow: var(--dsw-elevation-prominent);
   min-width: 0;
   max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 12px - max(12px, var(--dsh-frame-overlay-top, 12px)));
+  max-height: calc(100dvh - 12px - max(12px, var(--genhai-frame-overlay-top, 12px)));
   overflow-x: hidden;
   overflow-y: auto;
-  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --genhai-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --genhai-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
   position-area: none;
   top: max(12px, calc(anchor(bottom) + 6px));
   bottom: 12px;
   left: 12px;
   right: max(12px, anchor(right));
-  position-try-fallbacks: --dsh-registry-window, --dsh-registry-opposite, --dsh-registry-wide-opposite, --dsh-registry-tall, --dsh-registry-viewport;
+  position-try-fallbacks: --genhai-registry-window, --genhai-registry-opposite, --genhai-registry-wide-opposite, --genhai-registry-tall, --genhai-registry-viewport;
   align-self: start;
   justify-self: end;
   height: fit-content;
@@ -1617,7 +1617,7 @@ label.registryOption {
 }
 
 :global([data-platform='darwin']) .detailTop[data-window-drag] {
-  padding-top: calc(var(--plugin-page-top-inset) + var(--dsh-frame-top-clearance, 0px));
+  padding-top: calc(var(--plugin-page-top-inset) + var(--genhai-frame-top-clearance, 0px));
 }
 
 .crumb {
@@ -2544,7 +2544,7 @@ button.versionSummary:focus-visible {
   }
 }
 
-@position-try --dsh-registry-window {
+@position-try --genhai-registry-window {
   position-area: none;
   top: max(12px, calc(anchor(bottom) + 6px));
   bottom: 12px;
@@ -2555,14 +2555,14 @@ button.versionSummary:focus-visible {
   justify-self: safe start;
 }
 
-@position-try --dsh-registry-opposite {
-  top: max(12px, var(--dsh-frame-overlay-top, 12px));
+@position-try --genhai-registry-opposite {
+  top: max(12px, var(--genhai-frame-overlay-top, 12px));
   bottom: max(12px, calc(anchor(top) + 6px));
   align-self: end;
 }
 
-@position-try --dsh-registry-wide-opposite {
-  top: max(12px, var(--dsh-frame-overlay-top, 12px));
+@position-try --genhai-registry-wide-opposite {
+  top: max(12px, var(--genhai-frame-overlay-top, 12px));
   bottom: max(12px, calc(anchor(top) + 6px));
   left: 12px;
   right: 12px;
@@ -2570,9 +2570,9 @@ button.versionSummary:focus-visible {
   justify-self: safe start;
 }
 
-@position-try --dsh-registry-tall {
+@position-try --genhai-registry-tall {
   position-area: none;
-  top: max(12px, var(--dsh-frame-overlay-top, 12px));
+  top: max(12px, var(--genhai-frame-overlay-top, 12px));
   bottom: 12px;
   left: 12px;
   right: max(12px, anchor(right));
@@ -2581,9 +2581,9 @@ button.versionSummary:focus-visible {
   justify-self: end;
 }
 
-@position-try --dsh-registry-viewport {
+@position-try --genhai-registry-viewport {
   position-area: none;
-  inset: max(12px, var(--dsh-frame-overlay-top, 12px)) 12px 12px;
+  inset: max(12px, var(--genhai-frame-overlay-top, 12px)) 12px 12px;
   margin: 0;
   align-self: safe start;
   justify-self: safe start;

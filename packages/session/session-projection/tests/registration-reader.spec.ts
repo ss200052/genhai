@@ -1,14 +1,14 @@
 /** Retained readers follow Session events independently of registry participation. */
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@ss200052/cordis'
+import SessionStore from '@ss200052/genhai-session-store'
+import { SessionId } from '@ss200052/genhai-session'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import type { ProjectionDefinition } from '@ss200052/genhai-session-projection'
 import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@ss200052/genhai-session-projection/types' {
   interface SessionProjectionMap {
     'test/reader': number
   }

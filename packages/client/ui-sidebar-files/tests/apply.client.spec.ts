@@ -9,12 +9,12 @@
  * what makes a reload safe.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ShortcutCommand } from '@deepseek-ai/dsh-client-shortcuts/client'
-import { SidebarRightTabRegistry } from '@deepseek-ai/dsh-client-ui-sidebar-right/src/client/tab-registry.ts'
-import type { PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Context } from '@ss200052/cordis'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { ShortcutCommand } from '@ss200052/genhai-client-shortcuts/client'
+import { SidebarRightTabRegistry } from '@ss200052/genhai-client-ui-sidebar-right/src/client/tab-registry.ts'
+import type { PaneId, TabId } from '@ss200052/genhai-client-ui-dockkit/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { FILES_ID, FILES_KIND } from '../src/client/definition.tsx'
 import type { FilesInjected } from '../src/client/face.ts'
 import { apply, inject } from '../src/client/index.ts'

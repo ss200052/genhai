@@ -47,7 +47,7 @@ describe('source-plane resolution of configured packages', () => {
 describe('verify-cordis-config metadata expressions', () => {
   it('accepts a disabled !!js expression', () => {
     const problems = metadataExpressionErrors(
-      { id: 'tool-bash', name: '@deepseek-ai/dsh-tool-bash', disabled: { __jsExpr: "process.platform === 'win32'" } },
+      { id: 'tool-bash', name: '@ss200052/genhai-tool-bash', disabled: { __jsExpr: "process.platform === 'win32'" } },
       '[0]',
     )
     expect(problems).toEqual([])
@@ -78,11 +78,11 @@ describe('verify-cordis-config metadata expressions', () => {
 describe('workspace Bundle discovery and product dependency closures', () => {
   it('allows scoped executors on both planes while retaining other plugin rows', () => {
     expect([...exclusivePlaneRowIds([{ insert: [
-      { id: 'native', name: '@deepseek-ai/dsh-tool-registry-native' },
-      { id: 'ptc', name: '@deepseek-ai/dsh-tool-registry-ptc' },
-      { id: 'tools', name: '@deepseek-ai/dsh-tools' },
+      { id: 'native', name: '@ss200052/genhai-tool-registry-native' },
+      { id: 'ptc', name: '@ss200052/genhai-tool-registry-ptc' },
+      { id: 'tools', name: '@ss200052/genhai-tools' },
       { id: 'group', name: 'cordis:group', group: true, config: [
-        { id: 'tool-registry-ptc', name: '@deepseek-ai/dsh-tool-fs' },
+        { id: 'tool-registry-ptc', name: '@ss200052/genhai-tool-fs' },
       ] },
     ] }])]).toEqual(['tools', 'group', 'tool-registry-ptc'])
   })
@@ -101,18 +101,18 @@ describe('workspace Bundle discovery and product dependency closures', () => {
   })
 
   it('discovers a Bundle outside packages/bundle from its manifest declaration', () => {
-    const fixture = mkdtempSync(join(tmpdir(), 'dsh-bundle-discovery-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'genhai-bundle-discovery-'))
     try {
       const bundleDir = join(fixture, 'packages/subagent/example')
       const plainDir = join(fixture, 'packages/bundle/plain')
       mkdirSync(bundleDir, { recursive: true })
       mkdirSync(plainDir, { recursive: true })
       writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
-        name: '@deepseek-ai/dsh-subagent-example',
-        dsh: { bundle: { patch: './cordis.patch.yml' } },
+        name: '@ss200052/genhai-subagent-example',
+        genhai: { bundle: { patch: './cordis.patch.yml' } },
       }))
       writeFileSync(join(plainDir, 'package.json'), JSON.stringify({
-        name: '@deepseek-ai/dsh-plain',
+        name: '@ss200052/genhai-plain',
       }))
 
       expect(bundleManifestPaths(fixture)).toEqual([
@@ -127,19 +127,19 @@ describe('workspace Bundle discovery and product dependency closures', () => {
     const manifestPath = 'packages/subagent/example/package.json'
     const file = 'packages/subagent/example/cordis.patch.yml'
     const manifest = {
-      name: '@deepseek-ai/dsh-subagent-example',
+      name: '@ss200052/genhai-subagent-example',
       dependencies: {},
     }
-    const self = { file, name: '@deepseek-ai/dsh-subagent-example' }
+    const self = { file, name: '@ss200052/genhai-subagent-example' }
     expect(bundlePluginDependencyErrors(manifestPath, manifest, [self])).toEqual([])
     expect(bundlePluginDependencyErrors(manifestPath, {
-      ...manifest, optionalDependencies: { '@deepseek-ai/dsh-platform-plugin': 'workspace:*' },
-    }, [{ file, name: '@deepseek-ai/dsh-platform-plugin' }])).toEqual([])
+      ...manifest, optionalDependencies: { '@ss200052/genhai-platform-plugin': 'workspace:*' },
+    }, [{ file, name: '@ss200052/genhai-platform-plugin' }])).toEqual([])
     expect(bundlePluginDependencyErrors(manifestPath, manifest, [
       self,
-      { file, name: '@deepseek-ai/dsh-missing-plugin' },
+      { file, name: '@ss200052/genhai-missing-plugin' },
     ])).toEqual([
-      `${file}: @deepseek-ai/dsh-missing-plugin must be declared in ${manifestPath} dependencies or optionalDependencies`,
+      `${file}: @ss200052/genhai-missing-plugin must be declared in ${manifestPath} dependencies or optionalDependencies`,
     ])
   })
 })
@@ -149,47 +149,47 @@ describe('package-owned Loader test dependency closures', () => {
     const manifestPath = 'packages/example/owner/package.json'
     const file = 'packages/example/owner/tests/fixtures/cordis.yml'
     const manifest = {
-      name: '@deepseek-ai/dsh-owner',
+      name: '@ss200052/genhai-owner',
       dependencies: {},
       devDependencies: {
-        '@deepseek-ai/dsh-declared': 'workspace:^',
+        '@ss200052/genhai-declared': 'workspace:^',
       },
     }
     expect(packageTestPluginDependencyErrors(manifestPath, manifest, [
-      { file, name: '@deepseek-ai/dsh-owner' },
-      { file, name: '@deepseek-ai/dsh-declared' },
-      { file, name: '@deepseek-ai/dsh-missing' },
+      { file, name: '@ss200052/genhai-owner' },
+      { file, name: '@ss200052/genhai-declared' },
+      { file, name: '@ss200052/genhai-missing' },
     ])).toEqual([
-      `${file}: @deepseek-ai/dsh-missing must be declared in ${manifestPath} dependencies or devDependencies`,
+      `${file}: @ss200052/genhai-missing must be declared in ${manifestPath} dependencies or devDependencies`,
     ])
   })
 
   it('requires executable package test fixtures to declare their bare imports', () => {
-    const fixture = mkdtempSync(join(tmpdir(), 'dsh-package-test-entrypoint-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'genhai-package-test-entrypoint-'))
     try {
       const packageDir = join(fixture, 'packages/example/owner')
       const driverDir = join(packageDir, 'tests/fixtures/loader')
       mkdirSync(driverDir, { recursive: true })
       writeFileSync(join(packageDir, 'package.json'), JSON.stringify({
-        name: '@deepseek-ai/dsh-owner',
+        name: '@ss200052/genhai-owner',
         devDependencies: {
-          '@deepseek-ai/dsh-declared': 'workspace:^',
+          '@ss200052/genhai-declared': 'workspace:^',
         },
       }))
       writeFileSync(join(driverDir, 'driver.ts'), [
-        "import '@deepseek-ai/dsh-owner'",
-        "import '@deepseek-ai/dsh-declared'",
-        "import '@deepseek-ai/dsh-missing'",
+        "import '@ss200052/genhai-owner'",
+        "import '@ss200052/genhai-declared'",
+        "import '@ss200052/genhai-missing'",
       ].join('\n'))
       writeFileSync(join(driverDir, 'cordis.yml'), '[]\n')
-      writeFileSync(join(driverDir, 'fixture.mjs'), "import '@deepseek-ai/dsh-declared'\n")
+      writeFileSync(join(driverDir, 'fixture.mjs'), "import '@ss200052/genhai-declared'\n")
       const unrelatedDir = join(packageDir, 'tests/fixtures/unrelated')
       mkdirSync(unrelatedDir, { recursive: true })
-      writeFileSync(join(unrelatedDir, 'driver.ts'), "import '@deepseek-ai/dsh-unrelated'\n")
+      writeFileSync(join(unrelatedDir, 'driver.ts'), "import '@ss200052/genhai-unrelated'\n")
 
       expect(packageTestFixtureDependencyErrors(fixture)).toEqual([
         'packages/example/owner/tests/fixtures/loader/driver.ts: '
-        + '@deepseek-ai/dsh-missing must be declared in '
+        + '@ss200052/genhai-missing must be declared in '
         + 'packages/example/owner/package.json dependencies or devDependencies',
       ])
     } finally {
@@ -198,7 +198,7 @@ describe('package-owned Loader test dependency closures', () => {
   })
 
   it('fails loud when package-owned Loader fixtures disappear from the scan', () => {
-    const fixture = mkdtempSync(join(tmpdir(), 'dsh-empty-package-test-entrypoint-'))
+    const fixture = mkdtempSync(join(tmpdir(), 'genhai-empty-package-test-entrypoint-'))
     try {
       expect(packageTestFixtureDependencyErrors(fixture)).toEqual([
         'package test fixture dependency scan found no package-owned Loader configs',

@@ -1,6 +1,6 @@
 /** Browser plugin: `/side` forks the conversation at its latest event into the right Sidebar. */
-import type { Context } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-client-ui-sidechat/remote'
+import type { Context } from '@ss200052/cordis'
+import remote from '@ss200052/genhai-client-ui-sidechat/remote'
 import { mountSidechat } from './mount.ts'
 
 export { inject } from './mount.ts'

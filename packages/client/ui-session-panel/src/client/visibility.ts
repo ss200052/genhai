@@ -1,10 +1,10 @@
 /** Session panel visibility: the persisted docking preference, the transient overlay, the dock probes, and the presentation. */
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore, type ObservableSnapshot } from '@ss200052/genhai-client-store'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { SessionPanelDockable, SessionPanelPresentation, SessionPanelProbes, SessionPanelVisibility } from './slots.ts'
 
 /** localStorage key of the docking preference. */
-export const PINNED_STORAGE_KEY = 'dsh.sessionPanel.pinned'
+export const PINNED_STORAGE_KEY = 'genhai.sessionPanel.pinned'
 
 const NO_SESSIONS: SessionPanelDockable = new Map()
 const NO_PROBES: SessionPanelProbes = new Map()

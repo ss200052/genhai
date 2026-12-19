@@ -6,11 +6,11 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { RemoteErrorCode } from '@deepseek-ai/dsh-api-remotes/client'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { Context as ClientContext } from '@ss200052/cordis'
+import type { RemoteErrorCode } from '@ss200052/genhai-api-remotes/client'
+import { RemoteError } from '@ss200052/genhai-client-test-runtime'
+import type { SessionSummary } from '@ss200052/genhai-api-session-controller/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import {
   AGENT_PRESET_SETTINGS_NS, AgentPresetSettingsController,
   writeDefaultPreset,

@@ -3,14 +3,14 @@
  * the live tree root and honors the header depth and historical composition. Current model choice comes
  * from selection events. Activation budgets and output schemas do not carry over.
  * @see [Subagent](../../../../docs/subsystems/subagent.md)
- * @module @deepseek-ai/dsh-subagent/descriptor
+ * @module @ss200052/genhai-subagent/descriptor
  */
 
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { ToolRestriction } from '@deepseek-ai/dsh-tools'
+import type { SessionEvent } from '@ss200052/genhai-session'
+import type { ReasoningEffortId } from '@ss200052/genhai-llm'
+import type { ToolRestriction } from '@ss200052/genhai-tools'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /**
      * Durable identity and lifecycle mode of a session-backed subagent child,

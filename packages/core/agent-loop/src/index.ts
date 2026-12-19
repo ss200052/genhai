@@ -2,12 +2,12 @@
  * Concrete agent-loop plugin: creates scoped ReactLoopAgents, publishes them
  * through the agent/session registries, and owns their ordered teardown.
  *
- * @module @deepseek-ai/dsh-agent-loop
+ * @module @ss200052/genhai-agent-loop
  */
-import type { Volatile } from '@deepseek-ai/cosmokit'
+import type { Volatile } from '@ss200052/cosmokit'
 
-import { Context, FiberState, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, FiberState, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import type {
   Agent,
   AgentFactory,
@@ -19,14 +19,14 @@ import type {
   ResumeAgentOptions,
   SessionStartSource,
   ModelSelectionProjectionState,
-} from '@deepseek-ai/dsh-agent'
-import { modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import type { Session, SessionHeader, SessionHeaderMeta, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData, SessionDataCreateOptions } from '@deepseek-ai/dsh-session-data'
-import { SessionPreparation } from '@deepseek-ai/dsh-session-store'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tools'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+} from '@ss200052/genhai-agent'
+import { modelSelectionProjectionDefinition } from '@ss200052/genhai-agent'
+import type { Session, SessionHeader, SessionHeaderMeta, SessionId } from '@ss200052/genhai-session'
+import type { SessionData, SessionDataCreateOptions } from '@ss200052/genhai-session-data'
+import { SessionPreparation } from '@ss200052/genhai-session-store'
+import type {} from '@ss200052/genhai-system-prompt'
+import type {} from '@ss200052/genhai-tools'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
 import { ReactLoopAgent } from './agent.ts'
 import { inboxProjectionDefinition, type InboxProjectionState } from './inbox.ts'
 import { DEFAULT_MAX_PARALLEL_TOOL_CALLS } from './constants.ts'
@@ -150,7 +150,7 @@ interface AgentInitializationOptions {
   readonly signal?: AbortSignal | undefined
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     agentLoop: AgentLoop
   }
@@ -554,7 +554,7 @@ export class AgentLoop extends Service {
   private async resume(ownerCtx: Context, options: ResumeAgentOptions): Promise<AgentHandle> {
     const persistence = this.runtime.ctx.get('sessionPersistence')
     if (persistence === undefined) {
-      throw new Error('cannot resume: session persistence is not configured (load a dsh-session-persistence backend)')
+      throw new Error('cannot resume: session persistence is not configured (load a genhai-session-persistence backend)')
     }
     return this.resumeWith(ownerCtx, options)
   }
@@ -592,7 +592,7 @@ export class AgentLoop extends Service {
           )
           // Reading the stored log, closing an interrupted final turn, and
           // storing the closers happen in SessionDataService.open (persisted
-          // implementation: @deepseek-ai/dsh-session-data-persisted).
+          // implementation: @ss200052/genhai-session-data-persisted).
           preparation = SessionPreparation.create(this.runtime.ctx.sessions.prepare(data, { mode: 'restore' }))
           await this.appendUnstoredSuffix(data)
         } finally {

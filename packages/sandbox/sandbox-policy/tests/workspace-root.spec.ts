@@ -5,19 +5,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, unsupportedInbox, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Session } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { createLiveSession, unsupportedInbox, unsupportedModel } from '@ss200052/genhai-agent-loop-testkit'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import { brandString } from '@ss200052/genhai-brand'
+import type { Session } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import WorkingDirectoryService from '@ss200052/genhai-working-directory'
 
 const execute = promisify(execFile)
 
@@ -42,7 +42,7 @@ afterEach(async () => {
 
 /** A scratch directory holding a committed repository and room for checkouts beside it. */
 async function scratch(): Promise<{ base: string; repo: string }> {
-  const base = await realpath(await mkdtemp(join(tmpdir(), 'dsh-policy-root-')))
+  const base = await realpath(await mkdtemp(join(tmpdir(), 'genhai-policy-root-')))
   cleanups.push(() => rm(base, { recursive: true, force: true }))
   const repo = join(base, 'repo')
   await mkdir(repo)

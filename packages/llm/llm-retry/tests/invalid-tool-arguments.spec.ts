@@ -1,16 +1,16 @@
-/** Invalid completed tool arguments from the DeepSeek Messages adapter are retried under the default retry codes. */
+/** Invalid completed tool arguments from the ss200052 Messages adapter are retried under the default retry codes. */
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import type { SessionId } from '@ss200052/genhai-session'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import { brandString } from '@ss200052/genhai-brand'
 import * as Retry from '../src/index.ts'
 
 const cleanups: (() => Promise<void>)[] = []
@@ -55,14 +55,14 @@ async function messagesServer(responses: object[][]): Promise<{ url: string; req
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, requests }
 }
 
-it('retries invalid DeepSeek tool arguments under the default retry codes and completes the turn', async () => {
+it('retries invalid ss200052 tool arguments under the default retry codes and completes the turn', async () => {
   const server = await messagesServer([toolUse('{"tasks": [{"id": "probe"'), toolUse('{}'), text('counted once')])
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()
   cleanups.push(() => ctx.fiber.dispose())
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek, {
+  await ctx.plugin(Llmss200052, {
     baseURL: server.url,
     retryPolicy: { mode: 'normal', backoff: { initialDelayMs: 1, maxDelayMs: 1, jitterRatio: 0 } },
   })

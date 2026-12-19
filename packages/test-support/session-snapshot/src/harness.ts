@@ -2,7 +2,7 @@
  * Drives the profile's agent over ACP stdio, capturing raw stdout alongside the SDK client. Recording
  * reads the persisted log only after graceful shutdown flushes it.
  * @see [Record, replay, and refresh](../README.md#record-replay-and-refresh)
- * @module @deepseek-ai/dsh-session-snapshot/harness
+ * @module @ss200052/genhai-session-snapshot/harness
  */
 
 import { cp, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
@@ -24,7 +24,7 @@ import {
   type AgentUnderTest,
   type LaunchedAcpTestAgent,
 } from './launcher.ts'
-import { clearedProxyEnv } from '@deepseek-ai/dsh-http-proxy'
+import { clearedProxyEnv } from '@ss200052/genhai-http-proxy'
 import {
   assertPersistedSessionVersion,
   latestPersistedSessionPaths,
@@ -38,7 +38,7 @@ const WAIT_POLL_INTERVAL_MS = 10
 
 /**
  * Credential environment every keyless replay layers under its scenario environment. Shipped
- * profiles offer `web_search` only while a DeepSeek search key is configured and recordings ran
+ * profiles offer `web_search` only while a ss200052 search key is configured and recordings ran
  * with a real key, so a replay supplies a placeholder instead of whatever the runner exports.
  */
 export const REPLAY_CREDENTIAL_ENV: Readonly<Record<string, string>> = { DEEPSEEK_API_KEY: 'snapshot-replay-key' }
@@ -173,7 +173,7 @@ export interface RunOptions {
   /**
    * Recorded SUBAGENT child-session fixture paths (replay). A nested-agent
    * scenario ships one per child (`session.1.jsonl`, …); the harness forwards
-   * them to `dsh-llm-replay` via `$DSH_SNAPSHOT_CHILD_FILES` so each child
+   * them to `genhai-llm-replay` via `$GENHAI_SNAPSHOT_CHILD_FILES` so each child
    * session replays from its own recorded script. Empty for single-session
    * scenarios. Ignored in record mode (children are harvested, not replayed).
    */
@@ -222,7 +222,7 @@ export function snapshotSpillRoot(
   const scenario = basename(dirname(fixtureFile))
   const key = createHash('sha256').update(scenario).digest('hex').slice(0, 9)
   const root = platform === 'win32' ? '/t' : '/tmp'
-  return `${root}/dsh-acp-snap-${key}`
+  return `${root}/genhai-acp-snap-${key}`
 }
 
 /**
@@ -254,7 +254,7 @@ export async function runScenario(input: InputScript, opts: RunOptions): Promise
     }
     await opts.prepareWorkspace?.(cwd)
     const initialWorkspace = await captureWorkspaceSnapshot(cwd, {
-      ignoredRootEntries: ['.agents', '.dsh', '.dsh-profile-patches', '.dsh-snapshot-stream-ready'],
+      ignoredRootEntries: ['.agents', '.genhai', '.genhai-profile-patches', '.genhai-snapshot-stream-ready'],
     })
     const env: NodeJS.ProcessEnv = {
       ...opts.mode === 'replay' ? REPLAY_CREDENTIAL_ENV : {},
@@ -265,16 +265,16 @@ export async function runScenario(input: InputScript, opts: RunOptions): Promise
       // host and record that proxy's error page as the expected output. `undefined` removes the
       // name from the child rather than setting it empty.
       ...clearedProxyEnv(),
-      DSH_SNAPSHOT: opts.mode,
-      DSH_SNAPSHOT_FILE: opts.fixtureFile,
-      DSH_SNAPSHOT_SESSIONS_ROOT: sessionsRoot,
-      DSH_SNAPSHOT_SPILL_ROOT: spillRoot,
-      DSH_SNAPSHOT_SPILL_LOCATOR_ROOT: snapshotSpillRoot(opts.fixtureFile),
-      DSH_HOME: join(cwd, '.dsh'),
-      DSH_AGENTS_HOME: join(cwd, '.agents'),
-      ...opts.overrideFile !== undefined ? { DSH_SNAPSHOT_OVERRIDE: opts.overrideFile } : {},
+      GENHAI_SNAPSHOT: opts.mode,
+      GENHAI_SNAPSHOT_FILE: opts.fixtureFile,
+      GENHAI_SNAPSHOT_SESSIONS_ROOT: sessionsRoot,
+      GENHAI_SNAPSHOT_SPILL_ROOT: spillRoot,
+      GENHAI_SNAPSHOT_SPILL_LOCATOR_ROOT: snapshotSpillRoot(opts.fixtureFile),
+      GENHAI_HOME: join(cwd, '.genhai'),
+      GENHAI_AGENTS_HOME: join(cwd, '.agents'),
+      ...opts.overrideFile !== undefined ? { GENHAI_SNAPSHOT_OVERRIDE: opts.overrideFile } : {},
       ...opts.childFiles !== undefined && opts.childFiles.length > 0
-        ? { DSH_SNAPSHOT_CHILD_FILES: opts.childFiles.join(delimiter) }
+        ? { GENHAI_SNAPSHOT_CHILD_FILES: opts.childFiles.join(delimiter) }
         : {},
     }
 
@@ -344,7 +344,7 @@ export async function runScenario(input: InputScript, opts: RunOptions): Promise
     // generated dirs still exist, ordered primary-first.
     sessionLogs = await harvestSessionLogs(sessionsRoot)
     const finalWorkspace = await captureWorkspaceSnapshot(cwd, {
-      ignoredRootEntries: ['.agents', '.dsh', '.dsh-profile-patches', '.dsh-snapshot-stream-ready'],
+      ignoredRootEntries: ['.agents', '.genhai', '.genhai-profile-patches', '.genhai-snapshot-stream-ready'],
     })
     return {
       rawStdout: launched.rawStdout(),
@@ -823,7 +823,7 @@ async function harvestSessionLogs(root: string): Promise<HarvestedLog[]> {
   // synchronously and strictly sequentially, so their createdAt values are
   // strictly ordered; the recordedId tiebreak only keeps a degenerate
   // same-millisecond collision (unreachable here) deterministic. This harvest
-  // order must match the replay load order in dsh-llm-replay's loadSessionScripts
+  // order must match the replay load order in genhai-llm-replay's loadSessionScripts
   // so session.<n>.jsonl maps to the same child on record and replay — replay
   // re-sorts childFiles by the same key, so the two stay consistent.
   logs.sort((a, b) => {

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-mcp-account",
+  "name": "@ss200052/genhai-mcp-account",
   "description": "MCP connector accounts on the Plugins page: each connector's OAuth server in the connector account registry, authorized through the MCP manager",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/mcp/mcp-account"
   },
   "type": "module",
@@ -35,17 +35,17 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-mcp-client": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-client-ui-connector-account": "workspace:*",
+    "@ss200052/genhai-mcp-client": "workspace:*",
+    "@ss200052/genhai-mcp-manager": "workspace:*",
+    "@ss200052/genhai-package-manifest": "workspace:*"
   }
 }

@@ -37,7 +37,7 @@ it('opens bottom DevTools after the Developer Tools bundle is enabled on an alre
   const plugins = page.locator('[data-plugin-panel]')
   const experimentalMore = plugins.locator('[data-mine-group="experimental"] button[aria-expanded]')
   await experimentalMore.click()
-  const card = plugins.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-inspector-profile"]')
+  const card = plugins.locator('[data-plugin-package="@ss200052/genhai-experimental-inspector-profile"]')
   const toggle = card.getByRole('switch', { name: 'Enable Developer tools', exact: true })
   await card.waitFor()
   await card.hover()

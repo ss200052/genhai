@@ -10,18 +10,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { bundlePatchPaths, loadOverlayPatches, mountRootInclude } from '@deepseek-ai/dsh-app-boot'
-import { createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import type { Agent } from '@ss200052/genhai-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import { bundlePatchPaths, loadOverlayPatches, mountRootInclude } from '@ss200052/genhai-app-boot'
+import { createUserMessage, type ContentBlock } from '@ss200052/genhai-llm'
+import { SessionId } from '@ss200052/genhai-session'
+import * as JsonlPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import * as Storage from '@ss200052/genhai-storage'
+import * as StorageDomain from '@ss200052/genhai-storage-domain'
+import * as StorageJson from '@ss200052/genhai-storage-json'
+import TypertRegistry from '@ss200052/genhai-typert-registry'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { createSessionTestController } from '../../../api/session-controller/tests/test-remote.ts'
 import * as SessionAutoResume from '../src/index.ts'
@@ -46,8 +46,8 @@ afterEach(async () => {
 
 /** The patch files the package manifest ships as its bundle, parsed as the profile composer parses them. */
 async function shippedPatches() {
-  const manifest = JSON.parse(await readFile(join(PACKAGE_DIR, 'package.json'), 'utf8')) as { dsh: { bundle: { patch: string } } }
-  return bundlePatchPaths(PACKAGE_DIR, manifest.dsh.bundle).flatMap(file => loadOverlayPatches('session-auto-resume spec', file))
+  const manifest = JSON.parse(await readFile(join(PACKAGE_DIR, 'package.json'), 'utf8')) as { genhai: { bundle: { patch: string } } }
+  return bundlePatchPaths(PACKAGE_DIR, manifest.genhai.bundle).flatMap(file => loadOverlayPatches('session-auto-resume spec', file))
 }
 
 /** One Host run over shared roots. */
@@ -64,11 +64,11 @@ async function boot(root: string, adapter: MockAdapter, settleMs: number) {
   await createSessionTestController(ctx, { cwd: workspace, defaultModelSelection: () => ({ provider: 'mock', model: 'mock' }) })
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-storage'",
-    "- name: '@deepseek-ai/dsh-storage-json'",
+    "- name: '@ss200052/genhai-storage'",
+    "- name: '@ss200052/genhai-storage-json'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'storage'))}`,
-    "- name: '@deepseek-ai/dsh-storage-domain'",
+    "- name: '@ss200052/genhai-storage-domain'",
     '  config:',
     '    backend: json',
     '',
@@ -76,10 +76,10 @@ async function boot(root: string, adapter: MockAdapter, settleMs: number) {
   ctx.baseUrl = pathToFileURL(root).href + '/'
   await ctx.plugin(Loader)
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-storage', Storage],
-    ['@deepseek-ai/dsh-storage-json', StorageJson],
-    ['@deepseek-ai/dsh-storage-domain', StorageDomain],
-    ['@deepseek-ai/dsh-session-auto-resume', SessionAutoResume],
+    ['@ss200052/genhai-storage', Storage],
+    ['@ss200052/genhai-storage-json', StorageJson],
+    ['@ss200052/genhai-storage-domain', StorageDomain],
+    ['@ss200052/genhai-session-auto-resume', SessionAutoResume],
   ])
   ctx.loader.internal = {
     version: 'v2',
@@ -141,7 +141,7 @@ async function interruptedRun(root: string, settleMs: number): Promise<void> {
 }
 
 it('resumes the interrupted Session after a settled run with the logged continuation request', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-session-auto-resume-loader-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-session-auto-resume-loader-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   await interruptedRun(root, 0)
 
@@ -181,7 +181,7 @@ async function crashLog(root: string): Promise<void> {
 }
 
 it('resumes a Session whose stored Turn a crash left open', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-session-auto-resume-loader-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-session-auto-resume-loader-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   await interruptedRun(root, 0)
   await crashLog(root)
@@ -201,7 +201,7 @@ it('resumes a Session whose stored Turn a crash left open', async () => {
 }, COMPOSITION_TEST_TIMEOUT_MS)
 
 it('asks before resuming after a run that stopped before settling', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-session-auto-resume-loader-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-session-auto-resume-loader-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   await interruptedRun(root, 60_000)
 

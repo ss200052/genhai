@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@ss200052/genhai-client-test-runtime'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { act, cleanup, fireEvent, isInaccessible, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { allowAllAccess, bindSnapshotSelector, makeTranslate, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
+import { allowAllAccess, bindSnapshotSelector, makeTranslate, RemoteError } from '@ss200052/genhai-client-test-runtime'
+import type { RemoteResult } from '@ss200052/genhai-api-remotes/client'
+import type { SessionListState } from '@ss200052/genhai-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@ss200052/genhai-api-workspace-controller/client'
 import type {
   ScheduleDeleteResult, ScheduleId, ScheduleCatalogEntry, ScheduleDeliveryReceipt,
-} from '@deepseek-ai/dsh-schedule/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@ss200052/genhai-schedule/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { TaskManagerPage, type TaskManagerPageProps } from '../src/client/TaskManagerPage.tsx'
 import { createEditorStore } from '../src/client/editor-store.ts'
 import { TaskManagerIcon } from '../src/client/TaskManagerIcon.tsx'
@@ -1883,7 +1883,7 @@ describe('Task detail metrics', () => {
     const inset = /padding-top:\s*([^;]+);/
     expect(inset.exec(bar)?.[1]).toBe('28px')
     expect(inset.exec(heading)?.[1]).toBe('28px')
-    expect(darwin('createBar')).toMatch(/padding-top:\s*calc\(28px \+ var\(--dsh-frame-top-clearance, 0px\)\);/)
+    expect(darwin('createBar')).toMatch(/padding-top:\s*calc\(28px \+ var\(--genhai-frame-top-clearance, 0px\)\);/)
     expect(darwin('createBar')).toBe(darwin('pageHeading'))
     // The bar ends at the title, so the scrolling region's lead-in starts the
     // form on the page heading's own 24px step below that row.
@@ -1971,7 +1971,7 @@ describe('Mock detail metrics shared with the task list', () => {
     // The Plugins page's macOS head clearance above that same row inset, so the
     // heading clears the hiddenInset titlebar and keeps the 76px total offset.
     expect(stylesheet).toMatch(
-      /\[data-platform='darwin'\][^{]*\.pageHeading\s*\{[^}]*padding-top:\s*calc\(28px \+ var\(--dsh-frame-top-clearance, 0px\)\);/,
+      /\[data-platform='darwin'\][^{]*\.pageHeading\s*\{[^}]*padding-top:\s*calc\(28px \+ var\(--genhai-frame-top-clearance, 0px\)\);/,
     )
     // The column keeps no top inset of its own, on either platform.
     expect(stylesheet).not.toMatch(

@@ -3,19 +3,19 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
+import { Context } from '@ss200052/cordis'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { createUserMessage, LlmAdapter } from '@ss200052/genhai-llm'
+import type { GenerateOptions, StreamChunk } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import type { Session } from '@ss200052/genhai-session'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import Storage from '@ss200052/genhai-storage'
+import * as StorageDomain from '@ss200052/genhai-storage-domain'
+import * as StorageJson from '@ss200052/genhai-storage-json'
 import ScheduleService from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 /** A rule whose only occurrence lies beyond every test run, so no delivery competes with the notices. */
 const distant = 'DTSTART:20990101T000000Z\nRRULE:FREQ=DAILY;COUNT=1'
@@ -45,7 +45,7 @@ class ReplyAdapter extends LlmAdapter {
 
 /** Schedule service beside a production AgentLoop with one idle Agent that answers through {@link ReplyAdapter}. */
 async function setup() {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-notice-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-schedule-notice-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)

@@ -5,37 +5,37 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { strToU8, zipSync } from 'fflate'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import * as AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentHandle, CreateAgentFromDataOptions } from '@deepseek-ai/dsh-agent'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { ConnectionFetchRoute } from '@deepseek-ai/dsh-client-connection'
-import * as SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SessionDataPersisted from '@deepseek-ai/dsh-session-data-persisted'
-import * as SessionProjection from '@deepseek-ai/dsh-session-projection'
-import * as SessionProjectionCache from '@deepseek-ai/dsh-session-projection-cache'
-import * as SessionTitle from '@deepseek-ai/dsh-session-title'
-import * as Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import * as Workspace from '@deepseek-ai/dsh-workspace'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import Include from '@ss200052/cordis-plugin-include'
+import * as AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent, AgentHandle, CreateAgentFromDataOptions } from '@ss200052/genhai-agent'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@ss200052/genhai-attachment'
+import { AttachmentId } from '@ss200052/genhai-attachment'
+import type { ConnectionFetchRoute } from '@ss200052/genhai-client-connection'
+import * as SessionStore from '@ss200052/genhai-session-store'
+import type { SessionData } from '@ss200052/genhai-session-data'
+import { SessionId } from '@ss200052/genhai-session'
+import * as JsonlPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import * as SessionDataPersisted from '@ss200052/genhai-session-data-persisted'
+import * as SessionProjection from '@ss200052/genhai-session-projection'
+import * as SessionProjectionCache from '@ss200052/genhai-session-projection-cache'
+import * as SessionTitle from '@ss200052/genhai-session-title'
+import * as Storage from '@ss200052/genhai-storage'
+import * as StorageDomain from '@ss200052/genhai-storage-domain'
+import * as StorageJson from '@ss200052/genhai-storage-json'
+import * as TypertRegistry from '@ss200052/genhai-typert-registry'
+import * as Workspace from '@ss200052/genhai-workspace'
 import * as DeepseekChatImport from '../src/index.ts'
 import type { AccountExportSource } from '../src/account-export.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from '../src/protocol.ts'
 import { CLIENT, fileHost, finishedTask, scriptedAccount } from './helpers/account-source.ts'
 import type { ExportSessionFile } from '../src/format.ts'
 import type { DeepseekChatImportLine } from '../src/types.ts'
-import type { PeerId, Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import { registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import type { PeerId, Principal, RemoteInvocation } from '@ss200052/genhai-typert-protocol'
+import { registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }
@@ -69,45 +69,45 @@ function chat(id: string, leafAt: number): ExportSessionFile {
 
 /**
  * Boot the plugin rows through the Loader with stand-ins for the Connection route registry, the attachment store, and,
- * when `account` is given, the DeepSeek account service.
+ * when `account` is given, the ss200052 account service.
  */
 async function boot(
   saveImage: (input: SaveImageAttachment) => Promise<ImageAttachmentRef> = () => Promise.reject(new Error('unused')),
   account?: AccountExportSource,
 ) {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-deepseek-import-loader-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-deepseek-import-loader-')))
   const workspacePath = join(root, 'project')
   const stagingDirectory = join(root, 'staging')
   await mkdir(workspacePath)
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-session-store'",
-    "- name: '@deepseek-ai/dsh-session-persistence-jsonl'",
+    "- name: '@ss200052/genhai-session-store'",
+    "- name: '@ss200052/genhai-session-persistence-jsonl'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'sessions'))}`,
-    "- name: '@deepseek-ai/dsh-storage'",
-    "- name: '@deepseek-ai/dsh-storage-json'",
+    "- name: '@ss200052/genhai-storage'",
+    "- name: '@ss200052/genhai-storage-json'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'storage'))}`,
-    "- name: '@deepseek-ai/dsh-storage-domain'",
+    "- name: '@ss200052/genhai-storage-domain'",
     '  config:',
     '    backend: json',
-    "- name: '@deepseek-ai/dsh-workspace'",
-    "- name: '@deepseek-ai/dsh-session-data-persisted'",
-    "- name: '@deepseek-ai/dsh-agent'",
-    "- name: '@deepseek-ai/dsh-session-projection'",
-    "- name: '@deepseek-ai/dsh-session-title'",
+    "- name: '@ss200052/genhai-workspace'",
+    "- name: '@ss200052/genhai-session-data-persisted'",
+    "- name: '@ss200052/genhai-agent'",
+    "- name: '@ss200052/genhai-session-projection'",
+    "- name: '@ss200052/genhai-session-title'",
     '  config:',
     '    fallbackMaxWords: 8',
     '    fallbackMaxBytes: 80',
     '    maxTitleBytes: 80',
-    "- name: '@deepseek-ai/dsh-session-projection-cache'",
+    "- name: '@ss200052/genhai-session-projection-cache'",
     '  config:',
     '    writeEveryEvents: 1',
     '    writeIntervalMs: 1000',
-    "- name: '@deepseek-ai/dsh-typert-registry'",
+    "- name: '@ss200052/genhai-typert-registry'",
     '- id: deepseek-chat-import',
-    "  name: '@deepseek-ai/dsh-deepseek-chat-import'",
+    "  name: '@ss200052/genhai-deepseek-chat-import'",
     '  config:',
     '    maxSessions: 1',
     '    maxUploadBytes: 4096',
@@ -133,19 +133,19 @@ async function boot(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence],
-    ['@deepseek-ai/dsh-storage', Storage],
-    ['@deepseek-ai/dsh-storage-json', StorageJson],
-    ['@deepseek-ai/dsh-storage-domain', StorageDomain],
-    ['@deepseek-ai/dsh-workspace', Workspace],
-    ['@deepseek-ai/dsh-session-data-persisted', SessionDataPersisted],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-session-projection', SessionProjection],
-    ['@deepseek-ai/dsh-session-title', SessionTitle],
-    ['@deepseek-ai/dsh-session-projection-cache', SessionProjectionCache],
-    ['@deepseek-ai/dsh-typert-registry', TypertRegistry],
-    ['@deepseek-ai/dsh-deepseek-chat-import', DeepseekChatImport],
+    ['@ss200052/genhai-session-store', SessionStore],
+    ['@ss200052/genhai-session-persistence-jsonl', JsonlPersistence],
+    ['@ss200052/genhai-storage', Storage],
+    ['@ss200052/genhai-storage-json', StorageJson],
+    ['@ss200052/genhai-storage-domain', StorageDomain],
+    ['@ss200052/genhai-workspace', Workspace],
+    ['@ss200052/genhai-session-data-persisted', SessionDataPersisted],
+    ['@ss200052/genhai-agent', AgentRegistry],
+    ['@ss200052/genhai-session-projection', SessionProjection],
+    ['@ss200052/genhai-session-title', SessionTitle],
+    ['@ss200052/genhai-session-projection-cache', SessionProjectionCache],
+    ['@ss200052/genhai-typert-registry', TypertRegistry],
+    ['@ss200052/genhai-deepseek-chat-import', DeepseekChatImport],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -212,11 +212,11 @@ it('imports an uploaded archive through the registered route into a chosen Works
   expect(ctx.get('deepseekChatImport')?.limits(signal)).toEqual({ maxUploadBytes: 4096, maxSessions: 1, account: false })
   expect(as({ kind: 'owner' }).limits(signal)).toEqual({ maxUploadBytes: 4096, maxSessions: 1, account: false })
   expect(() => as({ kind: 'test-guest', guest: 'viewer' }).limits(signal))
-    .toThrow(expect.objectContaining({ code: 'deepseekChatImport/owner-only', message: 'only the owner may import DeepSeek chat exports' }))
+    .toThrow(expect.objectContaining({ code: 'deepseekChatImport/owner-only', message: 'only the owner may import ss200052 chat exports' }))
   expect(routes.get(UPLOAD_PATH)).toMatchObject({ methods: ['POST'], requestBody: 'streaming' })
   expect(routes.get(ACCOUNT_PATH)).toMatchObject({ methods: ['POST'], requestBody: 'buffered' })
   expect(await lines(await postAccount())).toEqual([{
-    type: 'outcome', outcome: { ok: false, error: { reason: 'signed-out', message: 'the DeepSeek account service is not mounted' } },
+    type: 'outcome', outcome: { ok: false, error: { reason: 'signed-out', message: 'the ss200052 account service is not mounted' } },
   }])
 
   // An unsupported image type exercises the Host log: it stays a placeholder.

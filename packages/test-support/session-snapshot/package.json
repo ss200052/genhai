@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-snapshot",
+  "name": "@ss200052/genhai-session-snapshot",
   "description": "Session-log snapshot core with an ACP protocol adapter, expected-output normalization, and fixture invariants",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/test-support/session-snapshot"
   },
   "type": "module",
@@ -31,37 +31,37 @@
   "license": "MIT",
   "dependencies": {
     "@agentclientprotocol/sdk": "1.4.0",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-llm-replay": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*",
-    "@deepseek-ai/dsh-session-format": "workspace:*",
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/genhai-llm-replay": "workspace:*",
+    "@ss200052/genhai-loader-smoke": "workspace:*",
+    "@ss200052/genhai-session-format": "workspace:*",
     "js-yaml": "^4.3.2",
     "vitest": "^4.1.11",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-http-proxy": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-persona": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-user-questions": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-agent-loop": "workspace:*",
+    "@ss200052/genhai-agent-preset-registry": "workspace:*",
+    "@ss200052/genhai-compaction": "workspace:*",
+    "@ss200052/genhai-fs": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-persona": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*",
+    "@ss200052/genhai-sandbox-policy": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-subagent": "workspace:*",
+    "@ss200052/genhai-tool-testkit": "workspace:*",
+    "@ss200052/genhai-tools": "workspace:*",
+    "@ss200052/genhai-user-questions": "workspace:*",
     "@types/js-yaml": "^4.0.9",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@ss200052/genhai-http-proxy": "workspace:*"
   }
 }

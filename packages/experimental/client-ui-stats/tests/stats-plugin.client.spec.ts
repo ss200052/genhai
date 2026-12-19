@@ -1,25 +1,25 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import type { AttachmentId, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { LlmAttemptId } from '@deepseek-ai/dsh-llm/types'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
+import type { AttachmentId, ImageAttachmentRef } from '@ss200052/genhai-attachment/types'
+import { brandString } from '@ss200052/genhai-brand'
+import type { LlmAttemptId } from '@ss200052/genhai-llm/types'
+import type { StreamChunk } from '@ss200052/genhai-llm'
 import type {
   AssistantLiveChunkEvent, SessionEventLike, SessionEventLikeEntry,
   SessionLiveEventEntry, SessionTransientEventEntry,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session/types'
-import { ConversationNodeAssembler } from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@ss200052/genhai-api-session-controller/client'
+import { SessionSeq } from '@ss200052/genhai-session/types'
+import type { SessionEvent, SessionId } from '@ss200052/genhai-session/types'
+import { ConversationNodeAssembler } from '@ss200052/genhai-client-ui-conversation/client'
 import type {
   ConversationContextReader, ConversationLocation, ConversationMatch,
   ConversationNodeContext, ConversationNodeDefinition, ConversationStartMatch,
   ConversationViewDefinition,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { StoredEntry } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@ss200052/genhai-client-ui-conversation/client'
+import { SlotRegistry } from '@ss200052/genhai-client-ui-renderer/client'
+import { makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import { resolveSlotLabel } from '@ss200052/genhai-client-ui-slots/client'
+import type { StoredEntry } from '@ss200052/genhai-client-ui-slots/client'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from '../src/client/locales.ts'
 import type {
   StatsCall, StatsContribution, StatsSnapshot, StatsStepMetrics, StatsStepState, StatsViewNode,
@@ -475,7 +475,7 @@ describe('browser plugin registration', () => {
       contextMode: 'cumulative',
     })
     // And the choice outlives the process, because the store persists it.
-    expect(JSON.parse(storage.getItem('dsh.stats.preferences') ?? '{}')).toMatchObject({
+    expect(JSON.parse(storage.getItem('genhai.stats.preferences') ?? '{}')).toMatchObject({
       showTotals: true,
       contextMode: 'cumulative',
     })

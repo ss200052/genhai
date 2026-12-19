@@ -1,9 +1,9 @@
 /**
- * @deepseek-ai/dsh-sdk-minimal — the standalone minimal SDK profile bundle.
+ * @ss200052/genhai-sdk-minimal — the standalone minimal SDK profile bundle.
  * The package's substance is `cordis.patch.yml`, declared by the
- * `dsh.bundle.patch` manifest field and resolved by the profile composer;
+ * `genhai.bundle.patch` manifest field and resolved by the profile composer;
  * this module carries no runtime interface.
- * @module @deepseek-ai/dsh-sdk-minimal
+ * @module @ss200052/genhai-sdk-minimal
  */
 
 export {}

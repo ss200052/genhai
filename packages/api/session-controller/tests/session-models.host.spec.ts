@@ -3,28 +3,28 @@
  * without stale catalog injection, unavailable-model refusals, and the prompt-assembly
  * boundary for a running selection change.
  */
-import { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import { createInboxStub, createLiveSession, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { AgentModel, modelSelectionProjectionDefinition } from '@ss200052/genhai-agent'
+import { createInboxStub, createLiveSession, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 
 import { describe, expect, it, vi, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AttachmentStore from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import AttachmentStore from '@ss200052/genhai-attachment'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@ss200052/genhai-llm'
 import type {
   GenerateOptions, LlmCallConfigAdapterDefaults, LlmModelInfo,
   LlmModelReasoningInfo, LlmProviderInfo, LlmResolvedModelInfo, StreamChunk,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+} from '@ss200052/genhai-llm'
+import SessionStore from '@ss200052/genhai-session-store'
+import type { SessionId } from '@ss200052/genhai-session'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
 import { createSessionTestRemote } from './test-remote.ts'
 
 function request<P>(payload: P): P {
@@ -101,9 +101,9 @@ async function harness(logged?: {
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(AgentRegistry)
-  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('DeepSeek', [
-    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'DeepSeek Chat' },
-    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', description: 'Reasoning model' },
+  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('ss200052', [
+    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'ss200052 Chat' },
+    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'ss200052 Reasoner', description: 'Reasoning model' },
   ], REASONING))
   ctx.llm.registerAdapter(['broken'], new CatalogAdapter('Broken Provider', new Error('catalog offline')))
   ctx.llm.registerAdapter(['metadata-broken'], new CatalogAdapter('Metadata Broken', [

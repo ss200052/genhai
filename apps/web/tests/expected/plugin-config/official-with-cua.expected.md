@@ -9,9 +9,9 @@
   - button "@fixture/live-client"
   - status
   - switch "启用 @fixture/live-client"
-  - button "dsh-web-scaffold-defaults"
+  - button "genhai-web-scaffold-defaults"
   - status
-  - switch "启用 dsh-web-scaffold-defaults" [checked]
+  - switch "启用 genhai-web-scaffold-defaults" [checked]
   - heading "内置" [level=2]
   - button "子智能体"
   - button "网页搜索与获取"

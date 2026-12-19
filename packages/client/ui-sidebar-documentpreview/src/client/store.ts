@@ -3,10 +3,10 @@
  * may unmount the body, and two tabs on the same file scroll independently.
  * @see [How it reads](../../README.md#how-it-reads)
  */
-import type { RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { WorkspaceFileText } from '@deepseek-ai/dsh-api-workspace-files/types'
+import type { RemoteFailure } from '@ss200052/genhai-api-remotes/client'
+import { defineStore, type EngineStoreHandle } from '@ss200052/genhai-client-store'
+import type { TabId } from '@ss200052/genhai-client-ui-dockkit/client'
+import type { WorkspaceFileText } from '@ss200052/genhai-api-workspace-files/types'
 import type { DocumentFileBytes } from './rpc.ts'
 import type { DocumentLoadMode } from './document/registry.ts'
 

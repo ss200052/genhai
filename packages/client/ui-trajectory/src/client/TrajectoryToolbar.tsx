@@ -1,7 +1,7 @@
 /** Trajectory toolbar: timeline and ledger fold controls. */
 
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { IconSearchOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { TranslateNS } from '@ss200052/genhai-client-ui-slots/client'
+import { IconSearchOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
 import type { NS } from './locales.ts'
 import css from './TrajectoryToolbar.module.css'
 

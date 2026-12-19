@@ -1,14 +1,14 @@
 /**
  * The changes view's tab type: the right-Sidebar view of one Session's local
  * changes or of one change request bound to it. Its addresses name the Session
- * and the source, `dsh-resource://forge-changes/<session>/local` or
- * `dsh-resource://forge-changes/<session>/change/<url>`, each part
+ * and the source, `genhai-resource://forge-changes/<session>/local` or
+ * `genhai-resource://forge-changes/<session>/change/<url>`, each part
  * percent-encoded; the source names the tab.
  */
 
-import type { SidebarRightTabDefinition } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SidebarRightTabDefinition } from '@ss200052/genhai-client-ui-sidebar-right/client'
+import type { TranslateNS } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { NS } from './locales.ts'
 import { numberOf } from './status.ts'
 
@@ -16,9 +16,9 @@ import { numberOf } from './status.ts'
 export const CHANGES_KIND = 'forge-changes'
 
 /** Registry id of the changes tab type, also the key its body and title register under. */
-export const CHANGES_ID = '@deepseek-ai/dsh-experimental-client-ui-forge/changes'
+export const CHANGES_ID = '@ss200052/genhai-experimental-client-ui-forge/changes'
 
-const PREFIX = 'dsh-resource://forge-changes/'
+const PREFIX = 'genhai-resource://forge-changes/'
 
 /** What a changes view shows. */
 export type ChangesSource =
@@ -43,7 +43,7 @@ export interface ChangesParams {
   readonly lens?: string
 }
 
-declare module '@deepseek-ai/dsh-client-ui-sidebar-right/client' {
+declare module '@ss200052/genhai-client-ui-sidebar-right/client' {
   interface SidebarRightResourceParamsMap {
     /** The file a changes tab scrolls to and the lens it chooses. */
     'forge-changes': ChangesParams
@@ -53,7 +53,7 @@ declare module '@deepseek-ai/dsh-client-ui-sidebar-right/client' {
 /**
  * Mint the address of a changes view.
  * @param target - Session and source.
- * @returns the `dsh-resource://forge-changes/…` address.
+ * @returns the `genhai-resource://forge-changes/…` address.
  */
 export function changesAddress(target: ChangesTarget): string {
   const session = `${PREFIX}${encodeURIComponent(target.sessionId)}/`

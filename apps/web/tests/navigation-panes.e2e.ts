@@ -13,12 +13,12 @@ import type { Browser, Locator, Page, Response } from 'playwright'
 import { chromium } from 'playwright'
 import { strFromU8, unzipSync } from 'fflate'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, onTestFailed, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createToolResultMessage } from '@deepseek-ai/dsh-llm'
-import type SessionToolResults from '@deepseek-ai/dsh-client-ui-trajectory'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { parseSessionLog } from '@deepseek-ai/dsh-llm-replay'
-import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
+import { brandString } from '@ss200052/genhai-brand'
+import { type ToolCallId, createToolResultMessage } from '@ss200052/genhai-llm'
+import type SessionToolResults from '@ss200052/genhai-client-ui-trajectory'
+import { defineTool } from '@ss200052/genhai-tools'
+import { parseSessionLog } from '@ss200052/genhai-llm-replay'
+import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent } from '@ss200052/genhai-session'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
   launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
@@ -453,7 +453,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     const response = await responsePromise
     expect(response.status()).toBe(200)
     const download = await downloadPromise
-    expect(download.suggestedFilename()).toMatch(/^dsh-session-.+\.zip$/)
+    expect(download.suggestedFilename()).toMatch(/^genhai-session-.+\.zip$/)
     const dialog = page.getByRole('dialog', { name: 'Session download started' })
     await dialog.waitFor({ timeout: 30_000 })
     // The real host streamed the ZIP; its root entry is the persisted log
@@ -532,11 +532,11 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     await page.evaluate(() => {
       const clipboard = navigator.clipboard
       const originalWrite = clipboard.write.bind(clipboard)
-      Reflect.set(globalThis, '__dshClipboardWrites', 0)
+      Reflect.set(globalThis, '__genhaiClipboardWrites', 0)
       Object.defineProperty(clipboard, 'write', {
         configurable: true,
         value: (...args: Parameters<typeof originalWrite>) => {
-          Reflect.set(globalThis, '__dshClipboardWrites', Number(Reflect.get(globalThis, '__dshClipboardWrites')) + 1)
+          Reflect.set(globalThis, '__genhaiClipboardWrites', Number(Reflect.get(globalThis, '__genhaiClipboardWrites')) + 1)
           return originalWrite(...args)
         },
       })
@@ -551,7 +551,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toBe('text/markdown; charset=utf-8')
     await page.getByText('Session copied as Markdown.', { exact: true }).waitFor({ timeout: 30_000 })
-    expect(await page.evaluate(() => Number(Reflect.get(globalThis, '__dshClipboardWrites')))).toBe(1)
+    expect(await page.evaluate(() => Number(Reflect.get(globalThis, '__genhaiClipboardWrites')))).toBe(1)
 
     const sourcePath = (await scaffold.ctx.sessionPersistence.stat(brandString<SessionId>(SEED_ID)))?.location?.path
     if (sourcePath === undefined) throw new Error('seeded Session has no materialized artifact location')

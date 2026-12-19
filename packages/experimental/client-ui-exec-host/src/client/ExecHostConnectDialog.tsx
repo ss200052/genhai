@@ -1,9 +1,9 @@
 /** Progress and failure of opening an execution host, shown before its directory browser. */
 
 import { useCallback, useId, useRef, type ReactNode } from 'react'
-import { Button, CodeBlock, Modal, StateDot, focusWithoutRing } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteFailure } from '@deepseek-ai/dsh-typert-protocol'
+import { Button, CodeBlock, Modal, StateDot, focusWithoutRing } from '@ss200052/genhai-client-ui-primitives/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
+import type { RemoteFailure } from '@ss200052/genhai-typert-protocol'
 import type { ExecHostOptionConnectStage } from '../types.ts'
 import type { Opening } from './host-connection.ts'
 import type { NS } from './locales.ts'

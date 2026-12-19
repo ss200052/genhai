@@ -4,10 +4,10 @@
  * that asked for it.
  */
 import type { ReactNode } from 'react'
-import { IconWarningOutlineRegular, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+import { IconWarningOutlineRegular, Toast } from '@ss200052/genhai-client-ui-primitives/client'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type {} from '@ss200052/genhai-client-ui-layout/client'
 import type { FailureKey } from './copy.ts'
 import type { NS } from './locales.ts'
 

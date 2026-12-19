@@ -13,16 +13,16 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ReplayEntry } from '@deepseek-ai/dsh-llm-replay'
+import type { StreamChunk } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import { type ToolCallId, createAssistantMessage, createUserMessage } from '@ss200052/genhai-llm'
+import type { ReplayEntry } from '@ss200052/genhai-llm-replay'
 import {
   SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type SessionEvent, type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { sessionFixtureName } from '@deepseek-ai/dsh-session-snapshot'
-import { snapshotSubagentDescriptor } from '@deepseek-ai/dsh-subagent'
+} from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-system-prompt'
+import { sessionFixtureName } from '@ss200052/genhai-session-snapshot'
+import { snapshotSubagentDescriptor } from '@ss200052/genhai-subagent'
 import { createChatScrollFixture, type ChatScrollFixture } from './chat-scroll-fixture.ts'
 import { foldStoredSession, launchWebScaffold, parseSeedFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, openSettings, showSessionPanel } from './support.ts'
@@ -909,7 +909,7 @@ describe.skipIf(MODE === 'record')('web e2e: blank area after next-message foldi
 
   for (const scenario of CASES) {
     it(scenario.id, async () => {
-      const replayDir = await mkdtemp(join(tmpdir(), 'dsh-fold-matrix-'))
+      const replayDir = await mkdtemp(join(tmpdir(), 'genhai-fold-matrix-'))
       let world: World | undefined
       try {
         world = await openWorld(browser, scenario, replayDir)

@@ -1,10 +1,10 @@
 /**
  * Client-safe MCP connection status, probe outcomes, and OAuth attempt views. Types only — no runtime code.
  *
- * @module @deepseek-ai/dsh-mcp-client/types
+ * @module @ss200052/genhai-mcp-client/types
  */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@ss200052/genhai-brand'
 
 /**
  * Actionable reasons a passive OAuth connection must await explicit authorization:

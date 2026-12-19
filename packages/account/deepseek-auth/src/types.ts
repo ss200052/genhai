@@ -1,11 +1,11 @@
 /**
- * Types of DeepSeek request authentication. Host-only: an authorization carries a secret, so none of these values
+ * Types of ss200052 request authentication. Host-only: an authorization carries a secret, so none of these values
  * crosses a Remote boundary or enters a log.
- * @module @deepseek-ai/dsh-deepseek-auth/types
+ * @module @ss200052/genhai-deepseek-auth/types
  */
-import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
+import type { CredentialRef } from '@ss200052/genhai-credentials'
 
-/** A way to authenticate a DeepSeek API request: the API key, or the account sign-in. */
+/** A way to authenticate a ss200052 API request: the API key, or the account sign-in. */
 export type DeepSeekAuthKind = 'api-key' | 'account'
 
 /** Which credential pays for an operation: one kind only, or `auto`, which follows the conversation's model route. */
@@ -33,7 +33,7 @@ export interface DeepSeekAuthConnection {
  */
 export type DeepSeekAuthDestination = { readonly path: string } | { readonly url: string }
 
-/** One DeepSeek API request that needs authentication. */
+/** One ss200052 API request that needs authentication. */
 export interface DeepSeekAuthRequest {
   /** Name of the requesting plugin, prefixed to the diagnostic of an unusable key whose connection names no owner. */
   readonly consumer: string

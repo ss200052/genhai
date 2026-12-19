@@ -2,24 +2,24 @@
  * Reconciles configured servers and plugin registrations as child clients of the manager. Changed entries
  * restart and disposal unmounts every client and its tools. The client owns connection handling.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-mcp-manager
+ * @module @ss200052/genhai-mcp-manager
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { Volatile, VolatileSnapshot } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { parseCredentialKey } from '@deepseek-ai/dsh-credentials'
-import { McpClientHost } from '@deepseek-ai/dsh-mcp-client'
-import type { McpCloseResult, McpOAuthAuthorization, McpProbeOptions, McpProbeResult, McpServerInstance } from '@deepseek-ai/dsh-mcp-client'
-import type { Config as McpClientConfig, McpOAuthAttemptId, McpOAuthAttemptView } from '@deepseek-ai/dsh-mcp-client'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import { Context, Service } from '@ss200052/cordis'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type { Volatile, VolatileSnapshot } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { parseCredentialKey } from '@ss200052/genhai-credentials'
+import { McpClientHost } from '@ss200052/genhai-mcp-client'
+import type { McpCloseResult, McpOAuthAuthorization, McpProbeOptions, McpProbeResult, McpServerInstance } from '@ss200052/genhai-mcp-client'
+import type { Config as McpClientConfig, McpOAuthAttemptId, McpOAuthAttemptView } from '@ss200052/genhai-mcp-client'
+import { deepEqualJson } from '@ss200052/genhai-util-values'
 import { ServerEntrySchema } from './entry.ts'
 import type { McpManagedServerEntry, McpServerRegistration } from './entry.ts'
 import type { McpManagedServerStatus, McpManagedServerView } from './types.ts'
 // Side-effect type imports: declare the tool service and Loader's volatile events.
-import type {} from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
+import type {} from '@ss200052/genhai-tools'
+import type {} from '@ss200052/cordis-plugin-loader'
 
 export type { McpManagedServerEntry, McpServerRegistration } from './entry.ts'
 export type { McpManagedServerStatus, McpManagedServerView } from './types.ts'
@@ -53,7 +53,7 @@ interface ManagedRecord {
   detachStatus?: () => void
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** The MCP server manager. */
     mcpManager: McpServerManager

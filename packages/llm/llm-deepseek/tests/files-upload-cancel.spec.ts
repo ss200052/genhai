@@ -11,9 +11,9 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment/types'
-import type { RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
+import { brandString } from '@ss200052/genhai-brand'
+import type { AttachmentId, ImageVariantId } from '@ss200052/genhai-attachment/types'
+import type { RequestImageAttachment } from '@ss200052/genhai-attachment'
 import { DeepSeekFileStore } from '../src/file-store.ts'
 import { RequestFiles } from '../src/request-files.ts'
 import { DeepSeekUploadIndex } from '../src/upload-index.ts'
@@ -78,7 +78,7 @@ describe('a turn cancelled while its Files upload starts', () => {
     const record = (reason: unknown) => { unhandled.push(reason) }
     process.on('unhandledRejection', record)
     onTestFinished(() => { process.off('unhandledRejection', record) })
-    const root = await mkdtemp(join(tmpdir(), 'dsh-files-upload-cancel-'))
+    const root = await mkdtemp(join(tmpdir(), 'genhai-files-upload-cancel-'))
     onTestFinished(async () => { await rm(root, { recursive: true, force: true }) })
     const baseURL = await filesEndpoint()
 

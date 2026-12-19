@@ -1,14 +1,14 @@
 /** Plain-Node smoke of the published provider and its independently configured attachment Worker. */
-import { Context } from '@deepseek-ai/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import BrowserUseRegistry from '@deepseek-ai/dsh-browser-use'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { Context } from '@ss200052/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import BrowserUseRegistry from '@ss200052/genhai-browser-use'
+import { brandString } from '@ss200052/genhai-brand'
+import { executeModelToolFixture } from '@ss200052/genhai-tool-testkit'
 import * as Provider from '../../lib/index.js'
 
-/** @type {(value: string) => import('@deepseek-ai/dsh-llm').ToolCallId} */
+/** @type {(value: string) => import('@ss200052/genhai-llm').ToolCallId} */
 const toolCallId = brandString
-/** @type {(value: string) => import('@deepseek-ai/dsh-session/types').SessionId} */
+/** @type {(value: string) => import('@ss200052/genhai-session/types').SessionId} */
 const sessionId = brandString
 
 const [endpoint, url] = process.argv.slice(2)

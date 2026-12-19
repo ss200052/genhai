@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 /** PDF metadata, keyed slot, dictionary, and tab-view lifetime registration. */
 import { createElement } from 'react'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { TabId } from '@ss200052/genhai-client-ui-dockkit/client'
+import { makeTranslate } from '@ss200052/genhai-client-test-runtime'
 import { DocumentPreviewRegistry } from '../src/client/document/registry.ts'
 import { createPdfStore } from '../src/client/pdf/store.ts'
 import type { PdfBodyInjected } from '../src/client/pdf/pdf.tsx'

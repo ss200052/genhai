@@ -1,6 +1,6 @@
-/** Provider-specific JSON, header, and contribution types for DeepSeek request extensions. */
+/** Provider-specific JSON, header, and contribution types for ss200052 request extensions. */
 
-/** Lossless JSON value accepted by the DeepSeek request body. */
+/** Lossless JSON value accepted by the ss200052 request body. */
 export type DeepSeekLlmApiJson =
   | null
   | boolean
@@ -10,14 +10,14 @@ export type DeepSeekLlmApiJson =
   | { [key: string]: DeepSeekLlmApiJson }
 
 /**
- * Merge-extensible table of top-level DeepSeek request extension fields.
+ * Merge-extensible table of top-level ss200052 request extension fields.
  * Contributor packages declaration-merge the field they own.
  */
 export interface DeepSeekLlmApiExtensionMap {}
 
 /**
- * Merge-extensible table of DeepSeek Harness request headers and their values.
- * Contributor packages declaration-merge each `x-deepseek-harness-` header they own.
+ * Merge-extensible table of genhai request headers and their values.
+ * Contributor packages declaration-merge each `x-genhai-` header they own.
  */
 export interface DeepSeekLlmApiHeaderMap {}
 
@@ -33,7 +33,7 @@ export interface DeepSeekLlmApiHeaderRequest {
 export interface DeepSeekLlmApiExtensionRequest extends DeepSeekLlmApiHeaderRequest {
   /** Parsed hostname of the outgoing Messages request. */
   readonly hostname: string
-  /** Base DeepSeek request body before extension fields are merged. */
+  /** Base ss200052 request body before extension fields are merged. */
   readonly body: Readonly<Record<string, DeepSeekLlmApiJson>>
   /** Cancellation for request preparation; providers must stop promptly after abort. */
   readonly signal: AbortSignal

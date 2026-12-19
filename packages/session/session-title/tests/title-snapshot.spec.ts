@@ -1,20 +1,20 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type Session, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { type Session, type SessionId, SessionSeq } from '@ss200052/genhai-session'
+import AgentRegistry from '@ss200052/genhai-agent'
+import SessionStore from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SessionTitleService from '@ss200052/genhai-session-title'
+import type { SessionTitleProviderId } from '@ss200052/genhai-session-title/types'
+import { brandString } from '@ss200052/genhai-brand'
 import {
   checkpointRowsOf,
   createLiveSession,
   MemorySessionDataService,
   restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@ss200052/genhai-agent-loop-testkit'
+import type { DecodedSessionLog } from '@ss200052/genhai-agent-loop-testkit'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }
 

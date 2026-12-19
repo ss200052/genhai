@@ -2,20 +2,20 @@
 // generated through Session so pagination exercises the same event shapes as
 // persisted conversations, while unique markers identify semantic rows
 // without depending on CSS-module names or virtualizer DOM positions.
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 import {
   type ToolCallId,
   createAssistantMessage,
   createSystemMessage,
   createToolResultMessage,
   createUserMessage,
-} from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-llm'
 import {
   SESSION_FORMAT_VERSION,
-} from '@deepseek-ai/dsh-session'
+} from '@ss200052/genhai-session'
 import { openSyntheticSession, type SyntheticHistorySession } from './synthetic-session.ts'
 // Carries the session/title event declaration into this fixture builder.
-import type {} from '@deepseek-ai/dsh-session-title'
+import type {} from '@ss200052/genhai-session-title'
 
 /** Options for one deterministic long-chat fixture. */
 export interface ChatScrollFixtureOptions {

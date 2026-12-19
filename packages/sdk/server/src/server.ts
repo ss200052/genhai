@@ -2,34 +2,34 @@
  * JSON-RPC methods and notifications for out-of-process harness SDKs.
  * The surrounding context owns plugins, persistence, and configured adapters.
  *
- * @module @deepseek-ai/dsh-sdk-jsonrpc-server/server
+ * @module @ss200052/genhai-sdk-jsonrpc-server/server
  */
 
-import type {} from '@deepseek-ai/dsh-fs'
-import { FiberState, type Context, type Fiber } from '@deepseek-ai/cordis'
+import type {} from '@ss200052/genhai-fs'
+import { FiberState, type Context, type Fiber } from '@ss200052/cordis'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { resolve } from 'node:path'
 import { QueryActivity } from './query-activity.ts'
 import { SdkUserQuestionBridge } from './user-questions.ts'
 import { queryCommand } from './query-input.ts'
 import { queryCommandImages, queryContent } from './query-content.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
-import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { WorkingDirectoryError } from '@deepseek-ai/dsh-working-directory'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-permission-presets'
+import { brandString } from '@ss200052/genhai-brand'
+import type { Agent, AgentHandle } from '@ss200052/genhai-agent'
+import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@ss200052/genhai-llm'
+import type { SessionId, SessionLogOffset } from '@ss200052/genhai-session'
+import { canonicalClientTimeZone } from '@ss200052/genhai-util-time'
+import { WorkingDirectoryError } from '@ss200052/genhai-working-directory'
+import type { WorkingDirectoryService } from '@ss200052/genhai-working-directory'
+import type {} from '@ss200052/genhai-user-approval'
+import type {} from '@ss200052/genhai-permission-presets'
 
-import type {} from '@deepseek-ai/dsh-schedule'
-import type {} from '@deepseek-ai/dsh-mcp-manager'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type { SubagentRunEndInfo } from '@deepseek-ai/dsh-subagent'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import type {} from '@ss200052/genhai-schedule'
+import type {} from '@ss200052/genhai-mcp-manager'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import type { SubagentRunEndInfo } from '@ss200052/genhai-subagent'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
 import type {
   ApprovalRequestParams,
   CommandExecution,
@@ -49,9 +49,9 @@ import type {
   SdkEncodedImageBlock,
   SubagentFinishedNotification,
   SubagentStartedNotification,
-} from '@deepseek-ai/dsh-sdk-protocol'
+} from '@ss200052/genhai-sdk-protocol'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     /** SDK prompt with its canonical user time zone, when one was reported or sampled. */
     'sdk-user': { kind: 'user'; clientTimeZone?: string }
@@ -280,7 +280,7 @@ export class HarnessSdkJsonRpcServer {
   }
 
   /**
-   * Validate and configure the SDK route, mounting the DeepSeek fallback only when unowned, then hold the answer for
+   * Validate and configure the SDK route, mounting the ss200052 fallback only when unowned, then hold the answer for
    * startup work for at most the configured `startupWaitMs`.
    * @param params - SDK handshake parameters.
    * @returns server identity for the handshake.
@@ -305,10 +305,10 @@ export class HarnessSdkJsonRpcServer {
       : brandString<ReasoningEffortId>(params.reasoningEffort)
     if (!this.hasAdapterFor(provider)) {
       if (provider !== 'deepseek-official') throw new Error(`no adapter registered for provider "${provider}"`)
-      // The route requires the DeepSeek authentication service; a composition without one gets it with the fallback route.
+      // The route requires the ss200052 authentication service; a composition without one gets it with the fallback route.
       if (this.ctx.get('deepseekAuth') === undefined) this.authFiber = await this.ctx.plugin(DeepSeekAuth)
       try {
-        this.llmFiber = await this.ctx.plugin(LlmDeepSeek)
+        this.llmFiber = await this.ctx.plugin(Llmss200052)
       } catch (error: unknown) {
         // Without the route nothing here uses the authentication service this call mounted.
         const mounted = this.authFiber
@@ -335,7 +335,7 @@ export class HarnessSdkJsonRpcServer {
     this.userQuestions.enabled = params.capabilities?.userQuestions === true
     this.initialized = true
     this.initialization.resolve()
-    return { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: '0.0.1' } }
+    return { serverInfo: { name: 'genhai-sdk-runtime', version: '0.0.1' } }
   }
 
   /**
@@ -699,7 +699,7 @@ export class HarnessSdkJsonRpcServer {
       case 'shutdown':
         return this.shutdown()
       default:
-        throw new Error(`unknown DeepSeek Harness SDK runtime method: ${method}`)
+        throw new Error(`unknown genhai SDK runtime method: ${method}`)
     }
   }
 

@@ -8,43 +8,43 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { createDetachedSession, registerScopedAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import * as SshConfigExecHost from '@deepseek-ai/dsh-exec-host-ssh-config'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ExecHostPolicy from '@deepseek-ai/dsh-exec-host-policy'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import Include, { parseEntryYaml, type PatchOptions } from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry from '@ss200052/genhai-agent'
+import { createDetachedSession, registerScopedAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import * as SshConfigExecHost from '@ss200052/genhai-exec-host-ssh-config'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import LocalSandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import type { SessionId } from '@ss200052/genhai-session'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LocalSubprocess from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ExecHostPolicy from '@ss200052/genhai-exec-host-policy'
+import * as NativeRoot from '@ss200052/genhai-tool-registry-native'
+import ToolRuntime from '@ss200052/genhai-tools'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import ExecHostOptionService from '../src/index.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   name: string
   dependencies: Record<string, string>
-  dsh: { bundle: { patch: string } }
+  genhai: { bundle: { patch: string } }
 }
-const patches = parseEntryYaml(readFileSync(join(root, manifest.dsh.bundle.patch), 'utf8')) as PatchOptions[]
+const patches = parseEntryYaml(readFileSync(join(root, manifest.genhai.bundle.patch), 'utf8')) as PatchOptions[]
 const rows = patches.flatMap(patch => patch.insert ?? [])
 
 /** The plugin each row of the bundle patch names, as the Loader builtin that stands in for its installed package. */
 const PLUGINS: Record<string, unknown> = {
-  '@deepseek-ai/dsh-exec-host': ExecHostRegistry,
-  '@deepseek-ai/dsh-exec-host-ssh-config': SshConfigExecHost,
-  '@deepseek-ai/dsh-exec-host-policy': ExecHostPolicy,
-  '@deepseek-ai/dsh-client-ui-exec-host': ExecHostOptionService,
+  '@ss200052/genhai-exec-host': ExecHostRegistry,
+  '@ss200052/genhai-exec-host-ssh-config': SshConfigExecHost,
+  '@ss200052/genhai-exec-host-policy': ExecHostPolicy,
+  '@ss200052/genhai-client-ui-exec-host': ExecHostOptionService,
 }
 
 let context: Context | undefined
@@ -63,7 +63,7 @@ afterEach(async () => {
  * @returns the root context, the Include entry id of the profile, and the Session's local directory.
  */
 async function boot(): Promise<{ ctx: Context; profile: string; local: string }> {
-  directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-bundle-')))
+  directory = await realpath(await mkdtemp(join(tmpdir(), 'genhai-exec-host-bundle-')))
   const local = join(directory, 'project')
   await mkdir(local)
   const sshConfig = join(directory, 'ssh_config')
@@ -115,10 +115,10 @@ describe('Execution Host bundle', () => {
   it('inserts the registry, SSH discovery, tool routing and this package, each a runtime dependency', () => {
     expect(patches.map(patch => Object.keys(patch))).toEqual([['insert']])
     expect(rows.map(row => [row.id, row.name])).toEqual([
-      ['exec-host', '@deepseek-ai/dsh-exec-host'],
-      ['exec-host-ssh-config', '@deepseek-ai/dsh-exec-host-ssh-config'],
-      ['exec-host-policy', '@deepseek-ai/dsh-exec-host-policy'],
-      ['client-ui-exec-host', '@deepseek-ai/dsh-client-ui-exec-host'],
+      ['exec-host', '@ss200052/genhai-exec-host'],
+      ['exec-host-ssh-config', '@ss200052/genhai-exec-host-ssh-config'],
+      ['exec-host-policy', '@ss200052/genhai-exec-host-policy'],
+      ['client-ui-exec-host', '@ss200052/genhai-client-ui-exec-host'],
     ])
     // exec-host-policy runs in its default switch style, and discovery reads the user's own SSH configuration.
     // This package's row names the directory of its remote workspaces, which the Loader resolves in the Harness home.
@@ -130,7 +130,7 @@ describe('Execution Host bundle', () => {
     }
     // Discovery starts each alias through the single-destination SSH provider as a child plugin, so the bundle
     // installs that package without a row of its own.
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-exec-host-ssh')
+    expect(manifest.dependencies).toHaveProperty('@ss200052/genhai-exec-host-ssh')
   })
 
   it('lists each concrete SSH Host alias for a workspace, offers no change_host to an Agent with one machine, and unloads with the profile', async () => {

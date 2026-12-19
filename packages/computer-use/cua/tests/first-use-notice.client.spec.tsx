@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 /** In-composer first-use notice selects only the host-emitted notice and settles via the pending question channel. */
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { keyedObservableHook } from '@deepseek-ai/dsh-client-ui-renderer/src/client/bindings.tsx'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
+import { brandString } from '@ss200052/genhai-brand'
+import { keyedObservableHook } from '@ss200052/genhai-client-ui-renderer/src/client/bindings.tsx'
+import { makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
 import { afterEach, expect, it, vi } from 'vitest'
-import { PendingQuestion, createWaterfallRequest } from '@deepseek-ai/dsh-client-ui-user-questions/src/client/contract/slots.ts'
+import { PendingQuestion, createWaterfallRequest } from '@ss200052/genhai-client-ui-user-questions/src/client/contract/slots.ts'
 import { CUA_FIRST_USE_ACK, CUA_FIRST_USE_MACOS_DETAIL, CUA_FIRST_USE_QUESTION, CUA_FIRST_USE_QUESTION_ID } from '../src/first-use.ts'
 import { FirstUseNotice, selectFirstUseNotice, type FirstUseNoticeProps } from '../src/client/FirstUseNotice.tsx'
 import { en, zh } from '../src/client/locales.ts'

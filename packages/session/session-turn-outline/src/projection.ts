@@ -2,13 +2,13 @@
  * Anchor jumps at turn/start so the loaded window includes the whole turn. Preserve array identity during
  * response drafts and publish the last text-bearing assistant response at turn/end.
  * @see [Fold rules](../README.md#fold-rules)
- * @module @deepseek-ai/dsh-session-turn-outline/projection
+ * @module @ss200052/genhai-session-turn-outline/projection
  */
 
 import { z } from 'zod'
 import type { ZodType } from 'zod'
-import { SessionSeq, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { SessionSeq, type SessionEvent } from '@ss200052/genhai-session'
+import type { ProjectionDefinition } from '@ss200052/genhai-session-projection'
 import type { TurnOutlineEntry, TurnOutlineState } from './types.ts'
 
 /** Prompt budget: one rail-card line (13px over ~276px), ASCII worst case included. */

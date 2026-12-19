@@ -40,7 +40,7 @@ async function fixture(options: {
   elevate?: boolean
   messages?: DesktopMessages
 } = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-command-dialog-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-command-dialog-'))
   onTestFinished(() => rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }))
   const resources = join(root, 'resources')
   const bin = join(resources, 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin')
@@ -53,13 +53,13 @@ async function fixture(options: {
   await writeFile(join(worker, 'package.json'), '{"type":"module"}\n')
   const state = {
     registrationError: options.registrationError, fingerprint: 'a'.repeat(64), managed: options.managed ?? false, available: true, kind: options.managed ? 'symlink' : 'file',
-    destination: join(root, process.platform === 'win32' ? 'dsh.cmd' : 'dsh'),
-    directory: root, launcher: join(root, 'desktop-dsh'),
-    activeCommand: options.managed && !options.shadowed ? join(root, process.platform === 'win32' ? 'dsh.cmd' : 'dsh') : join(root, 'other-dsh'),
+    destination: join(root, process.platform === 'win32' ? 'genhai.cmd' : 'genhai'),
+    directory: root, launcher: join(root, 'desktop-genhai'),
+    activeCommand: options.managed && !options.shadowed ? join(root, process.platform === 'win32' ? 'genhai.cmd' : 'genhai') : join(root, 'other-genhai'),
   }
   if (process.platform !== 'win32') {
     const shell = join(root, 'lookup-shell')
-    await writeFile(shell, '#!/bin/sh\nread answer\nprintf "\\0DSH_COMMAND\\0"\ncat "$(dirname "$0")/selected-command"\nprintf "\\0"\n', { mode: 0o755 })
+    await writeFile(shell, '#!/bin/sh\nread answer\nprintf "\\0GENHAI_COMMAND\\0"\ncat "$(dirname "$0")/selected-command"\nprintf "\\0"\n', { mode: 0o755 })
     await writeFile(join(root, 'selected-command'), state.activeCommand + '\n')
     external.shell = shell
   }
@@ -99,7 +99,7 @@ it.skipIf(process.platform === 'win32')('keeps shell lookup paths and filters De
   await writeFile(external.shell!, [
     '#!/bin/sh',
     'test -z "${DEEPSEEK_API_KEY+x}" && test -n "$PATH" && test -n "$HOME" && test "$SHELL" = /bin/sh || exit 1',
-    'printf "\\0DSH_COMMAND\\0"; cat "$(dirname "$0")/selected-command"; printf "\\0"',
+    'printf "\\0GENHAI_COMMAND\\0"; cat "$(dirname "$0")/selected-command"; printf "\\0"',
   ].join('\n'))
   f.show.mockResolvedValue({ response: 0, checkboxChecked: false })
   await f.manager.show()
@@ -216,7 +216,7 @@ it.skipIf(process.platform === 'win32').each([
       buttons: managed ? [zh.cliCommandClose, zh.cliCommandRemove] : [zh.cliCommandClose],
     })
     const detail = f.show.mock.calls[0]![0].detail
-    if (registrationError === 'EINVAL') expect(detail).toMatch(/启动入口被占用，请检查 .*desktop-dsh。/u)
+    if (registrationError === 'EINVAL') expect(detail).toMatch(/启动入口被占用，请检查 .*desktop-genhai。/u)
     else expect(detail).toBe(zh.cliCommandRestoreEntry)
     expect(await f.calls()).toEqual([{ operation: 'inspect' }])
   } finally {

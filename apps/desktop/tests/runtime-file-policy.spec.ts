@@ -58,12 +58,12 @@ it('omits development artifacts while preserving executable modules, assets and 
     '@deepseek-ai/libreoffice-kit-win32-x64/bin/dsoffice.exe',
     '@deepseek-ai/libreoffice-kit-win32-x64/sources/core-source.json',
     '@deepseek-ai/libreoffice-kit-win32-x64/licenses/MPL-2.0.txt',
-    '@deepseek-ai/dsh/lib/index.js', '@deepseek-ai/dsh/lib/bin.js',
-    '@deepseek-ai/dsh-session/lib/index.js',
-    '@deepseek-ai/dsh/src/bin.ts', '@deepseek-ai/dsh/docs/architecture.md',
-    '@deepseek-ai/dsh/docs/upgrade-guide/v0.2.0/example/guide.md',
-    '@deepseek-ai/dsh-session/src/index.ts',
-    '@deepseek-ai/dsh-client-ui-chat/src/client/Page.tsx',
+    '@ss200052/genhai/lib/index.js', '@ss200052/genhai/lib/bin.js',
+    '@ss200052/genhai-session/lib/index.js',
+    '@ss200052/genhai/src/bin.ts', '@ss200052/genhai/docs/architecture.md',
+    '@ss200052/genhai/docs/upgrade-guide/v0.2.0/example/guide.md',
+    '@ss200052/genhai-session/src/index.ts',
+    '@ss200052/genhai-client-ui-chat/src/client/Page.tsx',
   ]
   try {
     const runtime = runtimeFixture(source)

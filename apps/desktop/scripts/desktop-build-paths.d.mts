@@ -1,4 +1,4 @@
-import type { DesktopAutoUpdateTarget } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
+import type { DesktopAutoUpdateTarget } from '@ss200052/genhai-desktop-publisher/desktop-auto-update-environment.mjs'
 
 /** Targets supported by the local packaging pipeline. */
 export type DesktopBuildTarget = DesktopAutoUpdateTarget | 'linux-x64'
@@ -11,8 +11,8 @@ export interface DesktopTargetBuildPaths {
   readonly unnotarizedArtifacts: string
   readonly runtime: string
   readonly packageSet: string
-  readonly dsh: string
-  readonly dshPnpm: string
+  readonly genhai: string
+  readonly genhaiPnpm: string
   readonly electron: string
   readonly packedDsh: string
   readonly packedVendor: string

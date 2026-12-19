@@ -1,5 +1,5 @@
-/** Synthesis availability derived from the configured DeepSeek credentials; no service is contacted. */
-import type { SynthesisAvailability, SynthesisAvailabilitySource } from '@deepseek-ai/dsh-text-to-speech/types'
+/** Synthesis availability derived from the configured ss200052 credentials; no service is contacted. */
+import type { SynthesisAvailability, SynthesisAvailabilitySource } from '@ss200052/genhai-text-to-speech/types'
 
 /** Published credential state. The newest inspection wins, and a stopped source publishes nothing. */
 export class CredentialAvailability implements SynthesisAvailabilitySource {

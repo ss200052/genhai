@@ -1,19 +1,19 @@
-/** DeepSeek account service; browser approval never bypasses local cancellation. */
+/** ss200052 account service; browser approval never bypasses local cancellation. */
 import { randomBytes, randomUUID, createHash, timingSafeEqual } from 'node:crypto'
 import type { ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type {} from '@ss200052/genhai-host-webserver'
 import { arch, platform, release } from 'node:os'
 import { promises as streamPromises } from 'node:stream'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import Schema from '@deepseek-ai/schemastery'
+import { Context, Service } from '@ss200052/cordis'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import Schema from '@ss200052/schemastery'
 import { z } from 'zod'
 import { clientIdentityHeaders } from './client-identity.ts'
 import { mergePlatformCookies, platformClientHeaders, platformWireLocale } from './client-metadata.ts'
 import { type AccountNotification, type AccountNotificationBatch, type AccountNotificationEvent, type AccountNotificationId, type AccountClientMetadata, type ChatHistoryExportAccess, type AccountDetails, type AccountRequestCredential, type AccountUserId, type AccountView, type AccountUpdate, type PlatformSession, type SignInAttemptId, type SignInAttemptView } from './types.ts'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { AuthorizationSession } from '@deepseek-ai/dsh-authorization'
+import { credentialKey } from '@ss200052/genhai-credentials'
+import type { AuthorizationSession } from '@ss200052/genhai-authorization'
 import { profile, readAccountDetail } from './details.ts'
 import { readExport, requestExport } from './chat-history.ts'
 import { readNotificationContent, readNotifications, sendNotificationEvent } from './notifications.ts'
@@ -22,7 +22,7 @@ import { ACCOUNT_TOKEN_HEADER, AccountUnauthorizedError, PlatformAuthError, plat
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context { deepseekAccount: DeepSeekAccount }
   interface Events {
     /** Local grant removal has completed. After the listeners return, the `revoked` signal of that grant's request credentials aborts.
@@ -168,7 +168,7 @@ export class DeepSeekAccount extends TypertRemoteService {
       maxRetries: resolved.logoutMaxRetries, delayMs: resolved.logoutRetryDelayMs, requestTimeoutMs: this.requestTimeout,
     }
     ctx.authorization.registerFlow({
-      key: KEY, label: 'DeepSeek', methods: [{ id: 'browser', label: 'DeepSeek' }],
+      key: KEY, label: 'ss200052', methods: [{ id: 'browser', label: 'ss200052' }],
       run: (session) => {
         const attempt = this.attempt
         if (attempt === undefined) return Promise.reject(new PlatformAuthError('protocol'))
@@ -509,7 +509,7 @@ export class DeepSeekAccount extends TypertRemoteService {
     if (!result.success) throw new PlatformAuthError('storage')
     // Development grants cannot authenticate production model or file requests.
     const issuer = new URL(result.data.issuer)
-    if (result.data.token.startsWith('dsh_mock_')) return undefined
+    if (result.data.token.startsWith('genhai_mock_')) return undefined
     if (this.inferenceOrigin === 'https://api.deepseek.com') {
       if (['localhost', '127.0.0.1', '[::1]'].includes(issuer.hostname)) return undefined
     } else if (issuer.origin !== this.origin) return undefined
@@ -827,7 +827,7 @@ export class DeepSeekAccount extends TypertRemoteService {
         login_source: attempt.loginSource,
       }, signal, attempt.clientHeaders), { reportInput: true })
       if (!init.success) this.rejectPayload('auth_init', init.error)
-      const authorizeUrl = browserUrl(init.data.authorize_url, this.origin, '/dsh/authorize', this.rewriteBrowserOrigin)
+      const authorizeUrl = browserUrl(init.data.authorize_url, this.origin, '/genhai/authorize', this.rewriteBrowserOrigin)
       authorizeId = init.data.authorize_id
       signal.throwIfAborted()
       const now = Date.now()
@@ -849,7 +849,7 @@ export class DeepSeekAccount extends TypertRemoteService {
         device_id: identity.id, device_model: `${platform()}-${arch()}`, os_version: deviceOsVersion(),
       }, signal, attempt.clientHeaders), { reportInput: true })
       if (!result.success) this.rejectPayload('auth_exchange', result.error)
-      const completionUrl = new URL(browserUrl(result.data.authorized_url, this.origin, '/dsh/authorized', this.rewriteBrowserOrigin))
+      const completionUrl = new URL(browserUrl(result.data.authorized_url, this.origin, '/genhai/authorized', this.rewriteBrowserOrigin))
       completionUrl.searchParams.set('login_source', attempt.loginSource)
       attempt.completionUrl = completionUrl.href
       if (Date.now() >= expiresAt) deadline.abort()

@@ -1,0 +1,8 @@
+version: 1
+scenario: subagent-genhai-sdk-diagnostic
+profile: sdk
+composition: sdk-genhai-sdk-diagnostic
+recording: live
+header:
+  class: sdk-genhai-sdk-diagnostic
+  pin: true

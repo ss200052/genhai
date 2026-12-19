@@ -1,25 +1,25 @@
 /** Schedule task delivery driven by observations and time callbacks; activation is a delivery operation. */
 import { randomUUID } from 'node:crypto'
 import { inspect } from 'node:util'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'schedule': { kind: 'schedule' } & ContextFormed
   }
 }
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId as SessionIdType } from '@deepseek-ai/dsh-session/types'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import type { SessionId as SessionIdType } from '@ss200052/genhai-session/types'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
 import { SourceError } from './source-error.ts'
 import type { AutomationCandidate } from './source-types.ts'
 import { TimeSource } from './time-source.ts'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-workspace'
+import { SessionPersistenceNotFoundError } from '@ss200052/genhai-session-persistence'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-api-session-controller'
+import type {} from '@ss200052/genhai-session-title'
+import type {} from '@ss200052/genhai-workspace'
 import {
   isRecurringScheduleRecord, MIN_EVERY_INTERVAL_SECONDS, renderRecurringReminderBatchFraming, renderReminderFraming,
   resolveRecurringOccurrence, type RecurringOccurrence,

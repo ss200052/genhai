@@ -1,10 +1,10 @@
 /** A request the account route authenticated ends with the sign-out of its credential and ends the route's running tasks. */
-import { Context } from '@deepseek-ai/cordis'
-import { BlockAssembler, LlmRuntime } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import { BlockAssembler, LlmRuntime } from '@ss200052/genhai-llm'
 import { afterEach, expect, it, vi } from 'vitest'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 import * as Account from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
 
 const contexts: Context[] = []
 afterEach(async () => {
@@ -15,7 +15,7 @@ afterEach(async () => {
 const SIGNED_OUT_CANCEL = [{ kind: 'hook', reason: 'deepseek-account/signed-out' }, { keepInbox: true }]
 const SIGNED_OUT_FAILURE = {
   code: 'ACCOUNT_SIGN_IN_REQUIRED',
-  message: 'The DeepSeek account signed out before this request finished. Sign in to DeepSeek to use the account provider.',
+  message: 'The ss200052 account signed out before this request finished. Sign in to ss200052 to use the account provider.',
 }
 
 /**

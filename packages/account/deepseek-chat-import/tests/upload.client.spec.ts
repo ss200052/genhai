@@ -35,10 +35,10 @@ function current(): FakeXhr {
 }
 
 /** Page global carrying the shell transport the carrier path reads. */
-type TransportGlobal = { __DSH_TRANSPORT__?: { fetch?: (input: string | URL, init: RequestInit) => Promise<Response> } }
+type TransportGlobal = { __GENHAI_TRANSPORT__?: { fetch?: (input: string | URL, init: RequestInit) => Promise<Response> } }
 
 function installCarrier(fetch: (input: string | URL, init: RequestInit) => Promise<Response>): void {
-  (globalThis as TransportGlobal).__DSH_TRANSPORT__ = { fetch }
+  (globalThis as TransportGlobal).__GENHAI_TRANSPORT__ = { fetch }
 }
 
 const RESULT: DeepseekChatImportResult = {
@@ -116,7 +116,7 @@ function streamed(pieces: readonly string[]): Response {
 
 afterEach(() => {
   vi.unstubAllGlobals()
-  delete (globalThis as TransportGlobal).__DSH_TRANSPORT__
+  delete (globalThis as TransportGlobal).__GENHAI_TRANSPORT__
   FakeXhr.last = undefined
 })
 
@@ -358,7 +358,7 @@ describe('importFromAccount', () => {
   })
 
   it('reports a Host failure and a transport failure', async () => {
-    const failed = { ok: false, error: { reason: 'no-chat-account', message: 'the account has no DeepSeek chat history' } }
+    const failed = { ok: false, error: { reason: 'no-chat-account', message: 'the account has no ss200052 chat history' } }
     installCarrier(() => Promise.resolve(new Response(outcome(failed))))
     expect(await importFromAccount('w1', CLIENT, () => {}, new AbortController().signal)).toEqual(failed)
     installCarrier(() => Promise.resolve(new Response('forbidden', { status: 403 })))

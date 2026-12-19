@@ -1,40 +1,40 @@
-/** Real attachments, filesystem recovery, Node PTC, and DeepSeek image request bytes without a desktop or API key. */
-import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
+/** Real attachments, filesystem recovery, Node PTC, and ss200052 image request bytes without a desktop or API key. */
+import { executeModelToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import * as PtcToolRegistry from '@ss200052/genhai-tool-registry-ptc'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import LocalAttachments from '@deepseek-ai/dsh-attachment-local'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { createLiveSession, provideWorkingDirectoryFixture } from '@ss200052/genhai-agent-loop-testkit'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import LocalAttachments from '@ss200052/genhai-attachment-local'
+import FileSystem from '@ss200052/genhai-fs-local'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
+import { brandString } from '@ss200052/genhai-brand'
 import {
   createAssistantMessage, createToolResultMessage, createUserMessage, LlmAdapter, LlmRuntime,
   resolveImageAttachmentAccess, type ToolCallId,
-} from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, GenerateOptions, ImageBlock, StreamChunk, UserMessage } from '@deepseek-ai/dsh-llm'
-import { deepSeekImageRequestPricing, resolveAdapterOptions } from '@deepseek-ai/dsh-llm-deepseek'
-import { prepareImages } from '@deepseek-ai/dsh-llm-deepseek/src/images.ts'
-import { serialize } from '@deepseek-ai/dsh-llm-deepseek/src/serialize.ts'
-import { createMcpToolDefinition } from '@deepseek-ai/dsh-mcp-client'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjections from '@deepseek-ai/dsh-session-projection'
-import LocalSpillStore from '@deepseek-ai/dsh-spill-local'
-import Subprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@ss200052/genhai-llm'
+import type { ContentBlock, GenerateOptions, ImageBlock, StreamChunk, UserMessage } from '@ss200052/genhai-llm'
+import { deepSeekImageRequestPricing, resolveAdapterOptions } from '@ss200052/genhai-llm-deepseek'
+import { prepareImages } from '@ss200052/genhai-llm-deepseek/src/images.ts'
+import { serialize } from '@ss200052/genhai-llm-deepseek/src/serialize.ts'
+import { createMcpToolDefinition } from '@ss200052/genhai-mcp-client'
+import NodeRuntime from '@ss200052/genhai-ptc-runtime-node'
+import Sandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjections from '@ss200052/genhai-session-projection'
+import LocalSpillStore from '@ss200052/genhai-spill-local'
+import Subprocess from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import { estimateContent } from '@ss200052/genhai-token-meter/estimate'
+import ToolRuntime from '@ss200052/genhai-tools'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import sharp from 'sharp'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import * as SpillPolicy from '../src/index.ts'
@@ -49,7 +49,7 @@ const textOf = (content: readonly ContentBlock[]): string => content.filter(bloc
 const imagesOf = (content: readonly ContentBlock[]): ImageBlock[] => content.filter((block): block is ImageBlock => block.type === 'image')
 
 async function setup(mode: 'native' | 'ptc' = 'native', maxInlineTokens = CAP) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-image-recovery-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-image-recovery-'))
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx, root)
   onTestFinished(async () => {
@@ -61,7 +61,7 @@ async function setup(mode: 'native' | 'ptc' = 'native', maxInlineTokens = CAP) {
   await ctx.plugin(ToolRuntime)
   await ctx.plugin(mode === 'ptc' ? PtcToolRegistry : NativeToolRegistry)
   await ctx.plugin(FileSystem, { cwd: root })
-  await ctx.plugin(LocalAttachments, { dshHome: join(root, 'home') })
+  await ctx.plugin(LocalAttachments, { genhaiHome: join(root, 'home') })
   await ctx.plugin(ToolFs)
   await ctx.plugin(LocalSpillStore, { root: join(root, 'spill'), cleanupPeriodDays: 0 })
   await ctx.plugin(SessionStore)
@@ -170,7 +170,7 @@ describe('multimodal recovery through real providers', () => {
     expect(await requestImages(result.content)).toEqual(['green'])
   })
 
-  it('retains two distinct end images in both the tool result and DeepSeek request', async () => {
+  it('retains two distinct end images in both the tool result and ss200052 request', async () => {
     const { execute, originals, cost, requestImages } = await setup()
     const result = await execute('ends')
     expect(result.isError).toBe(false)

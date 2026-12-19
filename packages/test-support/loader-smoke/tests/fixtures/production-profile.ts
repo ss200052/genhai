@@ -5,9 +5,9 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { homedir } from 'node:os'
-import type { Context } from '@deepseek-ai/cordis'
-import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import type { PatchOptions } from '@deepseek-ai/cordis-plugin-include'
+import type { Context } from '@ss200052/cordis'
+import type { EntryOptions } from '@ss200052/cordis-plugin-loader'
+import type { PatchOptions } from '@ss200052/cordis-plugin-include'
 import {
   boot,
   createRuntimeResolution,
@@ -17,7 +17,7 @@ import {
   PluginPackages,
   type ProfileContext,
   type ProfileLayer,
-} from '@deepseek-ai/dsh-app-boot'
+} from '@ss200052/genhai-app-boot'
 
 const installAnchor = fileURLToPath(new URL('../../../../../apps/cli/package.json', import.meta.url))
 
@@ -95,10 +95,10 @@ export async function bootProductionProfile(options: ProductionProfileOptions): 
   })
   const profileContext: ProfileContext = {
     name: options.profile, dir: profile.dir, patchPath: profile.patchPath, installAnchor,
-    cwd: process.cwd(), home: process.env['DSH_HOME'] ?? join(homedir(), '.dsh'),
+    cwd: process.cwd(), home: process.env['GENHAI_HOME'] ?? join(homedir(), '.genhai'),
     startedBundles: profile.layers.map(layer => layer.packageName),
-    overlayPaths: options.overlayPaths, telemetryDisabledEnv: process.env['DSH_TELEMETRY_DISABLED'],
-    telemetryModeEnv: process.env['DSH_TELEMETRY_MODE'],
+    overlayPaths: options.overlayPaths, telemetryDisabledEnv: process.env['GENHAI_TELEMETRY_DISABLED'],
+    telemetryModeEnv: process.env['GENHAI_TELEMETRY_MODE'],
   }
   return boot(
     options.binName,

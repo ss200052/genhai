@@ -1,25 +1,25 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import { createUserMessage } from '@ss200052/genhai-llm'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
+import { Context } from '@ss200052/cordis'
+import LlmRuntime from '@ss200052/genhai-llm'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import { brandString } from '@ss200052/genhai-brand'
 
 /**
  * With-key proof that log-derived requests translate into real provider cache hits: a
- * multi-step tool turn (plus a follow-up turn) against the live DeepSeek API must report
+ * multi-step tool turn (plus a follow-up turn) against the live ss200052 API must report
  * `cacheReadTokens > 0` on every request after the first — the adapter maps the provider's
  * `prompt_cache_hit_tokens`, and the per-step usage recorded on `assistant/message` events is
  * the production observable for cache behavior (the reconstructability Agent Note's measurement
@@ -56,7 +56,7 @@ async function loopHarness(): Promise<Context> {
   await created.plugin(AgentRegistry)
   await created.plugin(AgentLoop, {})
   await created.plugin(DeepSeekAuth)
-  await created.plugin(LlmDeepSeek)
+  await created.plugin(Llmss200052)
   created.tools.register(defineContentToolFixture({
     name: 'lookup',
     description: 'Look up the stored value for a key.',

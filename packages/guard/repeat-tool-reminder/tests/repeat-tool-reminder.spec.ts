@@ -1,21 +1,21 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as RepeatToolGuard from '@deepseek-ai/dsh-repeat-tool-reminder'
-import type { Config } from '@deepseek-ai/dsh-repeat-tool-reminder'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+import type { SessionId, SessionEvent } from '@ss200052/genhai-session'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { ToolExecutionResult } from '@ss200052/genhai-tools'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import * as RepeatToolGuard from '@ss200052/genhai-repeat-tool-reminder'
+import type { Config } from '@ss200052/genhai-repeat-tool-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

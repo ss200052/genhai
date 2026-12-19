@@ -1,12 +1,12 @@
 /**
  * Resolution options for filesystem calls in the Session's current directory.
  * Non-agent calls leave directory defaults to the filesystem provider.
- * @module @deepseek-ai/dsh-tool-fs/session-cwd
+ * @module @ss200052/genhai-tool-fs/session-cwd
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@ss200052/cordis'
+import type { ToolExecution } from '@ss200052/genhai-tools'
+import type {} from '@ss200052/genhai-working-directory'
 
 /**
  * Resolve the current directory and cancellation for a filesystem call.

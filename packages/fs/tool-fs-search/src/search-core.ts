@@ -3,19 +3,19 @@
  * within the raw byte budget. Spill formatted results separately so raw transport data never becomes the
  * recovery artifact.
  * @see [How a search runs](../README.md#how-a-search-runs)
- * @module @deepseek-ai/dsh-tool-fs-search/search-core
+ * @module @ss200052/genhai-tool-fs-search/search-core
  */
 
 import { isAbsolute, relative, sep } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { spawnRipgrep } from '@deepseek-ai/dsh-util-ripgrep'
-export { resolveRgPath } from '@deepseek-ai/dsh-util-ripgrep'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { ItemRetainer, TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import type { RetainedItems } from '@deepseek-ai/dsh-output-retention'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
-import type { SaveTextSpill, SpillRef } from '@deepseek-ai/dsh-spill'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@ss200052/cordis'
+import { spawnRipgrep } from '@ss200052/genhai-util-ripgrep'
+export { resolveRgPath } from '@ss200052/genhai-util-ripgrep'
+import { HarnessError } from '@ss200052/genhai-llm'
+import { ItemRetainer, TextRetainer } from '@ss200052/genhai-output-retention'
+import type { RetainedItems } from '@ss200052/genhai-output-retention'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessSpawnSpec } from '@ss200052/genhai-subprocess'
+import type { SaveTextSpill, SpillRef } from '@ss200052/genhai-spill'
+import type { ToolExecution } from '@ss200052/genhai-tools'
 
 /**
  * Default cap on the complete raw `rg` stdout the tools will parse (the
@@ -26,7 +26,7 @@ export const RAW_OUTPUT_MAX_BYTES = 20_000_000
 /**
  * Default cooperative tool-call timeout budget in milliseconds (the `timeoutMs`
  * config), attached to both tool definitions for
- * `@deepseek-ai/dsh-tool-call-timeout-policy` to enforce through `exec.signal`.
+ * `@ss200052/genhai-tool-call-timeout-policy` to enforce through `exec.signal`.
  */
 export const SEARCH_TIMEOUT_MS = 30_000
 
@@ -47,7 +47,7 @@ export const SEARCH_GRACE_MS = 3_000
  * COUNT, but retained matches of a broad search (many long lines) can still
  * serialize to hundreds of kilobytes, and `meta` is persisted with the session
  * log and re-sent on every request. A deployment's final output budget
- * (`dsh-spill-policy`) only shrinks a result's `content`, never its `meta`, so the
+ * (`genhai-spill-policy`) only shrinks a result's `content`, never its `meta`, so the
  * projection owns this cap. 64 KiB holds the full default-capped result of a
  * typical search while bounding the pathological one.
  */
@@ -236,7 +236,7 @@ export function interpretRipgrep(
  * complete raw stdout. The working directory is the calling agent's session
  * current directory when available, else
  * `process.cwd()`. `exec.signal` is forwarded so the cooperative tool timeout
- * (`@deepseek-ai/dsh-tool-call-timeout-policy`) and caller cancellation terminate the
+ * (`@ss200052/genhai-tool-call-timeout-policy`) and caller cancellation terminate the
  * process tree.
  *
  * The spawn is unconfined (a plain `ctx.subprocess` call), so `--no-config`
@@ -372,9 +372,9 @@ export function previewLine(line: string, maxBytes: number): string {
 /**
  * Apply the shared inline cap to a canonical `grep` match list: preview each
  * retained line to `maxLineBytes` and keep the first `maxMatches`. The single
- * retention pass both the model-facing render ({@link module:@deepseek-ai/dsh-tool-fs-search/grep}
+ * retention pass both the model-facing render ({@link module:@ss200052/genhai-tool-fs-search/grep}
  * `formatGrepOutput`) and the search-card projection
- * ({@link module:@deepseek-ai/dsh-tool-fs-search/presentation} `grepSearchMeta`)
+ * ({@link module:@ss200052/genhai-tool-fs-search/presentation} `grepSearchMeta`)
  * consume, so text and card never disagree about which matches survived.
  *
  * @param matches - every match the search parsed (the canonical value's matches).

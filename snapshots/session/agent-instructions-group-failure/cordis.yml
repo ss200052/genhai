@@ -1,25 +1,25 @@
-# The snapshot harness supplies scenario-local .dsh and .agents roots.
+# The snapshot harness supplies scenario-local .genhai and .agents roots.
 - id: agent-default-model
-  name: '@deepseek-ai/dsh-agent-default-model'
+  name: '@ss200052/genhai-agent-default-model'
   config:
     provider: deepseek-official
     model: deepseek-v4-pro
 
 - id: session-persistence-jsonl
-  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  name: '@ss200052/genhai-session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
+    root: !!js genhaiHomePath('sessions')
     compression: none
 
 - id: agent-instructions
-  name: '@deepseek-ai/dsh-agent-instructions'
+  name: '@ss200052/genhai-agent-instructions'
   config:
     maxBytes: 65536
     projectRootMarkers:
-      - .dsh-project
+      - .genhai-project
 
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@ss200052/genhai-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model.

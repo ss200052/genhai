@@ -5,16 +5,16 @@
  * authoritative log-only event and does not start model work. The append is
  * eager but unflushed, so acknowledgement reports that the entry is logged,
  * not that it reached disk.
- * @module @deepseek-ai/dsh-command-feedback
+ * @module @ss200052/genhai-command-feedback
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandDefinitionId } from '@deepseek-ai/dsh-commands/types'
-import type { CommandInvocation, CommandResult } from '@deepseek-ai/dsh-commands'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CommandDefinitionId } from '@ss200052/genhai-commands/types'
+import type { CommandInvocation, CommandResult } from '@ss200052/genhai-commands'
+import type { Session } from '@ss200052/genhai-session'
+import { getOrCreateAnonymousUserId } from '@ss200052/genhai-anonymous-user-id'
+import { TypertRemoteService, Remote } from '@ss200052/genhai-typert-protocol'
 import type {
   FeedbackCategory,
   FeedbackRecord,
@@ -43,7 +43,7 @@ export const inject = ['commands']
 
 const USAGE = 'Usage: /feedback <text>'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     sessionFeedback: SessionFeedbackService
   }
@@ -118,7 +118,7 @@ export class SessionFeedbackService extends TypertRemoteService {
 export function apply(ctx: Context): void {
   ctx.plugin(SessionFeedbackService)
   ctx.commands.register({
-    definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-command-feedback'),
+    definitionId: brandString<CommandDefinitionId>('@ss200052/genhai-command-feedback'),
     name: 'feedback',
     description: 'Record feedback about this session',
     input: { hint: '<text>' },

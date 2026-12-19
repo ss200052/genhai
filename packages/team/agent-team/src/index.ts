@@ -1,12 +1,12 @@
 /** Shared task boards owned by subagent tree roots. */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-subagent'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import type { Agent } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-session-persistence'
+import type {} from '@ss200052/genhai-subagent'
 import { TeamError } from './error.ts'
 import { TeamJournal } from './journal.ts'
 import { teamProjectionDefinition, type TeamProjectionState } from './projection.ts'
@@ -23,7 +23,7 @@ export type * from './types.ts'
 export { TeamId, TeamMessageId, TeamTaskId } from './types.ts'
 export { TeamError } from './error.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     agentTeams: TeamService
   }

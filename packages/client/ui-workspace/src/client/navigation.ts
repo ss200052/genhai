@@ -1,8 +1,8 @@
 /** Workspace archive and directory UI capability. */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { AccessEffect, RemoteEndpoint } from '@deepseek-ai/dsh-api-remote-access/client'
-import type { ClientRemote, DirectoryListing, RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
+import { Service, type Context } from '@ss200052/cordis'
+import type { AccessEffect, RemoteEndpoint } from '@ss200052/genhai-api-remote-access/client'
+import type { ClientRemote, DirectoryListing, RemoteFailure } from '@ss200052/genhai-api-remotes/client'
 import type {
   ISessions,
   SessionCreateError,
@@ -10,18 +10,18 @@ import type {
   SessionReference,
   SessionTarget,
   SessionListState,
-} from '@deepseek-ai/dsh-api-session-controller/client'
+} from '@ss200052/genhai-api-session-controller/client'
 // Type-only: pulls the `agentPreset` Session projection value into this program.
-import type {} from '@deepseek-ai/dsh-agent-preset-registry/types'
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
+import type {} from '@ss200052/genhai-agent-preset-registry/types'
+import { createSnapshotStore, type ObservableSnapshot } from '@ss200052/genhai-client-store'
+import type {} from '@ss200052/genhai-client-ui-session-status/client'
+import type { SubagentAddress } from '@ss200052/genhai-subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { DraftInitializationOptions } from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@ss200052/genhai-api-workspace-controller/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type {} from '@ss200052/genhai-client-ui-layout/client'
+import type { DraftInitializationOptions } from '@ss200052/genhai-client-ui-conversation/client'
 import type { RowToast } from './contract/slots.ts'
 import { pinOrderAccounts, pinOrderSource } from './pin-order.ts'
 import { RecentSessionViews } from './recent-views.ts'
@@ -154,7 +154,7 @@ export interface UiWorkspace {
   whenAccess(workspaceId: WorkspaceId, action: RemoteEndpoint, callback: () => AccessEffect): () => void
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Cross-Controller Workspace navigation and directory UI capability. */
     uiWorkspace: UiWorkspace
@@ -180,7 +180,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   }>()
   private readonly lifetime = new AbortController()
   private readonly selection = createSnapshotStore<MainSelection>(
-    {}, { persist: { name: 'dsh.sessions.current' } },
+    {}, { persist: { name: 'genhai.sessions.current' } },
   )
   private mainReference: SessionReference | undefined
   private readonly recentViews: RecentSessionViews

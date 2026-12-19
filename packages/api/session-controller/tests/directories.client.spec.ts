@@ -1,8 +1,8 @@
 /** Client directory and execution-host projection readers. */
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { TestSessions } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Context } from '@ss200052/cordis'
+import { TestSessions } from '@ss200052/genhai-client-test-runtime'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import {
   effectiveSessionDirectory,
   selectSessionDirectory,

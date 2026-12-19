@@ -8,8 +8,8 @@ import {
   IconPlusOutlineRegular, IconSearchOutlineRegular, PluginArtworkDefault,
   PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
   Menu, Tooltip, type IconProps,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import { TextSearchIndex } from '@ss200052/genhai-util-text-search'
 import { MINE_SIDEBAR_MAX, MINE_SIDEBAR_MIN } from './navigation-store.ts'
 import type { Translate } from './presentation.ts'
 import css from './MyPluginsWorkspace.module.css'

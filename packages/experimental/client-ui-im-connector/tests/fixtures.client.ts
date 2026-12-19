@@ -3,10 +3,10 @@
  * fake Host behind the bots `watch` stream.
  */
 import { vi, type Mock } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { WorkspaceId, WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
+import { brandString } from '@ss200052/genhai-brand'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { WorkspaceId, WorkspaceSnapshot } from '@ss200052/genhai-api-workspace-controller/client'
 import type { DispatchChoiceReaders, ImBotsStream, ImBotsStreamOpener, ImConnectorRemote } from '../src/client/model.ts'
 import type {
   ImBotId, ImBotReadinessView, ImBotView, ImConnectorSnapshot, ImProvisionFrame, ImProvisionStart,
@@ -76,7 +76,7 @@ export function fakeRemote(): FakeRemote {
   const provision = vi.fn((_request: ImProvisionStart, _signal?: AbortSignal) => streamOf<ImProvisionFrame>([{ kind: 'created', bot }]))
   const face: ImConnectorRemote = { watch, create, update, setSecret, removeBot: remove, check, provision }
   const presets = vi.fn<DispatchChoiceReaders['presets']>(async () => [{ id: 'im', name: 'IM' }])
-  const providers = vi.fn<DispatchChoiceReaders['providers']>(async () => [{ id: 'deepseek', name: 'DeepSeek', models: [{ id: 'v4', name: 'V4' }] }])
+  const providers = vi.fn<DispatchChoiceReaders['providers']>(async () => [{ id: 'deepseek', name: 'ss200052', models: [{ id: 'v4', name: 'V4' }] }])
   const choices: DispatchChoiceReaders = { presets, providers }
   return { face, choices, presets, providers, watch, create, update, setSecret, remove, check, provision }
 }

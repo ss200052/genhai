@@ -18,7 +18,7 @@ import type {
   DynamicCordisRunResolution,
   DynamicCordisRunResponse,
   SessionId,
-} from '@deepseek-ai/dsh-api-remotes/client'
+} from '@ss200052/genhai-api-remotes/client'
 import { errorDetails } from './runtime.ts'
 import type { CordisErrorDetails, CordisObservable, DynamicCordisPackageRunner } from './runtime.ts'
 

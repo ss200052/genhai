@@ -1,8 +1,8 @@
-import { Context } from '@deepseek-ai/cordis'
-import * as ProgressUpdates from '@deepseek-ai/dsh-progress-updates'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import { Context } from '@ss200052/cordis'
+import * as ProgressUpdates from '@ss200052/genhai-progress-updates'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
 import { expect, it } from 'vitest'
 
 it('adds progress guidance while the plugin is mounted', async () => {

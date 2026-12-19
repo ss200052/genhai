@@ -1,5 +1,5 @@
 /** Read-only discovery of the hosts the calling Session may use. @module */
-import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@ss200052/genhai-tools'
 import type { ExecHostAliases } from './aliases.ts'
 import type { AllowedOf } from './style.ts'
 

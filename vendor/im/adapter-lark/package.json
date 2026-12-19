@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/cordis-plugin-im-adapter-lark",
+  "name": "@ss200052/cordis-plugin-im-adapter-lark",
   "description": "Lark (飞书) Adapter for Satorijs",
   "version": "4.0.2",
   "type": "module",
@@ -24,7 +24,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "vendor/im/adapter-lark"
   },
   "bugs": {
@@ -42,22 +42,22 @@
     "chat"
   ],
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-http": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/satori-element": "workspace:~",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~",
+    "@ss200052/cordis-plugin-http": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/satori-element": "workspace:~",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cosmokit": "workspace:~",
     "@types/mdast": "^4.0.4"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis-plugin-http": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/satori-element": "workspace:~"
+    "@ss200052/cordis-plugin-http": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/satori-element": "workspace:~"
   },
   "dependencies": {
     "protobufjs": "^8.0.0",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-markdown": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
+    "@ss200052/cordis-plugin-im-markdown": "workspace:~",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-markdown": "^2.1.2"
   },

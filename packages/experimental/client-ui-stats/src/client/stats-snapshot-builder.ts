@@ -1,9 +1,9 @@
 /** View target builder turning published nodes into turn rows. */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import type {
   ConversationViewBuilder, ConversationViewDefinition,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@ss200052/genhai-client-ui-conversation/client'
 import { buildTurns } from './stats-aggregate.ts'
 import type { StatsSnapshot, StatsViewNode } from './stats-contract.ts'
 import { TARGET } from './stats-definition.ts'

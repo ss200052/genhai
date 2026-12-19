@@ -4,12 +4,12 @@
  * The service owns scoped dispatch and listener containment; the manager
  * supplies event payloads from each activation.
  *
- * @module @deepseek-ai/dsh-subagent/lifecycle
+ * @module @ss200052/genhai-subagent/lifecycle
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ConsumedWork } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { ConsumedWork } from '@ss200052/genhai-agent'
 import type { SubagentResult, SubagentRunEndInfo, SubagentRunInfo } from './types.ts'
 
 /**

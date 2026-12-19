@@ -1,18 +1,18 @@
 /** Agent activation, composition, and initial model route owned by API Session. */
 
-import type {} from '@deepseek-ai/dsh-fs'
+import type {} from '@ss200052/genhai-fs'
 import { randomUUID } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentOptions, AgentSetup } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import type { Context } from '@ss200052/cordis'
+import type { Agent, AgentOptions, AgentSetup } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-agent-default-model'
+import { installModelSelection } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import { brandString } from '@ss200052/genhai-brand'
+import type { Session, SessionId } from '@ss200052/genhai-session'
+import { SessionQueryError, type SessionObservation } from '@ss200052/genhai-session-query'
+import { RemoteError, remoteErrorOf } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-typert-registry'
 
 /** Cold Session identity absent from persistence. */
 export class ApiSessionNotFound extends Error {}

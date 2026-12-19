@@ -5,43 +5,43 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalBashExecutor from '@deepseek-ai/dsh-bash-local'
-import ForgeService from '@deepseek-ai/dsh-experimental-forge'
-import * as ForgeGitHub from '@deepseek-ai/dsh-experimental-forge-github'
-import * as ForgeGitLab from '@deepseek-ai/dsh-forge-gitlab'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import { GH_COMMANDS } from '@deepseek-ai/dsh-experimental-forge-github/src/commands.ts'
-import { GLAB_COMMANDS } from '@deepseek-ai/dsh-forge-gitlab/src/commands.ts'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import Include from '@ss200052/cordis-plugin-include'
+import AgentRegistry from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import LocalBashExecutor from '@ss200052/genhai-bash-local'
+import ForgeService from '@ss200052/genhai-experimental-forge'
+import * as ForgeGitHub from '@ss200052/genhai-experimental-forge-github'
+import * as ForgeGitLab from '@ss200052/genhai-forge-gitlab'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@ss200052/genhai-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@ss200052/genhai-llm'
+import NodeRuntime from '@ss200052/genhai-ptc-runtime-node'
+import LocalSandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore, { pluginRecordOf } from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import type { Session } from '@ss200052/genhai-session'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as ShellEnv from '@ss200052/genhai-shell-env'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ToolBash from '@ss200052/genhai-tool-bash'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import * as PtcToolRegistry from '@ss200052/genhai-tool-registry-ptc'
+import ToolRuntime from '@ss200052/genhai-tools'
+import WorkingDirectoryService from '@ss200052/genhai-working-directory'
+import { GH_COMMANDS } from '@ss200052/genhai-experimental-forge-github/src/commands.ts'
+import { GLAB_COMMANDS } from '@ss200052/genhai-forge-gitlab/src/commands.ts'
 import { compileRules } from '../src/commands.ts'
 import ForgeSessionService from '../src/index.ts'
 import type { SessionChangeRequest, SessionChangeRequestsListener } from '../src/index.ts'
-import type { ShellExecution } from '@deepseek-ai/dsh-shell'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { checkpointRowsOf, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import type { ShellExecution } from '@ss200052/genhai-shell'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@ss200052/genhai-tools'
+import { brandString } from '@ss200052/genhai-brand'
+import { checkpointRowsOf, createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 
 /**
  * GitHub CLI fixture: `pr create` prints PR 8; `pr view` prints PR 9, whose description links PR 6;
@@ -240,10 +240,10 @@ const suite = process.platform === 'win32' ? describe.skip : describe
 
 /** Plugins that replace the native executor in PTC mode, in load order. */
 const PTC_MODULES = [
-  ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-  ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicy],
-  ['@deepseek-ai/dsh-ptc-runtime-node', NodeRuntime],
-  ['@deepseek-ai/dsh-tool-registry-ptc', PtcToolRegistry],
+  ['@ss200052/genhai-sandbox-local', LocalSandbox],
+  ['@ss200052/genhai-sandbox-policy', SandboxPolicy],
+  ['@ss200052/genhai-ptc-runtime-node', NodeRuntime],
+  ['@ss200052/genhai-tool-registry-ptc', PtcToolRegistry],
 ] as const
 
 /**
@@ -251,7 +251,7 @@ const PTC_MODULES = [
  * the Node program runtime, and the sandbox services that runtime requires.
  */
 async function load(mode: 'native' | 'ptc' = 'native') {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-forge-session-loader-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-forge-session-loader-')))
   const bin = join(root, 'bin')
   await mkdir(bin)
   await writeFile(join(root, 'fake-gh.mjs'), FAKE_GH)
@@ -264,34 +264,34 @@ async function load(mode: 'native' | 'ptc' = 'native') {
   await chmod(join(bin, 'git'), 0o755)
 
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ...mode === 'native' ? [['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry] as const] : PTC_MODULES,
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-shell-env', ShellEnv],
-    ['@deepseek-ai/dsh-bash-local', LocalBashExecutor],
-    ['@deepseek-ai/dsh-tool-bash', ToolBash],
-    ['@deepseek-ai/dsh-experimental-forge', ForgeService],
-    ['@deepseek-ai/dsh-experimental-forge-github', ForgeGitHub],
-    ['@deepseek-ai/dsh-forge-gitlab', ForgeGitLab],
-    ['@deepseek-ai/dsh-experimental-forge-session', ForgeSessionService],
+    ['@ss200052/genhai-llm', LlmRuntime],
+    ['@ss200052/genhai-session-store', SessionStore],
+    ['@ss200052/genhai-session-data-persisted', PersistedSessionDataService],
+    ['@ss200052/genhai-session-projection', SessionProjectionRegistry],
+    ['@ss200052/genhai-system-prompt', SystemPrompt],
+    ['@ss200052/genhai-fs-local', LocalFileSystem],
+    ['@ss200052/genhai-working-directory', WorkingDirectoryService],
+    ['@ss200052/genhai-tools', ToolRuntime],
+    ...mode === 'native' ? [['@ss200052/genhai-tool-registry-native', NativeToolRegistry] as const] : PTC_MODULES,
+    ['@ss200052/genhai-agent', AgentRegistry],
+    ['@ss200052/genhai-agent-loop', AgentLoop],
+    ['@ss200052/genhai-subprocess-local', LocalSubprocessRuntime],
+    ['@ss200052/genhai-shell-env', ShellEnv],
+    ['@ss200052/genhai-bash-local', LocalBashExecutor],
+    ['@ss200052/genhai-tool-bash', ToolBash],
+    ['@ss200052/genhai-experimental-forge', ForgeService],
+    ['@ss200052/genhai-experimental-forge-github', ForgeGitHub],
+    ['@ss200052/genhai-forge-gitlab', ForgeGitLab],
+    ['@ss200052/genhai-experimental-forge-session', ForgeSessionService],
   ])
   const configs: Record<string, readonly string[]> = {
-    '@deepseek-ai/dsh-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
-    '@deepseek-ai/dsh-sandbox-policy': ['mode: danger-full-access'],
-    '@deepseek-ai/dsh-bash-local': ['timeoutMs: 20000'],
-    '@deepseek-ai/dsh-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
-    '@deepseek-ai/dsh-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
-    '@deepseek-ai/dsh-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
-    '@deepseek-ai/dsh-experimental-forge-session': [`discoveryTimeoutMs: ${LOOKUP_TIMEOUT_MS}`],
+    '@ss200052/genhai-shell-env': [`genhaiHome: ${JSON.stringify(join(root, 'genhai-home'))}`],
+    '@ss200052/genhai-sandbox-policy': ['mode: danger-full-access'],
+    '@ss200052/genhai-bash-local': ['timeoutMs: 20000'],
+    '@ss200052/genhai-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
+    '@ss200052/genhai-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
+    '@ss200052/genhai-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
+    '@ss200052/genhai-experimental-forge-session': [`discoveryTimeoutMs: ${LOOKUP_TIMEOUT_MS}`],
   }
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
@@ -325,7 +325,7 @@ async function observerFixture() {
     isError: false, content: [{ type: 'text', text: '{"number":9}' }],
     value: { kind: 'foreground', cwd: root, exitCode: 0, signal: null, timedOut: false, aborted: false },
   }
-  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')!
+  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@ss200052/genhai-experimental-forge-session')!
   const records = () => handle.agent.session.snapshotEvents().flatMap((event) => {
     const record = pluginRecordOf(event)
     return record?.type === 'plugin:forge-session/binding' ? [record.data] : []
@@ -504,7 +504,7 @@ suite('forge-session through a real cordis.yml Loader composition', () => {
       ? [entry.update.snapshot.title, entry.update.snapshot.checksRollup]
       : null)).toEqual([['Change 7', 'pending'], ['Change 8', 'success'], ['Change 9', 'success']]) })
 
-    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')
+    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@ss200052/genhai-experimental-forge-session')
     const row = checkpointRowsOf(ctx, agent.session).forgeChangeRequests
     await entry?.fiber?.dispose()
     expect(checkpointRowsOf(ctx, agent.session)).toHaveProperty('forgeChangeRequests', row)

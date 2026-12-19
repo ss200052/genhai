@@ -1,10 +1,10 @@
 /** Capability-driven transcript updates through the real pi-ai serializers and shared runtime. */
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createMessage, createUserMessage, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, ToolSchema, ToolUpdate } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createMessage, createUserMessage, type ReasoningEffortId } from '@ss200052/genhai-llm'
+import type { GenerateOptions, ToolSchema, ToolUpdate } from '@ss200052/genhai-llm'
+import * as LlmPiAi from '@ss200052/genhai-llm-pi-ai'
 import type { Api, Model } from '@earendil-works/pi-ai'
 import type { PiAiCompatProfile } from '../src/catalog.ts'
 import { resolveProfiles } from '../src/config.ts'
@@ -223,7 +223,7 @@ describe('serialized conversation updates', () => {
     expect(requests[0]).not.toHaveProperty('tools.0.function.strict')
   })
 
-  it('sends a late system message as a reminder on DeepSeek V4 Pro', async () => {
+  it('sends a late system message as a reminder on ss200052 V4 Pro', async () => {
     const { requests } = await send('deepseek', 'deepseek-v4-pro', {
       messages: [system('initial'), user('first'), system('updated')],
     })

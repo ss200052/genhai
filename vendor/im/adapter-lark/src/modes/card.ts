@@ -48,12 +48,12 @@
 
 import {
   type Align, type ButtonSize, type ButtonVariant, type Element, isPhrasingContainer, type Theme,
-} from '@deepseek-ai/satori-element'
+} from '@ss200052/satori-element'
 import {
   defineMode, ElementRegistry, type Envelope, INTERACTION_DROPPED, type LimitKey, type LimitViolation, type Mode,
   type ModeTypes, type Prepared, type RenderContext, type RenderReport, ResourceRef, type ResolvedResource,
   type SerializeContext,
-} from '@deepseek-ai/cordis-plugin-im-core'
+} from '@ss200052/cordis-plugin-im-core'
 import {
   CARD_BREAK, cardCodeSpan, cardElementId, cardFence, cardFont, cardLink, cardMention, escapeCardText, escapeLinkHref,
   fencedLines, imagePlaceholder, normalizeCardMarkdown, prefixLines, resolveImagePlaceholders, textMarkdown,
@@ -752,7 +752,7 @@ function fitElements(draft: CardMessageDraft, limit: number, bytes: number): num
   return before - countPanels(draft.elements)
 }
 
-/** Final pass over every component: dsh `normalizeMarkdown` port on the text, then card-unique element ids. */
+/** Final pass over every component: genhai `normalizeMarkdown` port on the text, then card-unique element ids. */
 function finalize(draft: CardMessageDraft): void {
   const seen = new Set<string>()
   const unique = (id: string) => {

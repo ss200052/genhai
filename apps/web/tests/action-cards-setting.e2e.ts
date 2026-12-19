@@ -5,8 +5,8 @@ import { join } from 'node:path'
 import { chromium } from 'playwright'
 import yaml from 'js-yaml'
 import { expect, it, onTestFinished } from 'vitest'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import { startMockLlmServer, type MockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import { startMockLlmServer, type MockLlmServer } from '@ss200052/genhai-llm-mock-server'
 import { launchWebScaffold, webSnapshotMode } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, openSettings } from './support.ts'
 
@@ -52,9 +52,9 @@ function catalogCardSkills(body: unknown): readonly string[] {
  * @returns the scaffold, the page and a sender that resolves when the turn settles.
  */
 async function openClient(server: MockLlmServer) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-card-switch-browser-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-card-switch-browser-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
-  const key = credentialRef('DSH_CARD_SWITCH_BROWSER_KEY')
+  const key = credentialRef('GENHAI_CARD_SWITCH_BROWSER_KEY')
   const overlay = join(root, 'cards.yml')
   await writeFile(overlay, JSON.stringify([
     { id: 'llm-deepseek', config: { baseURL: server.baseURL, apiKeyEnv: key } },

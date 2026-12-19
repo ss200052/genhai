@@ -6,11 +6,11 @@
  * derives them from its log, and builders for the attachment references
  * the Host's log carries.
  */
-import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { ok, type RemoteMock, type RemoteTable, type StreamScript, type UnaryRuleFn } from '@deepseek-ai/dsh-remote-mock'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@ss200052/genhai-attachment/types'
+import { brandString } from '@ss200052/genhai-brand'
+import { ok, type RemoteMock, type RemoteTable, type StreamScript, type UnaryRuleFn } from '@ss200052/genhai-remote-mock'
+import type { SessionEvent } from '@ss200052/genhai-session/types'
+import type { RemoteFailure, RemoteResult } from '@ss200052/genhai-typert-protocol'
 import type {
   SessionAssistantStreamBaseline, SessionFollowFrame, SessionFollowRequest,
   SessionEventsPage, SessionPageRequest,

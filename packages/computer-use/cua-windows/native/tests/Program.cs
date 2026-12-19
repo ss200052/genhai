@@ -3,8 +3,8 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DeepSeek.Cua.Protocol;
-using DeepSeek.Cua.Windows;
+using ss200052.Cua.Protocol;
+using ss200052.Cua.Windows;
 using Json.Schema;
 
 if (args.Length == 3 && args[0] == "--shared-job-child")

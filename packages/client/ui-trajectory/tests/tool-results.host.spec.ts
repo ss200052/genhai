@@ -1,14 +1,14 @@
 /** Live tool inspection shares the real Session's unload lifetime, never its replay data. */
-import { Context } from '@deepseek-ai/cordis'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@ss200052/cordis'
+import TypertRegistry from '@ss200052/genhai-typert-registry'
 import { expect, it, onTestFinished } from 'vitest'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Agent } from '@ss200052/genhai-agent'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import type { SessionId, SessionEvent } from '@ss200052/genhai-session'
+import { defineTool } from '@ss200052/genhai-tools'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import SessionToolResults, { type Config } from '../src/index.ts'
 
 async function setup(value: JsonValue = { answer: 42 }, config: Partial<Config> = {}) {

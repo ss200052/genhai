@@ -1,5 +1,5 @@
 /** Type-only Electron bridge declarations shared by the desktop shell and browser provider. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@ss200052/genhai-brand'
 
 /** Main-issued identity of one guest reservation. */
 export type DesktopBrowserLeaseId = Branded<'DesktopBrowserLeaseId'>

@@ -2,21 +2,21 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context, Service } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { createLiveSession, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset, type SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import Commands from '@deepseek-ai/dsh-commands'
-import SubagentService, { type SubagentActivation } from '@deepseek-ai/dsh-subagent'
-import * as SubagentFork from '@deepseek-ai/dsh-subagent-fork-in-process'
-import * as SubagentSpawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
+import { Context, Service } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { createLiveSession, mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { SessionLogOffset, type SessionId } from '@ss200052/genhai-session'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import Commands from '@ss200052/genhai-commands'
+import SubagentService, { type SubagentActivation } from '@ss200052/genhai-subagent'
+import * as SubagentFork from '@ss200052/genhai-subagent-fork-in-process'
+import * as SubagentSpawn from '@ss200052/genhai-subagent-spawn-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
 import { bindSubagentActivation } from '../../../subagent/subagent/tests/manager-internals.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 import TeamService from '../src/index.ts'
 import type { TeamId, TeamTaskId } from '../src/types.ts'
 import { teamProjectionDefinition } from '../src/projection.ts'
@@ -60,7 +60,7 @@ async function setup(
   contexts.push(ctx)
   await mountAgentLoopTestDependencies(ctx)
   await mountWorkingDirectoryFixture(ctx)
-  const storageRoot = mkdtempSync(join(tmpdir(), 'dsh-team-'))
+  const storageRoot = mkdtempSync(join(tmpdir(), 'genhai-team-'))
   roots.push(storageRoot)
   await ctx.plugin(JsonlSessionPersistence, { root: storageRoot })
   await ctx.plugin(TestSessionQuery)

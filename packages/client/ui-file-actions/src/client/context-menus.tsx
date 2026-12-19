@@ -1,10 +1,10 @@
 /** Original-file menu contributions owned by the file-action capability. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-api-workspace-files/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-ui-context-menu/client'
+import type {} from '@ss200052/genhai-api-workspace-files/remote'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { FileActions, FileActionSource } from '../types.ts'
-import { fileMediaUrl } from '@deepseek-ai/dsh-util-workspace-path'
+import { fileMediaUrl } from '@ss200052/genhai-util-workspace-path'
 import mime from 'mime'
 import type { FileActionKey } from './locales.ts'
 

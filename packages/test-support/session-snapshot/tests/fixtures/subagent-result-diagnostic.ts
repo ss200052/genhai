@@ -1,13 +1,13 @@
 /** Deterministic execution and cleanup outcomes for parent-notification snapshots. */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import {
   NO_START_CAPABILITIES,
   type SubagentStartRequest,
   type SubagentProvider,
-} from '@deepseek-ai/dsh-subagent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@ss200052/genhai-subagent'
+import type { SessionId } from '@ss200052/genhai-session'
+import { brandString } from '@ss200052/genhai-brand'
 
 export const name = 'subagent-result-diagnostic'
 export const inject = ['subagents']

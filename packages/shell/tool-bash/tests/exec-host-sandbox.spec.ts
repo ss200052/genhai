@@ -11,36 +11,36 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import * as path from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
 import ExecHostRegistry, {
   ExecHostError, type ExecHostCapabilities, type ExecHostContext, type ExecHostDefineOptions,
   type ExecHostExecResult, type ExecHostExecSandbox, type ExecHostFunction, type ExecHostHandlers,
   type ExecHostHandle, type ExecHostRunner, type ExecHostSandbox, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import type { JobId } from '@deepseek-ai/dsh-jobs'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import { HarnessError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import { ShellExecutor } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@deepseek-ai/dsh-shell'
-import { escalationHintMarker, type SandboxExecutionPolicy, type SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolHostId } from '@deepseek-ai/dsh-tools'
-import { executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as ToolJobs from '@deepseek-ai/dsh-tool-jobs'
-import ApprovalService, { type ApprovalOutcome } from '@deepseek-ai/dsh-user-approval'
-import { createLiveSession, MemorySessionDataService, provideWorkingDirectoryFixture, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
+} from '@ss200052/genhai-exec-host'
+import type { JobId } from '@ss200052/genhai-jobs'
+import LocalJobRegistry from '@ss200052/genhai-jobs-local'
+import { HarnessError, type ToolCallId } from '@ss200052/genhai-llm'
+import { LocalBashExecutor } from '@ss200052/genhai-bash-local'
+import { ShellExecutor } from '@ss200052/genhai-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@ss200052/genhai-shell'
+import { escalationHintMarker, type SandboxExecutionPolicy, type SandboxMode } from '@ss200052/genhai-sandbox'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import type { SessionId } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SessionStore from '@ss200052/genhai-session-store'
+import * as BashEnvPlugin from '@ss200052/genhai-shell-env'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { type ToolHostId } from '@ss200052/genhai-tools'
+import { executeDefinitionFixture, executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import * as ToolJobs from '@ss200052/genhai-tool-jobs'
+import ApprovalService, { type ApprovalOutcome } from '@ss200052/genhai-user-approval'
+import { createLiveSession, MemorySessionDataService, provideWorkingDirectoryFixture, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
+import * as ToolBash from '@ss200052/genhai-tool-bash'
 import { withEscalationHint } from '../src/exec-host.ts'
 
 const buildHost = brandString<ToolHostId>('build-host')
@@ -372,7 +372,7 @@ async function settledOutput(context: Context, jobId: JobId): Promise<string> {
 }
 
 beforeEach(async () => {
-  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'dsh-exec-host-sandbox-')))
+  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'genhai-exec-host-sandbox-')))
 })
 
 afterEach(async () => {

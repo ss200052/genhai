@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import { DeepSeekFetchApiProvider, type DeepSeekFetchApiOptions } from '@deepseek-ai/dsh-web-deepseek-api'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-deepseek-api'
-import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+import { Context } from '@ss200052/cordis'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import WebRuntime from '@ss200052/genhai-web'
+import { DeepSeekFetchApiProvider, type DeepSeekFetchApiOptions } from '@ss200052/genhai-web-deepseek-api'
+import * as webApiPlugin from '@ss200052/genhai-web-deepseek-api'
+import { GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import { customGuidance } from './guidance.ts'
 import { keyCandidate } from './sources.ts'
 const fetchProvider = (options: DeepSeekFetchApiOptions) => new DeepSeekFetchApiProvider(() => options)
@@ -16,7 +16,7 @@ function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
 }
 afterEach(() => { vi.unstubAllGlobals() })
 
-describe('DeepSeek Fetch API', () => {
+describe('ss200052 Fetch API', () => {
   it('posts the URL and returns the Markdown as a retrieved page', async () => {
     const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => jsonResponse({ title: 'Example', content: '# Article\n\nBody' }))
     vi.stubGlobal('fetch', fetchMock)
@@ -49,11 +49,11 @@ describe('DeepSeek Fetch API', () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { message: 'not found' } }, { status: 404 })))
     await expect(fetchProvider(options).fetch({ url: 'https://example.com' })).rejects.toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'DeepSeek API error (HTTP 404): not found\n\n'
+      message: 'ss200052 API error (HTTP 404): not found\n\n'
         + 'The web request used endpoint "https://api.deepseek.test/api/v1/tools/fetch". '
         + 'Fetch sends the API key under web-deepseek-api.fetchApiKeyEnv to web-deepseek-api.fetchBaseURL. If that '
         + 'endpoint is not intended, guide the user to correct web-deepseek-api.fetchBaseURL and '
-        + 'web-deepseek-api.fetchApiKeyEnv, or to remove both so Fetch uses the DeepSeek credential of the conversation. '
+        + 'web-deepseek-api.fetchApiKeyEnv, or to remove both so Fetch uses the ss200052 credential of the conversation. '
         + 'Only the user should choose or change the endpoint.',
     })
   })
@@ -67,7 +67,7 @@ describe('DeepSeek Fetch API', () => {
     const ctx = new Context()
     try {
       await ctx.plugin(WebRuntime, { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' })
-      ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
+      ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
       await ctx.plugin(DeepSeekAuth)
       const fiber = await ctx.plugin(webApiPlugin, { fetchBaseURL: BASE })
       await expect(ctx.web.fetch({ url: 'https://example.com' })).resolves.toMatchObject({ body: { content: 'body' } })

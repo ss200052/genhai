@@ -3,19 +3,19 @@ import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as Domains from '@deepseek-ai/dsh-storage-domain'
-import * as JsonStorage from '@deepseek-ai/dsh-storage-json'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
-import UserQuestions, { UserQuestionError, type AskUserQuestionAnswer, type AskUserQuestionRequest } from '@deepseek-ai/dsh-user-questions'
-import type { AskUserQuestionRequestEvent } from '@deepseek-ai/dsh-user-questions/types'
+import { Context } from '@ss200052/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import ComputerUseRegistry from '@ss200052/genhai-computer-use'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import Storage from '@ss200052/genhai-storage'
+import * as Domains from '@ss200052/genhai-storage-domain'
+import * as JsonStorage from '@ss200052/genhai-storage-json'
+import SubagentRuntime from '@ss200052/genhai-subagent'
+import Subprocess from '@ss200052/genhai-subprocess'
+import UserQuestions, { UserQuestionError, type AskUserQuestionAnswer, type AskUserQuestionRequest } from '@ss200052/genhai-user-questions'
+import type { AskUserQuestionRequestEvent } from '@ss200052/genhai-user-questions/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { bindSubagentActivation } from '../../../subagent/subagent/tests/manager-internals.ts'
 import { ApplicationAccess, ApplicationAuthorizationResult } from '../src/application-access.ts'
@@ -97,7 +97,7 @@ function createFakeChannel(onRequest: (method: string) => unknown): NativeChanne
 }
 
 it('asks once and persists dismissal across reloads in the same profile', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-first-use-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-first-use-'))
   const storageRoot = join(root, 'storages')
   const profileDir = join(root, 'profile')
   await mkdir(profileDir)

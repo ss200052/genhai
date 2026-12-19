@@ -2,21 +2,21 @@
  * Selects recovery candidates from durable markers using the previous Host's settle status. Disposal
  * preserves markers. Continue only Sessions whose latest Turn the projection confirms was interrupted.
  * @see [Which Sessions resume](../README.md#which-sessions-resume)
- * @module @deepseek-ai/dsh-session-auto-resume
+ * @module @ss200052/genhai-session-auto-resume
  */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Domain } from '@deepseek-ai/dsh-storage-domain'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import { Service, type Context } from '@ss200052/cordis'
+import Schema from '@ss200052/schemastery'
+import { brandString } from '@ss200052/genhai-brand'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { Domain } from '@ss200052/genhai-storage-domain'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-api-session-controller'
+import type { Session, SessionEvent, SessionId } from '@ss200052/genhai-session'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import type {} from '@ss200052/genhai-session-title'
+import type {} from '@ss200052/genhai-typert-registry'
 import {
   autoResumeDomain, CONTINUATION_TEXT, turnProjection, UNFLUSHED_CODE, wasInterrupted,
   type RunningMarker, type RunReport, type TurnState,
@@ -32,14 +32,14 @@ export type {
   SessionAutoResumeView,
 } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Startup resumption of the Sessions the previous Host process interrupted. */
     sessionAutoResume: SessionAutoResume
   }
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     /** The continuation request sent to a Session this plugin resumed after a Host restart. */
     'session-auto-resume': { readonly kind: 'session-auto-resume' }

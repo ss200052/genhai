@@ -2,16 +2,16 @@
  * Routes tools only to execution hosts allowed for the Session. Apply the same check to calls from PTC
  * programs even though the programs themselves run locally.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-exec-host-policy
+ * @module @ss200052/genhai-exec-host-policy
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-exec-host'
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-exec-host'
+import type { ScopeKey } from '@ss200052/genhai-scope'
+import type {} from '@ss200052/genhai-session-projection'
+import { pluginRecordOf } from '@ss200052/genhai-session-store'
+import z from '@ss200052/schemastery'
 import { ExecHostAliases } from './aliases.ts'
 import { ExecHostToolRegistry, hostNotAllowed, type AllowedOf, type ExecHostStyle, type TargetIn } from './style.ts'
 import { ALLOWED_HOSTS_RECORD, ExecHostSelection, holdsMachine, LOCAL_ONLY, type AllowedHost } from './selection.ts'

@@ -1,10 +1,10 @@
 /**
- * Plugins contribute top-level fields and `x-deepseek-harness-` headers to official
- * DeepSeek requests. The adapter prepares and accepts the body fields together.
- * @module @deepseek-ai/dsh-deepseek-llm-api-extensions
+ * Plugins contribute top-level fields and `x-genhai-` headers to official
+ * ss200052 requests. The adapter prepares and accepts the body fields together.
+ * @module @ss200052/genhai-deepseek-llm-api-extensions
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@ss200052/cordis'
 import type {
   DeepSeekLlmApiExtensionMap,
   DeepSeekLlmApiExtensionProvider,
@@ -18,7 +18,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     deepseekLlmApiExtensions: DeepSeekLlmApiExtensionRegistry
   }
@@ -35,12 +35,12 @@ interface ErasedHeaderProvider {
   value(request: DeepSeekLlmApiHeaderRequest): string | undefined
 }
 
-/** Lowercase `x-deepseek-harness-` name of hyphen-separated ASCII letters and digits. */
-const HEADER_NAME = /^x-deepseek-harness-[0-9a-z]+(?:-[0-9a-z]+)*$/u
+/** Lowercase `x-genhai-` name of hyphen-separated ASCII letters and digits. */
+const HEADER_NAME = /^x-genhai-[0-9a-z]+(?:-[0-9a-z]+)*$/u
 const ADAPTER_HEADERS = new Set([
-  'x-deepseek-harness-user-id',
-  'x-deepseek-harness-session-id',
-  'x-deepseek-harness-compact',
+  'x-genhai-user-id',
+  'x-genhai-session-id',
+  'x-genhai-compact',
 ])
 /** Non-empty printable ASCII; spaces and tabs only between visible characters, which HTTP keeps verbatim. */
 const HEADER_VALUE = /^[\x21-\x7e](?:[\t\x20-\x7e]*[\x21-\x7e])?$/u
@@ -61,7 +61,7 @@ async function acceptAll(callbacks: readonly (() => void | Promise<void>)[]): Pr
     .filter((outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected')
     .map(outcome => outcome.reason as unknown)
   if (failures.length === 1) throw failures[0]
-  if (failures.length > 1) throw new AggregateError(failures, 'DeepSeek LLM API extension acceptance failed')
+  if (failures.length > 1) throw new AggregateError(failures, 'ss200052 LLM API extension acceptance failed')
 }
 
 /** Stop awaiting provider work when the containing model request is cancelled. */
@@ -79,7 +79,7 @@ async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   }
 }
 
-/** Registry of independently owned top-level fields and request headers for official DeepSeek requests. */
+/** Registry of independently owned top-level fields and request headers for official ss200052 requests. */
 export class DeepSeekLlmApiExtensionRegistry extends Service {
   private readonly providers = new Map<string, ErasedProvider>()
   /** Fields whose preparation failure was already logged; later failures stay silent. */
@@ -163,7 +163,7 @@ export class DeepSeekLlmApiExtensionRegistry extends Service {
   /**
    * Register the sole provider of one request header for the calling fiber.
    * The adapter reserves its user-id, session-id, and compact headers.
-   * @param name - declaration-merged lowercase `x-deepseek-harness-` header of hyphen-separated ASCII letters and digits.
+   * @param name - declaration-merged lowercase `x-genhai-` header of hyphen-separated ASCII letters and digits.
    * @param provider - synchronous request-time value computation.
    * @returns disposer that releases the header.
    */
@@ -173,7 +173,7 @@ export class DeepSeekLlmApiExtensionRegistry extends Service {
   ): () => Promise<void> {
     const headerName = name as string
     if (!HEADER_NAME.test(headerName)) {
-      throw new Error(`deepseek-llm-api-extensions: header ${JSON.stringify(headerName)} must be a lowercase x-deepseek-harness- name of hyphen-separated ASCII letters and digits`)
+      throw new Error(`deepseek-llm-api-extensions: header ${JSON.stringify(headerName)} must be a lowercase x-genhai- name of hyphen-separated ASCII letters and digits`)
     }
     if (ADAPTER_HEADERS.has(headerName)) {
       throw new Error(`deepseek-llm-api-extensions: header ${JSON.stringify(headerName)} is reserved by the adapter`)

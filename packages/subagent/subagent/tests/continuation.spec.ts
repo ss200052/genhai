@@ -1,30 +1,30 @@
 /* oxlint-disable typescript/no-unsafe-assignment -- Vitest asymmetric matchers are typed as any. */
 
 import { listChildren } from '../src/list-children.ts'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context, FiberState } from '@deepseek-ai/cordis'
+import { Context, FiberState } from '@ss200052/cordis'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import type { Agent, ModelSelection } from '@deepseek-ai/dsh-agent'
-import { agentEvents, foldConsumedWork } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SubagentSpawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
-import * as SubagentFork from '@deepseek-ai/dsh-subagent-fork-in-process'
-import * as SubagentControl from '@deepseek-ai/dsh-tool-subagent-control'
-import type { ContentBlock, GenerateOptions, MessageId, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createAssistantMessage, createUserMessage, LlmAdapter, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import type { Agent, ModelSelection } from '@ss200052/genhai-agent'
+import { agentEvents, foldConsumedWork } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { Session, SessionEvent, SessionEventMap } from '@ss200052/genhai-session'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import * as SubagentSpawn from '@ss200052/genhai-subagent-spawn-in-process'
+import * as SubagentFork from '@ss200052/genhai-subagent-fork-in-process'
+import * as SubagentControl from '@ss200052/genhai-tool-subagent-control'
+import type { ContentBlock, GenerateOptions, MessageId, StreamChunk } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import { type ToolCallId, createAssistantMessage, createUserMessage, LlmAdapter, type ReasoningEffortId } from '@ss200052/genhai-llm'
+import { createScope } from '@ss200052/genhai-scope'
+import { defineTool } from '@ss200052/genhai-tools'
 import { MockAdapter, maxTokensResponse, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import SubagentRuntime, {
   SubagentError,
@@ -97,7 +97,7 @@ async function setupWith(
   let disposePersistence: (() => Promise<void>) | undefined
   let root: string | undefined
   if (options.persistence !== false) {
-    root = mkdtempSync(join(tmpdir(), 'dsh-subagent-continuation-'))
+    root = mkdtempSync(join(tmpdir(), 'genhai-subagent-continuation-'))
     const persistedRoot = root
     const persistenceFiber = await ctx.plugin(JsonlSessionPersistence, { root })
     disposePersistence = () => persistenceFiber.dispose()
@@ -2545,7 +2545,7 @@ describe('continuable durability and teardown', () => {
   it('observes a child that runs outside the scope the manager is mounted in', async () => {
     const ctx = new Context()
     await mountAgentLoopTestDependencies(ctx)
-    const root = mkdtempSync(join(tmpdir(), 'dsh-subagent-continuation-'))
+    const root = mkdtempSync(join(tmpdir(), 'genhai-subagent-continuation-'))
     const persistence = await ctx.plugin(JsonlSessionPersistence, { root })
     cleanups.push(async () => {
       await ctx.fiber.dispose()
@@ -4108,7 +4108,7 @@ describe('continuable settlement delivery', () => {
       { chunks: textResponse('parent ack') },
     ])
     const { ctx, parent } = await setupWith(adapter)
-    // The shipped durability checkpoint (`dsh-session-checkpoint-policy`) is
+    // The shipped durability checkpoint (`genhai-session-checkpoint-policy`) is
     // fail-closed at the step boundary, so a rejected write ends the turn after
     // it claimed its messages and before it entered a step.
     ctx.on('agent/pre-step', async ({ agent: subject, turn }, next) => {
@@ -4934,7 +4934,7 @@ describe('continuable errors', () => {
     const adapter = new GatedAdapter([{ chunks: textResponse('child'), gate: hold.promise }])
     const ctx = new Context()
     await mountAgentLoopTestDependencies(ctx)
-    const root = mkdtempSync(join(tmpdir(), 'dsh-subagent-continuation-'))
+    const root = mkdtempSync(join(tmpdir(), 'genhai-subagent-continuation-'))
     const persistenceFiber = await ctx.plugin(JsonlSessionPersistence, { root })
     cleanups.push(async () => {
       await persistenceFiber.dispose()

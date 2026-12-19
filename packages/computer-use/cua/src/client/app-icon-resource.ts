@@ -1,13 +1,13 @@
 /** The `cua-app-icon` resource: one selected application's native icon, read from the Host by address. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-cua/remote'
+import type { Context } from '@ss200052/cordis'
+import type { ResourceProvider } from '@ss200052/genhai-client-resources/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { RemoteError, remoteErrorOf } from '@ss200052/genhai-typert-protocol'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-cua/remote'
 import type { CuaApplicationId } from '../access-types.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /**
      * Native PNG data URL for a Session's Computer Use application, or null when unavailable. Use {@link appIconAddress} for its address.
@@ -16,7 +16,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   }
 }
 
-const PREFIX = 'dsh-resource://cua-app-icon/'
+const PREFIX = 'genhai-resource://cua-app-icon/'
 
 /**
  * Address of an application icon in a Computer Use panel or saved Session decision.

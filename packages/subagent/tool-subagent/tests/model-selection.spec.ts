@@ -1,25 +1,25 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { TestSessionQuery } from '../../subagent/tests/test-session-query.ts'
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SubagentRuntime, { resolveChildAgentOptions } from '@deepseek-ai/dsh-subagent'
-import type { SubagentStartRequest } from '@deepseek-ai/dsh-subagent'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { createDetachedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ReasoningEffortId, ToolCallId } from '@ss200052/genhai-llm/types'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import type { Agent } from '@ss200052/genhai-agent'
+import SubagentRuntime, { resolveChildAgentOptions } from '@ss200052/genhai-subagent'
+import type { SubagentStartRequest } from '@ss200052/genhai-subagent'
+import { type SessionId } from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import { createDetachedSession } from '@ss200052/genhai-agent-loop-testkit'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import { MockAdapter } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as mock from './scripted-provider.ts'
 import * as tool from '../src/index.ts'
@@ -59,7 +59,7 @@ async function parentWithRoute(
   } as Agent
 }
 
-describe('dsh-tool-subagent model selection', () => {
+describe('genhai-tool-subagent model selection', () => {
   async function localTool(
     agentOptions?: Agent['options'],
     supportsOverrides = true,
@@ -69,7 +69,7 @@ describe('dsh-tool-subagent model selection', () => {
       provider: 'local', withModelSelection: supportsOverrides, parentAgentOptions: PARENT_MODEL,
       ...agentOptions === undefined ? {} : { agentOptions },
     })
-    const root = await mkdtemp(join(tmpdir(), 'dsh-child-model-'))
+    const root = await mkdtemp(join(tmpdir(), 'genhai-child-model-'))
     onTestFinished(async () => {
       try { await ctx.fiber.dispose() } finally {
         await rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })

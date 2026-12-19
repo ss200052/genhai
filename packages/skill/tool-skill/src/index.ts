@@ -1,18 +1,18 @@
 /**
  * Durable session skill catalog and model-facing `skill` loader tool.
  *
- * @module @deepseek-ai/dsh-tool-skill
+ * @module @ss200052/genhai-tool-skill
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
+import type {} from '@ss200052/genhai-working-directory'
+import type {} from '@ss200052/genhai-exec-host-policy'
 import { createHash } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionSeq, type UserMessage } from '@deepseek-ai/dsh-session'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent, PreStepDecision } from '@ss200052/genhai-agent'
+import { defineTool, ToolArgsError } from '@ss200052/genhai-tools'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { SessionSeq, type UserMessage } from '@ss200052/genhai-session'
 import {
   escapeText,
   isModelInvocable,
@@ -24,7 +24,7 @@ import {
   type SkillResourceBase,
   type SkillSummary,
   type SkillViewOptions,
-} from '@deepseek-ai/dsh-skill'
+} from '@ss200052/genhai-skill'
 
 export const name = 'tool-skill'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']
@@ -47,7 +47,7 @@ export interface SkillCatalogSource {
   readonly entries: readonly { readonly name: string; readonly description: string }[]
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'skill-catalog': SkillCatalogSource
   }

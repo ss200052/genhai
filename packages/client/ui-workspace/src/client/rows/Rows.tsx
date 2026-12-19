@@ -5,30 +5,30 @@
  */
 import { useCallback, useEffect, useId, useRef, type MouseEvent } from 'react'
 import clsx from 'clsx'
-import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsRenderSlots } from '@ss200052/genhai-client-ui-slots/client'
 import {
   HoverCard, IconArchiveOutlineRegular, MarqueeText,
   IconFolderCloseRegular, IconFolderOpenRegular,
   IconNewChatOutlineRegular, IconPinFillRegular,
   IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, relativeTime, StateDot, Tooltip, useHoverMarquee, useRowDragPreview,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { abbreviateHomePath } from '@deepseek-ai/dsh-util-workspace-path'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { ShortcutCatalogEntry } from '@ss200052/genhai-client-shortcuts/client'
+import type { StateDotState } from '@ss200052/genhai-client-ui-primitives/client'
+import { abbreviateHomePath } from '@ss200052/genhai-util-workspace-path'
+import type { WorkspaceId } from '@ss200052/genhai-api-workspace-controller/client'
 import type { SessionDragType, WorkspaceBrowserProps } from '../contract/slots.ts'
 import type { GroupNode, SearchResultNode, SessionNode } from '../tree.ts'
 import css from './Rows.module.css'
 
 /** Sidebar-owned layout values needed by row copies mounted outside the sidebar. */
 const DRAG_PREVIEW_PROPERTIES = [
-  '--dsh-sidebar-row-padding',
-  '--dsh-sidebar-label-gap',
-  '--dsh-sidebar-paint-inset',
+  '--genhai-sidebar-row-padding',
+  '--genhai-sidebar-label-gap',
+  '--genhai-sidebar-paint-inset',
 ] as const
 
 /** Drag data type carrying a dragged Session row's id. */
-const SESSION_DRAG_TYPE: SessionDragType = 'application/x-dsh-session'
+const SESSION_DRAG_TYPE: SessionDragType = 'application/x-genhai-session'
 
 /** The standard locale seat, prop-passed from the browser root. */
 type RowTranslate = WorkspaceBrowserProps['t']

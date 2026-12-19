@@ -1,6 +1,6 @@
 /** Default Desktop Office native preview registration. */
-import type { Context } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-client-ui-office-frame-forwarding/remote'
+import type { Context } from '@ss200052/cordis'
+import remote from '@ss200052/genhai-client-ui-office-frame-forwarding/remote'
 import { mountOfficePreview } from './mount.ts'
 
 export { inject } from './mount.ts'

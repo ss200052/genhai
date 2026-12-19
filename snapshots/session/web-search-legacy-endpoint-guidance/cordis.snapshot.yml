@@ -1,7 +1,7 @@
 # Keyless replay counterpart: the failed search remains real; only the
 # conversation model adapter is replaced by replay.
 - id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  name: '@ss200052/genhai-llm-deepseek-api-key'
   disabled: true
 
 - id: plugin-package-inventory-deepseek
@@ -9,11 +9,11 @@
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@ss200052/genhai-llm-replay'
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: ss200052
             models:
               - id: deepseek-v4-flash
                 contextWindow: 1000000
@@ -26,7 +26,7 @@
       name: './web-search-error-fixture.mjs'
 
 - id: web-search-deepseek
-  name: '@deepseek-ai/dsh-web-search-deepseek'
+  name: '@ss200052/genhai-web-search-deepseek'
   config:
     apiKey: snapshot-key
     # The fixture maps this recorded authority to its OS-assigned listener.

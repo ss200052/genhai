@@ -1,54 +1,54 @@
 /** Native helper replacement is synchronized with Agent and provider disposal. */
 import { randomUUID } from 'node:crypto'
 import { PassThrough } from 'node:stream'
-import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import type { ToolDefinition } from '@ss200052/genhai-tools'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { setImmediate } from 'node:timers/promises'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import Settings from '@deepseek-ai/dsh-settings'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import * as SubagentSpawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
-import type { CuaApplicationId } from '@deepseek-ai/dsh-cua/types'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@deepseek-ai/dsh-cua/guidance'
-import * as Cua from '@deepseek-ai/dsh-cua'
-import { CuaConfig, installCua, type CuaOperationPrepareEvent, type CuaOperationSubmitEvent } from '@deepseek-ai/dsh-cua'
-import { createConfigProjector } from '@deepseek-ai/dsh-app-boot/src/config-schema/projector.ts'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import UserQuestions, { UserQuestionError } from '@deepseek-ai/dsh-user-questions'
-import NodeRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { Context, FiberState } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import Timer from '@ss200052/cordis-plugin-timer'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@ss200052/genhai-app-boot'
+import ConfigEditor from '@ss200052/genhai-config-editor'
+import Settings from '@ss200052/genhai-settings'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
+import Storage from '@ss200052/genhai-storage'
+import * as StorageJson from '@ss200052/genhai-storage-json'
+import * as StorageDomain from '@ss200052/genhai-storage-domain'
+import Hmr from '@ss200052/genhai-hmr'
+import type { Agent } from '@ss200052/genhai-agent'
+import SubagentRuntime from '@ss200052/genhai-subagent'
+import * as SubagentSpawn from '@ss200052/genhai-subagent-spawn-in-process'
+import type { CuaApplicationId } from '@ss200052/genhai-cua/types'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import ComputerUseRegistry from '@ss200052/genhai-computer-use'
+import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@ss200052/genhai-cua/guidance'
+import * as Cua from '@ss200052/genhai-cua'
+import { CuaConfig, installCua, type CuaOperationPrepareEvent, type CuaOperationSubmitEvent } from '@ss200052/genhai-cua'
+import { createConfigProjector } from '@ss200052/genhai-app-boot/src/config-schema/projector.ts'
+import LocalAttachmentStore from '@ss200052/genhai-attachment-local'
+import FileSystem from '@ss200052/genhai-fs-local'
+import UserQuestions, { UserQuestionError } from '@ss200052/genhai-user-questions'
+import NodeRuntime, { type Config as NodeRuntimeConfig } from '@ss200052/genhai-ptc-runtime-node'
+import { PtcToolRegistry } from '@ss200052/genhai-tool-registry-ptc'
+import Sandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import Subprocess from '@ss200052/genhai-subprocess'
+import SubprocessLocal from '@ss200052/genhai-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import sharp from 'sharp'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@ss200052/genhai-attachment'
 import { watchWindowActivity } from '../src/recent-activity.ts'
-import { StateResult } from '@deepseek-ai/dsh-cua/protocol'
+import { StateResult } from '@ss200052/genhai-cua/protocol'
 import * as NativeProvider from '../src/index.ts'
-import { NativeError, NativeClient, type NativePrepare } from '@deepseek-ai/dsh-cua/native-client'
+import { NativeError, NativeClient, type NativePrepare } from '@ss200052/genhai-cua/native-client'
 import type { NativeBuildSpec } from '../src/native-build.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const native = vi.hoisted(() => ({
   connect: vi.fn<typeof import('../src/shared-native.ts')['createSharedNativeChannel']>(),
@@ -64,8 +64,8 @@ vi.mock('../src/native-build.ts', async importOriginal => ({
   nativeHostArchitecture: native.architecture,
   prepareNativeExecutable: native.prepare,
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@ss200052/genhai-cua/native-client', async importOriginal => ({
+  ...await importOriginal<typeof import('@ss200052/genhai-cua/native-client')>(),
   NativeClient: class {
     disposed = false
     cleanupSettled = false
@@ -248,7 +248,7 @@ async function setup(
 
 class WaitingModel extends LlmAdapter {
   constructor(private readonly entered: () => void) { super() }
-  async * stream(options: import('@deepseek-ai/dsh-llm').GenerateOptions): AsyncIterable<StreamChunk> {
+  async * stream(options: import('@ss200052/genhai-llm').GenerateOptions): AsyncIterable<StreamChunk> {
     this.entered()
     await new Promise<void>((resolve) => {
       if (options.signal?.aborted) resolve()
@@ -788,7 +788,7 @@ it('retains the computer-use registration until permission helper cleanup settle
   const closing = f.provider.dispose()
   try {
     await entered.promise
-    expect(registry.providerName).toBe('dsh-cua')
+    expect(registry.providerName).toBe('genhai-cua')
     release.resolve(undefined)
     await closing
     expect(registry.providerName).toBeUndefined()
@@ -941,9 +941,9 @@ it('preserves screenshot attachments and invalidates pixel coordinates when wind
   const f = await setup({ provider: 'image-fixture', model: 'vision' })
   await selectApplication(f)
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-image-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   const data = imageData
   const metadata = imageMetadata
   native.request.mockResolvedValue({ ...metadata, mimeType: 'image/png', data })
@@ -996,9 +996,9 @@ it.each([100_000, 300])('maps final request-image pixels to native points under 
     }
   }
   f.ctx.llm.registerAdapter(['image-fixture'], new ResizingAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-coordinate-image-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-coordinate-image-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   const save = vi.spyOn(f.ctx.attachments, 'saveImages')
   const pixels = Buffer.alloc(40 * 20 * 3)
   let state = 0x2545f491
@@ -1044,9 +1044,9 @@ it('rejects a screenshot from another window before attachment admission', async
   const f = await setup({ provider: 'image-fixture', model: 'vision' })
   await selectApplication(f)
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-wrong-window-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-wrong-window-'))
   onTestFinished(async () => { try { await f.ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) } })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   const save = vi.spyOn(f.ctx.attachments, 'saveImages')
   native.request.mockResolvedValueOnce({ ...imageMetadata, windowId: '8', mimeType: 'image/png', data: imageData })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
@@ -1059,9 +1059,9 @@ it.each([{ pixelWidth: 2 }, { pixelHeight: 2 }])('rejects native screenshot dime
   const f = await setup({ provider: 'image-fixture', model: 'vision' })
   await selectApplication(f)
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-metadata-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-image-metadata-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   native.request.mockResolvedValue({ ...imageMetadata, ...invalid, mimeType: 'image/png', data: imageData })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
   expect(result.isError).toBe(true)
@@ -1084,9 +1084,9 @@ it('refuses screenshot capture when no attachment store is mounted', async () =>
 it('captures screenshots through a configured target without resolving a model route', async () => {
   const f = await setup(undefined, undefined, { screenshotTarget: { longEdge: 10, maxBytes: 100_000 } })
   await selectApplication(f)
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-fixed-target-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-fixed-target-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   const resolve = vi.spyOn(f.ctx.llm, 'resolveModelInfo')
   const image = await sharp({ create: { width: 40, height: 20, channels: 3, background: '#4488cc' } }).png().toBuffer()
   native.request.mockResolvedValue({ ...imageMetadata, bounds: { x: 10, y: 20, width: 400, height: 200 },
@@ -1119,9 +1119,9 @@ it.each(['unresolved', 'unknown', 'text-only', 'provider-error'] as const)(
   'refuses screenshot capture and storage for a %s model route', async (route) => {
     const f = await setup(route === 'unresolved' ? undefined : { provider: 'image-fixture', model: 'vision' })
     await selectApplication(f)
-    const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-route-'))
+    const root = await mkdtemp(join(tmpdir(), 'genhai-cua-image-route-'))
     onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-    await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+    await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
     const saved = vi.spyOn(f.ctx.attachments, 'saveImages')
     const resolve = vi.spyOn(f.ctx.llm, 'resolveModelInfo')
     if (route === 'provider-error') resolve.mockRejectedValue(new LlmError('model lookup failed', 'UNKNOWN_MODEL'))
@@ -1148,9 +1148,9 @@ it.each([
   const f = await setup({ provider: 'image-fixture', model: 'vision' })
   await selectApplication(f)
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-preparation-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-image-preparation-'))
   onTestFinished(async () => { try { await f.ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) } })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   vi.spyOn(f.ctx.attachments, 'readImageRequest').mockRejectedValue(failure)
   native.request.mockResolvedValue({ ...imageMetadata, mimeType: 'image/png', data: imageData })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
@@ -1165,9 +1165,9 @@ it('returns an image-admission failure without emitting a successful screenshot'
   const f = await setup({ provider: 'image-fixture', model: 'vision' })
   await selectApplication(f)
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-invalid-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-image-invalid-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   native.request.mockResolvedValue({ ...imageMetadata, mimeType: 'image/png', data: 'AQ==' })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
   expect(result.isError).toBe(true)
@@ -1184,9 +1184,9 @@ it.each([
   const f = await setup({ provider: 'image-fixture', model: 'vision' })
   await selectApplication(f)
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-disposal-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-cua-image-disposal-'))
   onTestFinished(async () => { try { await f.ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) } })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { genhaiHome: root })
   native.request.mockResolvedValue({ ...imageMetadata, mimeType: 'image/png', data: imageData })
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   const release: PromiseWithResolvers<void> = Promise.withResolvers()
@@ -1246,7 +1246,7 @@ it('prepares the selected native component before registering CUA and creates no
 
 it('adds an installation-owned bridge URL when persistent PTC is available', async () => {
   const f = await setup()
-  const text = async () => (await f.ctx.systemPrompt.assemble()).sections.find(section => section.name === 'computer-use:dsh-cua')?.text
+  const text = async () => (await f.ctx.systemPrompt.assemble()).sections.find(section => section.name === 'computer-use:genhai-cua')?.text
   expect(await text()).toContain('Accessibility tree defaults: maxElements=64, maxDepth=8.')
   expect(await text()).not.toContain('Persistent PTC initialization:')
   await f.ctx.plugin(FileSystem)
@@ -1323,7 +1323,7 @@ async function permissionProfile(allowedApps: Array<{ id: string; name: string; 
   await mkdir(bundle, { recursive: true })
   await writeFile(join(home, 'package.json'), '{"name":"test-installation"}\n')
   await writeFile(join(bundle, 'package.json'), JSON.stringify({ name: 'permission-fixture-bundle', version: '1.0.0',
-    dsh: { bundle: { patch: 'cordis.patch.yml' } } }))
+    genhai: { bundle: { patch: 'cordis.patch.yml' } } }))
   const { blockSystemInput: _optIn, ...profileConfig } = config
   await writeFile(join(bundle, 'cordis.patch.yml'), JSON.stringify([{ insert: [
     { id: 'ui-cua', name: 'cordis:ui-cua' },
@@ -1445,7 +1445,7 @@ it('stores revocation without entering the HMR configuration queue', async () =>
   onTestFinished(() => { release.resolve(undefined) })
   const blocked = f.ctx.hmr.runExclusive(async () => { acquired.resolve(undefined); await release.promise })
   await acquired.promise
-  await f.ctx.cuaAccess.revoke(grant.id as import('@deepseek-ai/dsh-cua/types').CuaApplicationId)
+  await f.ctx.cuaAccess.revoke(grant.id as import('@ss200052/genhai-cua/types').CuaApplicationId)
   expect((await f.ctx.cuaAccess.applications()).allowedApps).toEqual([])
   expect(await readFile(f.profile.patchPath, 'utf8')).toBe(before)
   release.resolve(undefined)
@@ -1890,7 +1890,7 @@ it.each([true, false])('uses the declared systemInput capability for a non-macOS
   native.request.mockResolvedValueOnce({ systemInput: !systemInput })
   expect((await f.execute('getCapabilities')).value).toMatchObject({ platform: 'fixture', systemInput })
   const sections = (await f.ctx.systemPrompt.assemble({ scope: f.handle.agent })).sections
-  const guidance = sections.find(section => section.name === 'computer-use:dsh-cua')!.text
+  const guidance = sections.find(section => section.name === 'computer-use:genhai-cua')!.text
   expect(guidance.includes('relative?: boolean, useSystemInput?: boolean')).toBe(systemInput)
   expect(guidance.includes('When approval is enabled, the first explicit system input requests permission;')).toBe(systemInput)
   expect(JSON.stringify(f.ctx.tools.get('cua', f.handle.agent)!.parameters).includes('useSystemInput')).toBe(systemInput)

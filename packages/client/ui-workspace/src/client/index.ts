@@ -3,35 +3,35 @@
  * Built-in actions use context menus. External React entries keep the Session menu slot.
  * @see [Session row actions](../../README.md#session-row-actions)
  */
-import { IconEditOutlineRegular, IconTrashOutlineRegular, IconPinFillRegular, IconPinOutlineRegular, IconUnarchiveOutlineRegular, IconArchiveOutlineRegular, IconBranchOutlineRegular, IconCopyOutlineRegular, IconMailReadOutlineRegular, IconMailUnreadOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconEditOutlineRegular, IconTrashOutlineRegular, IconPinFillRegular, IconPinOutlineRegular, IconUnarchiveOutlineRegular, IconArchiveOutlineRegular, IconBranchOutlineRegular, IconCopyOutlineRegular, IconMailReadOutlineRegular, IconMailUnreadOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
 import { SessionMenu } from './session-actions/SessionMenu.tsx'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import type { Context } from '@deepseek-ai/cordis'
-import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
+import type {} from '@ss200052/genhai-client-ui-context-menu/client'
+import type {} from '@ss200052/genhai-client-product-analytics/client'
+import type { Context } from '@ss200052/cordis'
+import type { SyncedConfig } from '@ss200052/genhai-client-config/types'
 import type { WorkspaceNavigationConfig } from '../types.ts'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ISessions, SessionForkError } from '@deepseek-ai/dsh-api-session-controller/client'
+import type { RemoteHostFacts } from '@ss200052/genhai-api-remotes/client'
+import type { ISessions, SessionForkError } from '@ss200052/genhai-api-session-controller/client'
 import type {
   IWorkspaces, SessionActivity, WorkspaceArchiveError, WorkspaceId, WorkspaceSnapshot,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { RemoteEndpoint } from '@deepseek-ai/dsh-api-remote-access/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@ss200052/genhai-api-workspace-controller/client'
+import type { RemoteEndpoint } from '@ss200052/genhai-api-remote-access/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { writeClipboard } from '@ss200052/genhai-client-ui-primitives/client'
+import type { HostObservable, SnapshotSelectorHook } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 // Type-only: pulls the Controller service merges.
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-api-workspace-controller/client'
+import type {} from '@ss200052/genhai-api-session-controller/client'
+import type {} from '@ss200052/genhai-api-workspace-controller/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
+import type {} from '@ss200052/genhai-client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type {} from '@ss200052/genhai-client-ui-layout/client'
 // Type-only: pulls the Session root standard-hook merge.
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import type {} from '@ss200052/genhai-client-ui-session/client'
 // Type-only: pulls the useSessionStatus root standard-hook merge.
-import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
+import type {} from '@ss200052/genhai-client-ui-session-status/client'
 import {
   type ArchiveSessionInjected, type DirectoryFlowSlotName, type ForkSessionInjected, menuOpenStateFactory, type PinSessionInjected,
   type SessionArchiveConfirmInjected, type SessionArchiveConfirmRequest,
@@ -68,7 +68,7 @@ export interface ArchiveNotice {
   readonly tone: 'success' | 'warning'
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * Replace the archive notice with a localized follow-up description.
@@ -101,7 +101,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface GlobalStandardProps {
     /** Selector hook over the pure Workspace Controller snapshot. */
     useWorkspaces: SnapshotSelectorHook<WorkspaceSnapshot>
@@ -115,7 +115,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   }
 }
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@ss200052/genhai-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     workspaceOperation: unknown
     /** Recently viewed Sessions kept receiving history after leaving the main view. */
@@ -129,7 +129,7 @@ const NS = 'workspace'
 /**
  * Required services (cordis fiber inject). The target slots are declared by
  * the ui-sidebar / ui-conversation applies, whose activation order relative
- * to this one is NOT constrained: dsh.client.inject edges are informational
+ * to this one is NOT constrained: genhai.client.inject edges are informational
  * (loading/prefetch metadata, never apply sequencing) and neither owner
  * provides a waitable service. apply therefore depends on each slot
  * declaration through `slots.inject()` instead of assuming order.

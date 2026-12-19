@@ -1,6 +1,6 @@
-// Web e2e scenario for the DeepSeek Search API, selected for a conversation
-// on a DeepSeek model route. A real browser drives
-// `web_search`; the model stream is replayed while the real DeepSeek provider
+// Web e2e scenario for the ss200052 Search API, selected for a conversation
+// on a ss200052 model route. A real browser drives
+// `web_search`; the model stream is replayed while the real ss200052 provider
 // calls a deterministic local Search API endpoint through the real
 // credentials service.
 import { readFile } from 'node:fs/promises'
@@ -10,9 +10,9 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { WEB_SEARCH_MAX_RESULTS } from '@deepseek-ai/dsh-tool-web'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type { SessionEvent } from '@ss200052/genhai-session'
+import { WEB_SEARCH_MAX_RESULTS } from '@ss200052/genhai-tool-web'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
   launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,
@@ -23,9 +23,9 @@ const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/web-search-ro
 const FIXTURE = fileURLToPath(new URL('../../../snapshots/web/web-search-round/session.v3.jsonl', import.meta.url))
 const UI_EXPECTED = fileURLToPath(new URL('../../../snapshots/web/web-search-round/ui.expected.md', import.meta.url))
 const MODE = webSnapshotMode()
-const QUERIES = ['DeepSeek Harness snapshot search', 'DeepSeek Harness multi-query search'] as const
+const QUERIES = ['genhai snapshot search', 'genhai multi-query search'] as const
 const PROMPT = `Use web_search once with queries ${JSON.stringify(QUERIES)}. Then reply exactly SEARCH_DONE and stop.`
-const SEARCH_CREDENTIAL_REF = credentialRef('DSH_WEB_SEARCH_E2E_KEY')
+const SEARCH_CREDENTIAL_REF = credentialRef('GENHAI_WEB_SEARCH_E2E_KEY')
 const SEARCH_CREDENTIAL = 'snapshot-search-key'
 
 /**
@@ -98,7 +98,7 @@ function requestQuery(body: unknown): unknown {
   return typeof body === 'object' && body !== null && 'query' in body ? body.query : undefined
 }
 
-/** Start the deterministic DeepSeek Search double used by the real provider. */
+/** Start the deterministic ss200052 Search double used by the real provider. */
 async function startSearchServer(captured: CapturedSearchRequest[]): Promise<{ server: Server; baseURL: string }> {
   const server = createServer((request, response) => {
     let body = ''

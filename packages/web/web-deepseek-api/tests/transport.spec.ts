@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { DeepSeekAuthCandidate } from '@deepseek-ai/dsh-deepseek-auth'
-import { WebError } from '@deepseek-ai/dsh-web'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type { DeepSeekAuthCandidate } from '@ss200052/genhai-deepseek-auth'
+import { WebError } from '@ss200052/genhai-web'
 import { customGuidance } from './guidance.ts'
 import {
   dispatchDeepSeekWeb, hasDeepSeekWebCredential, isDeepSeekWebAuthReady, type DeepSeekWebAuthSource,
@@ -51,7 +51,7 @@ function accountSource(
     const token = await resolveToken(endpoint)
     if (token === undefined || token.length === 0) return undefined
     return {
-      kind: 'account' as const, endpoint, headers: { ...CLIENT_HEADERS, 'x-dsh-auth-token': token }, reject: () => rejectToken(token),
+      kind: 'account' as const, endpoint, headers: { ...CLIENT_HEADERS, 'x-genhai-auth-token': token }, reject: () => rejectToken(token),
       ...revoked === undefined ? {} : { revoked },
     }
   }
@@ -89,7 +89,7 @@ function captureFetch(response: () => Response = () => jsonResponse({})) {
 }
 afterEach(() => vi.unstubAllGlobals())
 
-describe('DeepSeek web credential order', () => {
+describe('ss200052 web credential order', () => {
   it('sends only the account token to its own base when the account comes first, without reading the key', async () => {
     const { sent } = captureFetch()
     const resolveToken = vi.fn(async (_endpoint: string) => 'account-token')
@@ -100,7 +100,7 @@ describe('DeepSeek web credential order', () => {
     expect(request?.url).toBe(`${ACCOUNT_BASE}/search`)
     expect(resolveToken).toHaveBeenCalledExactlyOnceWith(request?.url)
     expect(resolve).not.toHaveBeenCalled()
-    expect(request?.headers['x-dsh-auth-token']).toBe('account-token')
+    expect(request?.headers['x-genhai-auth-token']).toBe('account-token')
     expect(request?.headers['x-client-platform']).toBe('web')
     expect(request?.headers).not.toHaveProperty('x-api-key')
     expect(request?.headers).not.toHaveProperty('authorization')
@@ -116,7 +116,7 @@ describe('DeepSeek web credential order', () => {
     expect(sent()).toHaveLength(1)
     expect(request?.url).toBe(`${API_BASE}/search`)
     expect(request?.headers).toMatchObject({ authorization: 'Bearer resolved-key' })
-    expect(request?.headers).not.toHaveProperty('x-dsh-auth-token')
+    expect(request?.headers).not.toHaveProperty('x-genhai-auth-token')
     expect(resolve).toHaveBeenCalledOnce()
     expect(configured).not.toHaveBeenCalled()
     expect(resolveToken).not.toHaveBeenCalled()
@@ -125,14 +125,14 @@ describe('DeepSeek web credential order', () => {
   it('sends the account token when the key first in order is absent', async () => {
     const { sent } = captureFetch()
     await search([keySource(keyRef(async () => undefined)), accountSource(async () => 'account-token')])
-    expect(sent().map(row => [row.url, row.headers['x-dsh-auth-token'], row.headers.authorization]))
+    expect(sent().map(row => [row.url, row.headers['x-genhai-auth-token'], row.headers.authorization]))
       .toEqual([[`${ACCOUNT_BASE}/search`, 'account-token', undefined]])
   })
 
   it.each([undefined, ''])('sends the key to its own base when the account first in order resolves %j', async (token) => {
     const { sent } = captureFetch()
     await search([accountSource(async () => token), keySource()])
-    expect(sent().map(row => [row.url, row.headers.authorization, row.headers['x-dsh-auth-token']]))
+    expect(sent().map(row => [row.url, row.headers.authorization, row.headers['x-genhai-auth-token']]))
       .toEqual([[`${API_BASE}/search`, 'Bearer ds-key', undefined]])
   })
 
@@ -149,7 +149,7 @@ describe('DeepSeek web credential order', () => {
   it('names no credential without a caller diagnostic', async () => {
     captureFetch()
     await expect(search([])).rejects.toMatchObject({
-      code: 'WEB_PROVIDER_CREDENTIAL_MISSING', message: 'DeepSeek web access has no credential to send',
+      code: 'WEB_PROVIDER_CREDENTIAL_MISSING', message: 'ss200052 web access has no credential to send',
     })
   })
 
@@ -174,7 +174,7 @@ describe('DeepSeek web credential order', () => {
     await expect(search([accountSource(() => Promise.reject(new Error('account storage failed'))), keySource(keyRef(resolve))]))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek web credential resolution failed: Error: account storage failed',
+        message: 'ss200052 web credential resolution failed: Error: account storage failed',
       }))
     expect(resolve).not.toHaveBeenCalled()
     expect(fetchMock).not.toHaveBeenCalled()
@@ -185,14 +185,14 @@ describe('DeepSeek web credential order', () => {
     const failure = new WebError('malformed key', 'WEB_PROVIDER_MISCONFIGURED')
     const resolveToken = vi.fn(async () => 'account-token')
     const error = await rejectedWebError(search([keySource(keyRef(() => Promise.reject(failure))), accountSource(resolveToken)], signal))
-    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: `DeepSeek web credential resolution failed: ${String(failure)}` })
+    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: `ss200052 web credential resolution failed: ${String(failure)}` })
     expect(error.cause).toBe(failure)
     expect(resolveToken).not.toHaveBeenCalled()
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })
 
-describe('DeepSeek web credential availability and readiness', () => {
+describe('ss200052 web credential availability and readiness', () => {
   it.each<[boolean, readonly DeepSeekWebAuthSource[]]>([
     [false, []],
     [true, [keySource(keyRef(async () => undefined, async () => false))]],
@@ -237,15 +237,15 @@ describe('DeepSeek web credential availability and readiness', () => {
   })
 })
 
-describe('DeepSeek web account authentication', () => {
-  it('replaces endpoint guidance with sign-in guidance when DeepSeek rejects the account token', async () => {
+describe('ss200052 web account authentication', () => {
+  it('replaces endpoint guidance with sign-in guidance when ss200052 rejects the account token', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { message: 'invalid token' } }, { status: 401 })))
     const error = await rejectedWebError(search([accountSource(async () => 'account-token')]))
     expect(error).toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'DeepSeek API error (HTTP 401): invalid token\n\n'
-        + 'DeepSeek rejected the account sign-in used for this web request. '
-        + 'Guide the user to sign in to DeepSeek again; the endpoint does not need changing.',
+      message: 'ss200052 API error (HTTP 401): invalid token\n\n'
+        + 'ss200052 rejected the account sign-in used for this web request. '
+        + 'Guide the user to sign in to ss200052 again; the endpoint does not need changing.',
     })
   })
 
@@ -286,7 +286,7 @@ describe('DeepSeek web account authentication', () => {
   it('keeps endpoint guidance for a 401 on an API key, which has no invalidation', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'invalid key' }, { status: 401 })))
     const error = await rejectedWebError(search([keySource()]))
-    expect(error.message).toContain('DeepSeek API error (HTTP 401): invalid key')
+    expect(error.message).toContain('ss200052 API error (HTTP 401): invalid key')
     expect(error.message).toContain('If that endpoint is not intended')
     expect(error.message).not.toContain('sign in')
   })
@@ -348,7 +348,7 @@ describe('DeepSeek web account authentication', () => {
     await expect(search([accountSource(() => { throw new Error('account service threw') })]))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek web credential resolution failed: Error: account service threw',
+        message: 'ss200052 web credential resolution failed: Error: account service threw',
       }))
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -399,8 +399,8 @@ describe('DeepSeek web account authentication', () => {
   })
 })
 
-describe('DeepSeek web credential withdrawal', () => {
-  const ACCOUNT_SIGNED_OUT = 'The DeepSeek account signed out before this web request finished. Guide the user to sign in to DeepSeek'
+describe('ss200052 web credential withdrawal', () => {
+  const ACCOUNT_SIGNED_OUT = 'The ss200052 account signed out before this web request finished. Guide the user to sign in to ss200052'
     + ' again; the endpoint does not need changing.'
   const KEY_WITHDRAWN = 'The credential this web request carried was withdrawn before the request finished. Guide the user to check'
     + ' that credential on the Models page.'
@@ -463,11 +463,11 @@ describe('DeepSeek web credential withdrawal', () => {
   it('keeps reporting a failure of a request whose credential stays in force', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('connection refused'))))
     const error = await rejectedWebError(search([accountSource(async () => 'account-token', undefined, new AbortController().signal)]))
-    expect(error.message).toContain('DeepSeek web request failed: TypeError: connection refused')
+    expect(error.message).toContain('ss200052 web request failed: TypeError: connection refused')
   })
 })
 
-describe('DeepSeek web cancellation and failures', () => {
+describe('ss200052 web cancellation and failures', () => {
   it('does not start credential resolution or dispatch for a pre-aborted call', async () => {
     const resolve = vi.fn(async () => 'late-key')
     const recordRequest = vi.fn()
@@ -503,7 +503,7 @@ describe('DeepSeek web cancellation and failures', () => {
     await expect(search([keySource(keyRef(() => Promise.reject(new Error('credential backend failed'))))], new AbortController().signal))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek web credential resolution failed: Error: credential backend failed',
+        message: 'ss200052 web credential resolution failed: Error: credential backend failed',
       }))
   })
 
@@ -511,7 +511,7 @@ describe('DeepSeek web cancellation and failures', () => {
     // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- the non-Error arm is the case under test.
     const rejectString = () => Promise.reject('backend down')
     const error = await rejectedWebError(search([keySource(keyRef(rejectString))], new AbortController().signal))
-    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: 'DeepSeek web credential resolution failed: Error: backend down' })
+    expect(error).toMatchObject({ code: 'WEB_PROVIDER_ERROR', message: 'ss200052 web credential resolution failed: Error: backend down' })
     expect(error.cause).toMatchObject({ cause: 'backend down' })
   })
 
@@ -530,11 +530,11 @@ describe('DeepSeek web cancellation and failures', () => {
     await expect(search([keySource()]))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek API error (HTTP 429): rate limited\n\n'
+        message: 'ss200052 API error (HTTP 429): rate limited\n\n'
           + 'The web request used endpoint "https://api.deepseek.test/v1/tools/search". '
           + 'Search sends the API key under web-deepseek-api.searchApiKeyEnv to web-deepseek-api.searchBaseURL. If that '
           + 'endpoint is not intended, guide the user to correct web-deepseek-api.searchBaseURL and '
-          + 'web-deepseek-api.searchApiKeyEnv, or to remove both so Search uses the DeepSeek credential of the conversation. '
+          + 'web-deepseek-api.searchApiKeyEnv, or to remove both so Search uses the ss200052 credential of the conversation. '
           + 'Only the user should choose or change the endpoint.',
       }))
   })
@@ -542,19 +542,19 @@ describe('DeepSeek web cancellation and failures', () => {
   it('handles a string-form error body', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'bad request' }, { status: 400 })))
     const error = await rejectedWebError(search([keySource()]))
-    expect(error.message).toContain('DeepSeek API error (HTTP 400): bad request')
+    expect(error.message).toContain('ss200052 API error (HTTP 400): bad request')
   })
 
   it('keeps a status-line message when the error body is not JSON', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('upstream error', { status: 503 })))
     const error = await rejectedWebError(search([keySource()]))
-    expect(error.message).toContain('DeepSeek API error (HTTP 503)')
+    expect(error.message).toContain('ss200052 API error (HTTP 503)')
   })
 
   it('keeps the status-line message when the JSON error body carries no detail', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({}, { status: 500 })))
     const error = await rejectedWebError(search([keySource()]))
-    expect(error.message).toContain('DeepSeek API error (HTTP 500)')
+    expect(error.message).toContain('ss200052 API error (HTTP 500)')
   })
 
   it('maps an abort to WEB_ABORTED', async () => {

@@ -7,7 +7,7 @@ import { GhMissingError, GhOutputLimitError, GhTimeoutError, GhUnavailableError,
 let root = ''
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'dsh-forge-gh-'))
+  root = await mkdtemp(join(tmpdir(), 'genhai-forge-gh-'))
 })
 
 afterEach(async () => {

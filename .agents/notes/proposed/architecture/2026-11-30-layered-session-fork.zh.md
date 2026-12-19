@@ -60,7 +60,7 @@ source                              child
 | Session Controller | `packages/api/session-controller` | `forkSession(sessionId, plan)` | 观察来源，解析切点，组装 Agent preset，发布子 Session，挂接 Workspace，把失败映射为 `RemoteError` | 功能名称、功能状态 |
 | 功能调用方 | `session.fork`、`sidechat.fork` | `plan(source)` | 来源准入、切点选择、子 header 字段、持久重置 | 来源的事件数组、`persistedEventCount`、存储 |
 
-`CreateAgentOptions.parentSource` 保留：[`dsh-subagent`](../../../../packages/subagent/subagent/src/manager.ts) 中的 fork subagent 向 `agents.create` 传 `seed` 与 `parentSource`，其切点由它的调用方给定上界。该调用方不在本 Note 范围内。
+`CreateAgentOptions.parentSource` 保留：[`genhai-subagent`](../../../../packages/subagent/subagent/src/manager.ts) 中的 fork subagent 向 `agents.create` 传 `seed` 与 `parentSource`，其切点由它的调用方给定上界。该调用方不在本 Note 范围内。
 
 #### SessionPersistence
 
@@ -186,9 +186,9 @@ Session Controller 中的一个纯函数在来源的已存储事件（即观察�
 
 ## 考虑过的替代方案
 
-**由持久化构造 `forked` 收尾事件，或先存储切点再由上层追加。** 否决。收尾事件及其给模型看的措辞归 `@deepseek-ai/dsh-session` 所有。分第二次写入追加会留下一个带未闭合轮次的已存储子 Session，写打开会把它以 `interrupted` 闭合。
+**由持久化构造 `forked` 收尾事件，或先存储切点再由上层追加。** 否决。收尾事件及其给模型看的措辞归 `@ss200052/genhai-session` 所有。分第二次写入追加会留下一个带未闭合轮次的已存储子 Session，写打开会把它以 `interrupted` 闭合。
 
-**为切点解析单独建 `@deepseek-ai/dsh-session-fork` 包。** 目前否决。它唯一的调用方是 `forkSession`。切点规则要读 `agent/inbox/spliced`，该事件由 `@deepseek-ai/dsh-agent` 声明，因此这个包会依赖它本应保持独立的 Agent 包。等出现第二个不经过 Session Controller 却需要同一套规则的调用方时，建包才有价值；fork subagent 是候选，而它带上界的切点不在这四种之内。
+**为切点解析单独建 `@ss200052/genhai-session-fork` 包。** 目前否决。它唯一的调用方是 `forkSession`。切点规则要读 `agent/inbox/spliced`，该事件由 `@ss200052/genhai-agent` 声明，因此这个包会依赖它本应保持独立的 Agent 包。等出现第二个不经过 Session Controller 却需要同一套规则的调用方时，建包才有价值；fork subagent 是候选，而它带上界的切点不在这四种之内。
 
 **`message-before` 指向插话时丢弃整个所在轮次。** 否决。开启第 `k > 1` 步的插话是在第 `1 .. k - 1` 步及其工具结果已在日志中完成之后才被接纳的。切在第 `k - 1` 步的 `step/end` 可以保留这些工作，并以 `forked` 闭合该轮次。
 

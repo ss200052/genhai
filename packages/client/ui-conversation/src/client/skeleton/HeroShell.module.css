@@ -19,7 +19,7 @@
   /* figma 75:8208: 12 between title block / workspace / card. */
   gap: 12px;
   width: 100%;
-  max-width: var(--dsh-composer-card-max-width);
+  max-width: var(--genhai-composer-card-max-width);
   overflow: visible;
 }
 
@@ -200,12 +200,12 @@
   flex-shrink: 1000000;
   min-width: 0;
   max-width: 100%;
-  --dsh-hero-workspace-label-max-width: 308px;
+  --genhai-hero-workspace-label-max-width: 308px;
 }
 
 .workspaceLabel {
   min-width: 0;
-  max-width: var(--dsh-hero-workspace-label-max-width, none);
+  max-width: var(--genhai-hero-workspace-label-max-width, none);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

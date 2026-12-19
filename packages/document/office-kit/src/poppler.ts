@@ -6,8 +6,8 @@
  */
 import { dirname } from 'node:path'
 import type { Readable, Writable } from 'node:stream'
-import type { Context } from '@deepseek-ai/cordis'
-import { SubprocessExecutableNotFoundError, type SubprocessOutcome, type SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { Context } from '@ss200052/cordis'
+import { SubprocessExecutableNotFoundError, type SubprocessOutcome, type SubprocessRuntime } from '@ss200052/genhai-subprocess'
 import { OfficeKitError } from './errors.ts'
 import type { OfficeOperation, OfficeOperationOutput } from './queue.ts'
 import type { OfficeImage } from './types.ts'

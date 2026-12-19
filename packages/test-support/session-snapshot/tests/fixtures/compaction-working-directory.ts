@@ -1,6 +1,6 @@
 /** Fixed POSIX directory context for synthetic compaction pressure recordings. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
 
 /** Stable Loader identity. */
 export const name = 'compaction-working-directory'

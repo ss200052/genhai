@@ -1,22 +1,22 @@
 /** Account route cancellation uses the real loop, registry, and tool lifecycle. */
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { afterEach, expect, it, vi } from 'vitest'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as DeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import * as AccountProvider from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, type ToolCallId } from '@ss200052/genhai-llm'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as ss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import * as AccountProvider from '@ss200052/genhai-llm-deepseek-account'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
 import { assemble } from './assemble.ts'
 
 const contexts: Context[] = []
@@ -44,7 +44,7 @@ async function harness() {
   }
   await ctx.plugin(AgentLoop, {})
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(ss200052, {})
   await ctx.plugin(AccountProvider, {})
   return ctx
 }
@@ -64,7 +64,7 @@ it('never falls back to an API key while signed out', async () => {
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(ss200052, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-account', model: 'deepseek-v4-flash', messages: [] })
@@ -194,7 +194,7 @@ it('never borrows an account token for a missing API key', async () => {
   ctx.provide('deepseekAccount', accountStub({ token: url => resolveToken(url) }))
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(ss200052, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-official', model: 'deepseek-v4-flash', messages: [] })
@@ -212,7 +212,7 @@ it('propagates account sign-out to the HTTP request signal', async () => {
     const listed = listingRequest(url)
     if (listed !== undefined) return listed
     const signal = init!.signal!
-    expect(new Headers(init!.headers).get('x-dsh-auth-token')).toBe('fixture-account-token')
+    expect(new Headers(init!.headers).get('x-genhai-auth-token')).toBe('fixture-account-token')
     started.resolve(signal)
     return new Promise<Response>((_resolve, reject) => {
       signal.addEventListener('abort', () => { reject(new Error('request aborted', { cause: signal.reason })) }, { once: true })
@@ -254,7 +254,7 @@ it('cancels an account child without stopping its API-key parent', async () => {
   await parent.whenIdle()
 })
 
-it('lists each DeepSeek route only when its own credential is present', async () => {
+it('lists each ss200052 route only when its own credential is present', async () => {
   vi.stubEnv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')
   vi.stubEnv('DEEPSEEK_API_KEY', '')
   vi.stubGlobal('fetch', vi.fn((input: string | URL | Request) => Promise.resolve(listingRequest(input) ?? new Response(null, { status: 500 }))))

@@ -1,9 +1,9 @@
 /** Model discovery requires the API-key route's own credential. */
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import LlmRuntime from '@ss200052/genhai-llm'
 import { expect, it, vi } from 'vitest'
 import * as ApiKey from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
 
 it.each([undefined, ''])('hides models without an API key: %j', async (key) => {
   vi.stubEnv('DEEPSEEK_API_KEY', key)
@@ -77,7 +77,7 @@ it('names the Loader entry id in credential diagnostics, as product profiles mou
   }
 })
 
-it('connects its route id, key reference and deployment, so other DeepSeek consumers send its key to its origin', async () => {
+it('connects its route id, key reference and deployment, so other ss200052 consumers send its key to its origin', async () => {
   vi.stubEnv('DEEPSEEK_API_KEY', 'default-key')
   vi.stubEnv('ROUTE_KEY', 'fixture-api-key')
   const ctx = new Context()

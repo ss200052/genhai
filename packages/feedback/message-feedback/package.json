@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-message-feedback",
+  "name": "@ss200052/genhai-message-feedback",
   "description": "Canonical Session-log ratings and notes for finalized assistant messages",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/feedback/message-feedback"
   },
   "type": "module",
@@ -50,30 +50,30 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*"
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-command-feedback": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-api-session-controller": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-session-persistence-jsonl": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-command-feedback": "workspace:*",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*"
   }
 }

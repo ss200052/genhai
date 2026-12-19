@@ -2,7 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal static class FrameworkPolyfills
 {

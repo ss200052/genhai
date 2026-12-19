@@ -4,20 +4,20 @@ import { registerHooks } from 'node:module'
 
 const guard = registerHooks({
   resolve(specifier, context, next) {
-    assert(!/^(?:react(?:-dom)?(?:\/|$)|@deepseek-ai\/dsh-client-)/.test(specifier), `Headless import reached ${specifier}`)
+    assert(!/^(?:react(?:-dom)?(?:\/|$)|@ss200052\/genhai-client-)/.test(specifier), `Headless import reached ${specifier}`)
     const result = next(specifier, context)
     assert(!/\/cua\/lib\/(?:client(?:\/|\.)|types\/client\/)/.test(result.url), `Headless import reached ${result.url}`)
     return result
   },
 })
-const { Context } = await import('@deepseek-ai/cordis')
-const host = await import('@deepseek-ai/dsh-cua')
-const { createCuaApi } = await import('@deepseek-ai/dsh-cua/api')
-const { CuaConfigFields } = await import('@deepseek-ai/dsh-cua/config')
+const { Context } = await import('@ss200052/cordis')
+const host = await import('@ss200052/genhai-cua')
+const { createCuaApi } = await import('@ss200052/genhai-cua/api')
+const { CuaConfigFields } = await import('@ss200052/genhai-cua/config')
 assert.equal(typeof CuaConfigFields.connectTimeoutMs.default, 'function')
-const { connectCua } = await import('@deepseek-ai/dsh-cua/bridge')
-const { NativeClient } = await import('@deepseek-ai/dsh-cua/native-client')
-const { Request } = await import('@deepseek-ai/dsh-cua/protocol')
+const { connectCua } = await import('@ss200052/genhai-cua/bridge')
+const { NativeClient } = await import('@ss200052/genhai-cua/native-client')
+const { Request } = await import('@ss200052/genhai-cua/protocol')
 for (const callable of [host.apply, host.installCua, host.CuaAccess, createCuaApi, connectCua, NativeClient]) assert.equal(typeof callable, 'function')
 assert.equal(Request.parse({ method: 'getCapabilities', params: {} }).method, 'getCapabilities')
 const schema = { type: 'object', properties: { argument: { type: 'null', description: 'Omit argument or pass null.' } }, required: [], additionalProperties: false }
@@ -41,8 +41,8 @@ const ctx = new Context()
 try { await ctx.plugin(host); assert.equal(ctx.get('cuaAccess'), undefined) }
 finally { await ctx.fiber.dispose() }
 guard.deregister()
-const remote = await import('@deepseek-ai/dsh-cua/remote')
-assert.equal(remote.default.package, '@deepseek-ai/dsh-cua')
+const remote = await import('@ss200052/genhai-cua/remote')
+assert.equal(remote.default.package, '@ss200052/genhai-cua')
 assert.deepEqual(remote.default.descriptors.map(descriptor => descriptor.method).sort(), [
   'animationsAvailable', 'applicationIcons', 'applications', 'enablePersistentPtc', 'openSettings', 'previewAvailable',
   'ptcConfiguration', 'requestPermission', 'retryApproval', 'revoke', 'sessionAppIcon', 'sessionApps',

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-im-session-commands",
-  "description": "Slash-command handling at the head of the dsh-im message waterfall",
+  "name": "@ss200052/genhai-im-session-commands",
+  "description": "Slash-command handling at the head of the genhai-im message waterfall",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/experimental/im-session-commands"
   },
   "type": "module",
@@ -32,25 +32,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-commands": "workspace:*",
+    "@ss200052/genhai-im": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-storage-domain": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-commands": "workspace:*",
+    "@ss200052/genhai-im": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-storage": "workspace:*",
+    "@ss200052/genhai-storage-domain": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   }
 }

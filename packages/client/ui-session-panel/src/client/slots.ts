@@ -1,19 +1,19 @@
 /** Session panel slot declarations and composed component props. */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+} from '@ss200052/genhai-client-ui-slots/client'
+import type { RemoteHostFacts } from '@ss200052/genhai-api-remotes/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { StateDotState } from '@ss200052/genhai-client-ui-primitives/client'
+import type {} from '@ss200052/genhai-client-ui-conversation/client'
+import type {} from '@ss200052/genhai-client-ui-chat/client'
+import type {} from '@ss200052/genhai-client-ui-context-menu/client'
+import type {} from '@ss200052/genhai-client-ui-session/client'
 import type { SessionPanelActivityItem, SessionPanelActivityItemStatus } from './activities.ts'
 import type { NS } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotMap {
     /**
      * Decorative 16px Session island glyph for one `SessionPanelActivity`,

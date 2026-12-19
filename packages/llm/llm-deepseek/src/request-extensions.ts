@@ -1,7 +1,7 @@
 /** Prepare plugin-contributed request fields and commit their delivery after HTTP acceptance. */
 
-import { errorChain, LlmError } from '@deepseek-ai/dsh-llm'
-import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
+import { errorChain, LlmError } from '@ss200052/genhai-llm'
+import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@ss200052/genhai-deepseek-llm-api-extensions'
 import type { DeepSeekAdapterOptions } from './types.ts'
 
 /**
@@ -29,12 +29,12 @@ export async function prepareRequestExtensions(
   try {
     extensions = await prepare({ body, ...options })
   } catch (error) {
-    throw new LlmError(`DeepSeek request extension preparation failed: ${errorChain(error)}`, 'REQUEST_EXTENSION', { cause: error })
+    throw new LlmError(`ss200052 request extension preparation failed: ${errorChain(error)}`, 'REQUEST_EXTENSION', { cause: error })
   }
   const fields = Object.keys(extensions.fields)
   for (const field of fields) {
     if (Object.hasOwn(body, field)) {
-      throw new LlmError(`DeepSeek request extension field ${JSON.stringify(field)} collides with the base request`, 'REQUEST_EXTENSION')
+      throw new LlmError(`ss200052 request extension field ${JSON.stringify(field)} collides with the base request`, 'REQUEST_EXTENSION')
     }
   }
   let payload: string

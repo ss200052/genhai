@@ -5,10 +5,10 @@
  */
 import { memo, useCallback } from 'react'
 import type { ReactNode } from 'react'
-import type { PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-files/client'
-import type { ContextMenuTriggerProps } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import { PathLabel } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsRenderFactories, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type {} from '@ss200052/genhai-client-ui-sidebar-files/client'
+import type { ContextMenuTriggerProps } from '@ss200052/genhai-client-ui-context-menu/client'
+import { PathLabel } from '@ss200052/genhai-client-ui-primitives/client'
 import css from './TextPreview.module.css'
 
 /** The inputs both navigator Factory positions render from. */

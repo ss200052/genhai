@@ -1,19 +1,19 @@
 /** Turns on the official endpoint report credential failures on the model request, after the prompt is recorded. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { createUserMessage } from '@deepseek-ai/dsh-llm'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as DeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import LlmRuntime, { createUserMessage } from '@ss200052/genhai-llm'
+import AgentRegistry from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import * as ss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import { brandString } from '@ss200052/genhai-brand'
 
 const contexts: Context[] = []
 afterEach(async () => {
@@ -35,7 +35,7 @@ it('records the prompt and fails the request when the official endpoint has a ma
   await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentLoop, {})
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(ss200052, {})
   const agent = await ctx.agentLoop.create(brandString<SessionId>('malformed-official-key'), { provider: 'deepseek-official', model: 'deepseek-flash' })
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'hello' }], source: { kind: 'user' } }))
   await agent.whenIdle()

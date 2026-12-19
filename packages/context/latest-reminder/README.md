@@ -1,15 +1,15 @@
 ---
-description: "Per-turn user metadata in the DeepSeek chat application's reminder format, for users and maintainers composing a chat-style preset."
+description: "Per-turn user metadata in the ss200052 chat application's reminder format, for users and maintainers composing a chat-style preset."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-latest-reminder
+# @ss200052/genhai-latest-reminder
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`dsh-latest-reminder` tells the model the date, weekday, platform, and language of the person it is talking to, in the one-line format the DeepSeek chat application calls the latest reminder. Each step that admits a person's message appends one durable, source-attributed line behind it. The shipped Web composition carries no Host row for it; the `chat` preset declares it.
+`genhai-latest-reminder` tells the model the date, weekday, platform, and language of the person it is talking to, in the one-line format the ss200052 chat application calls the latest reminder. Each step that admits a person's message appends one durable, source-attributed line behind it. The shipped Web composition carries no Host row for it; the `chat` preset declares it.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this plugin in a preset whose model should know today's date without a tool call and should read it in the form the DeepSeek chat application uses. Each line is one additional user-role message in the durable history. A preset that also needs the time of day, the browser zone policy, or elapsed time mounts [`dsh-time-context`](../time-context/README.md) instead.
+Mount this plugin in a preset whose model should know today's date without a tool call and should read it in the form the ss200052 chat application uses. Each line is one additional user-role message in the durable history. A preset that also needs the time of day, the browser zone policy, or elapsed time mounts [`genhai-time-context`](../time-context/README.md) instead.
 
 ### What the model gets
 
@@ -36,7 +36,7 @@ Each line is a `<system-reminder>` block, which marks it as injected context rat
 The minimal mount needs no configuration.
 
 ```yaml
-- name: '@deepseek-ai/dsh-latest-reminder'
+- name: '@ss200052/genhai-latest-reminder'
   config:
     language: zh
 ```
@@ -46,7 +46,7 @@ The minimal mount needs no configuration.
 | `language` | Host process language, or `en` when it has no entry | Language of the weekday and language segments: `zh`, `en`, `ja`, `es`, `fr`, `de`, `ru`, or `pt` |
 | `timeZone` | process zone | Zone of the date when the person's message reports no browser zone |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-latest-reminder) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#ss200052genhai-latest-reminder) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Choosing the date and language
 
@@ -87,8 +87,8 @@ At load the plugin resolves the language and fallback zone and renders one line 
 Read these pages when the package-level contract is not enough.
 
 - [Context group map](../README.md) — sibling request-context packages.
-- [`dsh-time-context`](../time-context/README.md) — clock context with the time of day, browser zone policy, and elapsed time.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-latest-reminder) — every accepted config field and its source declaration.
+- [`genhai-time-context`](../time-context/README.md) — clock context with the time of day, browser zone policy, and elapsed time.
+- [Generated configuration catalog](../../../docs/config-catalog.md#ss200052genhai-latest-reminder) — every accepted config field and its source declaration.
 
 -----
 
@@ -124,7 +124,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 
 These limits define when this reminder is a poor fit. They are current package constraints.
 
-- **Carrier differs from the chat application** — the DeepSeek API accepts this line as a `latest_reminder` message ahead of the user message; this plugin sends it as a `<system-reminder>` user message behind it, so every model route receives the same text.
+- **Carrier differs from the chat application** — the ss200052 API accepts this line as a `latest_reminder` message ahead of the user message; this plugin sends it as a `<system-reminder>` user message behind it, so every model route receives the same text.
 - **No location** — the location segment is always empty.
 - **Language is a Host fact** — the language follows the Host process or the row configuration, not the interface language of each browser. A Host started without a locale environment reports English.
 - **Eight languages** — a process language outside `zh`, `en`, `ja`, `es`, `fr`, `de`, `ru`, and `pt` uses English.

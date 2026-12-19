@@ -1,23 +1,23 @@
 /**
  * Model-facing `get_goal`, `create_goal`, and `update_goal` tools over the
  * persisted same-session goal domain.
- * @module @deepseek-ai/dsh-tool-goal
+ * @module @ss200052/genhai-tool-goal
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId, GoalRef, GoalView } from '@deepseek-ai/dsh-goal/types'
-import { boundContextSummary, createUserMessage, HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { brandString } from '@ss200052/genhai-brand'
+import type { GoalId, GoalRef, GoalView } from '@ss200052/genhai-goal/types'
+import { boundContextSummary, createUserMessage, HarnessError } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'tool-goal': { kind: 'tool-goal' } & ContextFormed
   }
 }
 
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@ss200052/genhai-tools'
+import type { GenericCallView } from '@ss200052/genhai-tools'
 import {
   completionAuthority,
   goalToolExecution,

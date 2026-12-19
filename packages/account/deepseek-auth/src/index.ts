@@ -2,14 +2,14 @@
  * Chooses an accepted credential according to billing policy. Bind each credential to its own deployment
  * before releasing request headers.
  * @see [Authorizing a request](../README.md#authorizing-a-request)
- * @module @deepseek-ai/dsh-deepseek-auth
+ * @module @ss200052/genhai-deepseek-auth
  */
-import { Context, Service } from '@deepseek-ai/cordis'
-import { credentialRef, credentialRefConfigured, normalizeApiKey, resolveCredentialRef } from '@deepseek-ai/dsh-credentials'
-import type { ApiKeyRejection } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
+import { Context, Service } from '@ss200052/cordis'
+import { credentialRef, credentialRefConfigured, normalizeApiKey, resolveCredentialRef } from '@ss200052/genhai-credentials'
+import type { ApiKeyRejection } from '@ss200052/genhai-credentials'
+import type {} from '@ss200052/genhai-deepseek-account'
+import { HarnessError } from '@ss200052/genhai-error'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
 import type {
   DeepSeekAuthCandidate, DeepSeekAuthConnection, DeepSeekAuthKind, DeepSeekAuthRequest, DeepSeekAuthUnresolved,
   DeepSeekAuthorization,
@@ -17,18 +17,18 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context { deepseekAuth: DeepSeekAuth }
 }
 
-/** Base URL of the official DeepSeek API, where `DEEPSEEK_API_KEY` is sent without a connected API-key route. */
+/** Base URL of the official ss200052 API, where `DEEPSEEK_API_KEY` is sent without a connected API-key route. */
 const OFFICIAL_BASE_URL = 'https://api.deepseek.com'
 
-/** Credential reference of the official DeepSeek API key. */
+/** Credential reference of the official ss200052 API key. */
 const DEEPSEEK_API_KEY = credentialRef('DEEPSEEK_API_KEY')
 
 /**
- * Launch-environment variable naming the DeepSeek deployment the model routes default to. Without a connected account
+ * Launch-environment variable naming the ss200052 deployment the model routes default to. Without a connected account
  * route, its origin receives the account sign-in.
  */
 const DEEPSEEK_BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
@@ -42,7 +42,7 @@ export type DeepSeekAuthErrorCode =
   /** The connection of the kind an operation reached does not resolve. */
   | 'UNRESOLVED_CONNECTION'
 
-/** A DeepSeek authentication failure; `message` never contains a credential. */
+/** A ss200052 authentication failure; `message` never contains a credential. */
 export class DeepSeekAuthError extends HarnessError {
   declare readonly code: DeepSeekAuthErrorCode
 
@@ -83,7 +83,7 @@ class DeploymentError extends Error {
   constructor(cause: unknown) { super('unresolved deployment', { cause }) }
 }
 
-/** `ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation. */
+/** `ctx.deepseekAuth`: the two ss200052 credential kinds behind one request-authorization operation. */
 export class DeepSeekAuth extends Service {
   private readonly connections = new Map<DeepSeekAuthKind, { route: string; connection: () => DeepSeekAuthConnection }>()
 

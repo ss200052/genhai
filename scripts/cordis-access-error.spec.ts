@@ -1,9 +1,9 @@
 /** Cordis context-proxy access errors (vendor U3, cordiverse/cordis#280). */
 import { types } from 'node:util'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     accessErrorService: { value: number }
     accessErrorUnprovided: number

@@ -1,31 +1,31 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import AgentRegistry from '@ss200052/genhai-agent'
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it, vi } from 'vitest'
-import { Context, type Fiber } from '@deepseek-ai/cordis'
+import { Context, type Fiber } from '@ss200052/cordis'
 import { type ToolCallId,
   LlmAdapter, type ReasoningEffortId,
-} from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-llm'
 import type {
   GenerateOptions,
   LlmModelInfo,
   LlmResolvedModelInfo,
   StreamChunk,
-} from '@deepseek-ai/dsh-llm'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+} from '@ss200052/genhai-llm'
+import ToolRuntime from '@ss200052/genhai-tools'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import SubagentRuntime from '@ss200052/genhai-subagent'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import type { SessionId } from '@ss200052/genhai-session'
 import * as tool from '../src/index.ts'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import type { Agent } from '@ss200052/genhai-agent'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
 import SubagentModelSelectionConfig from '../src/model-selection-settings.ts'
 import { modelSelectionSetupAgent, ownContext, setup, testToolSignal, text } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 class CatalogAdapter extends LlmAdapter {
   constructor(private readonly empty = false) {

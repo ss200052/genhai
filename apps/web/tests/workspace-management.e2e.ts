@@ -17,16 +17,16 @@ import { join, sep } from 'node:path'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished } from 'vitest'
-import { checkSessionLog, type SessionId } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
-import { Session } from '@deepseek-ai/dsh-session-store'
+import { checkSessionLog, type SessionId } from '@ss200052/genhai-session'
+import { ArraySessionData } from '@ss200052/genhai-session-data'
+import { Session } from '@ss200052/genhai-session-store'
 import { logPath } from '../../../packages/session/session-persistence-jsonl/src/format.ts'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/workspace-management', import.meta.url))
 // The seed is another scenario's committed fixture, reused read-only: this
@@ -425,7 +425,7 @@ describe('web e2e: workspace management (create / rename / grouping / hover affo
     await expect.poll(() => page.getByText('Sessions', { exact: true }).count(), { timeout: 10_000 }).toBeGreaterThanOrEqual(1)
     await expect.poll(() => page.getByText('Ungrouped', { exact: true }).count(), { timeout: 5_000 }).toBe(0)
     await expect.poll(() => page.locator('[role="treeitem"]').count(), { timeout: 10_000 }).toBeGreaterThanOrEqual(1)
-    expect(await page.evaluate(() => localStorage.getItem('dsh.workspace.view.v5'))).toContain('flat')
+    expect(await page.evaluate(() => localStorage.getItem('genhai.workspace.view.v5'))).toContain('flat')
     // Persisted across reload; then restore grouped for inter-spec hygiene.
     const warningStart = tripwire.warnings.length
     await page.reload({ waitUntil: 'load' })
@@ -1151,7 +1151,7 @@ it('web e2e: finds a workspace beyond the picker scroll cap and opens a new Sess
   await expect.poll(() => rows.evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true)
   const viewportStyle = await rows.evaluate((node) => {
     const style = getComputedStyle(node)
-    const rowHeight = parseFloat(style.getPropertyValue('--dsh-menu-row-height'))
+    const rowHeight = parseFloat(style.getPropertyValue('--genhai-menu-row-height'))
     return { overflowY: style.overflowY, maxRows: parseFloat(style.maxHeight) / rowHeight }
   })
   expect(viewportStyle.overflowY).toBe('auto')

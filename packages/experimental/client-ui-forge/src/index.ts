@@ -1,10 +1,10 @@
 /** Host Remote of the forge panel: checkout, code host, sign-in, change request, and worktree state per Session. */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-api-remote-access'
+import { changeRequestKey } from '@ss200052/genhai-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateMethod, ChangeRequestActivity, ChangeRequestDescription, ChangeRequestKey, ChangeRequestRef,
   ChangeRequestReviewer,
@@ -12,16 +12,16 @@ import type {
   ForgeFailure,
   ForgeLineComment, ForgeReadiness, ForgeRerunRequest, ForgeReviewChange, ForgeReviewData, ForgeReviewerCandidate, ForgeReviewRequest,
   ForgeReviewResult, ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewedFiles, ForgeViewedRequest, MergeMethod,
-} from '@deepseek-ai/dsh-experimental-forge'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session'
-import type { WorktreeCleanup } from '@deepseek-ai/dsh-experimental-worktree/types'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-query'
-import { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@ss200052/genhai-experimental-forge'
+import type { SessionChangeRequest } from '@ss200052/genhai-experimental-forge-session'
+import type { WorktreeCleanup } from '@ss200052/genhai-experimental-worktree/types'
+import { appendPluginRecord } from '@ss200052/genhai-session-store'
+import type { Session, SessionEvent, SessionId, UserMessage } from '@ss200052/genhai-session'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import type {} from '@ss200052/genhai-session-query'
+import { deadline, MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { gitIn, hasBranch, inspectCheckout } from './git.ts'
 import type { Inspection } from './git.ts'
 import { branchNameProblem, LOCAL_REF_PREFIX } from './branch-name.ts'
@@ -56,7 +56,7 @@ import type { HeldWork } from './worktree.ts'
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Remote that serves the forge panel of the GUI. */
     forgePanel: ForgePanelController
@@ -123,7 +123,7 @@ export class ForgePanelController extends TypertRemoteService {
     maxOutputBytes: z.number().default(1_048_576),
     readinessTimeoutMs: z.number().default(15_000),
     maxBranches: z.number().default(50),
-    worktreePrefix: z.string().default('dsh-'),
+    worktreePrefix: z.string().default('genhai-'),
     maxDiffBytes: z.number().default(8_388_608),
     maxUntrackedFiles: z.number().default(100),
     maxCachedDiffBytes: z.number().default(16_777_216),

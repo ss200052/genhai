@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DeepSeekFetchApiProvider, DeepSeekSearchApiProvider } from '@deepseek-ai/dsh-web-deepseek-api'
+import { DeepSeekFetchApiProvider, DeepSeekSearchApiProvider } from '@ss200052/genhai-web-deepseek-api'
 import { customGuidance } from './guidance.ts'
 import { keyCandidate } from './sources.ts'
 
@@ -9,10 +9,10 @@ const baseURL = process.env.DEEPSEEK_SEARCH_API_TEST_BASE_URL ?? ''
 const auth = (path: '/search' | '/fetch') => ({ sources: [keyCandidate(`${baseURL}${path}`, apiKey ?? '', 'DEEPSEEK_API_KEY')] })
 const maybe = apiKey !== undefined && apiKey.length > 0 && baseURL.length > 0 ? describe : describe.skip
 
-maybe('DeepSeek Search and Fetch real API', () => {
+maybe('ss200052 Search and Fetch real API', () => {
   it('returns citeable sources from the Search API', async () => {
     const provider = new DeepSeekSearchApiProvider(() => ({ auth: auth('/search'), count: 10, requestsPerSecond: 5, guidance: customGuidance('search') }))
-    const result = await provider.search({ query: 'DeepSeek', maxResults: 3 }, AbortSignal.timeout(30_000))
+    const result = await provider.search({ query: 'ss200052', maxResults: 3 }, AbortSignal.timeout(30_000))
     expect(result.sources.length).toBeGreaterThan(0)
     expect(result.sources.length).toBeLessThanOrEqual(3)
     for (const source of result.sources) expect(source.url).toMatch(/^https?:\/\//)

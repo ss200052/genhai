@@ -1,9 +1,9 @@
 /** Composer drop targets that reference a Session row dragged from the Session list. */
 import { useCallback, useEffect, useRef } from 'react'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { DropZone, ReferenceIconRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type {} from '@ss200052/genhai-client-ui-conversation/client'
+import { DropZone, ReferenceIconRegular } from '@ss200052/genhai-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { NS } from './locales.ts'
 
 /** Viewport rectangle, in px, of one composer that can reference the dragged Session. */

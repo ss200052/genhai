@@ -1,8 +1,8 @@
 /** The add-workspace flow's attempt to open one execution host before its directory browser. */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { RemoteFailure, RemoteResult } from '@ss200052/genhai-typert-protocol'
+import { assertNever } from '@ss200052/genhai-util-values'
 import type { ExecHostOptionConnectProgress, ExecHostOptionConnectStage, ExecHostOptionHost } from '../types.ts'
 
 /**

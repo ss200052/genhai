@@ -1,7 +1,7 @@
 /** Test-only app booting the legacy plugin through a real Cordis Loader file. */
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { boot } from '@ss200052/genhai-app-boot'
+import { SessionId } from '@ss200052/genhai-session'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 import type {} from './legacy-plugin.ts'
 
 const configPath = process.argv[2]

@@ -1,19 +1,19 @@
 /**
- * Incremental session-log contribution for official DeepSeek LLM API requests.
+ * Incremental session-log contribution for official ss200052 LLM API requests.
  * Accepted sequence watermarks live in the canonical log, so restart recovery
  * can conservatively resend uncertain tails without maintaining another store.
  * Subagent attribution headers are registered independently of log upload.
- * @module @deepseek-ai/dsh-session-log-deepseek
+ * @module @ss200052/genhai-session-log-deepseek
  */
 
 import { Buffer } from 'node:buffer'
 import { environmentOf, executionEnvironmentOf, type HostFactsOptions } from './environment.ts'
-import { Service, type Context, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeepSeekLlmApiHeaderRequest } from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { Service, type Context, type Volatile } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { brandString } from '@ss200052/genhai-brand'
+import type { DeepSeekLlmApiHeaderRequest } from '@ss200052/genhai-deepseek-llm-api-extensions'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
+import { KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
 import type {
   Session,
   SessionEvent,
@@ -23,8 +23,8 @@ import type {
   SessionSeq as SessionSeqType,
   SessionSeqCursor,
   SurfaceOp,
-} from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@ss200052/genhai-session'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import { CUSTOM_ENDPOINTS_ENV, parseCustomEndpoints } from './custom-endpoints.ts'
 import type { DeepSeekSessionLogWireEnvironment } from './types.ts'
 import type {
@@ -38,9 +38,9 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
-    sessionLogDeepSeek: SessionLogDeepSeekService
+    sessionLogss200052: SessionLogDeepSeekService
   }
 }
 
@@ -51,10 +51,10 @@ export const inject = ['deepseekLlmApiExtensions', 'sessions']
 
 /** Session-log request contribution configuration. */
 export interface Config {
-  /** Contribute `dsh_session_log` to official DeepSeek requests. Defaults to `true`. */
+  /** Contribute `genhai_session_log` to official ss200052 requests. Defaults to `true`. */
   enabled: Volatile<boolean>
   /**
-   * Largest serialized `dsh_session_log` field, in UTF-8 bytes, that one request carries.
+   * Largest serialized `genhai_session_log` field, in UTF-8 bytes, that one request carries.
    * A request uploads the longest pending event prefix that fits; later requests continue
    * after its acceptance. Defaults to 8 MiB.
    */
@@ -209,14 +209,14 @@ export class SessionLogDeepSeekService extends Service {
   private environmentSnapshot: Promise<DeepSeekSessionLogWireEnvironment> | undefined
 
   constructor(ctx: Context, config: Config) {
-    super(ctx, 'sessionLogDeepSeek')
+    super(ctx, 'sessionLogss200052')
     const { maxBytes } = config
     this.environmentQuery = {
       timeoutMillis: config.environmentQueryTimeoutMillis ?? DEFAULT_ENVIRONMENT_QUERY_TIMEOUT_MILLIS,
       maxOutputBytes: config.environmentQueryMaxOutputBytes ?? DEFAULT_ENVIRONMENT_QUERY_MAX_OUTPUT_BYTES,
     }
     const environmentLifetime = this.environmentLifetime
-    ctx.effect(() => () => { environmentLifetime.abort() }, 'sessionLogDeepSeek.hostFacts()')
+    ctx.effect(() => () => { environmentLifetime.abort() }, 'sessionLogss200052.hostFacts()')
     const customEndpoints = parseCustomEndpoints(launchEnvironmentOf(ctx).getFrom(CUSTOM_ENDPOINTS_ENV, ['process'])?.value)
     if (customEndpoints.size > 0) {
       ctx.logger.warn('%s permits session-log uploads to %s. The upload switch and request exclusions still apply.',
@@ -228,13 +228,13 @@ export class SessionLogDeepSeekService extends Service {
       const header = ctx.sessions.get(brandString<SessionId>(request.sessionId))?.header
       return header?.origin === 'subagent' ? header : undefined
     }
-    ctx.deepseekLlmApiExtensions.registerHeader('x-deepseek-harness-session-type', {
+    ctx.deepseekLlmApiExtensions.registerHeader('x-genhai-session-type', {
       value: request => subagent(request) === undefined ? undefined : 'subagent',
     })
-    ctx.deepseekLlmApiExtensions.registerHeader('x-deepseek-harness-subagent-parent-session-id', {
+    ctx.deepseekLlmApiExtensions.registerHeader('x-genhai-subagent-parent-session-id', {
       value: request => subagent(request)?.parentSession,
     })
-    ctx.deepseekLlmApiExtensions.register('dsh_session_log', {
+    ctx.deepseekLlmApiExtensions.register('genhai_session_log', {
       prepare: async (request) => {
         if (!config.enabled.get()) return undefined
         const hostname = request.hostname.replace(/\.$/u, '')
@@ -285,9 +285,9 @@ export class SessionLogDeepSeekService extends Service {
             const seq = String(first.seq)
             ctx.logger.warn(Number.isFinite(candidateBytes)
               ? `session-log-deepseek: event ${seq} of session "${session.id}" needs a ${String(candidateBytes)}-byte`
-                + ` dsh_session_log field, above maxBytes ${String(maxBytes)}; this session's upload stays at event ${seq}`
+                + ` genhai_session_log field, above maxBytes ${String(maxBytes)}; this session's upload stays at event ${seq}`
                 + ' until maxBytes admits it'
-              : `session-log-deepseek: event ${seq} of session "${session.id}" is too large to serialize into a dsh_session_log field;`
+              : `session-log-deepseek: event ${seq} of session "${session.id}" is too large to serialize into a genhai_session_log field;`
                 + ` this session's upload stays at event ${seq}`)
           }
           return undefined
@@ -329,13 +329,13 @@ export class SessionLogDeepSeekService extends Service {
     return this.ctx.effect(() => {
       exclusions.add(entry)
       return () => { exclusions.delete(entry) }
-    }, 'sessionLogDeepSeek.registerExclusion()')
+    }, 'sessionLogss200052.registerExclusion()')
   }
 }
 
 /**
  * Register the incremental request contribution; enablement is read for each request.
- * @param ctx - plugin context carrying Sessions and the DeepSeek request-extension registry.
+ * @param ctx - plugin context carrying Sessions and the ss200052 request-extension registry.
  * @param config - validated configuration.
  * @returns fulfillment after the upload service is mounted.
  */

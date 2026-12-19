@@ -1,5 +1,5 @@
 /** Shared execution-environment reporting snapshot vocabulary. @module */
-import type { SandboxEnforcement, SandboxMode, SandboxRunner } from '@deepseek-ai/dsh-sandbox'
+import type { SandboxEnforcement, SandboxMode, SandboxRunner } from '@ss200052/genhai-sandbox'
 
 /** Shell implementation identity recognized from the executable and its version output. */
 export type ShellImplementation =

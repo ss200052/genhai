@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-deepseek-account",
-  "description": "Sign in to DeepSeek and manage account credentials and notifications",
+  "name": "@ss200052/genhai-deepseek-account",
+  "description": "Sign in to ss200052 and manage account credentials and notifications",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/account/deepseek-account"
   },
   "type": "module",
@@ -54,26 +54,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/genhai-authorization": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-host-webserver": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-client-connection": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/genhai-authorization": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-host-webserver": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   }
 }

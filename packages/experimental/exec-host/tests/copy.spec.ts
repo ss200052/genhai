@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough, Readable, Transform, Writable } from 'node:stream'
 import { finished } from 'node:stream/promises'
-import { Context } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import { HarnessError } from '@ss200052/genhai-llm'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import ExecHostRegistry, {
@@ -18,7 +18,7 @@ import { frame } from './fixtures/frames.ts'
 type NativeCopy = NonNullable<ExecHostTransport['copy']>
 
 async function fixture(config: Partial<Config> = {}) {
-  const directory = await mkdtemp(join(tmpdir(), 'dsh-exec-host-copy-'))
+  const directory = await mkdtemp(join(tmpdir(), 'genhai-exec-host-copy-'))
   const ctx = new Context()
   onTestFinished(async () => {
     await ctx.fiber.dispose()

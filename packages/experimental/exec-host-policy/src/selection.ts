@@ -4,19 +4,19 @@
  * `ctx.workingDirectory.host()`.
  * @module
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ToolHostId, ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@ss200052/cordis'
+import type { Session } from '@ss200052/genhai-session'
+import { appendPluginRecord, pluginRecordOf } from '@ss200052/genhai-session-store'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import { brandString } from '@ss200052/genhai-brand'
+import { HarnessError } from '@ss200052/genhai-llm'
+import type { ToolHostId, ToolHostTarget } from '@ss200052/genhai-tools'
 import { z } from 'zod'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import type { WorkingDirectoryService } from '@ss200052/genhai-working-directory'
 
 /** One machine a Session's tool calls may run on. */
 export type AllowedHost =
-  /** The machine dsh runs on, where calls use the Session's working directory. */
+  /** The machine genhai runs on, where calls use the Session's working directory. */
   | { readonly kind: 'local' }
   /** An execution host, by its registry handle, and the directory there that relative paths resolve against. */
   | { readonly kind: 'exec-host'; readonly id: string; readonly cwd: string }
@@ -30,7 +30,7 @@ export interface AllowedHostsRecord {
 /** Plugin record type that carries a Session's allowed hosts. */
 export const ALLOWED_HOSTS_RECORD = 'plugin:exec-host-policy/allowed-hosts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface PluginRecordMap {
     /** The machines a Session's tool calls may run on; the last record of a log decides. */
     'plugin:exec-host-policy/allowed-hosts': AllowedHostsRecord

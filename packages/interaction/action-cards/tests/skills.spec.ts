@@ -1,8 +1,8 @@
 /** The user switch decides whether a kind's skill is listed and loadable. */
 import { expect, it } from 'vitest'
-import { createVolatile, updateVolatile } from '@deepseek-ai/cosmokit'
-import type { Context } from '@deepseek-ai/cordis'
-import Skills, { BUNDLED_SKILL_RANK } from '@deepseek-ai/dsh-skill'
+import { createVolatile, updateVolatile } from '@ss200052/cosmokit'
+import type { Context } from '@ss200052/cordis'
+import Skills, { BUNDLED_SKILL_RANK } from '@ss200052/genhai-skill'
 import type { Config } from '../src/index.ts'
 import { fixture } from './fixture.ts'
 

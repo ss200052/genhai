@@ -1,4 +1,4 @@
-/** Loopback double of the DeepSeek speech recognition API and canonical WAV recordings for provider specs. */
+/** Loopback double of the ss200052 speech recognition API and canonical WAV recordings for provider specs. */
 import { createServer, type IncomingHttpHeaders, type ServerResponse } from 'node:http'
 import { onTestFinished } from 'vitest'
 

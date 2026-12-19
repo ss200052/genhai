@@ -3,9 +3,9 @@
  * the creator's open ID and the product that issued the application.
  * @see [Create a bot by scanning](../README.md#create-a-bot-by-scanning)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-http'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/cordis-plugin-http'
+import z from '@ss200052/schemastery'
 import { larkPlatform } from './platform.ts'
 import { httpTransport } from './transport.ts'
 

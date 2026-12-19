@@ -1,8 +1,8 @@
-/** Provider-owned connection readiness and model admission on the shared DeepSeek adapter. */
+/** Provider-owned connection readiness and model admission on the shared ss200052 adapter. */
 import { afterEach, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { LlmError } from '@deepseek-ai/dsh-llm'
-import type { AnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
+import { Context } from '@ss200052/cordis'
+import LlmRuntime, { LlmError } from '@ss200052/genhai-llm'
+import type { AnonymousUserId } from '@ss200052/genhai-anonymous-user-id'
 import { DeepSeekAdapter, registerDeepSeekProvider, resolveAdapterOptions } from '../src/index.ts'
 import type { DeepSeekAdapterOptions, DeepSeekCatalogModel } from '../src/index.ts'
 import { options as request, prepareExtensions } from './helpers.ts'

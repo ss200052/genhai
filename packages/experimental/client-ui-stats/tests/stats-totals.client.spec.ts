@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionStatsProjection } from '@deepseek-ai/dsh-session-stats/types'
-import type { TokenUsageProjection } from '@deepseek-ai/dsh-token-meter/client'
+import type { SessionStatsProjection } from '@ss200052/genhai-session-stats/types'
+import type { TokenUsageProjection } from '@ss200052/genhai-token-meter/client'
 import { totalsFromProjections } from '../src/client/stats-totals.ts'
 
 const STATS: SessionStatsProjection = {

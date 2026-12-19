@@ -6,10 +6,10 @@
  * `ctx.fs`, both within `maxDiffBytes`.
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { FsError } from '@ss200052/genhai-fs'
+import type { Session } from '@ss200052/genhai-session'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { rangeStart } from './commit-range.ts'
 import { decodeText, oversizedUntrackedFile, parseDiff, parseNumstat, untrackedFile } from './diff.ts'
 import type { ParsedDiffFile } from './diff.ts'
@@ -23,7 +23,7 @@ import type {
   ForgeBaseBranches, ForgeCheckout, ForgeCommitRange, ForgeLocalChanges, ForgeLocalCommits, ForgeLocalDiff, ForgeLocalScope,
   ForgeSessionWorktree,
 } from './types.ts'
-import type { ForgeCommit } from '@deepseek-ai/dsh-experimental-forge/types'
+import type { ForgeCommit } from '@ss200052/genhai-experimental-forge/types'
 
 /** Git limits plus the size limits of local diffs. */
 export interface DiffConfig extends GitConfig {

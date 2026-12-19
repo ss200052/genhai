@@ -1,4 +1,4 @@
-/** Web provider credentials, environment fallback, and DeepSeek model selection. */
+/** Web provider credentials, environment fallback, and ss200052 model selection. */
 import { readFile } from 'node:fs/promises'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
@@ -6,9 +6,9 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import { BlockAssembler, createUserMessage, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+import { BlockAssembler, createUserMessage, type StreamChunk } from '@ss200052/genhai-llm'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import { createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold,
   watchConsole, webSnapshotMode, type WebScaffold,
@@ -80,14 +80,14 @@ it.skipIf(webSnapshotMode() === 'record').each(['deepseek-official', 'google', '
       await openSettings(page, 'zh')
       const dialog = page.getByRole('dialog', { name: '设置' })
       await dialog.getByRole('button', { name: '模型', exact: true }).click()
-      const edit = dialog.getByRole('button', { name: `编辑 ${messages ? 'DeepSeek API (deepseek-official)' : provider}`, exact: true })
+      const edit = dialog.getByRole('button', { name: `编辑 ${messages ? 'ss200052 API (deepseek-official)' : provider}`, exact: true })
       await edit.click()
       // This row's card alone, found by the row's name because an open row has
       // no Edit button. Between the credential delete and the profile
       // write that restores native auth, google's row reports no usable
-      // provider and the page mounts the DeepSeek first-run setup card, whose
+      // provider and the page mounts the ss200052 first-run setup card, whose
       // key field would answer a dialog-wide count.
-      const card = dialog.locator('li').filter({ has: page.getByText(messages ? 'DeepSeek API' : provider, { exact: true }) })
+      const card = dialog.locator('li').filter({ has: page.getByText(messages ? 'ss200052 API' : provider, { exact: true }) })
       const key = card.getByLabel('API 密钥', { exact: true })
       const clear = card.getByRole('button', { name: '清除 API 密钥', exact: true })
       await clear.click()
@@ -230,7 +230,7 @@ it.each([{ name: 'Chromium', engine: chromium }, { name: 'WebKit', engine: webki
       await openSettings(page, 'zh')
       const dialog = page.getByRole('dialog', { name: '设置', exact: true })
       await dialog.getByRole('button', { name: '模型', exact: true }).click()
-      const setup = dialog.getByText('DeepSeek API', { exact: true }).locator('xpath=ancestor::li')
+      const setup = dialog.getByText('ss200052 API', { exact: true }).locator('xpath=ancestor::li')
       await dialog.getByRole('button', { name: '添加模型提供商' }).click()
       await dialog.getByRole('tab', { name: '自定义模型 API' }).click()
       const custom = dialog.getByRole('tabpanel', { name: '自定义模型 API' })
@@ -257,7 +257,7 @@ it.each([{ name: 'Chromium', engine: chromium }, { name: 'WebKit', engine: webki
   }, 60_000,
 )
 
-describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages settings', () => {
+describe.skipIf(webSnapshotMode() === 'record')('web e2e: ss200052 Messages settings', () => {
   let scaffold: WebScaffold
   let browser: Browser
   let page: Page
@@ -279,9 +279,9 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     }
   })
 
-  it('offers one DeepSeek card and saves Messages settings using the existing credential reference', async () => {
+  it('offers one ss200052 card and saves Messages settings using the existing credential reference', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-deepseek-messages-settings'))
-    expect(scaffold.ctx.llm.listProviders()).toContainEqual({ id: 'deepseek-official', name: 'DeepSeek API' })
+    expect(scaffold.ctx.llm.listProviders()).toContainEqual({ id: 'deepseek-official', name: 'ss200052 API' })
     expect(scaffold.ctx.llm.listProviders().filter(provider => provider.id === 'deepseek-official')).toHaveLength(1)
     expect(scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'deepseek-official', model: 'deepseek-flash' })
     await page.getByRole('dialog', { name: '开始使用', exact: true }).getByRole('button', { name: '添加 API Key', exact: true }).click()
@@ -292,9 +292,9 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     await openSettings(page, 'zh')
     const dialog = page.getByRole('dialog', { name: '设置', exact: true })
     await dialog.getByRole('button', { name: '模型', exact: true }).click()
-    await dialog.getByText('DeepSeek API', { exact: true }).waitFor()
-    expect(await dialog.getByText('DeepSeek API', { exact: true }).count()).toBe(1)
-    await dialog.getByText('DeepSeek API', { exact: true }).locator('xpath=ancestor::li').getByRole('button', { name: '编辑' }).click()
+    await dialog.getByText('ss200052 API', { exact: true }).waitFor()
+    expect(await dialog.getByText('ss200052 API', { exact: true }).count()).toBe(1)
+    await dialog.getByText('ss200052 API', { exact: true }).locator('xpath=ancestor::li').getByRole('button', { name: '编辑' }).click()
     const messages = dialog
     const key = messages.getByLabel('API 密钥', { exact: true })
     const replace = messages.getByRole('button', { name: '更换 API 密钥', exact: true })
@@ -312,7 +312,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     expect(await messages.getByLabel('模型 ID 1').inputValue()).toBe('deepseek-flash')
     await messages.getByLabel('显示名称 1', { exact: true }).fill('Messages Flash')
     await messages.getByRole('button', { name: '保存', exact: true }).click()
-    await dialog.getByText('已保存 DeepSeek API (deepseek-official)。', { exact: true }).waitFor()
+    await dialog.getByText('已保存 ss200052 API (deepseek-official)。', { exact: true }).waitFor()
 
     const settings = await readFile(join(scaffold.harnessHome, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')
     expect(settings).toContain('https://messages.example/anthropic')
@@ -326,7 +326,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     expect(credentials).toContain('DEEPSEEK_API_KEY: sk-e2e-messages')
     expect(credentials).not.toContain('DEEPSEEK_MESSAGES_API_KEY')
     expect(await page.locator('body').innerText()).not.toContain('sk-e2e-')
-    await dialog.getByRole('button', { name: '编辑 DeepSeek API (deepseek-official)', exact: true }).click()
+    await dialog.getByRole('button', { name: '编辑 ss200052 API (deepseek-official)', exact: true }).click()
     await messages.getByText('•'.repeat('sk-e2e-messages'.length), { exact: true }).waitFor()
     await replace.click()
     expect(await key.inputValue()).toBe('')
@@ -347,7 +347,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
       await captureStableAria(page, '[role="group"][aria-label="模型与推理等级"]', scaffold.workspaceCwd), webSnapshotMode())
     await page.keyboard.press('Escape')
     await page.getByRole('menuitem', { name: /推理等级/ }).click()
-    // The picker omits `off` on DeepSeek's own routes.
+    // The picker omits `off` on ss200052's own routes.
     await expect.poll(() => page.getByRole('menuitemradio').allTextContents()).toEqual(['Low', 'High', 'Max'])
     const effortWeights = await page.getByRole('menuitemradio').evaluateAll(rows => rows.map(row =>
       getComputedStyle(row.querySelector('span span')!).fontWeight,
@@ -356,7 +356,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     expect(tripwire.pageErrors).toEqual([])
   }, 60_000)
 
-  it('selects an available DeepSeek model after provider settings remove the default', async () => {
+  it('selects an available ss200052 model after provider settings remove the default', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-deepseek-messages-default'))
     await page.keyboard.press('Escape')
     await scaffold.ctx.agentDefaultModel.saveSelection({ provider: 'deepseek-official', model: 'deepseek-v4-flash' })

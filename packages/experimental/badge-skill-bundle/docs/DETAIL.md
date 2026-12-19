@@ -1,1 +1,1 @@
-![DSH badge skill feature preview](preview.svg)
+![GENHAI badge skill feature preview](preview.svg)

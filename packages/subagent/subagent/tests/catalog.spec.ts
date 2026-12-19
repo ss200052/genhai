@@ -1,25 +1,25 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@ss200052/cordis'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import {
   SessionLogOffset,
   SessionSeq,
   SESSION_FORMAT_VERSION,
   type SessionId,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
+} from '@ss200052/genhai-session'
+import type { SessionEvent, SessionHeader } from '@ss200052/genhai-session'
 import {
   catalogNames,
   establishExternalCatalogChild,
   subagentCatalogProjectionDefinition,
 } from '../src/catalog.ts'
 import type { SubagentCatalogState } from '../src/catalog.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@ss200052/genhai-agent-loop-testkit'
+import type { DecodedSessionLog } from '@ss200052/genhai-agent-loop-testkit'
 
 const header: SessionHeader = {
   version: SESSION_FORMAT_VERSION,

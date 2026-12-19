@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-open-in-app",
+  "name": "@ss200052/genhai-client-ui-open-in-app",
   "description": "Session application submenus and native opening controls for directories and previewed files",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/client/ui-open-in-app"
   },
   "type": "module",
@@ -40,59 +40,59 @@
     "watch": "tsdown --watch"
   },
   "license": "MIT",
-  "dsh": {
+  "genhai": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-shortcuts",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
-        "@deepseek-ai/dsh-client-ui-context-menu",
-        "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-api-workspace-files",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@ss200052/genhai-api-gateway",
+        "@ss200052/genhai-api-remotes",
+        "@ss200052/genhai-api-session-controller",
+        "@ss200052/genhai-client-locale",
+        "@ss200052/genhai-client-shortcuts",
+        "@ss200052/genhai-client-ui-conversation",
+        "@ss200052/genhai-client-ui-layout",
+        "@ss200052/genhai-client-ui-renderer",
+        "@ss200052/genhai-client-ui-session",
+        "@ss200052/genhai-client-ui-sidebar-documentpreview",
+        "@ss200052/genhai-client-ui-context-menu",
+        "@ss200052/genhai-client-ui-sidebar-right",
+        "@ss200052/genhai-api-workspace-files",
+        "@ss200052/genhai-client-ui-workspace"
       ],
       "platform": "web"
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-documentpreview": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-files": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-host-open-in-app": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-api-gateway": "workspace:*",
+    "@ss200052/genhai-api-remotes": "workspace:*",
+    "@ss200052/genhai-api-session-controller": "workspace:*",
+    "@ss200052/genhai-client-locale": "workspace:*",
+    "@ss200052/genhai-client-store": "workspace:*",
+    "@ss200052/genhai-client-test-runtime": "workspace:*",
+    "@ss200052/genhai-client-ui-conversation": "workspace:*",
+    "@ss200052/genhai-client-ui-layout": "workspace:*",
+    "@ss200052/genhai-client-ui-primitives": "workspace:*",
+    "@ss200052/genhai-client-ui-renderer": "workspace:*",
+    "@ss200052/genhai-client-ui-session": "workspace:*",
+    "@ss200052/genhai-client-ui-sidebar-documentpreview": "workspace:*",
+    "@ss200052/genhai-client-ui-sidebar-files": "workspace:*",
+    "@ss200052/genhai-client-ui-slots": "workspace:*",
+    "@ss200052/genhai-host-open-in-app": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-client-ui-deliverables": "workspace:*",
-    "@deepseek-ai/dsh-native-command": "workspace:*",
-    "@deepseek-ai/dsh-client-shortcuts": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-file-actions": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-browser": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*"
+    "@ss200052/genhai-client-ui-deliverables": "workspace:*",
+    "@ss200052/genhai-native-command": "workspace:*",
+    "@ss200052/genhai-client-shortcuts": "workspace:*",
+    "@ss200052/genhai-client-ui-context-menu": "workspace:*",
+    "@ss200052/genhai-client-ui-file-actions": "workspace:*",
+    "@ss200052/genhai-util-workspace-path": "workspace:*",
+    "@ss200052/genhai-client-ui-sidebar-right": "workspace:*",
+    "@ss200052/genhai-api-workspace-files": "workspace:*",
+    "@ss200052/genhai-client-ui-sidebar-browser": "workspace:*",
+    "@ss200052/genhai-client-ui-workspace": "workspace:*"
   }
 }

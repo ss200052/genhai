@@ -1,16 +1,16 @@
 import { PROGRAM_PROTOCOL_VERSION } from '../src/protocol.ts'
 import { setImmediate } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
+import { Context } from '@ss200052/cordis'
+import type { SessionId } from '@ss200052/genhai-session'
+import { setSandboxMode } from '@ss200052/genhai-sandbox-policy'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { PtcBindingFunction, PtcRunRequest } from '@deepseek-ai/dsh-ptc-runtime'
+import type { PtcBindingFunction, PtcRunRequest } from '@ss200052/genhai-ptc-runtime'
 import type { Config } from '../src/index.ts'
 import { mountRuntime } from './setup.ts'
 import { fakeChild, NO_INITIAL_FRAME } from './fake-child.ts'
 import { encodePtcJsonWire } from '../src/json-wire.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 
 const request: PtcRunRequest = { program: '1', bindings: [], stateOwner: {} }
 /** Both retained REPL evaluators: Node's REPL and the scoped REPL. */

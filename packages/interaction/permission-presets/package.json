@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-permission-presets",
-  "description": "User-facing permission presets (ctx.permissionPresets) for the DeepSeek Harness: one product-level Permissions select bundling the sandbox-mode and approval-policy knobs, written through to their own session events",
+  "name": "@ss200052/genhai-permission-presets",
+  "description": "User-facing permission presets (ctx.permissionPresets) for the genhai: one product-level Permissions select bundling the sandbox-mode and approval-policy knobs, written through to their own session events",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/interaction/permission-presets"
   },
   "type": "module",
@@ -54,35 +54,35 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-shell": "workspace:*",
+    "@ss200052/genhai-commands": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*",
+    "@ss200052/genhai-sandbox-policy": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*",
+    "@ss200052/genhai-user-approval": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-shell": "workspace:*",
+    "@ss200052/genhai-commands": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*",
+    "@ss200052/genhai-sandbox-policy": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*",
+    "@ss200052/genhai-user-approval": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-settings": "workspace:*",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*"
   }
 }

@@ -4,17 +4,17 @@
  * Session's durable selection projection, then submit through the same
  * selectModel call. A switch made in either entry updates this shared state.
  */
-import type { ModelSelectionProjection } from '@deepseek-ai/dsh-agent/types'
-import type { TrackProductEvent } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { ModelSelectionProjection } from '@ss200052/genhai-agent/types'
+import type { TrackProductEvent } from '@ss200052/genhai-client-product-analytics/client'
 import type {
   ModelSelection, SessionSelectModelValue,
-} from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelCatalogFailure, ModelProviderGroup } from '@deepseek-ai/dsh-api-settings-controller/types'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
-import type { SessionId } from '@deepseek-ai/dsh-api-remotes/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { ObservableSnapshot, SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+} from '@ss200052/genhai-api-remotes/client'
+import type { ModelCatalogFailure, ModelProviderGroup } from '@ss200052/genhai-api-settings-controller/types'
+import type { SubagentAddress } from '@ss200052/genhai-subagent/client'
+import type { SessionId } from '@ss200052/genhai-api-remotes/client'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
+import type { ObservableSnapshot, SnapshotStore } from '@ss200052/genhai-client-store'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import type { ModelCatalogDirectory } from './catalog.ts'
 
 /** Directory snapshot both entries render from. */

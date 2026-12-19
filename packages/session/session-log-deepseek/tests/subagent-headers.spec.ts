@@ -1,11 +1,11 @@
 import { afterEach, expect, it } from 'vitest'
-import { Context, LoggerLevel } from '@deepseek-ai/cordis'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import * as SessionLogDeepSeek from '../src/index.ts'
+import { Context, LoggerLevel } from '@ss200052/cordis'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import { createLiveSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import DeepSeekLlmApiExtensionRegistry from '@ss200052/genhai-deepseek-llm-api-extensions'
+import { brandString } from '@ss200052/genhai-brand'
+import * as SessionLogss200052 from '../src/index.ts'
 
 const contexts: Context[] = []
 
@@ -19,7 +19,7 @@ async function harness(enabled = true): Promise<Context> {
   await ctx.plugin(SessionStore)
   await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
-  await ctx.plugin(SessionLogDeepSeek, { enabled })
+  await ctx.plugin(SessionLogss200052, { enabled })
   return ctx
 }
 
@@ -41,8 +41,8 @@ it.each([true, false])('sends a recorded direct parent that need not be live whe
     meta: { origin: 'subagent', parentSession: brandString<SessionId>('offline parent') },
   })
   expect(ctx.deepseekLlmApiExtensions.headers({ sessionId: child.id, purpose: 'compaction' })).toEqual({
-    'x-deepseek-harness-session-type': 'subagent',
-    'x-deepseek-harness-subagent-parent-session-id': 'offline parent',
+    'x-genhai-session-type': 'subagent',
+    'x-genhai-subagent-parent-session-id': 'offline parent',
   })
 })
 
@@ -55,10 +55,10 @@ it('keeps the subagent marker when its parent id is absent or cannot be sent ver
       id: brandString<SessionId>(`subagent-headers-parent-${String(index)}`),
       meta: { origin: 'subagent', ...parent === undefined ? {} : { parentSession: brandString<SessionId>(parent) } },
     })
-    expect(ctx.deepseekLlmApiExtensions.headers({ sessionId: child.id })).toEqual({ 'x-deepseek-harness-session-type': 'subagent' })
+    expect(ctx.deepseekLlmApiExtensions.headers({ sessionId: child.id })).toEqual({ 'x-genhai-session-type': 'subagent' })
   }
   expect(warnings).toEqual([[
-    'deepseek-llm-api-extensions: omitting header "x-deepseek-harness-subagent-parent-session-id" from this request'
+    'deepseek-llm-api-extensions: omitting header "x-genhai-subagent-parent-session-id" from this request'
     + ' because its value cannot be sent verbatim as an HTTP field value',
   ]])
 })

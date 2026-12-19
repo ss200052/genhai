@@ -1,17 +1,17 @@
-import { Context, Service } from '@deepseek-ai/cordis'
-import { type Awaitable, defineProperty, type Dict } from '@deepseek-ai/cosmokit'
+import { Context, Service } from '@ss200052/cordis'
+import { type Awaitable, defineProperty, type Dict } from '@ss200052/cosmokit'
 import type { Bot, SendResult } from './bot.ts'
 import { ElementContributions } from './contributions.ts'
 import { type InternalRouteCallback, InternalRouter, JsonForm } from './internal.ts'
 import type { Meta } from './protocol.ts'
 import type { Session } from './session.ts'
-import type {} from '@deepseek-ai/cordis-plugin-http'
+import type {} from '@ss200052/cordis-plugin-http'
 import { type ExtractParams } from 'path-to-regexp-typed'
 
-export * from '@deepseek-ai/cordis'
-export * from '@deepseek-ai/cosmokit'
+export * from '@ss200052/cordis'
+export * from '@ss200052/cosmokit'
 
-export * from '@deepseek-ai/satori-element'
+export * from '@ss200052/satori-element'
 
 export * from './protocol.ts'
 export * from './mode.ts'
@@ -34,7 +34,7 @@ export * from './session.ts'
 // publishes the ordinary observer events below; `internal/session` fires for every envelope, including `internal`
 // ones, which `bot.dispatch` then re-emits as `ctx.emit(internal.type, internal.data, bot)`.
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   export interface Context {
     [Context.session]: Session
     satori: Satori
@@ -54,11 +54,11 @@ declare module '@deepseek-ai/cordis' {
     'message'(session: Session): void
     /** `session.event.deleted` */
     'message-deleted'(session: Session): void
-    /** `session.button`; the bot routes `onClick` callbacks, dsh-im re-emits as `im/button`. */
+    /** `session.button`; the bot routes `onClick` callbacks, genhai-im re-emits as `im/button`. */
     'interaction/button'(session: Session): void
-    /** `session.select`; the bot routes `onSelect` callbacks, dsh-im re-emits as `im/select`. */
+    /** `session.select`; the bot routes `onSelect` callbacks, genhai-im re-emits as `im/select`. */
     'interaction/select'(session: Session): void
-    /** `session.check`; the bot routes `onChange` callbacks of a checkbox, dsh-im re-emits as `im/check`. */
+    /** `session.check`; the bot routes `onChange` callbacks of a checkbox, genhai-im re-emits as `im/check`. */
     'interaction/check'(session: Session): void
     /** `session.event.reaction` */
     'reaction-added'(session: Session): void

@@ -1,15 +1,15 @@
 /** Native application objects independent of evaluator ownership and persistence. */
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { Branded } from '@ss200052/genhai-brand'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+import type { ObjectJsonSchema } from '@ss200052/genhai-tools'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import type { z } from 'zod'
 import type { CuaApplicationId } from './application-types.ts'
 import type { NativePrepare } from './native-client.ts'
 import type { ActionResult, AppsResult, CapabilitiesResult, HoverResult, SystemInputRequest, ShowResult, WindowsResult } from './protocol.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'cua-held-inputs': { kind: 'cua-held-inputs' } & Extract<ContextFormed, { form: 'notice' }>
     'cua-inputs-released': { kind: 'cua-inputs-released' } & Extract<ContextFormed, { form: 'notice' }>
@@ -80,7 +80,7 @@ export interface CuaOperationPrepareEvent {
   readonly input?: CuaOperationInput
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * An Agent's CUA operation is submitted to the native client, inside or outside a turn; the native helper then

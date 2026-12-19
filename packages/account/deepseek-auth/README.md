@@ -1,15 +1,15 @@
 ---
-description: "DeepSeek request authentication for plugins that call a DeepSeek API: one service chooses between the API key and the account sign-in, binds the credential to its deployment, and releases the request headers."
+description: "ss200052 request authentication for plugins that call a ss200052 API: one service chooses between the API key and the account sign-in, binds the credential to its deployment, and releases the request headers."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-deepseek-auth
+# @ss200052/genhai-deepseek-auth
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`dsh-deepseek-auth` authenticates requests to DeepSeek APIs through `ctx.deepseekAuth`. A consumer names the credential kinds its API accepts, the API key, the account sign-in, or both, and the billing its settings choose. The service orders the kinds, binds each to the deployment its credential belongs to, and releases the headers of the first kind that has a credential. The DeepSeek model routes, the Search and Fetch APIs, Messages search, and the experimental speech recognition provider use it. It stores nothing: keys come from the credential store or the launch environment, and the sign-in from the account service.
+`genhai-deepseek-auth` authenticates requests to ss200052 APIs through `ctx.deepseekAuth`. A consumer names the credential kinds its API accepts, the API key, the account sign-in, or both, and the billing its settings choose. The service orders the kinds, binds each to the deployment its credential belongs to, and releases the headers of the first kind that has a credential. The ss200052 model routes, the Search and Fetch APIs, Messages search, and the experimental speech recognition provider use it. It stores nothing: keys come from the credential store or the launch environment, and the sign-in from the account service.
 
 ## Table of Contents
 
@@ -25,17 +25,17 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-A plugin that calls a DeepSeek API asks this service for the credential of one request. The plugin sends the request itself and words its own failures.
+A plugin that calls a ss200052 API asks this service for the credential of one request. The plugin sends the request itself and words its own failures.
 
 ### When to use it
 
-Use it for every request a Host plugin sends to a DeepSeek deployment. Mount it in every composition that mounts a DeepSeek model route or a DeepSeek web provider; those plugins require it. It needs no configuration. It reads the credentials service and the account service when they are mounted and works without either.
+Use it for every request a Host plugin sends to a ss200052 deployment. Mount it in every composition that mounts a ss200052 model route or a ss200052 web provider; those plugins require it. It needs no configuration. It reads the credentials service and the account service when they are mounted and works without either.
 
 ### Authorizing a request
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-deepseek-auth'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-deepseek-auth'
 
 declare const ctx: Context
 declare const route: string | undefined // provider route of the conversation's latest model request
@@ -48,7 +48,7 @@ const authorization = await ctx.deepseekAuth.authorize({
   route,
   destination: { path: '/v1/tools/search' },
 }, signal)
-if (authorization === undefined) throw new Error('no DeepSeek credential is configured')
+if (authorization === undefined) throw new Error('no ss200052 credential is configured')
 await fetch(authorization.endpoint, {
   method: 'POST', redirect: 'error', headers: authorization.headers, signal,
 })
@@ -68,7 +68,7 @@ A route belongs to the first two `auto` rows only while the plugin that register
 
 `destination` is a path appended to the origin of the chosen kind's deployment, or one absolute `url`. A kind serves an absolute URL only when the URL is under the origin of that kind's deployment and embeds no credentials, so a key is never sent to another origin.
 
-An authorization carries `kind`, `endpoint`, and `headers` ready to send. An API key is sent as `Authorization: Bearer` unless `apiKeyHeaders` specifies `x-api-key` or both headers. For DSH account-token requests, the authentication service returns the account service's `headers` and optional `credentialHeaders` unchanged. Use `credentialHeaders ?? headers` to compute credential fingerprints without client metadata. For account authorization, call `reject()` after an HTTP 401 to invalidate the credential. When `revoked` aborts on sign-out, stop the request and report a request failure, not caller cancellation.
+An authorization carries `kind`, `endpoint`, and `headers` ready to send. An API key is sent as `Authorization: Bearer` unless `apiKeyHeaders` specifies `x-api-key` or both headers. For GENHAI account-token requests, the authentication service returns the account service's `headers` and optional `credentialHeaders` unchanged. Use `credentialHeaders ?? headers` to compute credential fingerprints without client metadata. For account authorization, call `reject()` after an HTTP 401 to invalidate the credential. When `revoked` aborts on sign-out, stop the request and report a request failure, not caller cancellation.
 
 `candidates(request)` returns the same kinds in the same order without reading a credential. Each candidate answers `configured()` for readiness checks and `resolve(signal)` for the credential, and names its `endpoint` and, for an API key, its `reference` for diagnostics. `routeKind(route)` names the kind a mounted model route plugin connected under that route id, and `undefined` for every other route.
 
@@ -82,9 +82,9 @@ An authorization carries `kind`, `endpoint`, and `headers` ready to send. An API
 A model route plugin connects the provider route it registers and its settings from within `ctx.effect()`:
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-deepseek-auth'
+import type { Context } from '@ss200052/cordis'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type {} from '@ss200052/genhai-deepseek-auth'
 
 declare const ctx: Context
 declare const settings: () => { baseURL: string; apiKeyEnv: string }
@@ -97,7 +97,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'deepseek-official', () => 
 
 The service calls the function for each request, so a settings change reaches the next request. While the connection exists, `auto` billing orders a conversation on that route by the connected kind. A request can carry its own connection of a kind in `connections`, which replaces the connected or default one: a model route passes the configuration generation it captured for one model request, and a consumer with its own endpoint and key passes those.
 
-A key is read through the credentials service when one is mounted and through the launch environment otherwise, as [`dsh-credentials`](../../credentials/credentials/README.md) defines for references.
+A key is read through the credentials service when one is mounted and through the launch environment otherwise, as [`genhai-credentials`](../../credentials/credentials/README.md) defines for references.
 
 ### What can go wrong
 
@@ -119,7 +119,7 @@ This section explains the design decisions behind the service; the observable be
 
 ### Design philosophy
 
-- **Consumers declare what their API accepts; the service chooses.** DeepSeek adds account authentication to its APIs one at a time. A consumer's `accepts` list is the only place that records what one API accepts, so widening it is the whole change when an API gains a kind.
+- **Consumers declare what their API accepts; the service chooses.** ss200052 adds account authentication to its APIs one at a time. A consumer's `accepts` list is the only place that records what one API accepts, so widening it is the whole change when an API gains a kind.
 - **A credential is bound to its deployment.** Each kind has one deployment at a time, and a credential is released only for destinations under that deployment's origin.
 - **The model routes are consumers.** The route plugins connect their settings and ask for authorization like every other consumer, so the transport and the model service hold no credential interface.
 - **The service depends on no consumer.** It reads the credential store and the account service and names no model route: each route plugin passes its own route id when it connects, and `auto` billing compares the conversation's route with the connected ids.
@@ -143,7 +143,7 @@ The service holds only the connections model route plugins registered; each disp
 ## Further Exploration
 
 - [Account package map](../README.md) — the account service and this service.
-- [DeepSeek account subsystem](../../../docs/subsystems/account.md) — the account sign-in and the request credentials this service releases.
+- [ss200052 account subsystem](../../../docs/subsystems/account.md) — the account sign-in and the request credentials this service releases.
 - [Credential-reference seam](../../credentials/credentials/README.md) — how a key reference is read and checked.
 
 -----
@@ -164,7 +164,7 @@ No invalidation; no credential enters a request prefix.
 These limits define when this package is a poor fit or needs special care. They are current package constraints, not a task backlog.
 
 - **One deployment per kind** — a second `deepseek-official` style route with its own key and endpoint cannot connect; a consumer that needs another key passes its own connection in the request.
-- **A route counts as a DeepSeek route only while its plugin is connected** — a conversation recorded on `deepseek-account` or `deepseek-official` follows the order of other routes, API key and then account sign-in, while that plugin is not mounted, and so does a DeepSeek model reached through another provider plugin.
+- **A route counts as a ss200052 route only while its plugin is connected** — a conversation recorded on `deepseek-account` or `deepseek-official` follows the order of other routes, API key and then account sign-in, while that plugin is not mounted, and so does a ss200052 model reached through another provider plugin.
 - **No credential validation** — `configured()` reports presence only, so a wrong key counts as configured until the destination rejects it.
 
 <a id="dev-note"></a>

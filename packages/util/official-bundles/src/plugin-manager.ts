@@ -6,15 +6,15 @@
  * entry, installation-carried bundles, and unaddressable rows stay protected by their own rules.
  */
 export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
-  '@deepseek-ai/cordis-plugin-include', '@deepseek-ai/dsh-api-gateway',
-  '@deepseek-ai/dsh-host-webserver', '@deepseek-ai/dsh-client-modules',
-  '@deepseek-ai/dsh-client-ui-plugin-manager',
-  '@deepseek-ai/dsh-host-plugin-inventory', '@deepseek-ai/dsh-typert-registry',
-  '@deepseek-ai/dsh-api-remotes', '@deepseek-ai/dsh-api-remote-access',
-  '@deepseek-ai/cordis-plugin-timer', '@deepseek-ai/dsh-client-connection',
-  '@deepseek-ai/dsh-host-frontend-static', '@deepseek-ai/dsh-tools',
-  '@deepseek-ai/dsh-hmr',
+  '@ss200052/genhai-plugin-manager', '@ss200052/cordis-plugin-loader',
+  '@ss200052/cordis-plugin-include', '@ss200052/genhai-api-gateway',
+  '@ss200052/genhai-host-webserver', '@ss200052/genhai-client-modules',
+  '@ss200052/genhai-client-ui-plugin-manager',
+  '@ss200052/genhai-host-plugin-inventory', '@ss200052/genhai-typert-registry',
+  '@ss200052/genhai-api-remotes', '@ss200052/genhai-api-remote-access',
+  '@ss200052/cordis-plugin-timer', '@ss200052/genhai-client-connection',
+  '@ss200052/genhai-host-frontend-static', '@ss200052/genhai-tools',
+  '@ss200052/genhai-hmr',
 ])
 
 /**
@@ -23,22 +23,22 @@ export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
  * configuration still enables them.
  */
 export const HIDDEN_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-web-app',
-  '@deepseek-ai/dsh-desktop-host',
-  '@deepseek-ai/dsh-headless',
-  '@deepseek-ai/dsh-sdk-app',
-  '@deepseek-ai/dsh-sdk-preset',
-  '@deepseek-ai/dsh-acp-app',
-  '@deepseek-ai/dsh-sdk-minimal',
-  '@deepseek-ai/dsh-cua-mcp',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-client-ui-exec-host',
+  '@ss200052/genhai-base',
+  '@ss200052/genhai-web-app',
+  '@ss200052/genhai-desktop-host',
+  '@ss200052/genhai-headless',
+  '@ss200052/genhai-sdk-app',
+  '@ss200052/genhai-sdk-preset',
+  '@ss200052/genhai-acp-app',
+  '@ss200052/genhai-sdk-minimal',
+  '@ss200052/genhai-cua-mcp',
+  '@ss200052/genhai-experimental-tool-worktree',
+  '@ss200052/genhai-client-ui-exec-host',
 ])
 
 /** Bundles whose plugin manager cards and details require the Desktop renderer. */
 export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@ss200052/genhai-office-frame-forwarding-bundle',
 ])
 
 /**
@@ -46,10 +46,10 @@ export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
  * this list, decides whether a bundle appears on the main list.
  */
 export const EXTENSION_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
+  '@ss200052/genhai-experimental-voice-input-bundle',
+  '@ss200052/genhai-read-aloud-bundle',
+  '@ss200052/genhai-experimental-plugin-market-bundle',
+  '@ss200052/genhai-experimental-auto-review',
 ]
 
 /**
@@ -57,37 +57,37 @@ export const EXTENSION_BUNDLES: readonly string[] = [
  * which includes every eligible bundle, ranks them last in this order.
  */
 export const MORE_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-subagent-codex',
-  '@deepseek-ai/dsh-subagent-claude-code',
+  '@ss200052/genhai-experimental-inspector-profile',
+  '@ss200052/genhai-timeline',
+  '@ss200052/genhai-experimental-terminal-bundle',
+  '@ss200052/genhai-experimental-cot-translation-bundle',
+  '@ss200052/genhai-experimental-session-search',
+  '@ss200052/genhai-experimental-session-titles-bundle',
+  '@ss200052/genhai-experimental-badge-skill-bundle',
+  '@ss200052/genhai-office-frame-forwarding-bundle',
+  '@ss200052/genhai-session-auto-resume',
+  '@ss200052/genhai-subagent-codex',
+  '@ss200052/genhai-subagent-claude-code',
 ]
 
 /** Official bundles the plugin manager marks with the Experimental badge. */
 export const EXPERIMENTAL_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-experimental-forge-bundle',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-liveshare',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-client-ui-connectors',
-  '@deepseek-ai/dsh-client-ui-exec-host',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@ss200052/genhai-timeline',
+  '@ss200052/genhai-experimental-terminal-bundle',
+  '@ss200052/genhai-experimental-voice-input-bundle',
+  '@ss200052/genhai-read-aloud-bundle',
+  '@ss200052/genhai-experimental-auto-review',
+  '@ss200052/genhai-experimental-inspector-profile',
+  '@ss200052/genhai-experimental-forge-bundle',
+  '@ss200052/genhai-experimental-tool-worktree',
+  '@ss200052/genhai-experimental-cot-translation-bundle',
+  '@ss200052/genhai-experimental-session-search',
+  '@ss200052/genhai-experimental-session-titles-bundle',
+  '@ss200052/genhai-experimental-badge-skill-bundle',
+  '@ss200052/genhai-experimental-plugin-market-bundle',
+  '@ss200052/genhai-experimental-liveshare',
+  '@ss200052/genhai-session-auto-resume',
+  '@ss200052/genhai-client-ui-connectors',
+  '@ss200052/genhai-client-ui-exec-host',
+  '@ss200052/genhai-office-frame-forwarding-bundle',
 ])

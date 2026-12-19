@@ -1,23 +1,23 @@
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import BasicCompactionEngine from '@deepseek-ai/dsh-compaction-basic'
-import type { BasicCompactionConfig } from '@deepseek-ai/dsh-compaction-basic'
-import { selectCompactableRange } from '@deepseek-ai/dsh-compaction-basic/src/region.ts'
-import { answeredRouteProjectionDefinition } from '@deepseek-ai/dsh-compaction-basic/src/answered-route.ts'
-import { frameSummary } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import type { SummarizationInput, SummaryResult } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@deepseek-ai/dsh-compaction'
+import { Context } from '@ss200052/cordis'
+import type { AttachmentId } from '@ss200052/genhai-attachment/types'
+import BasicCompactionEngine from '@ss200052/genhai-compaction-basic'
+import type { BasicCompactionConfig } from '@ss200052/genhai-compaction-basic'
+import { selectCompactableRange } from '@ss200052/genhai-compaction-basic/src/region.ts'
+import { answeredRouteProjectionDefinition } from '@ss200052/genhai-compaction-basic/src/answered-route.ts'
+import { frameSummary } from '@ss200052/genhai-compaction-basic/src/summarizer.ts'
+import type { SummarizationInput, SummaryResult } from '@ss200052/genhai-compaction-basic/src/summarizer.ts'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CompactionId } from '@ss200052/genhai-compaction/types'
+import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@ss200052/genhai-compaction'
 import {
   resolveCompactSpec,
   resolveConfig,
   resolveTargetPolicy,
-} from '@deepseek-ai/dsh-compaction-basic/src/config.ts'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
-import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-compaction-basic/src/config.ts'
+import type { CompactionResult } from '@ss200052/genhai-compaction'
+import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@ss200052/genhai-llm'
+import type { ContextFormed, ReasoningEffortId } from '@ss200052/genhai-llm'
 import type {
   ContentBlock,
   GenerateOptions,
@@ -27,19 +27,19 @@ import type {
   Message,
   StreamChunk,
   TokenUsage,
-} from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import { agentEvents, type Agent, type RequestErrorAction } from '@deepseek-ai/dsh-agent'
-import ToolResultPruner from '@deepseek-ai/dsh-compaction-tool-result-pruner'
-import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@ss200052/genhai-llm'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import SessionStore, { Session } from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import TokenMeter from '@ss200052/genhai-token-meter'
+import { agentEvents, type Agent, type RequestErrorAction } from '@ss200052/genhai-agent'
+import ToolResultPruner from '@ss200052/genhai-compaction-tool-result-pruner'
+import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import type { CheckpointRows } from '@ss200052/genhai-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

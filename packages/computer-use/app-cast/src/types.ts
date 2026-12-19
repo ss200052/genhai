@@ -1,8 +1,8 @@
 /** Browser-safe application casting identities and live state. */
-import type { Volatile } from '@deepseek-ai/cordis'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type { Volatile } from '@ss200052/cordis'
+import type { Branded } from '@ss200052/genhai-brand'
+import type { FrameRxId } from '@ss200052/genhai-frame-forwarding/types'
+import type {} from '@ss200052/genhai-typert-protocol'
 
 /** Subscription timing published to the Desktop client. */
 export interface AppCastClientConfig {
@@ -67,7 +67,7 @@ export interface AppCastState {
   readonly failure?: AppCastFailure
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Capture failures classified without transmitting private producer credentials. */
     'appCast/native': {

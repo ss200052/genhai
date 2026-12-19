@@ -2,20 +2,20 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vit
 import {
   checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService,
   mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Context } from '@deepseek-ai/cordis'
+} from '@ss200052/genhai-agent-loop-testkit'
+import { Context } from '@ss200052/cordis'
 import {
   SessionId,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
+} from '@ss200052/genhai-session'
+import SessionStore, { type Session } from '@ss200052/genhai-session-store'
+import type { SandboxMode } from '@ss200052/genhai-sandbox'
+import type { ApprovalPolicy } from '@ss200052/genhai-user-approval'
 import PermissionPresetService, {
   AUTO_PRESET, CUSTOM_PRESET,
-} from '@deepseek-ai/dsh-permission-presets'
+} from '@ss200052/genhai-permission-presets'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const configurations = new WeakMap<Context, Awaited<ReturnType<typeof liveConfig>>>()
 

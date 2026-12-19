@@ -4,29 +4,29 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionHeader } from '@deepseek-ai/dsh-session'
-import type { SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import type { SessionHeader } from '@ss200052/genhai-session'
+import type { SessionPersistenceSnapshot } from '@ss200052/genhai-session-persistence'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import SessionProjectionCache, {
   checkpointRecord,
   projectionCacheDomainSpec,
   type CheckpointRecord,
-} from '@deepseek-ai/dsh-session-projection-cache'
-import { titleProjectionDefinition } from '@deepseek-ai/dsh-session-title'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import { subagentCatalogProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/catalog.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+} from '@ss200052/genhai-session-projection-cache'
+import { titleProjectionDefinition } from '@ss200052/genhai-session-title'
+import Storage from '@ss200052/genhai-storage'
+import * as StorageDomain from '@ss200052/genhai-storage-domain'
+import * as StorageJson from '@ss200052/genhai-storage-json'
+import { subagentCatalogProjectionDefinition } from '@ss200052/genhai-subagent/src/catalog.ts'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
 import { attachStoredSession, createSessionTestController } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const contexts: Context[] = []
 const roots: string[] = []
@@ -46,7 +46,7 @@ afterEach(async () => {
 })
 
 async function harness(withPersistence = true) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-projection-discovery-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-projection-discovery-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)

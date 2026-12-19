@@ -1,7 +1,7 @@
-import { prepareWebsiteInstaller } from '@deepseek-ai/dsh-desktop-publisher/desktop-website-installer.ts'
-import { publishDesktopRelease, type DesktopPublishOperations, type DesktopRemoteObject } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish.ts'
+import { prepareWebsiteInstaller } from '@ss200052/genhai-desktop-publisher/desktop-website-installer.ts'
+import { publishDesktopRelease, type DesktopPublishOperations, type DesktopRemoteObject } from '@ss200052/genhai-desktop-publisher/desktop-publish.ts'
 import { rollbackDesktopChannel } from '../scripts/desktop-rollback.ts'
-import { prepareDesktopRollout } from '@deepseek-ai/dsh-desktop-publisher/desktop-rollout.ts'
+import { prepareDesktopRollout } from '@ss200052/genhai-desktop-publisher/desktop-rollout.ts'
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtemp, mkdir, readFile, rm, utimes, writeFile } from 'node:fs/promises'
@@ -10,7 +10,7 @@ import { join } from 'node:path'
 import { unzipSync } from 'fflate'
 import { afterEach, expect, it } from 'vitest'
 import { desktopReleasesRoot, retainDesktopCi, resolveDesktopRetentionRunner } from '../scripts/retain-desktop-ci.ts'
-import { verifyRetainedDesktopRelease } from '@deepseek-ai/dsh-desktop-publisher/desktop-release-store.ts'
+import { verifyRetainedDesktopRelease } from '@ss200052/genhai-desktop-publisher/desktop-release-store.ts'
 import { verifyDesktopArchive } from '../scripts/archive-desktop-ci.ts'
 import { prepareDesktopPublication } from '../scripts/publish-desktop-ci.ts'
 
@@ -27,18 +27,18 @@ async function retainedFixture(target: 'win-x64' | 'mac-x64' | 'mac-arm64', qual
   await mkdir(artifacts, { recursive: true })
   await mkdir(join(config, 'presets'), { recursive: true })
   await writeFile(join(appRoot, 'package.json'), '{"version":"1.0.0"}')
-  await writeFile(join(config, 'presets/test.env'), `DSH_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_RELEASE_ID=${'a'.repeat(32)}\n`)
-  const names = debug ? (target === 'win-x64' ? [`deepseek-harness-1.0.0-win-x64-${qualification}.exe`]
-    : [`deepseek-harness-1.0.0-${target}-${qualification}.dmg`, `deepseek-harness-1.0.0-${target}-${qualification}.zip`]) : target === 'win-x64'
-    ? ['deepseek-harness-1.0.0-win-x64.exe', 'deepseek-harness-1.0.0-win-x64.exe.blockmap', 'win-x64-release.json', 'stable.yml']
-    : [`deepseek-harness-1.0.0-${target}.dmg`, `deepseek-harness-1.0.0-${target}.zip`, `deepseek-harness-1.0.0-${target}.zip.blockmap`, `${target}-release.json`, 'stable-mac.yml']
+  await writeFile(join(config, 'presets/test.env'), `GENHAI_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_RELEASE_ID=${'a'.repeat(32)}\n`)
+  const names = debug ? (target === 'win-x64' ? [`genhai-1.0.0-win-x64-${qualification}.exe`]
+    : [`genhai-1.0.0-${target}-${qualification}.dmg`, `genhai-1.0.0-${target}-${qualification}.zip`]) : target === 'win-x64'
+    ? ['genhai-1.0.0-win-x64.exe', 'genhai-1.0.0-win-x64.exe.blockmap', 'win-x64-release.json', 'stable.yml']
+    : [`genhai-1.0.0-${target}.dmg`, `genhai-1.0.0-${target}.zip`, `genhai-1.0.0-${target}.zip.blockmap`, `${target}-release.json`, 'stable-mac.yml']
   await Promise.all(names.map(name => writeFile(join(artifacts, name), `fixture ${name}`)))
   const env = {
-    DSH_DESKTOP_RELEASES_DIR: '', DSH_PACKAGING_CONFIG_DIR: config, DSH_PACKAGING_PRESET: 'test', DSH_DESKTOP_TARGET_PLATFORM: target === 'win-x64' ? 'win32' : 'darwin',
-    DSH_DESKTOP_TARGET_ARCH: target === 'mac-arm64' ? 'arm64' : 'x64', PACKAGE_SOURCE_REF: 'master', PACKAGE_SOURCE_SHA: 'b'.repeat(40), PACKAGE_VERSION: '1.0.0',
+    GENHAI_DESKTOP_RELEASES_DIR: '', GENHAI_PACKAGING_CONFIG_DIR: config, GENHAI_PACKAGING_PRESET: 'test', GENHAI_DESKTOP_TARGET_PLATFORM: target === 'win-x64' ? 'win32' : 'darwin',
+    GENHAI_DESKTOP_TARGET_ARCH: target === 'mac-arm64' ? 'arm64' : 'x64', PACKAGE_SOURCE_REF: 'master', PACKAGE_SOURCE_SHA: 'b'.repeat(40), PACKAGE_VERSION: '1.0.0',
     PACKAGE_SIGNING: qualification === 'unsigned' ? 'unsigned' : 'signed', PACKAGE_SKIP_NOTARIZATION: qualification === 'unnotarized' ? 'true' : 'false', GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '2',
     GITHUB_STEP_SUMMARY: join(root, 'summary.md'),
-    DESKTOP_PUBLISH_RUNNERS: JSON.stringify({ dedicated: { label: 'dsh-dedicated', target: [target] } }),
+    DESKTOP_PUBLISH_RUNNERS: JSON.stringify({ dedicated: { label: 'genhai-dedicated', target: [target] } }),
     GITHUB_REPOSITORY: 'owner/repository', GITHUB_SHA: 'b'.repeat(40), RUNNER_NAME: 'dedicated',
   }
   const directory = await retainDesktopCi(env, appRoot)
@@ -123,10 +123,10 @@ it.each([
 })
 
 it('rejects missing or ambiguous archival routing before packaging starts', () => {
-  const env = { RUNNER_NAME: 'dedicated', DSH_DESKTOP_TARGET_PLATFORM: 'darwin', DSH_DESKTOP_TARGET_ARCH: 'arm64' }
+  const env = { RUNNER_NAME: 'dedicated', GENHAI_DESKTOP_TARGET_PLATFORM: 'darwin', GENHAI_DESKTOP_TARGET_ARCH: 'arm64' }
   expect(() => resolveDesktopRetentionRunner(env)).toThrow('DESKTOP_PUBLISH_RUNNERS is required')
   expect(() => resolveDesktopRetentionRunner({ ...env, DESKTOP_PUBLISH_RUNNERS: JSON.stringify({
-    dedicated: { label: 'dsh-shared', target: 'mac-arm64' }, other: { label: 'dsh-shared', target: 'mac-arm64' },
+    dedicated: { label: 'genhai-shared', target: 'mac-arm64' }, other: { label: 'genhai-shared', target: 'mac-arm64' },
   }) })).toThrow('unique artifact routing label')
 })
 
@@ -199,22 +199,22 @@ it.each([
   const config = join(root, 'config')
   const origin = production ? 'https://download.deepseek.com' : 'https://updates.example.com'
   const id = 'a'.repeat(32)
-  const prefix = production ? 'dsh-desk' : `dsh-desk/${id}`
+  const prefix = production ? 'genhai-desk' : `genhai-desk/${id}`
   const commit = 'b'.repeat(40)
-  const filename = 'deepseek-harness-1.0.0-linux-x86_64.AppImage'
+  const filename = 'genhai-1.0.0-linux-x86_64.AppImage'
   const env = {
-    DSH_PACKAGING_CONFIG_DIR: config, DSH_PACKAGING_PRESET: preset, DSH_DESKTOP_UPDATE_CHANNEL: channel,
-    DSH_DESKTOP_TARGET_PLATFORM: 'linux', DSH_DESKTOP_TARGET_ARCH: 'x64', PACKAGE_SOURCE_REF: 'master',
+    GENHAI_PACKAGING_CONFIG_DIR: config, GENHAI_PACKAGING_PRESET: preset, GENHAI_DESKTOP_UPDATE_CHANNEL: channel,
+    GENHAI_DESKTOP_TARGET_PLATFORM: 'linux', GENHAI_DESKTOP_TARGET_ARCH: 'x64', PACKAGE_SOURCE_REF: 'master',
     PACKAGE_SOURCE_SHA: commit, PACKAGE_VERSION: '1.0.0', GITHUB_RUN_ID: '1', GITHUB_RUN_ATTEMPT: '1',
     GITHUB_REPOSITORY: 'owner/repo', GITHUB_SHA: 'c'.repeat(40), RUNNER_NAME: 'linux',
-    DESKTOP_PUBLISH_RUNNERS: JSON.stringify({ linux: { label: 'dsh-linux', target } }),
+    DESKTOP_PUBLISH_RUNNERS: JSON.stringify({ linux: { label: 'genhai-linux', target } }),
   }
   await mkdir(artifacts, { recursive: true })
   await mkdir(join(config, 'presets'), { recursive: true })
   await mkdir(join(config, 'publishing'))
   await writeFile(join(config, `publishing/${preset}.json`), JSON.stringify({ origin, bucket: 'test-123', credentialsFile: join(root, 'absent'),
     ...(production ? { githubApp: { clientId: 'fixture', privateKeyFile: join(root, 'key') } } : {}) }))
-  await writeFile(join(config, `presets/${preset}.env`), production ? 'DSH_DESKTOP_AUTO_UPDATE_ENV=production\n' : `DSH_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_ORIGIN=${origin}\nDOWNLOAD_TEST_RELEASE_ID=${id}\n`)
+  await writeFile(join(config, `presets/${preset}.env`), production ? 'GENHAI_DESKTOP_AUTO_UPDATE_ENV=production\n' : `GENHAI_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_ORIGIN=${origin}\nDOWNLOAD_TEST_RELEASE_ID=${id}\n`)
   await writeFile(join(root, 'package.json'), '{"version":"1.0.0"}')
   const record = { schemaVersion: 1, target, environment: preset, channel, version: '1.0.0',
     publicUrl: `${origin}/${prefix}/feeds/linux-x64/`, commit, dirty: false }
@@ -222,7 +222,7 @@ it.each([
   const entry = { url: filename, size: payload.length, sha512: createHash('sha512').update(payload).digest('base64') }
   const yaml = (file = entry) => JSON.stringify({ version: record.version, files: [file], packages: { x64: { path: 'stale.7z' } } })
   await writeFile(join(artifacts, filename), payload)
-  await writeFile(join(artifacts, 'deepseek-harness-0.9.0-linux-x86_64.AppImage'), payload)
+  await writeFile(join(artifacts, 'genhai-0.9.0-linux-x86_64.AppImage'), payload)
   await writeFile(join(artifacts, 'other-linux.yml'), yaml())
   const completionPath = join(artifacts, 'linux-x64-release.json')
   await writeFile(completionPath, JSON.stringify(record))
@@ -246,9 +246,9 @@ it.each([
     ['stable', 'develop', 'nightly'].map(name => `${prefix}/feeds/linux-x64/${name}-linux.yml`),
   )
   if (channel === 'stable') {
-    const installer = await prepareWebsiteInstaller(directory, manifest, { ...selected.route, runnerLabel: 'dsh-linux' }, 'owner/repo', 'test-123')
+    const installer = await prepareWebsiteInstaller(directory, manifest, { ...selected.route, runnerLabel: 'genhai-linux' }, 'owner/repo', 'test-123')
     try {
-      expect(installer.plan.publicUrl).toBe('https://download.deepseek.com/desktop/dsh-latest-linux-x64.AppImage')
+      expect(installer.plan.publicUrl).toBe('https://download.deepseek.com/desktop/genhai-latest-linux-x64.AppImage')
       expect(installer.contentDisposition).toContain(filename)
     } finally {
       await installer.handle.close()
@@ -256,7 +256,7 @@ it.each([
   } else {
     await expect(prepareDesktopPublication({ ...inputs, DESKTOP_UPLOAD_WEBSITE: 'true' })).rejects.toThrow('stable')
   }
-  const rollout = await prepareDesktopRollout(directory, manifest, { DSH_DESKTOP_AUTO_UPDATE_ENV: preset, DOWNLOAD_PROD_COS_BUCKET: 'test-123', DOWNLOAD_TEST_COS_BUCKET: 'test-123',
+  const rollout = await prepareDesktopRollout(directory, manifest, { GENHAI_DESKTOP_AUTO_UPDATE_ENV: preset, DOWNLOAD_PROD_COS_BUCKET: 'test-123', DOWNLOAD_TEST_COS_BUCKET: 'test-123',
     DOWNLOAD_TEST_ORIGIN: origin, DOWNLOAD_TEST_RELEASE_ID: id }, 'nightly')
   expect(rollout.expected).not.toContain('stale.7z')
   const objects = new Map<string, DesktopRemoteObject>()

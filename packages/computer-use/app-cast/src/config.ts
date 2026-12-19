@@ -1,5 +1,5 @@
 /** Validated application capture resource limits. */
-import Schema from '@deepseek-ai/schemastery'
+import Schema from '@ss200052/schemastery'
 import { DEFAULT_RECONNECT_DELAY_MS } from './defaults.ts'
 import type { AppCastClientConfig } from './types.ts'
 

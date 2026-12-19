@@ -1,16 +1,16 @@
 /** Session Remote owner: cold reads, explicit Agent commands, and live control state. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { errorChain, type MessageSource } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { Remote, RemoteError, TypertRemoteService, principalOf } from '@deepseek-ai/dsh-typert-protocol'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
+import type { Agent } from '@ss200052/genhai-agent'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { errorChain, type MessageSource } from '@ss200052/genhai-llm'
+import type {} from '@ss200052/genhai-client-file-upload'
+import type { SessionId } from '@ss200052/genhai-session'
+import type { SessionObservation } from '@ss200052/genhai-session-query'
+import { Remote, RemoteError, TypertRemoteService, principalOf } from '@ss200052/genhai-typert-protocol'
+import { canonicalClientTimeZone } from '@ss200052/genhai-util-time'
+import { assertNever } from '@ss200052/genhai-util-values'
+import type {} from '@ss200052/genhai-api-remote-access'
 import {
   ApiSessionAgentController,
   type ApiSessionAgentResult,
@@ -61,7 +61,7 @@ export type { ForkPlan, ForkPlanner, ForkSetupHook } from './commands.ts'
 export type { ForkCut } from './fork-cut.ts'
 export { SessionSkillCatalog } from './skill-catalog.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Host Session business API and Remote namespace owner. */
     sessionController: SessionController

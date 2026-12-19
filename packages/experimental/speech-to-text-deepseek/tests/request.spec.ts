@@ -5,7 +5,7 @@ import { dropped, failed, json, raw, recognized, serviceDouble, silent, type Rep
 
 const body = new Uint8Array(new ArrayBuffer(4))
 function request(endpoint: string, overrides: Partial<AttemptRequest> = {}): AttemptRequest {
-  return { endpoint, body, contentType: 'application/octet-stream', headers: { 'x-dsh-auth-token': 't' },
+  return { endpoint, body, contentType: 'application/octet-stream', headers: { 'x-genhai-auth-token': 't' },
     timeoutMs: 2000, maxResponseBytes: 64 * 1024, ...overrides }
 }
 async function outcome(reply: Reply, overrides: Partial<AttemptRequest> = {}) {

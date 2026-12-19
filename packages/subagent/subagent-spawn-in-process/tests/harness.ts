@@ -1,22 +1,22 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { join } from 'node:path'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { LocalBashExecutor } from '@ss200052/genhai-bash-local'
+import * as BashEnvPlugin from '@ss200052/genhai-shell-env'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import * as ToolBash from '@ss200052/genhai-tool-bash'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import SubagentRuntime from '@ss200052/genhai-subagent'
 import * as Spawn from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as ToolSubagent from '@deepseek-ai/dsh-tool-subagent'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import * as ToolSubagent from '@ss200052/genhai-tool-subagent'
 
 /**
- * Shared harness for the spawn-backend e2e: the full real stack (DeepSeek
+ * Shared harness for the spawn-backend e2e: the full real stack (ss200052
  * adapter + real bash tool + the subagent tool bound to the spawn backend), so
  * a real parent agent can delegate to a real in-process child that does real
  * work (writes a file). Lives outside the *.e2e.ts pattern so importing it never
@@ -34,7 +34,7 @@ export async function spawnHarness(workdir: string): Promise<Context> {
   })
   await ctx.plugin(AgentLoop, {})
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek)
+  await ctx.plugin(Llmss200052)
   await ctx.plugin(LocalSubprocessRuntime)
   await ctx.plugin(BashEnvPlugin)
   await ctx.plugin(LocalBashExecutor, { cwd: workdir, timeoutMs: 30_000 })

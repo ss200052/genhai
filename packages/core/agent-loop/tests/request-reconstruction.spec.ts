@@ -5,27 +5,27 @@
  * replacement or header change explains the difference.
  */
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createUserMessage, LlmError, type ReasoningEffortId  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmModelReasoningInfo, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { EpochHeader, SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore, { canonicalHeader } from '@deepseek-ai/dsh-session-store'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { createUserMessage, LlmError, type ReasoningEffortId  } from '@ss200052/genhai-llm'
+import type { GenerateOptions, LlmModelReasoningInfo, LlmResolvedModelInfo, StreamChunk } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+import type { EpochHeader, SessionId } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionStore, { canonicalHeader } from '@ss200052/genhai-session-store'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createDetachedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { createDetachedSession } from '@ss200052/genhai-agent-loop-testkit'
 import { MockAdapter, textResponse, toolCallResponse } from './mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'outer-wrapper': { kind: 'outer-wrapper' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

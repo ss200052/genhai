@@ -135,7 +135,7 @@ describe.each(['deepseek', 'pi-ai'] as const)('%s model ordering', (family) => {
     const dataTransfer = transfer()
     fireEvent.dragStart(source, { dataTransfer })
     expect(dataTransfer.effectAllowed).toBe('move')
-    expect(dataTransfer.setData).toHaveBeenCalledExactlyOnceWith('application/x-dsh-model-order', '1')
+    expect(dataTransfer.setData).toHaveBeenCalledExactlyOnceWith('application/x-genhai-model-order', '1')
     fireEvent.dragOver(destination, { dataTransfer })
     expect(dataTransfer.dropEffect).toBe('move')
     expect(changed).not.toHaveBeenCalled()
@@ -149,7 +149,7 @@ describe.each(['deepseek', 'pi-ai'] as const)('%s model ordering', (family) => {
     expect(toggle(3).getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(toggle(3))
     expect(screen.getByLabelText<HTMLInputElement>(`${en.contextWindow} 3`).value).toBe('unfinished')
-    // Leaving a field respells a readable count in the DeepSeek catalog only; unreadable text stays in both.
+    // Leaving a field respells a readable count in the ss200052 catalog only; unreadable text stays in both.
     expect(screen.getByLabelText<HTMLInputElement>(`${en.maxTokens} 3`).value).toBe(family === 'deepseek' ? '2K' : '2000')
     expect(screen.queryByLabelText(`${en.contextWindow} 1`)).toBeNull()
     expect(first.contextWindow).toBe(4096)
@@ -327,7 +327,7 @@ describe.each(['deepseek', 'pi-ai'] as const)('%s model ordering', (family) => {
     fireEvent.click(screen.getByRole('button', { name: `${en.removeModel} 1` }))
     expect(list.isConnected).toBe(true)
     expect(list.querySelector('[data-row-key]')).toBeNull()
-    // Only the DeepSeek catalog explains an empty list; a hand-declared pi-ai route has nothing to inherit.
+    // Only the ss200052 catalog explains an empty list; a hand-declared pi-ai route has nothing to inherit.
     expect(screen.queryByText(en.modelsEmpty) !== null).toBe(family === 'deepseek')
     expect(screen.queryByText(en.modelsInherited)).toBeNull()
   })

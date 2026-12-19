@@ -1,23 +1,23 @@
 /**
  * Register a DeepSeek-backed provider in `ctx.web`. It calls the Anthropic-compatible Messages API
  * with native `web_search_20250305`. `ctx.deepseekAuth` releases its credential: a search initiated by
- * a Session whose latest model request used the DeepSeek account route authenticates with the account
+ * a Session whose latest model request used the ss200052 account route authenticates with the account
  * sign-in when the search endpoint has the origin of that route's base URL and the account service
  * allows the endpoint; every other search reuses `DEEPSEEK_API_KEY`. The provider
  * does not reuse `DEEPSEEK_BASE_URL`; auxiliary search has its own endpoint configuration. The
  * provider reports itself not ready for a model request whose search would have no credential.
- * @module @deepseek-ai/dsh-web-search-deepseek
+ * @module @ss200052/genhai-web-search-deepseek
  */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@ss200052/cordis'
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { DeepSeekAuthRequest } from '@deepseek-ai/dsh-deepseek-auth'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-web'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-agent'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type { DeepSeekAuthRequest } from '@ss200052/genhai-deepseek-auth'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
+import type {} from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-web'
 import {
   DeepSeekSearchProvider,
   DEEPSEEK_DEFAULT_API_VERSION,
@@ -42,14 +42,14 @@ export type { DeepSeekSearchLlmRequest, DeepSeekSearchProviderOptions } from './
 /** Cordis plugin name used by loader diagnostics. */
 export const name = 'web-search-deepseek'
 
-/** The web seam this provider registers into, and the DeepSeek authentication its searches ask for credentials. */
+/** The web seam this provider registers into, and the ss200052 authentication its searches ask for credentials. */
 export const inject = ['web', 'deepseekAuth']
 
 const DEFAULT_API_KEY_ENV = 'DEEPSEEK_API_KEY'
 
 /** Plugin config (all optional — `apply` fills env-var and constant defaults). */
 export interface Config {
-  /** Literal DeepSeek API key; prefer {@link apiKeyEnv} so no secret enters configuration files. */
+  /** Literal ss200052 API key; prefer {@link apiKeyEnv} so no secret enters configuration files. */
   apiKey: Volatile<string | undefined>
   /** Credential reference resolved for each search; defaults to `DEEPSEEK_API_KEY`. */
   apiKeyEnv: Volatile<string>
@@ -100,7 +100,7 @@ type SearchOptions = DeepSeekSearchProviderOptions & {
  * Project one resolved section into the options the provider serves its next
  * search with. Environment fallbacks stay here rather than in the provider:
  * every value it reads is already fully defaulted.
- * @param ctx - plugin context supplying the DeepSeek authentication, the Agent registry, and the environment.
+ * @param ctx - plugin context supplying the ss200052 authentication, the Agent registry, and the environment.
  * @param config - the currently authoritative section.
  * @returns options for one search.
  */
@@ -127,7 +127,7 @@ function resolveOptions(
       destination: { url: endpoint },
       // The referenced key is this provider's own too: it goes to the search endpoint, whatever the API-key route uses.
       connections: { 'api-key': { baseURL, reference } },
-      // Official DeepSeek expects `x-api-key`; an Anthropic-compatible proxy may expect `Authorization: Bearer`.
+      // Official ss200052 expects `x-api-key`; an Anthropic-compatible proxy may expect `Authorization: Bearer`.
       apiKeyHeaders: ['x-api-key', 'authorization'],
     }
   }
@@ -163,7 +163,7 @@ function resolveOptions(
  * read, answers false, because the search fails there instead of trying the next credential. Only
  * presence is checked: the API key's value is not read and the endpoint is not contacted, so a wrong
  * key or an endpoint without native search still counts as configured.
- * @param ctx - plugin context supplying the DeepSeek authentication.
+ * @param ctx - plugin context supplying the ss200052 authentication.
  * @param options - options the next search would use.
  * @param route - provider route of the model request being assembled.
  * @returns whether the account sign-in or an API key is available to that search.
@@ -182,7 +182,7 @@ async function searchConfigured(
 }
 
 /**
- * Register the DeepSeek search provider with `ctx.web`. Its `ready()` answers whether a
+ * Register the ss200052 search provider with `ctx.web`. Its `ready()` answers whether a
  * search for a model request on the given route would have a credential to send.
  */
 export function apply(ctx: Context, config: Config): void {

@@ -1,17 +1,17 @@
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import OTel from '@deepseek-ai/dsh-otel'
-import { Context } from '@deepseek-ai/cordis'
+import { createLiveSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import OTel from '@ss200052/genhai-otel'
+import { Context } from '@ss200052/cordis'
 import { createServer, type Server } from 'node:http'
 import { once } from 'node:events'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import { collectEnvironment, type EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
+import type { SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import { brandString } from '@ss200052/genhai-brand'
+import { recordFeedback } from '@ss200052/genhai-command-feedback'
+import { collectEnvironment, type EnvironmentAttributes } from '@ss200052/genhai-host-environment'
 import OpenTelemetrySessionBackend, { SessionTelemetryMode } from '../src/index.ts'
 import { shellEnvironmentAttributes } from '../src/environment.ts'
 
@@ -20,23 +20,23 @@ import { shellEnvironmentAttributes } from '../src/environment.ts'
  * environment collection, and disposal releases the records it holds.
  */
 
-vi.mock('@deepseek-ai/dsh-host-environment', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-host-environment')>(),
+vi.mock('@ss200052/genhai-host-environment', async importOriginal => ({
+  ...await importOriginal<typeof import('@ss200052/genhai-host-environment')>(),
   collectEnvironment: vi.fn(),
 }))
 
 // The backend resolves the harness home's anonymous user id at construction;
-// pin DSH_HOME to a temp dir so the suite never touches the ambient ~/.dsh.
+// pin GENHAI_HOME to a temp dir so the suite never touches the ambient ~/.genhai.
 let tempHome: string
 let previousDshHome: string | undefined
 beforeAll(() => {
-  tempHome = mkdtempSync(join(tmpdir(), 'dsh-otel-env-home-'))
-  previousDshHome = process.env.DSH_HOME
-  process.env.DSH_HOME = tempHome
+  tempHome = mkdtempSync(join(tmpdir(), 'genhai-otel-env-home-'))
+  previousDshHome = process.env.GENHAI_HOME
+  process.env.GENHAI_HOME = tempHome
 })
 afterAll(() => {
-  if (previousDshHome === undefined) delete process.env.DSH_HOME
-  else process.env.DSH_HOME = previousDshHome
+  if (previousDshHome === undefined) delete process.env.GENHAI_HOME
+  else process.env.GENHAI_HOME = previousDshHome
   rmSync(tempHome, { recursive: true, force: true })
 })
 

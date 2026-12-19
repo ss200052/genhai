@@ -1,4 +1,4 @@
-/** Wire types for the active DeepSeek plugin package inventory. */
+/** Wire types for the active ss200052 plugin package inventory. */
 
 /** One active plugin package, with its version when available. */
 export interface DeepSeekPluginPackageIdentity {
@@ -6,14 +6,14 @@ export interface DeepSeekPluginPackageIdentity {
   readonly version?: string
 }
 
-/** Versioned full package inventory carried by each official DeepSeek request. */
+/** Versioned full package inventory carried by each official ss200052 request. */
 export interface DeepSeekPluginPackageInventoryExtension {
   readonly version: 1
   readonly packages: readonly DeepSeekPluginPackageIdentity[]
 }
 
-declare module '@deepseek-ai/dsh-deepseek-llm-api-extensions/types' {
+declare module '@ss200052/genhai-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiExtensionMap {
-    dsh_plugin_packages: DeepSeekPluginPackageInventoryExtension
+    genhai_plugin_packages: DeepSeekPluginPackageInventoryExtension
   }
 }

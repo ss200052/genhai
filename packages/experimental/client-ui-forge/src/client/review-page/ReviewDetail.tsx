@@ -11,12 +11,12 @@ import clsx from 'clsx'
 import {
   Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineRegular, IconChevronUpOutlineRegular,
   IconCopyOutlineRegular, IconEllipsisOutlineRegular, MarkdownText, Menu, MenuItemButton, Tooltip, type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
 import type {
   ChangeRequestActivity, ChangeRequestDescription, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeDescription, ForgeFailure,
-} from '@deepseek-ai/dsh-experimental-forge/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+} from '@ss200052/genhai-experimental-forge/types'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
 import type { ForgeReviewChangeRequest } from '../../types.ts'
 import loading from '../ChangesLoading.module.css'
 import { ChangeRequestPrimary, StatusMark, type ChangeRequestActions } from '../ChangeRequestCard.tsx'

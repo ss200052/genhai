@@ -1,8 +1,8 @@
 /** Present call status and expandable durable result text. */
 import { useCallback, useState } from 'react'
-import { DisclosureRow, IconDeliverDocRegular, InspectButton } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { DisclosureRow, IconDeliverDocRegular, InspectButton } from '@ss200052/genhai-client-ui-primitives/client'
+import type { ToolCallViewProps } from '@ss200052/genhai-client-ui-tool/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import css from './PresentRow.module.css'
 

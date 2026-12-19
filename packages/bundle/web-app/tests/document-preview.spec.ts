@@ -3,31 +3,31 @@ import { mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/pro
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include, { applyEntryPatches } from '@deepseek-ai/cordis-plugin-include'
-import { loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
-import WorkspaceFiles, { type WorkspaceFileScope } from '@deepseek-ai/dsh-api-workspace-files'
-import OfficeKit from '@deepseek-ai/dsh-office-kit'
-import * as DocumentPreview from '@deepseek-ai/dsh-client-ui-sidebar-documentpreview'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { MemorySessionDataService, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import Include, { applyEntryPatches } from '@ss200052/cordis-plugin-include'
+import { loadOverlayPatches } from '@ss200052/genhai-app-boot'
+import WorkspaceFiles, { type WorkspaceFileScope } from '@ss200052/genhai-api-workspace-files'
+import OfficeKit from '@ss200052/genhai-office-kit'
+import * as DocumentPreview from '@ss200052/genhai-client-ui-sidebar-documentpreview'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { MemorySessionDataService, createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import { FsError } from '@ss200052/genhai-fs'
+import TypertRegistry from '@ss200052/genhai-typert-registry'
 import type { Converter, ConverterOptions } from '@deepseek-ai/libreoffice-kit'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const kit = vi.hoisted(() => ({ create: vi.fn<(options?: ConverterOptions) => Promise<Converter>>() }))
 vi.mock('@deepseek-ai/libreoffice-kit', () => ({ createConverter: kit.create }))
 
 it('loads the shipped Office rows with separately patched settings and authorized PDF output', async () => {
-  const directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-web-office-')))
-  const outputDirectory = await mkdtemp(join(tmpdir(), 'dsh-web-office-outputs-'))
+  const directory = await realpath(await mkdtemp(join(tmpdir(), 'genhai-web-office-')))
+  const outputDirectory = await mkdtemp(join(tmpdir(), 'genhai-web-office-outputs-'))
   const ctx = new Context()
   onTestFinished(async () => {
     try { await ctx.fiber.dispose() }
@@ -39,8 +39,8 @@ it('loads the shipped Office rows with separately patched settings and authorize
   })
   const configPath = join(directory, 'cordis.yml')
   const expectedRows = {
-    'office-kit': '@deepseek-ai/dsh-office-kit',
-    'ui-sidebar-documentpreview': '@deepseek-ai/dsh-client-ui-sidebar-documentpreview',
+    'office-kit': '@ss200052/genhai-office-kit',
+    'ui-sidebar-documentpreview': '@ss200052/genhai-client-ui-sidebar-documentpreview',
   }
   const rows = loadOverlayPatches('web-office-test', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).filter(row => row.id !== undefined && Object.hasOwn(expectedRows, row.id))
@@ -53,13 +53,13 @@ it('loads the shipped Office rows with separately patched settings and authorize
   ], (message) => { throw new Error(message) }).data
   expect(configured.find(row => row.id === 'ui-sidebar-documentpreview')!.config).toEqual(clientConfig)
   await writeFile(configPath, JSON.stringify([
-    { name: '@deepseek-ai/dsh-agent-loop-testkit' },
-    { name: '@deepseek-ai/dsh-session-store' },
-    { name: '@deepseek-ai/dsh-session-projection' },
-    { name: '@deepseek-ai/dsh-sandbox-policy', config: { workspaceRoot: directory } },
-    { name: '@deepseek-ai/dsh-fs-local', config: { cwd: directory } },
-    { name: '@deepseek-ai/dsh-typert-registry' },
-    { name: '@deepseek-ai/dsh-api-workspace-files', config: { maxFileBytes: 1 } },
+    { name: '@ss200052/genhai-agent-loop-testkit' },
+    { name: '@ss200052/genhai-session-store' },
+    { name: '@ss200052/genhai-session-projection' },
+    { name: '@ss200052/genhai-sandbox-policy', config: { workspaceRoot: directory } },
+    { name: '@ss200052/genhai-fs-local', config: { cwd: directory } },
+    { name: '@ss200052/genhai-typert-registry' },
+    { name: '@ss200052/genhai-api-workspace-files', config: { maxFileBytes: 1 } },
     ...configured,
   ]))
   const pdf = Buffer.from('%PDF-1.7\nLoader preview\n%%EOF\n')
@@ -79,15 +79,15 @@ it('loads the shipped Office rows with separately patched settings and authorize
   ctx.loader.builtins.include = Include
   // Loader's native imports must share the test's source-plane Service classes.
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-agent-loop-testkit', MemorySessionDataService],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-typert-registry', TypertRegistry],
-    ['@deepseek-ai/dsh-api-workspace-files', WorkspaceFiles],
-    ['@deepseek-ai/dsh-office-kit', OfficeKit],
-    ['@deepseek-ai/dsh-client-ui-sidebar-documentpreview', DocumentPreview],
+    ['@ss200052/genhai-agent-loop-testkit', MemorySessionDataService],
+    ['@ss200052/genhai-session-store', SessionStore],
+    ['@ss200052/genhai-session-projection', SessionProjectionRegistry],
+    ['@ss200052/genhai-sandbox-policy', SandboxPolicyService],
+    ['@ss200052/genhai-fs-local', LocalFileSystem],
+    ['@ss200052/genhai-typert-registry', TypertRegistry],
+    ['@ss200052/genhai-api-workspace-files', WorkspaceFiles],
+    ['@ss200052/genhai-office-kit', OfficeKit],
+    ['@ss200052/genhai-client-ui-sidebar-documentpreview', DocumentPreview],
   ])
   ctx.loader.internal = {
     version: 'v2',

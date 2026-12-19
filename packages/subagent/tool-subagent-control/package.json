@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-subagent-control",
+  "name": "@ss200052/genhai-tool-subagent-control",
   "description": "Shared messaging, interruption, and child discovery tools for subagents",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/subagent/tool-subagent-control"
   },
   "type": "module",
@@ -32,42 +32,42 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-agent-team": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-subagent": "workspace:*",
+    "@ss200052/genhai-tools": "workspace:*",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-agent-team": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-agent-team": {
+    "@ss200052/genhai-agent-team": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-subagent-fork-in-process": "workspace:*",
-    "@deepseek-ai/dsh-subagent-spawn-in-process": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@ss200052/genhai-agent-team": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-agent-loop": "workspace:*",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-persistence": "workspace:*",
+    "@ss200052/genhai-session-persistence-jsonl": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-session-query": "workspace:*",
+    "@ss200052/genhai-subagent": "workspace:*",
+    "@ss200052/genhai-subagent-fork-in-process": "workspace:*",
+    "@ss200052/genhai-subagent-spawn-in-process": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-tool-testkit": "workspace:*",
+    "@ss200052/genhai-tools": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@ss200052/schemastery": "workspace:~",
+    "@ss200052/genhai-util-values": "workspace:*"
   }
 }

@@ -1,16 +1,16 @@
 /** Fork creation from a parent's stored prefix: SQLite sharing, JSONL copying, and creation ownership. @module */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { SessionId, SessionSeq, SessionLogOffset, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
+import { SessionId, SessionSeq, SessionLogOffset, SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionHeader } from '@ss200052/genhai-session'
+import { SessionPersistenceNotFoundError } from '@ss200052/genhai-session-persistence'
+import type { SessionPersistence } from '@ss200052/genhai-session-persistence'
 import * as plugin from '../src/index.ts'
-import * as sqlitePersistence from '@deepseek-ai/dsh-session-persistence-sqlite'
+import * as sqlitePersistence from '@ss200052/genhai-session-persistence-sqlite'
 import { eventLines, generationLogPath, toHeaderLine } from '../src/format.ts'
 import { JsonlSessionHandle, type JsonlHandleStorage } from '../src/storage.ts'
 
@@ -26,7 +26,7 @@ async function stored(storage: SessionPersistence, id: SessionId): Promise<reado
   try { return (await reader.read()).events } finally { await reader.close() }
 }
 async function fixture(storage: 'sqlite' | 'jsonl' = 'sqlite') {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-fork-event-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-fork-event-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())

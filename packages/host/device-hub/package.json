@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-device-hub",
+  "name": "@ss200052/genhai-device-hub",
   "description": "Host device identities, authenticated presence, and the device directory",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/host/device-hub"
   },
   "type": "module",
@@ -41,14 +41,14 @@
       "default": "./lib/identity.js"
     }
   },
-  "dsh": {
+  "genhai": {
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-api-remote-access",
-        "@deepseek-ai/dsh-client-resources",
-        "@deepseek-ai/dsh-client-ui-device-info"
+        "@ss200052/genhai-api-remotes",
+        "@ss200052/genhai-api-remote-access",
+        "@ss200052/genhai-client-resources",
+        "@ss200052/genhai-client-ui-device-info"
       ]
     }
   },
@@ -73,31 +73,31 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-typert-protocol": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-device-info": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+    "@ss200052/genhai-host-webserver": "workspace:*",
+    "@ss200052/genhai-util-crypto": "workspace:*",
+    "@ss200052/genhai-client-connection": "workspace:*",
+    "@ss200052/genhai-api-remotes": "workspace:*",
+    "@ss200052/genhai-client-ui-slots": "workspace:*",
+    "@ss200052/genhai-client-ui-device-info": "workspace:*",
+    "@ss200052/genhai-client-test-runtime": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-api-gateway": "workspace:*",
+    "@ss200052/genhai-api-remote-access": "workspace:*",
+    "@ss200052/genhai-client-resources": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-typert-registry": "workspace:*",
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~"
   }
 }

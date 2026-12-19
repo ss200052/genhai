@@ -6,50 +6,50 @@
  * experimental name only through this map.
  */
 export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, string>> = {
-  'packages/experimental/exec-host-local': '@deepseek-ai/dsh-exec-host-local',
-  'packages/experimental/exec-host-ssh-config': '@deepseek-ai/dsh-exec-host-ssh-config',
-  'packages/experimental/exec-host': '@deepseek-ai/dsh-exec-host',
-  'packages/experimental/exec-host-ssh': '@deepseek-ai/dsh-exec-host-ssh',
-  'packages/experimental/exec-host-policy': '@deepseek-ai/dsh-exec-host-policy',
-  'packages/experimental/timeline': '@deepseek-ai/dsh-timeline',
-  'packages/experimental/client-ui-office-frame-forwarding': '@deepseek-ai/dsh-client-ui-office-frame-forwarding',
-  'packages/experimental/office-frame-forwarding-bundle': '@deepseek-ai/dsh-office-frame-forwarding-bundle',
-  'packages/experimental/tool-session-query': '@deepseek-ai/dsh-tool-session-query',
-  'packages/experimental/session-title-all-prompts-llm': '@deepseek-ai/dsh-session-title-all-prompts-llm',
-  'packages/experimental/tool-terminal': '@deepseek-ai/dsh-tool-terminal',
-  'packages/experimental/terminal-panel': '@deepseek-ai/dsh-terminal-panel',
-  'packages/experimental/skill-badge': '@deepseek-ai/dsh-skill-badge',
-  'packages/experimental/hook-protocol': '@deepseek-ai/dsh-hook-protocol',
-  'packages/experimental/hooks-claude-code': '@deepseek-ai/dsh-hooks-claude-code',
-  'packages/experimental/hooks-codex': '@deepseek-ai/dsh-hooks-codex',
-  'packages/experimental/webhook': '@deepseek-ai/dsh-webhook',
-  'packages/experimental/webhook-github': '@deepseek-ai/dsh-webhook-github',
-  'packages/experimental/forge-gitlab': '@deepseek-ai/dsh-forge-gitlab',
-  'packages/experimental/session-auto-resume': '@deepseek-ai/dsh-session-auto-resume',
-  'packages/experimental/im': '@deepseek-ai/dsh-im',
-  'packages/experimental/im-connector': '@deepseek-ai/dsh-im-connector',
-  'packages/experimental/im-connector-lark': '@deepseek-ai/dsh-im-connector-lark',
-  'packages/experimental/im-connector-qq': '@deepseek-ai/dsh-im-connector-qq',
-  'packages/experimental/client-ui-im-connector': '@deepseek-ai/dsh-client-ui-im-connector',
-  'packages/experimental/im-bundle': '@deepseek-ai/dsh-im-bundle',
-  'packages/experimental/im-session-commands': '@deepseek-ai/dsh-im-session-commands',
-  'packages/experimental/im-telegram-store': '@deepseek-ai/dsh-im-telegram-store',
-  'packages/experimental/speech-to-text-deepseek': '@deepseek-ai/dsh-speech-to-text-deepseek',
-  'packages/experimental/sandbox-policy-git': '@deepseek-ai/dsh-sandbox-policy-git',
-  'packages/experimental/client-ui-connectors': '@deepseek-ai/dsh-client-ui-connectors',
-  'packages/experimental/client-ui-exec-host': '@deepseek-ai/dsh-client-ui-exec-host',
-  'packages/experimental/text-to-speech': '@deepseek-ai/dsh-text-to-speech',
-  'packages/experimental/text-to-speech-deepseek': '@deepseek-ai/dsh-text-to-speech-deepseek',
-  'packages/experimental/read-aloud': '@deepseek-ai/dsh-read-aloud',
-  'packages/experimental/client-ui-read-aloud': '@deepseek-ai/dsh-client-ui-read-aloud',
-  'packages/experimental/read-aloud-bundle': '@deepseek-ai/dsh-read-aloud-bundle',
-  'packages/experimental/client-ui-sidechat': '@deepseek-ai/dsh-client-ui-sidechat',
-  'packages/experimental/client-ui-slot-inspector': '@deepseek-ai/dsh-client-ui-slot-inspector',
-  'packages/experimental/llm-mock': '@deepseek-ai/dsh-llm-mock',
-} satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
+  'packages/experimental/exec-host-local': '@ss200052/genhai-exec-host-local',
+  'packages/experimental/exec-host-ssh-config': '@ss200052/genhai-exec-host-ssh-config',
+  'packages/experimental/exec-host': '@ss200052/genhai-exec-host',
+  'packages/experimental/exec-host-ssh': '@ss200052/genhai-exec-host-ssh',
+  'packages/experimental/exec-host-policy': '@ss200052/genhai-exec-host-policy',
+  'packages/experimental/timeline': '@ss200052/genhai-timeline',
+  'packages/experimental/client-ui-office-frame-forwarding': '@ss200052/genhai-client-ui-office-frame-forwarding',
+  'packages/experimental/office-frame-forwarding-bundle': '@ss200052/genhai-office-frame-forwarding-bundle',
+  'packages/experimental/tool-session-query': '@ss200052/genhai-tool-session-query',
+  'packages/experimental/session-title-all-prompts-llm': '@ss200052/genhai-session-title-all-prompts-llm',
+  'packages/experimental/tool-terminal': '@ss200052/genhai-tool-terminal',
+  'packages/experimental/terminal-panel': '@ss200052/genhai-terminal-panel',
+  'packages/experimental/skill-badge': '@ss200052/genhai-skill-badge',
+  'packages/experimental/hook-protocol': '@ss200052/genhai-hook-protocol',
+  'packages/experimental/hooks-claude-code': '@ss200052/genhai-hooks-claude-code',
+  'packages/experimental/hooks-codex': '@ss200052/genhai-hooks-codex',
+  'packages/experimental/webhook': '@ss200052/genhai-webhook',
+  'packages/experimental/webhook-github': '@ss200052/genhai-webhook-github',
+  'packages/experimental/forge-gitlab': '@ss200052/genhai-forge-gitlab',
+  'packages/experimental/session-auto-resume': '@ss200052/genhai-session-auto-resume',
+  'packages/experimental/im': '@ss200052/genhai-im',
+  'packages/experimental/im-connector': '@ss200052/genhai-im-connector',
+  'packages/experimental/im-connector-lark': '@ss200052/genhai-im-connector-lark',
+  'packages/experimental/im-connector-qq': '@ss200052/genhai-im-connector-qq',
+  'packages/experimental/client-ui-im-connector': '@ss200052/genhai-client-ui-im-connector',
+  'packages/experimental/im-bundle': '@ss200052/genhai-im-bundle',
+  'packages/experimental/im-session-commands': '@ss200052/genhai-im-session-commands',
+  'packages/experimental/im-telegram-store': '@ss200052/genhai-im-telegram-store',
+  'packages/experimental/speech-to-text-deepseek': '@ss200052/genhai-speech-to-text-deepseek',
+  'packages/experimental/sandbox-policy-git': '@ss200052/genhai-sandbox-policy-git',
+  'packages/experimental/client-ui-connectors': '@ss200052/genhai-client-ui-connectors',
+  'packages/experimental/client-ui-exec-host': '@ss200052/genhai-client-ui-exec-host',
+  'packages/experimental/text-to-speech': '@ss200052/genhai-text-to-speech',
+  'packages/experimental/text-to-speech-deepseek': '@ss200052/genhai-text-to-speech-deepseek',
+  'packages/experimental/read-aloud': '@ss200052/genhai-read-aloud',
+  'packages/experimental/client-ui-read-aloud': '@ss200052/genhai-client-ui-read-aloud',
+  'packages/experimental/read-aloud-bundle': '@ss200052/genhai-read-aloud-bundle',
+  'packages/experimental/client-ui-sidechat': '@ss200052/genhai-client-ui-sidechat',
+  'packages/experimental/client-ui-slot-inspector': '@ss200052/genhai-client-ui-slot-inspector',
+  'packages/experimental/llm-mock': '@ss200052/genhai-llm-mock',
+} satisfies Record<`packages/experimental/${string}`, `@ss200052/genhai-${string}`>
 
 /** Legacy npm namespace, allowed only in `LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES`. */
-export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@deepseek-ai/dsh-experimental-'
+export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@ss200052/genhai-experimental-'
 
 /** Existing experimental packages that keep the legacy prefix until a rename; this list must not grow. */
 export const LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = [
@@ -111,7 +111,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@deepseek-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@ss200052\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 
@@ -122,7 +122,7 @@ export function hasExperimentalPackageReference(reference: string): boolean {
  */
 export function experimentalPackageRecordNamespace(name: string): string | undefined {
   if (!isExperimentalPackageName(name)) return undefined
-  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@deepseek-ai/dsh-'.length)
+  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@ss200052/genhai-'.length)
 }
 
 /** Experimental packages excluded from public releases and npm baselines. */
@@ -132,7 +132,7 @@ export const PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = []
  * Whether an experimental package publishes under the default-public policy.
  * @param directory - repository-relative package directory.
  * @param privateDirectories - experimental directories excluded from publication.
- * @returns Whether the package publishes with the dsh family.
+ * @returns Whether the package publishes with the genhai family.
  */
 export function isPublicExperimentalPackageDirectory(
   directory: string,

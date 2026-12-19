@@ -74,7 +74,7 @@
   justify-content: flex-end;
   gap: 4px;
   height: var(--workspace-toolbar-height);
-  padding-left: var(--dsh-sidebar-row-padding);
+  padding-left: var(--genhai-sidebar-row-padding);
   margin-bottom: var(--workspace-toolbar-gap);
   box-sizing: border-box;
   border-radius: var(--dsw-radius-md);
@@ -216,7 +216,7 @@
 
 .root:not(.rail) .sectionHeader:has(.searchExpanded) {
   margin-right: 0;
-  padding-inline: calc(var(--dsh-sidebar-paint-inset) + 1px);
+  padding-inline: calc(var(--genhai-sidebar-paint-inset) + 1px);
   gap: 0;
 }
 
@@ -377,9 +377,9 @@
 .root:not(.rail) .listArea {
   display: block;
   margin-left: -4px;
-  margin-right: calc(2px - var(--dsh-sidebar-inline-padding));
+  margin-right: calc(2px - var(--genhai-sidebar-inline-padding));
   padding-left: 4px;
-  padding-right: calc(var(--dsh-sidebar-inline-padding) - var(--dsh-scrollbar-width) - 2px);
+  padding-right: calc(var(--genhai-sidebar-inline-padding) - var(--genhai-scrollbar-width) - 2px);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -441,10 +441,10 @@
   /* Top alignment lines the 16px dot up with the equally tall title bar;
      the paddings center the 35px content in the 48px row. */
   align-items: flex-start;
-  gap: var(--dsh-sidebar-label-gap);
+  gap: var(--genhai-sidebar-label-gap);
   box-sizing: border-box;
   min-height: 48px;
-  padding: 6px var(--dsh-sidebar-row-padding) 7px;
+  padding: 6px var(--genhai-sidebar-row-padding) 7px;
 }
 
 .skeletonDot {
@@ -546,7 +546,7 @@
   height: 28px;
   border: none;
   border-radius: var(--dsw-radius-sm);
-  padding: 0 var(--dsh-sidebar-row-padding) 0 calc(var(--dsh-sidebar-row-padding) + 16px + var(--dsh-sidebar-label-gap) + var(--dsh-workspace-indent, 0px));
+  padding: 0 var(--genhai-sidebar-row-padding) 0 calc(var(--genhai-sidebar-row-padding) + 16px + var(--genhai-sidebar-label-gap) + var(--genhai-workspace-indent, 0px));
   background: transparent;
   cursor: pointer;
   text-align: left;

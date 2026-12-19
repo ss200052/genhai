@@ -5,12 +5,12 @@
  * @see [Manage bots](../README.md#manage-bots)
  */
 import { randomBytes } from 'node:crypto'
-import { type Context, type Fiber, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-im-core'
-import type {} from '@deepseek-ai/dsh-credentials'
-import type { ImSourceInput } from '@deepseek-ai/dsh-im'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { type Context, type Fiber, Service } from '@ss200052/cordis'
+import type {} from '@ss200052/cordis-plugin-im-core'
+import type {} from '@ss200052/genhai-credentials'
+import type { ImSourceInput } from '@ss200052/genhai-im'
+import type {} from '@ss200052/genhai-storage-domain'
+import { brandString } from '@ss200052/genhai-brand'
 import { ImConnectorError } from './error.ts'
 import { botCredentialKey, botSourceId } from './keys.ts'
 import { connectorDomain, type ConnectorDomain } from './state.ts'
@@ -21,7 +21,7 @@ import type {
 export * from './types.ts'
 export { ImConnectorError } from './error.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Run-time IM bots: platform registrations, bot records and secrets, adapters and admission rules. */
     imConnector: ImConnector

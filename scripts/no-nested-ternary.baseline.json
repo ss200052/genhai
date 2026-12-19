@@ -2863,7 +2863,7 @@
   "packages/subagent/subagent-codex/src/run.ts": {
     "5978b4164e446b44163468407042be8069807cf71a55857047e1159a71aeaf60": 1
   },
-  "packages/subagent/subagent-dsh-sdk/src/run.ts": {
+  "packages/subagent/subagent-genhai-sdk/src/run.ts": {
     "7b6aff0d9094a2e725f27c568ac3caafd8cc499086400620470a31f85594144e": 1
   },
   "packages/subagent/subagent/src/continuation-messages.ts": {

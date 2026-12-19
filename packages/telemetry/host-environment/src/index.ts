@@ -1,6 +1,6 @@
 /**
  * Static host environment metadata helpers.
- * @module @deepseek-ai/dsh-host-environment
+ * @module @ss200052/genhai-host-environment
  */
 
 export { collectEnvironment, environmentTelemetryFields, type EnvironmentAttributes } from './environment.ts'

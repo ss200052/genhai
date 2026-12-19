@@ -1,15 +1,15 @@
 /**
  * Session directory validation and scoped working-directory context.
- * @module @deepseek-ai/dsh-working-directory-context
+ * @module @ss200052/genhai-working-directory-context
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { scopeOf } from '@deepseek-ai/dsh-scope'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
-import { WorkingDirectoryError } from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent } from '@ss200052/genhai-agent'
+import { scopeOf } from '@ss200052/genhai-scope'
+import type {} from '@ss200052/genhai-system-prompt'
+import type {} from '@ss200052/genhai-exec-host-policy'
+import { WorkingDirectoryError } from '@ss200052/genhai-working-directory'
 
 /** Cordis plugin name. */
 export const name = 'working-directory-context'

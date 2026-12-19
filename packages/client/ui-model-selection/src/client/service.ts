@@ -3,16 +3,16 @@
  * the directory when its owning scope ends.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import { Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
+import type {} from '@ss200052/genhai-client-product-analytics/client'
+import { Service } from '@ss200052/cordis'
+import type { Context } from '@ss200052/cordis'
+import type { SessionBinding } from '@ss200052/genhai-api-session-controller/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { WeakMapWithValues } from '@ss200052/genhai-util-values'
 import { ModelCatalogDirectory } from './catalog.ts'
 import { ModelDirectory } from './directory.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     modelDirectories: ModelDirectoryResolver
   }

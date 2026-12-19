@@ -3,22 +3,22 @@
  * hosts from the Session's allowed-hosts records.
  */
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { buildForkSeed, SessionLogOffset, type Session, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import { buildForkSeed, SessionLogOffset, type Session, type SessionId } from '@ss200052/genhai-session'
+import SessionStore, { appendPluginRecord } from '@ss200052/genhai-session-store'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@ss200052/genhai-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface PluginRecordMap {
     /** A record of another plugin, which the selection ignores. */
     'plugin:exec-host-policy-test/other': { readonly note: string }
   }
 }
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import { ExecHostSelection } from '../src/selection.ts'
 
 async function setup(): Promise<{ ctx: Context; session: Session }> {

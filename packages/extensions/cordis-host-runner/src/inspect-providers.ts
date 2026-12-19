@@ -1,9 +1,9 @@
 /** First-party Host inspect providers that the runner registers into its inspection registry. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import { projectToolSchema } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { projectToolSchema } from '@ss200052/genhai-tools'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import { EVENT_API, queryEventApi, queryServiceApi } from './api-catalog.ts'
 import { queryLiveConfig } from './inspect-config.ts'
 import { InspectError, type HostCordisInspectProviderRegistration } from './inspect-registry.ts'
@@ -32,7 +32,7 @@ const CONFIG_OUTPUT = {
   description: 'One directory page of live entries with patch ids, Config status, total, and nextOffset, or one entry\'s projected JSON Schema with shared definitions, omission acceptance, and projection limitations.',
 } as const
 const RUNTIME_OUTPUT = {
-  description: 'Object whose version field is the exact running DSH version.',
+  description: 'Object whose version field is the exact running GENHAI version.',
 } as const
 const HOST_EVENTS = EVENT_API.filter(event => !event.name.startsWith('cordis/'))
 
@@ -69,7 +69,7 @@ export function hostInspectProviders(ctx: Context): HostCordisInspectProviderReg
     ),
     registration(
       'Runtime',
-      'Running DSH version, the version that plugin engines.dsh ranges and DSH peer dependencies are checked against.',
+      'Running GENHAI version, the version that plugin engines.genhai ranges and GENHAI peer dependencies are checked against.',
       'getVersion',
       () => ({ version: getDshRuntimeVersion() }),
       undefined,

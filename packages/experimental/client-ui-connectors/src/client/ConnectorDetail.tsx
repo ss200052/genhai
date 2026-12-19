@@ -6,8 +6,8 @@
 import { useEffect, type ReactNode } from 'react'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+} from '@ss200052/genhai-client-ui-slots/client'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
 import dingtalkPreview from './assets/previews/dingtalk.svg'
 import dingtalkPreviewZh from './assets/previews/dingtalk.zh.svg'
 import feishuPreview from './assets/previews/feishu.svg'

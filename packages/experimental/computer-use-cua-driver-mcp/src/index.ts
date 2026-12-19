@@ -4,12 +4,12 @@
  * @module
  */
 
-import type { Context, Fiber } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ComputerUseProviderName } from '@deepseek-ai/dsh-computer-use/types'
-import * as McpClient from '@deepseek-ai/dsh-mcp-client'
-import type {} from '@deepseek-ai/dsh-computer-use'
+import type { Context, Fiber } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ComputerUseProviderName } from '@ss200052/genhai-computer-use/types'
+import * as McpClient from '@ss200052/genhai-mcp-client'
+import type {} from '@ss200052/genhai-computer-use'
 
 /** Cordis plugin identity for the installed Cua Driver provider. */
 export const name = 'experimental-computer-use-cua-driver-mcp'

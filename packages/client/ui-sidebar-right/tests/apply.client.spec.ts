@@ -9,16 +9,16 @@
  * is what makes a reload safe. The seats' components have their own specs.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { MenuRegistry } from '@deepseek-ai/dsh-client-ui-context-menu/src/client/registry.ts'
-import { IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { ILayout, MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import { LayoutController } from '@deepseek-ai/dsh-client-ui-layout/src/client/service.ts'
-import { createLayoutStore } from '@deepseek-ai/dsh-client-ui-layout/src/client/stores.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { Shortcuts, ShortcutCommand } from '@deepseek-ai/dsh-client-shortcuts/client'
+import { Context } from '@ss200052/cordis'
+import { MenuRegistry } from '@ss200052/genhai-client-ui-context-menu/src/client/registry.ts'
+import { IconCloseOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { SlotRegistry } from '@ss200052/genhai-client-ui-renderer/client'
+import type { ILayout, MainPanelId } from '@ss200052/genhai-client-ui-layout/client'
+import { LayoutController } from '@ss200052/genhai-client-ui-layout/src/client/service.ts'
+import { createLayoutStore } from '@ss200052/genhai-client-ui-layout/src/client/stores.ts'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { Shortcuts, ShortcutCommand } from '@ss200052/genhai-client-shortcuts/client'
 import { TabMenuContent } from '../src/client/shell/TabMenuContent.tsx'
 import { apply, inject } from '../src/client/index.ts'
 import type { GuideInjected, SidebarRightInjected } from '../src/client/index.ts'
@@ -274,7 +274,7 @@ describe('ui-sidebar-right apply', () => {
     expect(injected.hooks.tabTypes.getSnapshot().find(type => type.kind === 'guide')?.id).toBe(GUIDE_ID)
     const seen = vi.fn()
     const unsubscribe = injected.hooks.tabTypes.subscribe(seen)
-    ctx.sidebarRightTabs.register({ id: 'spec/text', kind: 'text', patterns: ['dsh-resource://file/**'], title: () => 'text' })
+    ctx.sidebarRightTabs.register({ id: 'spec/text', kind: 'text', patterns: ['genhai-resource://file/**'], title: () => 'text' })
     expect(seen).toHaveBeenCalledOnce()
     unsubscribe()
     // The runtime mints each Session's store from the handle the registration
@@ -325,7 +325,7 @@ describe('ui-sidebar-right apply', () => {
     instance.actions.open(SESSION)
     // The first expansion seeds the guide; a second tab beside it makes it closable.
     instance.actions.setExpanded(SESSION, true)
-    instance.actions.openContent(SESSION, { kind: 'text', contentId: 'dsh-resource://file/session/s/a.txt', title: 'a' }, () => {})
+    instance.actions.openContent(SESSION, { kind: 'text', contentId: 'genhai-resource://file/session/s/a.txt', title: 'a' }, () => {})
     const guide = Object.values(instance.getSnapshot().bySession[SESSION]?.layout.tabs ?? {}).find(tab => tab.kind === 'guide')
     if (guide === undefined) throw new Error('expected the seeded guide')
     // Held and pinned from the store's own commit: no seat synced anything.
@@ -466,7 +466,7 @@ it('closes captured pane tabs and rechecks tabs moved or closed while their menu
   expect(run).toHaveBeenCalledOnce()
   remove()
   const add = (name: string) => {
-    instance.actions.openContent(SESSION, { kind: 'text', contentId: `dsh-resource://file/session/s/${name}`, title: name }, () => {})
+    instance.actions.openContent(SESSION, { kind: 'text', contentId: `genhai-resource://file/session/s/${name}`, title: name }, () => {})
     return Object.values(instance.getSnapshot().bySession[SESSION]!.layout.tabs).find(tab => tab.title === name)!
   }
   const first = add('first'), second = add('second'), third = add('third')

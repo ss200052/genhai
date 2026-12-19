@@ -1,28 +1,28 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import { bindScopeParent, createScope } from '@deepseek-ai/dsh-scope'
-import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { updateVolatile } from '@deepseek-ai/cosmokit'
+import { Context } from '@ss200052/cordis'
+import { SessionId, SessionLogOffset } from '@ss200052/genhai-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import { agentEvents } from '@ss200052/genhai-agent'
+import { bindScopeParent, createScope } from '@ss200052/genhai-scope'
+import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@ss200052/genhai-llm'
+import { updateVolatile } from '@ss200052/cosmokit'
 import { textOutput } from './fixture.ts'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import { defineTool } from '@ss200052/genhai-tools'
 import { Config } from '../src/config.ts'
 import * as Timeline from '../src/index.ts'
 import type { PluginConfig } from '../src/config.ts'
 import { Adapter, setup, summary, settle, untilReleased } from './fixture.ts'
 import { reportSchema, requestRecordSchema, treeSchema } from '../src/records.ts'
 import { languageText, outputLanguages } from '../src/policy.ts'
-import * as Cordis from '@deepseek-ai/cordis'
-import * as DshError from '@deepseek-ai/dsh-error'
-import * as Llm from '@deepseek-ai/dsh-llm'
-import * as Scope from '@deepseek-ai/dsh-scope'
-import * as SessionPackage from '@deepseek-ai/dsh-session-store'
-import * as Tools from '@deepseek-ai/dsh-tools'
-import * as UtilCrypto from '@deepseek-ai/dsh-util-crypto'
-import * as Schemastery from '@deepseek-ai/schemastery'
+import * as Cordis from '@ss200052/cordis'
+import * as GenhaiError from '@ss200052/genhai-error'
+import * as Llm from '@ss200052/genhai-llm'
+import * as Scope from '@ss200052/genhai-scope'
+import * as SessionPackage from '@ss200052/genhai-session-store'
+import * as Tools from '@ss200052/genhai-tools'
+import * as UtilCrypto from '@ss200052/genhai-util-crypto'
+import * as Schemastery from '@ss200052/schemastery'
 import * as Zod from 'zod'
 
 const fixtures: Awaited<ReturnType<typeof setup>>[] = []
@@ -346,9 +346,9 @@ describe('background summaries through a real agent loop', () => {
     async (main) => {
       const f = await running()
       const namespace: unknown = await import(
-        /* @vite-ignore */ `${import.meta.resolve('@deepseek-ai/dsh-llm/src/call-config.ts')}?timeline-independent-runtime`,
+        /* @vite-ignore */ `${import.meta.resolve('@ss200052/genhai-llm/src/call-config.ts')}?timeline-independent-runtime`,
       )
-      const independent = namespace as typeof import('@deepseek-ai/dsh-llm/src/call-config.ts')
+      const independent = namespace as typeof import('@ss200052/genhai-llm/src/call-config.ts')
       const previous = f.adapter.main.at(-1)
       if (previous?.signal === undefined) throw new Error('The main request signal is missing')
       const request = independent.markAgentLoopRequest({
@@ -1282,9 +1282,9 @@ describe('background summaries through a real agent loop', () => {
  */
 async function secondTimelineCopy(): Promise<typeof Timeline> {
   const shared = new Map<string, object>([
-    ['@deepseek-ai/cordis', Cordis], ['@deepseek-ai/dsh-error', DshError], ['@deepseek-ai/dsh-llm', Llm],
-    ['@deepseek-ai/dsh-scope', Scope], ['@deepseek-ai/dsh-session-store', SessionPackage], ['@deepseek-ai/dsh-tools', Tools],
-    ['@deepseek-ai/dsh-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
+    ['@ss200052/cordis', Cordis], ['@ss200052/genhai-error', GenhaiError], ['@ss200052/genhai-llm', Llm],
+    ['@ss200052/genhai-scope', Scope], ['@ss200052/genhai-session-store', SessionPackage], ['@ss200052/genhai-tools', Tools],
+    ['@ss200052/genhai-util-crypto', UtilCrypto], ['@ss200052/schemastery', Schemastery], ['zod', Zod],
   ])
   for (const [id, namespace] of shared) vi.doMock(id, () => namespace)
   vi.resetModules()

@@ -1,6 +1,6 @@
 /** Shared file-delivery guidance for clients that render desktop-style file references. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-system-prompt'
 
 /** Stable Loader identity. */
 export const name = 'deliverable-file-references'

@@ -1,13 +1,13 @@
 /** Persistent Remote browser credentials, independent of Token authentication and runtime Peers. */
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialProvider, CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import { newDeviceId, readBrowserDeviceDetails } from '@deepseek-ai/dsh-device-hub/identity'
-import type { BrowserDeviceKind, DeviceId, DeviceIdentity } from '@deepseek-ai/dsh-device-hub/types'
+import { credentialKey } from '@ss200052/genhai-credentials'
+import type { CredentialProvider, CredentialRecord } from '@ss200052/genhai-credentials'
+import { newDeviceId, readBrowserDeviceDetails } from '@ss200052/genhai-device-hub/identity'
+import type { BrowserDeviceKind, DeviceId, DeviceIdentity } from '@ss200052/genhai-device-hub/types'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { ConnectionTrustRequest } from '@deepseek-ai/dsh-client-connection'
+import { HarnessError } from '@ss200052/genhai-error'
+import type { ConnectionTrustRequest } from '@ss200052/genhai-client-connection'
 import { decodeBase64Url as decode, encodeBase64Url as encode } from './base64.ts'
 
 /** Registry key identifying credentials owned by Remote login. */
@@ -126,7 +126,7 @@ function header(headers: ConnectionTrustRequest['headers'], name: string): strin
 
 // A v1 Cookie has no device field. Preserve the public UUID derived from its verified signature.
 function v1DeviceId(signature: string): DeviceId {
-  const bytes = createHash('sha256').update('dsh-device-hub/legacy-device-id\0').update(signature).digest()
+  const bytes = createHash('sha256').update('genhai-device-hub/legacy-device-id\0').update(signature).digest()
   bytes.writeUInt8(0x80 | (bytes.readUInt8(6) & 0x0f), 6)
   bytes.writeUInt8(0x80 | (bytes.readUInt8(8) & 0x3f), 8)
   return [bytes.toString('hex', 0, 4), bytes.toString('hex', 4, 6), bytes.toString('hex', 6, 8),
@@ -154,7 +154,7 @@ function audience(request: ConnectionTrustRequest, secure: boolean): string | un
 }
 
 function cookieName(authority: string): string {
-  return `dsh-remote-${encode(createHash('sha256').update(authority).digest())}`
+  return `genhai-remote-${encode(createHash('sha256').update(authority).digest())}`
 }
 
 function cookieValue(value: string, name: string): string | undefined {
@@ -169,7 +169,7 @@ function cookieValue(value: string, name: string): string | undefined {
 }
 
 function fingerprint(value: string): string {
-  return encode(createHash('sha256').update('dsh-client-remote-connection/browser-login\0').update(value).digest())
+  return encode(createHash('sha256').update('genhai-client-remote-connection/browser-login\0').update(value).digest())
 }
 
 function parsePayload(body: Buffer): CookiePayload | undefined {
@@ -184,7 +184,7 @@ export class RemoteBrowserAuth {
 
   /** Non-secret identifier for the journal of logins signed with this Remote key. */
   get realm(): string {
-    return encode(createHmac('sha256', this.secret).update('dsh-client-remote-connection/login-realm').digest())
+    return encode(createHmac('sha256', this.secret).update('genhai-client-remote-connection/login-realm').digest())
   }
 
   /**

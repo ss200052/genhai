@@ -1,5 +1,5 @@
 /** Desktop-local preview engine limits. */
-import z from '@deepseek-ai/schemastery'
+import z from '@ss200052/schemastery'
 import type { OfficeRenderBackend } from './types.ts'
 
 function fraction() {

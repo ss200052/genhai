@@ -2,19 +2,19 @@
  * Implementation of `ctx.fileReferences` over the checkout a Session's tool calls target: the Harness host's own
  * filesystem, or the selected execution host through the optional `ctx.execHosts` service.
  *
- * @module @deepseek-ai/dsh-file-reference-local
+ * @module @ss200052/genhai-file-reference-local
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
+import type {} from '@ss200052/genhai-working-directory'
+import { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent } from '@ss200052/genhai-agent'
+import { HarnessError } from '@ss200052/genhai-error'
+import type { ExecHostRegistry, ExecHostRunner } from '@ss200052/genhai-exec-host'
 import FileReferenceService, {
   FILE_REFERENCE_PROMPT,
   type FileReferenceCandidate,
-} from '@deepseek-ai/dsh-file-reference'
+} from '@ss200052/genhai-file-reference'
 import {
   DEFAULT_FILE_SEARCH_EXCLUDED_DIRECTORIES,
   DEFAULT_FILE_SEARCH_MAX_ENTRIES,

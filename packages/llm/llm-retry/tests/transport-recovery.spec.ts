@@ -1,19 +1,19 @@
-import { createUserMessage, expandAssistantStream } from '@deepseek-ai/dsh-llm'
+import { createUserMessage, expandAssistantStream } from '@ss200052/genhai-llm'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import type { MockLlmBehavior, MockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import type { MockLlmBehavior, MockLlmServer } from '@ss200052/genhai-llm-mock-server'
+import { startMockLlmServer } from '@ss200052/genhai-llm-mock-server'
+import type { SessionId } from '@ss200052/genhai-session'
+import type { SessionEvent } from '@ss200052/genhai-session'
 import * as Retry from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import { brandString } from '@ss200052/genhai-brand'
 
 let context: Context | undefined
 const servers: Promise<MockLlmServer>[] = []
@@ -56,7 +56,7 @@ async function harness(
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek, {
+  await ctx.plugin(Llmss200052, {
     baseURL,
     streamIdleTimeoutMs: options.streamIdleTimeoutMs ?? 1_000,
     retryPolicy: {
@@ -101,7 +101,7 @@ async function unusedPort(): Promise<number> {
   return port
 }
 
-describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
+describe('bounded retry through the real ss200052 HTTP/SSE adapter', () => {
   it('recovers from a true refused connection after the endpoint starts during backoff', async () => {
     const port = await unusedPort()
     context = await harness(`http://127.0.0.1:${port}`, { initialDelayMs: 100 })
@@ -213,7 +213,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
     expect(agent.session.snapshotEvents().some(event => event.type === 'llm/retry')).toBe(false)
     expect(agent.session.snapshotEvents().at(-1)).toMatchObject({
       type: 'turn/end',
-      data: { reason: { kind: 'error', error: { message: 'DeepSeek Messages stream ended before message_stop', code: 'STREAM_CLOSED' } } },
+      data: { reason: { kind: 'error', error: { message: 'ss200052 Messages stream ended before message_stop', code: 'STREAM_CLOSED' } } },
     })
   })
 
@@ -317,7 +317,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
       data: { reason: { kind: 'error', error: { code: 'TRANSPORT' } } },
     })
     if (end?.type === 'turn/end' && end.data.reason.kind === 'error') {
-      expect(end.data.reason.error.message).toBe('DeepSeek Messages transport failed')
+      expect(end.data.reason.error.message).toBe('ss200052 Messages transport failed')
     }
   })
 })

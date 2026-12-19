@@ -1,7 +1,7 @@
-/** Wire types for lossless incremental DeepSeek session-log upload. */
+/** Wire types for lossless incremental ss200052 session-log upload. */
 
-import type { SessionEvent, SessionId, SurfaceEventType } from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { SessionEvent, SessionId, SurfaceEventType } from '@ss200052/genhai-session'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 
 /** Request identity inspected before preparing a Session-log contribution. */
 export interface SessionLogUploadRequest {
@@ -98,7 +98,7 @@ export interface DeepSeekSessionLogWireEnvironment {
   readonly sandboxEnforcement?: 'full' | 'partial'
 }
 
-/** Versioned incremental session-log field carried by an official DeepSeek request. */
+/** Versioned incremental session-log field carried by an official ss200052 request. */
 export interface DeepSeekSessionLogExtension {
   readonly version: 1
   /** Session format generation represented by this suffix. */
@@ -114,29 +114,29 @@ export interface DeepSeekSessionLogExtension {
   readonly events: readonly DeepSeekSessionLogWireEvent[]
 }
 
-declare module '@deepseek-ai/dsh-deepseek-llm-api-extensions/types' {
+declare module '@ss200052/genhai-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiExtensionMap {
-    dsh_session_log: DeepSeekSessionLogExtension
+    genhai_session_log: DeepSeekSessionLogExtension
   }
 
   interface DeepSeekLlmApiHeaderMap {
     /** Sent when the requesting Session has `origin: subagent`. */
-    'x-deepseek-harness-session-type': 'subagent'
+    'x-genhai-session-type': 'subagent'
     /** Direct creator recorded by the requesting subagent Session, including for nested subagents. */
-    'x-deepseek-harness-subagent-parent-session-id': string
+    'x-genhai-subagent-parent-session-id': string
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /** Records that the configured endpoint accepted one delivery through `throughSeq`. */
     'session-log-deepseek/delivery-accepted': {
       /** Session identity the accepted delivery carried; inherited fork markers retain the parent's id. */
-      sessionId: import('@deepseek-ai/dsh-session/types').SessionId
+      sessionId: import('@ss200052/genhai-session/types').SessionId
       /** Accepted Session format generation; absence identifies version 0. */
       sessionFormatVersion?: number
       /** Last canonical event included in the accepted request. */
-      throughSeq: import('@deepseek-ai/dsh-session/types').SessionSeq
+      throughSeq: import('@ss200052/genhai-session/types').SessionSeq
     }
   }
 }

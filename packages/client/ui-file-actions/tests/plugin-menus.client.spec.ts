@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 /** File-operation contributions survive removal of application-opening providers. */
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@ss200052/genhai-session'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { MenuRegistry } from '@deepseek-ai/dsh-client-ui-context-menu/src/client/registry.ts'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
+import { MenuRegistry } from '@ss200052/genhai-client-ui-context-menu/src/client/registry.ts'
+import { SlotTestRuntime } from '@ss200052/genhai-client-test-runtime'
 import { apply } from '../src/client/index.ts'
 import type { FileActionSource } from '../src/types.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 afterEach(() => { vi.unstubAllGlobals() })
 

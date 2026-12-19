@@ -4,11 +4,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { Context, Plugin } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type { WebBootGraph } from '@deepseek-ai/dsh-client-modules/client'
-import type {} from '@deepseek-ai/dsh-client-modules'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import type { Context, Plugin } from '@ss200052/cordis'
+import type {} from '@ss200052/cordis-plugin-loader'
+import type { WebBootGraph } from '@ss200052/genhai-client-modules/client'
+import type {} from '@ss200052/genhai-client-modules'
+import type {} from '@ss200052/genhai-typert-registry'
 
 /** Observed Loader entries, registered plugins, loaded modules, Remote endpoints, and delivered Client entries. */
 export interface RuntimeRoster {

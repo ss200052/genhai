@@ -2,12 +2,12 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import {
   Button, IconGlobeOutlineRegular, IconRemoteConnectionOutlineRegular, isBehindModal, Modal,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { DeviceInfo } from '@deepseek-ai/dsh-device-hub/types'
-import type {} from '@deepseek-ai/dsh-device-hub/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { LocaleSnapshot } from '@ss200052/genhai-client-locale/client'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
+import type { InjectFace, PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
+import type { DeviceInfo } from '@ss200052/genhai-device-hub/types'
+import type {} from '@ss200052/genhai-device-hub/client'
 import type { DeviceOperationsFace } from './device-operations.ts'
 import type {} from './device-locales.ts'
 import type { RemoteConnectionExtensionProps } from './slots.ts'
@@ -36,12 +36,12 @@ function identity(device: DeviceInfo, t: Copy['t']) {
 
 function presenceOf(states: DeviceInfo['states']) {
   const [admission] = states
-  if (states.length === 1 && admission?.source === 'dsh/admission') {
+  if (states.length === 1 && admission?.source === 'genhai/admission') {
     if (admission.status === 'pending') return 'pairing'
     if (admission.status === 'preparing') return 'waitingForConnection'
   }
-  if (states.some(state => state.source === 'dsh/gateway' && state.status === 'live')) return 'live'
-  return states.length > 0 && states.every(state => state.source === 'dsh/gateway' && state.status === 'disconnected')
+  if (states.some(state => state.source === 'genhai/gateway' && state.status === 'live')) return 'live'
+  return states.length > 0 && states.every(state => state.source === 'genhai/gateway' && state.status === 'disconnected')
     ? 'disconnected' : 'unknownPresence'
 }
 
@@ -58,7 +58,7 @@ export function DeviceSection({ useResource, useDeviceLogout, logoutDevice, useL
   const title = useId()
   const order = useId()
   const [retry, setRetry] = useState(0)
-  const directory = useResource<'device-hub'>(`dsh-resource://device-hub/devices?retry=${String(retry)}`)
+  const directory = useResource<'device-hub'>(`genhai-resource://device-hub/devices?retry=${String(retry)}`)
   const list = directory.status === 'live' ? directory.value : undefined
   const available = useDeviceLogout(state => state.available)
   const pending = useDeviceLogout(state => state.pending)

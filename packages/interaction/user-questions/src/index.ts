@@ -1,29 +1,29 @@
 /**
  * Service Definition for the user-questions capability seam (`ctx.userQuestions`): a UI-backed service for
  * pausing an agent tool call until the human answers a question. The model-
- * facing tool lives in `@deepseek-ai/dsh-tool-ask-user`; UI packages compose
+ * facing tool lives in `@ss200052/genhai-tool-ask-user`; UI packages compose
  * answerers on the Agent-scoped Cordis waterfall.
  *
- * @module @deepseek-ai/dsh-user-questions
+ * @module @ss200052/genhai-user-questions
  */
 
 import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, HarnessError, type MessageId, type ToolCallId, type UserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import { createUserMessage, HarnessError, type MessageId, type ToolCallId, type UserMessage } from '@ss200052/genhai-llm'
+import type { Session } from '@ss200052/genhai-session'
+import { scopeTarget } from '@ss200052/genhai-scope'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import z from '@ss200052/schemastery'
 import { userQuestionProjectionDefinition, type UserQuestionProjectionState } from './projection.ts'
 import { QuestionDeadline } from './question-deadline.ts'
 import { TimedQuestionWait } from './timed-wait.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     userQuestions: UserQuestionService
   }

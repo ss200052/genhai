@@ -1,7 +1,7 @@
 /**
  * The Connectors section inside the Installed workspace lists official connectors before Experimental plugins,
  * deduplicates installed connectors from the Installed group, switches an installed one, shows a missing one with its
- * packed feature preview, and installs it at the running DSH version.
+ * packed feature preview, and installs it at the running GENHAI version.
  */
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -12,9 +12,9 @@ import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
 
-const BUNDLE = '@deepseek-ai/dsh-client-ui-connectors'
-const FEISHU = '@deepseek-ai/dsh-feishu'
-const WECOM = '@deepseek-ai/dsh-wecom'
+const BUNDLE = '@ss200052/genhai-client-ui-connectors'
+const FEISHU = '@ss200052/genhai-feishu'
+const WECOM = '@ss200052/genhai-wecom'
 const EXPECTED = fileURLToPath(new URL('./expected/connectors-tab/connectors-tab.expected.md', import.meta.url))
 const EXPECTED_PAGE = fileURLToPath(new URL('./expected/connectors-tab/connector-page.expected.md', import.meta.url))
 
@@ -166,12 +166,12 @@ it('keeps connector labels usable during a cold icon request and omits skeletons
  * same name resolves first as the bundle layer and inserts the same row, which imports this entry.
  */
 const connectorFiles = (name: string, id: string, version: string) => ({
-  'package.json': JSON.stringify({ name, version, type: 'module', main: 'index.js', dsh: { bundle: { patch: './cordis.patch.yml' } } }),
+  'package.json': JSON.stringify({ name, version, type: 'module', main: 'index.js', genhai: { bundle: { patch: './cordis.patch.yml' } } }),
   'cordis.patch.yml': `- insert:\n    - id: ${id}\n      name: '${name}'\n`,
   'index.js': 'export function apply() {}\n',
 })
 
-it('lists official connectors in the Installed workspace section, switches an installed one, previews a missing one, and installs it at the running DSH version', async () => {
+it('lists official connectors in the Installed workspace section, switches an installed one, previews a missing one, and installs it at the running GENHAI version', async () => {
   const root = await mkdtemp(join(tmpdir(), 'connectors-tab-web-'))
   const owned: { scaffold?: WebScaffold; browser?: Browser } = {}
   onTestFinished(async () => {

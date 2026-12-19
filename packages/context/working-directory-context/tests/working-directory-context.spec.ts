@@ -1,21 +1,21 @@
 import { mkdtemp, mkdir, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { renderContextSnapshot, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import type { ExecHostPolicyService } from '@deepseek-ai/dsh-exec-host-policy'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import * as WorkingDirectoryContext from '@deepseek-ai/dsh-working-directory-context'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import type { SessionId } from '@ss200052/genhai-session'
+import { renderContextSnapshot, renderPrompt } from '@ss200052/genhai-system-prompt'
+import type { ExecHostPolicyService } from '@ss200052/genhai-exec-host-policy'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
+import * as WorkingDirectoryContext from '@ss200052/genhai-working-directory-context'
 
 const line = (directory: string): string => `Current working directory: ${JSON.stringify(directory)}.`
 
 async function fixture(includeRuntimeContext = false) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-working-directory-context-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-working-directory-context-')))
   const ctx = new Context()
   try {
     await mountAgentLoopTestDependencies(ctx, { systemPrompt: { includeRuntimeContext } })

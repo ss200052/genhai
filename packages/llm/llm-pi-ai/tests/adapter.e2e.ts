@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createToolResultMessage, createUserMessage, type ToolCallId, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { Message, ToolSchema } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
-import type { PiAiProviderProfile } from '@deepseek-ai/dsh-llm-pi-ai'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { createToolResultMessage, createUserMessage, type ToolCallId, type ReasoningEffortId } from '@ss200052/genhai-llm'
+import type { Message, ToolSchema } from '@ss200052/genhai-llm'
+import * as LlmPiAi from '@ss200052/genhai-llm-pi-ai'
+import type { PiAiProviderProfile } from '@ss200052/genhai-llm-pi-ai'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
 import { assemble, type AssembledResult } from './assemble.ts'
 
 /**
@@ -152,16 +152,16 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-pi-ai e2e (real API)', () =>
     contexts.push(deepseekCtx)
     await deepseekCtx.plugin(LlmRuntime)
     await deepseekCtx.plugin(DeepSeekAuth)
-    await deepseekCtx.plugin(LlmDeepSeek, { thinking: 'disabled' })
+    await deepseekCtx.plugin(Llmss200052, { thinking: 'disabled' })
 
     const piCtx = await harness(FLASH)
 
     const prompt = ask('Reply with exactly the word: pong')
-    const [fromDeepSeek, fromPiAi] = await Promise.all([
+    const [fromss200052, fromPiAi] = await Promise.all([
       assemble(deepseekCtx, { provider: 'deepseek-official', model: FLASH, messages: prompt, maxTokens: 50 }),
       assemble(piCtx, { model: FLASH, messages: prompt, maxTokens: 50 }),
     ])
-    expect(blockKinds(fromPiAi)).toEqual(blockKinds(fromDeepSeek))
-    expect(fromPiAi.finish.kind).toBe(fromDeepSeek.finish.kind)
+    expect(blockKinds(fromPiAi)).toEqual(blockKinds(fromss200052))
+    expect(fromPiAi.finish.kind).toBe(fromss200052.finish.kind)
   })
 })

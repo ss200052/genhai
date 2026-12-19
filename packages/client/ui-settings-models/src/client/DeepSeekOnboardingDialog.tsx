@@ -1,15 +1,15 @@
 /**
- * Official-DeepSeek first-run step. Readiness comes from the same
+ * Official-ss200052 first-run step. Readiness comes from the same
  * provider/settings/credential join as the Models page: any provider the user
  * can already talk to ends the step, and only a user with none is offered the
- * official DeepSeek route. The step reuses that page's credential editor in
+ * official ss200052 route. The step reuses that page's credential editor in
  * the onboarding plugin's shared modal, so the key is entered once.
  */
-import type { TrackProductEvent } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { TrackProductEvent } from '@ss200052/genhai-client-product-analytics/client'
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { ObservableSnapshot, SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsRuntime, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ObservableSnapshot, SnapshotStore } from '@ss200052/genhai-client-store'
+import type { InjectFace, PropsRuntime, PropsRenderSlots } from '@ss200052/genhai-client-ui-slots/client'
 import type { ModelsSettingsState, ModelsSettingsStore } from './store.ts'
 import { onboardingReadiness } from './store.ts'
 import type { ModelsOperations } from './operations.ts'
@@ -49,11 +49,11 @@ export type DeepSeekOnboardingDialogProps =
 
 /* v8 ignore next 3 -- closed-union defaults only defend future source widening */
 function assertNever(_value: never): never {
-  throw new Error('unexpected DeepSeek onboarding state')
+  throw new Error('unexpected ss200052 onboarding state')
 }
 
 /**
- * Prompt a first-run user for the official DeepSeek credential while no
+ * Prompt a first-run user for the official ss200052 credential while no
  * provider can serve requests and that credential is writable.
  * @param props - settings-shell owner state and Models feature dependencies.
  * @returns the onboarding modal or null when onboarding needs no intervention.

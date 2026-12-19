@@ -1,12 +1,12 @@
 /** Host access to machine translation of displayed reasoning. */
 import { addAbortListener } from 'node:events'
-import { Context, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-settings'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import { TranslationError } from '@deepseek-ai/dsh-experimental-translator'
-import type { TranslationRequest, TranslationSpec } from '@deepseek-ai/dsh-experimental-translator/types'
+import { Context, type Volatile } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-settings'
+import type {} from '@ss200052/genhai-api-session-controller'
+import { TranslationError } from '@ss200052/genhai-experimental-translator'
+import type { TranslationRequest, TranslationSpec } from '@ss200052/genhai-experimental-translator/types'
 import { LANGUAGE_PREFERENCE_PATTERN, PROVIDER_PREFERENCES } from './preferences.ts'
 import type { CotTranslationPreferences, CotTranslationSnapshot } from './types.ts'
 
@@ -18,7 +18,7 @@ export interface Config {
   targetLanguage: Volatile<string>
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Remote consumer of the experimental translation service. */
     cotTranslation: CotTranslationController

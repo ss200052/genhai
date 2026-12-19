@@ -7,7 +7,7 @@
    12px caption chevron; 28px chip height matches the sibling Plan /
    Read-only selects in the same tool row. */
 .trigger {
-  anchor-name: var(--dsh-model-anchor);
+  anchor-name: var(--genhai-model-anchor);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -49,7 +49,7 @@
 /* The composer hides both kinds of text when the controls no longer fit. */
 .triggerLabel,
 .triggerCaption {
-  display: var(--dsh-composer-model-text-display, block);
+  display: var(--genhai-composer-model-text-display, block);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -64,7 +64,7 @@
 
 /* The compact glyph replaces the text when the composer row cannot fit it. */
 .triggerIcon {
-  display: var(--dsh-composer-model-icon-display, none);
+  display: var(--genhai-composer-model-icon-display, none);
   flex: 0 0 auto;
   line-height: 0;
 }
@@ -76,7 +76,7 @@
 }
 
 .teamIcon {
-  display: var(--dsh-composer-model-text-display, contents);
+  display: var(--genhai-composer-model-text-display, contents);
 }
 
 .teamMode:not(:disabled) :is(.teamIcon, .triggerCaption, .triggerIcon, .chevron) {
@@ -98,16 +98,16 @@
 .menu {
   box-sizing: border-box;
   position: fixed;
-  position-anchor: var(--dsh-model-anchor);
+  position-anchor: var(--genhai-model-anchor);
   /* Insets stay auto and margins hold the 8px gap and the window edges: WebKit
      keeps a card in a `display: contents` portal on a sticky trigger that moves
      while the transcript grows only when position-area places it; anchor()
      insets, with or without fallbacks, leave it behind. */
   position-area: top span-left;
-  margin: max(12px, var(--dsh-frame-overlay-top, 12px)) 0 8px 12px;
+  margin: max(12px, var(--genhai-frame-overlay-top, 12px)) 0 8px 12px;
   align-self: safe end;
   justify-self: safe end;
-  position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline, --dsh-model-tall, --dsh-model-viewport;
+  position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline, --genhai-model-tall, --genhai-model-viewport;
   z-index: 1100;
   display: flex;
   flex-direction: column;
@@ -133,8 +133,8 @@
      elevation choice sits with the surface; the custom properties inherit
      down to whichever descendant actually scrolls (see ui-theme
      styles/scrollbar.css for the rebinding contract). */
-  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --genhai-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --genhai-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
 }
 
 .settingsMenu {
@@ -146,19 +146,19 @@
    window. The last option always fits, so a resize never keeps an earlier
    choice. Chromium stops trying after five fallbacks once it remembers an
    earlier choice, so the list holds five. */
-@position-try --dsh-model-tall {
+@position-try --genhai-model-tall {
   position-area: span-all span-left;
-  margin: max(12px, var(--dsh-frame-overlay-top, 12px)) 0 12px 12px;
+  margin: max(12px, var(--genhai-frame-overlay-top, 12px)) 0 12px 12px;
   align-self: safe start;
-  max-height: min(360px, calc(100dvh - 12px - max(12px, var(--dsh-frame-overlay-top, 12px))));
+  max-height: min(360px, calc(100dvh - 12px - max(12px, var(--genhai-frame-overlay-top, 12px))));
 }
 
-@position-try --dsh-model-viewport {
+@position-try --genhai-model-viewport {
   position-area: span-all;
-  margin: max(12px, var(--dsh-frame-overlay-top, 12px)) 12px 12px;
+  margin: max(12px, var(--genhai-frame-overlay-top, 12px)) 12px 12px;
   align-self: safe start;
   justify-self: safe start;
-  max-height: min(360px, calc(100dvh - 12px - max(12px, var(--dsh-frame-overlay-top, 12px))));
+  max-height: min(360px, calc(100dvh - 12px - max(12px, var(--genhai-frame-overlay-top, 12px))));
 }
 
 .status,

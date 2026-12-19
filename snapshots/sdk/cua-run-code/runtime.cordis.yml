@@ -3,14 +3,14 @@
   config:
     providers:
       - id: deepseek-official
-        name: DeepSeek
+        name: ss200052
         models:
           - id: deepseek-v4-flash-vision-exp
             inputModalities: [text, image]
 
 - insert:
     - id: computer-use
-      name: '@deepseek-ai/dsh-computer-use'
+      name: '@ss200052/genhai-computer-use'
     - id: cua-run-code-fixture
       name: '../../session/cua-run-code/provider.mjs'
       config:
@@ -21,4 +21,4 @@
     - id: capture-window-target
       name: './capture-window-target.mjs'
       config:
-        path: !!js dshHomePath('window-target.json')
+        path: !!js genhaiHomePath('window-target.json')

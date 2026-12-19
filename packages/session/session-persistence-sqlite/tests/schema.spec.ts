@@ -5,14 +5,14 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { zstdCompressSync } from 'node:zlib'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createAssistantMessage, createToolResultMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import { createAssistantMessage, createToolResultMessage, createUserMessage } from '@ss200052/genhai-llm'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionHeader } from '@ss200052/genhai-session'
 import { ZodError } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@ss200052/genhai-llm'
 import { DerivedTables } from '../src/derive.ts'
 import { cold } from '../src/migrations/cold.ts'
 import { frames } from '../src/migrations/frames.ts'
@@ -101,7 +101,7 @@ function writeFrameLayout(db: DatabaseSync, damage?: (db: DatabaseSync) => void)
 }
 
 async function fixture(overrides: Partial<SqliteStoreOptions> = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-sqlite-schema-')), path = join(root, 'sessions.sqlite')
+  const root = await mkdtemp(join(tmpdir(), 'genhai-sqlite-schema-')), path = join(root, 'sessions.sqlite')
   const logs = sqliteLogs(path, root, overrides)
   const inspect = new DatabaseSync(path)
   onTestFinished(async () => {
@@ -143,7 +143,7 @@ describe('schema creation', () => {
   it('creates a new database with the page size that limits padding around large values', async () => {
     // The fixture's inspection handle opens the file first, which would fix the page size before the store sees it, so
     // read the database the store itself created.
-    const root = await mkdtemp(join(tmpdir(), 'dsh-sqlite-page-')), path = join(root, 'sessions.sqlite')
+    const root = await mkdtemp(join(tmpdir(), 'genhai-sqlite-page-')), path = join(root, 'sessions.sqlite')
     const logs = sqliteLogs(path, root)
     onTestFinished(async () => { try { await logs.close() } finally { await rm(root, { recursive: true, force: true }) } })
     await logs.start()
@@ -434,7 +434,7 @@ describe('frame layout conversion', () => {
   })
 
   it('logs the upgrade through the provider before Sessions open', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-sqlite-schema-provider-'))
+    const root = await mkdtemp(join(tmpdir(), 'genhai-sqlite-schema-provider-'))
     const ctx = new Context()
     onTestFinished(async () => { await ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
     const info = vi.spyOn(ctx.logger, 'info').mockImplementation(() => {})
@@ -677,7 +677,7 @@ describe('frame layout conversion', () => {
   })
 
   it('logs each set-aside frame through the provider', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'dsh-sqlite-schema-set-aside-'))
+    const root = await mkdtemp(join(tmpdir(), 'genhai-sqlite-schema-set-aside-'))
     const ctx = new Context()
     onTestFinished(async () => { await ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => {})

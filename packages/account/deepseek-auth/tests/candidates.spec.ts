@@ -1,6 +1,6 @@
 /** Which kinds a request can authenticate with, in which order, and where each one is sent. */
 import { afterEach, describe, expect, it } from 'vitest'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
+import { DeepSeekAuthError } from '@ss200052/genhai-deepseek-auth'
 import { disposeMounted, mount, request, summary } from './harness.ts'
 
 const OFFICIAL = 'https://api.deepseek.com/v1/tools/search'
@@ -19,7 +19,7 @@ describe('billing order', () => {
     ['auto', 'moonshotai', ['api-key', 'account']],
     ['auto', undefined, ['api-key', 'account']],
     [undefined, undefined, ['api-key', 'account']],
-  ] as const)('tries %j billing on route %j as %j while both DeepSeek model routes are connected', async (billing, route, kinds) => {
+  ] as const)('tries %j billing on route %j as %j while both ss200052 model routes are connected', async (billing, route, kinds) => {
     const ctx = await mount()
     ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'deepseek-official', () => ({ baseURL: ROUTE })))
     ctx.effect(() => ctx.deepseekAuth.connect('account', 'deepseek-account', () => ({ baseURL: ACCOUNT })))

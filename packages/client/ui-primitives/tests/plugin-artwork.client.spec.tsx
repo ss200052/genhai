@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   GuideArtworkBrowser, GuideArtworkFiles,
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
 
 afterEach(cleanup)
 

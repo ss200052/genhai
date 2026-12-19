@@ -1,10 +1,10 @@
 /** Independent Session snapshots and passive event subscriptions. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { SessionLogOffset, SessionSeq, isAppendSurfaceEvent } from '@deepseek-ai/dsh-session'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@ss200052/cordis'
+import { SessionLogOffset, SessionSeq, isAppendSurfaceEvent } from '@ss200052/genhai-session'
+import type { SessionId, SessionEvent } from '@ss200052/genhai-session'
+import type { SessionObservation } from '@ss200052/genhai-session-query'
+import { RemoteError, remoteErrorOf } from '@ss200052/genhai-typert-protocol'
 import {
   DEFAULT_MAX_MESSAGES, paginate, pageRecords, entryFor, addressId,
   validateHistoryWindow, validateAddress, rejectNotFound,

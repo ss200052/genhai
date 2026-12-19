@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-progress-updates",
+  "name": "@ss200052/genhai-progress-updates",
   "description": "Prompt the agent to report progress at natural checkpoints.",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/context/progress-updates"
   },
   "type": "module",
@@ -32,13 +32,13 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-session-data-persisted": "workspace:*"
   }
 }

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-preset",
-  "description": "The dsh SDK preset profile bundle: the Web agent presets over the SDK application",
+  "name": "@ss200052/genhai-sdk-preset",
+  "description": "The genhai SDK preset profile bundle: the Web agent presets over the SDK application",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/bundle/sdk-preset"
   },
   "type": "module",
@@ -37,7 +37,7 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
+  "genhai": {
     "bundle": {
       "patch": [
         "./cordis.patch.yml",
@@ -50,49 +50,49 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-agent-instructions": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset": "workspace:*",
-    "@deepseek-ai/dsh-command-compact": "workspace:*",
-    "@deepseek-ai/dsh-command-goal": "workspace:*",
-    "@deepseek-ai/dsh-compaction-basic": "workspace:*",
-    "@deepseek-ai/dsh-compaction-tool-result-pruner": "workspace:*",
-    "@deepseek-ai/dsh-latest-reminder": "workspace:*",
-    "@deepseek-ai/dsh-persona": "workspace:*",
-    "@deepseek-ai/dsh-plan-mode": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market": "workspace:*",
-    "@deepseek-ai/dsh-progress-updates": "workspace:*",
-    "@deepseek-ai/dsh-skill-filesystem": "workspace:*",
-    "@deepseek-ai/dsh-terminal": "workspace:*",
-    "@deepseek-ai/dsh-terminal-bash": "workspace:*",
-    "@deepseek-ai/dsh-time-context": "workspace:*",
-    "@deepseek-ai/dsh-tool-ask-user": "workspace:*",
-    "@deepseek-ai/dsh-tool-bash": "workspace:*",
-    "@deepseek-ai/dsh-tool-bash-persistent": "workspace:*",
-    "@deepseek-ai/dsh-tool-cordis": "workspace:*",
-    "@deepseek-ai/dsh-tool-document": "workspace:*",
-    "@deepseek-ai/dsh-tool-fs": "workspace:*",
-    "@deepseek-ai/dsh-tool-fs-search": "workspace:*",
-    "@deepseek-ai/dsh-tool-goal": "workspace:*",
-    "@deepseek-ai/dsh-tool-jobs": "workspace:*",
-    "@deepseek-ai/dsh-tool-present": "workspace:*",
-    "@deepseek-ai/dsh-tool-pwsh": "workspace:*",
-    "@deepseek-ai/dsh-tool-pwsh-persistent": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-ptc": "workspace:*",
-    "@deepseek-ai/dsh-tool-schedule": "workspace:*",
-    "@deepseek-ai/dsh-tool-skill": "workspace:*",
-    "@deepseek-ai/dsh-tool-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tool-subagent-control": "workspace:*",
-    "@deepseek-ai/dsh-tool-todo": "workspace:*",
-    "@deepseek-ai/dsh-tool-web": "workspace:*",
-    "@deepseek-ai/dsh-working-directory-context": "workspace:*"
+    "@ss200052/genhai-agent-instructions": "workspace:*",
+    "@ss200052/genhai-agent-preset": "workspace:*",
+    "@ss200052/genhai-command-compact": "workspace:*",
+    "@ss200052/genhai-command-goal": "workspace:*",
+    "@ss200052/genhai-compaction-basic": "workspace:*",
+    "@ss200052/genhai-compaction-tool-result-pruner": "workspace:*",
+    "@ss200052/genhai-latest-reminder": "workspace:*",
+    "@ss200052/genhai-persona": "workspace:*",
+    "@ss200052/genhai-plan-mode": "workspace:*",
+    "@ss200052/genhai-plugin-manager": "workspace:*",
+    "@ss200052/genhai-plugin-market": "workspace:*",
+    "@ss200052/genhai-progress-updates": "workspace:*",
+    "@ss200052/genhai-skill-filesystem": "workspace:*",
+    "@ss200052/genhai-terminal": "workspace:*",
+    "@ss200052/genhai-terminal-bash": "workspace:*",
+    "@ss200052/genhai-time-context": "workspace:*",
+    "@ss200052/genhai-tool-ask-user": "workspace:*",
+    "@ss200052/genhai-tool-bash": "workspace:*",
+    "@ss200052/genhai-tool-bash-persistent": "workspace:*",
+    "@ss200052/genhai-tool-cordis": "workspace:*",
+    "@ss200052/genhai-tool-document": "workspace:*",
+    "@ss200052/genhai-tool-fs": "workspace:*",
+    "@ss200052/genhai-tool-fs-search": "workspace:*",
+    "@ss200052/genhai-tool-goal": "workspace:*",
+    "@ss200052/genhai-tool-jobs": "workspace:*",
+    "@ss200052/genhai-tool-present": "workspace:*",
+    "@ss200052/genhai-tool-pwsh": "workspace:*",
+    "@ss200052/genhai-tool-pwsh-persistent": "workspace:*",
+    "@ss200052/genhai-tool-registry-native": "workspace:*",
+    "@ss200052/genhai-tool-registry-ptc": "workspace:*",
+    "@ss200052/genhai-tool-schedule": "workspace:*",
+    "@ss200052/genhai-tool-skill": "workspace:*",
+    "@ss200052/genhai-tool-subagent": "workspace:*",
+    "@ss200052/genhai-tool-subagent-control": "workspace:*",
+    "@ss200052/genhai-tool-todo": "workspace:*",
+    "@ss200052/genhai-tool-web": "workspace:*",
+    "@ss200052/genhai-working-directory-context": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis": "workspace:~"
   }
 }

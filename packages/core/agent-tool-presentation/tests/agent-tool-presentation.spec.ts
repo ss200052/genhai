@@ -5,25 +5,25 @@
  * inherited root registry.
  */
 
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { apply, Config, inject, name } from '@deepseek-ai/dsh-agent-tool-presentation'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { createScope } from '@ss200052/genhai-scope'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import { PtcRuntime } from '@ss200052/genhai-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@ss200052/genhai-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@ss200052/genhai-tools'
+import { ToolStep } from '@ss200052/genhai-tools/pipeline'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { SessionId } from '@ss200052/genhai-session'
+import { apply, Config, inject, name } from '@ss200052/genhai-agent-tool-presentation'
+import { brandString } from '@ss200052/genhai-brand'
 
 /** A runtime that never runs anything: presentation never dispatches. */
 class StubRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@ss200052/genhai-ptc-runtime').PtcRunRequest): import('@ss200052/genhai-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
 

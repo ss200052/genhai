@@ -1,15 +1,15 @@
 /** Shared Team task DAG commands and runtime-enriched views. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { Context } from '@ss200052/cordis'
+import type { SessionId } from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-subagent'
 import { TeamError } from './error.ts'
 import type { TeamJournal } from './journal.ts'
 import type { TeamState } from './projection.ts'
 import { assertTaskGraphCandidate, TeamTaskGraphError } from './task-graph.ts'
 import type { TeamTaskGraphViolation } from './task-graph.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 import type { TeamTaskId } from './types.ts'
 import type {
   CreateTeamTaskRequest,

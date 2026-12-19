@@ -1,12 +1,12 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { PendingSubmission } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { InjectFace, PropsRenderFactories, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { UserTextFacts } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { PendingSubmission } from '@ss200052/genhai-api-session-controller/client'
+import type { InjectFace, PropsRenderFactories, PropsRenderSlots } from '@ss200052/genhai-client-ui-slots/client'
+import type { UserTextFacts } from '@ss200052/genhai-client-ui-conversation/client'
 import {
   DisclosureRow, IconBranchOutlineRegular, IconWarningOutlineRegular, IconWifiOffOutlineRegular, IconWifiOutlineRegular,
   InspectButton, JsonBlock, StateDot,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
 import type {
   ChatNodeOwnerProps, ChatNodeViewProps, ChatViewSlotProps, UserContentAttachment, UserContentData, UserContentInput,
 } from '../contract/slots.ts'

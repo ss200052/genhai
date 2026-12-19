@@ -11,19 +11,19 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { StreamChunk, TokenUsage } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { sessionStatsProjectionDefinition } from '@deepseek-ai/dsh-session-stats/src/projection.ts'
-import type { SessionStatsProjection } from '@deepseek-ai/dsh-session-stats/types'
+import { Context } from '@ss200052/cordis'
+import { createMessage, type ToolCallId } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import type { StreamChunk, TokenUsage } from '@ss200052/genhai-llm'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import type { Session, SessionEvent } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as SessionStatsPlugin from '@ss200052/genhai-session-stats'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
+import { sessionStatsProjectionDefinition } from '@ss200052/genhai-session-stats/src/projection.ts'
+import type { SessionStatsProjection } from '@ss200052/genhai-session-stats/types'
 
 async function harness(withStatsPlugin: boolean): Promise<{ ctx: Context; session: Session }> {
   const ctx = new Context()

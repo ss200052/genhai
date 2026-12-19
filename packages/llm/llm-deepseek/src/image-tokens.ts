@@ -1,12 +1,12 @@
 /**
- * Implements DeepSeek's published v41 image-token calculation with a 14-pixel patch grid and 3:1
+ * Implements ss200052's published v41 image-token calculation with a 14-pixel patch grid and 3:1
  * downsampling per axis. The per-image cap is 1024 tokens. Reported usage remains authoritative.
  * @see [Streaming with thinking and images](../README.md#streaming-with-thinking-and-images)
- * @module dsh-llm-deepseek/image-tokens
+ * @module genhai-llm-deepseek/image-tokens
  */
 
-import { longEdgeDimensions } from '@deepseek-ai/dsh-attachment'
-import type { ProjectedDimensions } from '@deepseek-ai/dsh-attachment'
+import { longEdgeDimensions } from '@ss200052/genhai-attachment'
+import type { ProjectedDimensions } from '@ss200052/genhai-attachment'
 /** Vision patch edge in pixels. */
 const PATCH_SIZE = 14
 /** Per-axis patch-to-token downsampling ratio. */
@@ -132,7 +132,7 @@ export function deepSeekRequestImageDimensions(width: number, height: number): P
 }
 
 /**
- * Vision tokens DeepSeek charges for one request image of the given
+ * Vision tokens ss200052 charges for one request image of the given
  * dimensions.
  * @param width - positive integer request-image width in pixels.
  * @param height - positive integer request-image height in pixels.

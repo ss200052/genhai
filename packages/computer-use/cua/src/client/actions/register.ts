@@ -1,16 +1,16 @@
 /** Registration of the `cua` action row and its dictionaries. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-tool/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-locale/client'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type {} from '@ss200052/genhai-client-ui-tool/client'
+import type {} from '@ss200052/genhai-api-remotes/client'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import { CuaActionRow, type CuaActionRowFace, type CuaHostView } from './ActionRow.tsx'
 import { de, en, es, fr, ja, NS, pt, ru, zh, type CuaActionLocaleKey } from './locales.ts'
 import { readNativePlatforms } from '../native-provider.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Action labels of `cua` calls in the conversation. */
     cuaActions: CuaActionLocaleKey

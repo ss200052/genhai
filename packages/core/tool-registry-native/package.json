@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-registry-native",
+  "name": "@ss200052/genhai-tool-registry-native",
   "description": "Native tool registry plugin",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/core/tool-registry-native"
   },
   "type": "module",
@@ -32,14 +32,14 @@
     "src"
   ],
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-tools": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@ss200052/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-tools": "workspace:*"
   }
 }

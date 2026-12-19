@@ -1,17 +1,17 @@
 import { memoryContext } from './context.ts'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import { fixtureRestored, fixtureSession } from './fixtures.ts'
 /** Session-log validation, header construction, and inherited-marker rules shared with Session construction. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import { createUserMessage } from '@ss200052/genhai-llm'
 import {
   buildSessionHeader, needsInheritedSeedMarker, SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface, SessionEvent, SessionHeader, SessionId, SessionMessageProjection } from '@deepseek-ai/dsh-session'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
+} from '@ss200052/genhai-session'
+import type { Session as SessionInterface, SessionEvent, SessionHeader, SessionId, SessionMessageProjection } from '@ss200052/genhai-session'
+import { validateSessionLog } from '@ss200052/genhai-session-store'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     'test/session-log-project': { seq: SessionSeq }
   }

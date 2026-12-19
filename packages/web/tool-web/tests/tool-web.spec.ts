@@ -1,23 +1,23 @@
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { ToolExecutionPipeline, ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { ToolExecutionPipeline, ToolStep } from '@ss200052/genhai-tools/pipeline'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents, type Agent, type AgentOptions, type ModelSelection } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CredentialKey, CredentialRef } from '@deepseek-ai/dsh-credentials'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry, { agentEvents, type Agent, type AgentOptions, type ModelSelection } from '@ss200052/genhai-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import type { CredentialKey, CredentialRef } from '@ss200052/genhai-credentials'
+import { createScope, type Scope } from '@ss200052/genhai-scope'
 import TurndownService from 'turndown'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionInput, type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import type { WebFetchProvider, WebSearchProvider, WebSearchResult } from '@deepseek-ai/dsh-web'
-import * as ToolWeb from '@deepseek-ai/dsh-tool-web'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
+import SystemPrompt, { renderPrompt } from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { type ToolExecutionInput, type ToolExecutionResult } from '@ss200052/genhai-tools'
+import type { SessionId } from '@ss200052/genhai-session'
+import WebRuntime from '@ss200052/genhai-web'
+import type { WebFetchProvider, WebSearchProvider, WebSearchResult } from '@ss200052/genhai-web'
+import * as ToolWeb from '@ss200052/genhai-tool-web'
 import {
   formatSearchOutput,
   formatFetchOutput,
@@ -32,9 +32,9 @@ import {
   fetchMetaFromResult,
   WEB_SEARCH_MAX_QUERIES,
   WEB_SEARCH_MAX_RESULTS,
-} from '@deepseek-ai/dsh-tool-web'
-import { createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ToolResult } from '@deepseek-ai/dsh-tools'
+} from '@ss200052/genhai-tool-web'
+import { createUserMessage, type ContentBlock } from '@ss200052/genhai-llm'
+import type { ToolResult } from '@ss200052/genhai-tools'
 import { parseSearchArgs } from '../src/search.ts'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
@@ -824,7 +824,7 @@ describe('tool-web execution through the real registry', () => {
   })
 
   it.each([
-    ['Messages search for a model request on a DeepSeek model route', 'deepseek-account', 'deepseek-official'],
+    ['Messages search for a model request on a ss200052 model route', 'deepseek-account', 'deepseek-official'],
     ['the Search API for a model request on another route', 'openai', 'deepseek-search-api'],
     ['the Search API for a Session that has made no model request', undefined, 'deepseek-search-api'],
   ])('with no provider configured, searches through %s', async (_label, route, expected) => {
@@ -886,7 +886,7 @@ describe('tool-web execution through the real registry', () => {
       truncated: false,
     })
     // The model schema exposes no timeout: the tool forwards only the url; the
-    // tool-call budget is owned by dsh-tool-call-timeout-policy over exec.signal.
+    // tool-call budget is owned by genhai-tool-call-timeout-policy over exec.signal.
     expect(seen.request).toEqual({ url: 'https://a.test' })
     expect(seen.signal).toBe(controller.signal)
     await fiber.dispose()
@@ -1626,5 +1626,5 @@ describe('web tools offered by route readiness', () => {
 
 /** Preserve the default persona and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are an AI agent powered by DeepSeek Harness.', ...sections].join('\n\n')
+  return ['You are an AI agent powered by genhai.', ...sections].join('\n\n')
 }

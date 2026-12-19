@@ -1,21 +1,21 @@
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
+import { setSandboxMode } from '@ss200052/genhai-sandbox-policy'
 /** Actual request admission follows directory and permission changes made after assembly. */
 import { mkdtemp, mkdir, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createDetachedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import ApprovalService from '@deepseek-ai/dsh-user-approval'
+import { Context } from '@ss200052/cordis'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { type SessionId } from '@ss200052/genhai-session'
+import { createDetachedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import ApprovalService from '@ss200052/genhai-user-approval'
 import { describe, expect, it, vi } from 'vitest'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 describe.each(['pre-step', 'prepareCall'] as const)('%s context changes', (phase) => {
   it.each([false, true])('admits current directory and permissions with optional context=%s', async (optional) => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-directory-admission-')))
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-directory-admission-')))
     const selected = join(root, 'selected')
     await mkdir(selected)
     const ctx = new Context()
@@ -64,9 +64,9 @@ describe.each(['pre-step', 'prepareCall'] as const)('%s context changes', (phase
       const body = snapshots.flatMap(message => message.content).map(block => block.type === 'text' ? block.text : '').join('')
       expect(body).toContain(`Current working directory: ${JSON.stringify(selected)}.`)
       expect(body).not.toContain(`Current working directory: ${JSON.stringify(root)}.`)
-      expect(body.includes('Current DSH file policy: danger-full-access')).toBe(optional)
+      expect(body.includes('Current GENHAI file policy: danger-full-access')).toBe(optional)
       expect(body.includes('Approval prompts are enabled in this session')).toBe(optional)
-      expect(body).not.toContain('Current DSH file policy: read-only')
+      expect(body).not.toContain('Current GENHAI file policy: read-only')
       expect(body).not.toContain('Approval prompts are disabled')
       expect(ctx.workingDirectory.get(agent.session)).toBe(selected)
       expect(agent.session.header.cwd).toBe(root)

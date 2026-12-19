@@ -1,13 +1,13 @@
-/** Account-token authentication, the account model listing, and version gating for the DeepSeek account route. */
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type { Context } from '@deepseek-ai/cordis'
-import { ACCOUNT_QUOTA_EXCEEDED_CODE, APP_IDENTITY, LlmError, QUOTA_EXCEEDED_CODE } from '@deepseek-ai/dsh-llm'
-import type { DeepSeekAuthorization } from '@deepseek-ai/dsh-deepseek-auth'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
+/** Account-token authentication, the account model listing, and version gating for the ss200052 account route. */
+import type {} from '@ss200052/cordis-plugin-loader'
+import type { Context } from '@ss200052/cordis'
+import { ACCOUNT_QUOTA_EXCEEDED_CODE, APP_IDENTITY, LlmError, QUOTA_EXCEEDED_CODE } from '@ss200052/genhai-llm'
+import type { DeepSeekAuthorization } from '@ss200052/genhai-deepseek-auth'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
 import {
   catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveAdapterOptions, resolveListedCatalog,
-} from '@deepseek-ai/dsh-llm-deepseek'
-import type { DeepSeekRequestAuth, ListedCatalog, ListingView, ModelListing, ResolvedDeepSeekOptions } from '@deepseek-ai/dsh-llm-deepseek'
+} from '@ss200052/genhai-llm-deepseek'
+import type { DeepSeekRequestAuth, ListedCatalog, ListingView, ModelListing, ResolvedDeepSeekOptions } from '@ss200052/genhai-llm-deepseek'
 import { cancelAccountTasks, installAccountTaskCancellation } from './account-tasks.ts'
 import { Config, plainAccountOptions, resolveAccountOptions } from './config.ts'
 
@@ -28,7 +28,7 @@ export function apply(ctx: Context, config: Config): void {
   const environment = launchEnvironmentOf(ctx)
   const settings = () => resolveAccountOptions(plainAccountOptions(config), environment)
   settings()
-  // Every other DeepSeek consumer billed by the account sends the sign-in to this route's deployment.
+  // Every other ss200052 consumer billed by the account sends the sign-in to this route's deployment.
   ctx.effect(() => ctx.deepseekAuth.connect('account', PROVIDER, () => ({ baseURL: settings().protocol.baseURL })), 'llm-deepseek-account: account deployment')
   const supported = resolveAdapterOptions({}).models
   /**
@@ -41,7 +41,7 @@ export function apply(ctx: Context, config: Config): void {
     })
   /** The failure of a request whose account signed out before it finished: the code a request made after the sign-out fails with. */
   const signedOutMidRequest = (cause: unknown) => new LlmError(
-    'The DeepSeek account signed out before this request finished. Sign in to DeepSeek to use the account provider.',
+    'The ss200052 account signed out before this request finished. Sign in to ss200052 to use the account provider.',
     'ACCOUNT_SIGN_IN_REQUIRED',
     { cause },
   )
@@ -71,7 +71,7 @@ export function apply(ctx: Context, config: Config): void {
     }
   }
   const missingCredential = () => new LlmError(
-    'Sign in to DeepSeek to use the account provider. The request destination must allow account authentication.',
+    'Sign in to ss200052 to use the account provider. The request destination must allow account authentication.',
     'ACCOUNT_SIGN_IN_REQUIRED',
   )
   const catalog = createModelListingCache(ctx, name, PROVIDER, {
@@ -95,7 +95,7 @@ export function apply(ctx: Context, config: Config): void {
     }
     return { ...resolved.protocol, models: result.resolution, catalog: result }
   }
-  const entry = { provider: PROVIDER, displayName: 'DeepSeek Account', settingsNs: ctx.fiber.entry?.options.id ?? name, settingsPath: [] }
+  const entry = { provider: PROVIDER, displayName: 'ss200052 Account', settingsNs: ctx.fiber.entry?.options.id ?? name, settingsPath: [] }
   const directory = ctx.llm.registerConfigurableProviders([entry])
   let reportedError: string | undefined
   /** Publish override diagnostics on the provider directory. */
@@ -109,7 +109,7 @@ export function apply(ctx: Context, config: Config): void {
     return connection
   }
   registerDeepSeekProvider<AccountConnection>(ctx, PROVIDER, {
-    providerName: 'DeepSeek Account',
+    providerName: 'ss200052 Account',
     options: () => connectionOf(catalog.current()),
     connect: async signal => connectionOf(await catalog.view(settings().catalog, signal)),
     resolveAuth,

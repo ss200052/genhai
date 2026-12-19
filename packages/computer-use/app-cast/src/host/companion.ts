@@ -4,8 +4,8 @@ import { createServer, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough, Writable } from 'node:stream'
-import type { CuaCompanionLauncher } from '@deepseek-ai/dsh-cua'
-import type { SubprocessOutcome } from '@deepseek-ai/dsh-subprocess'
+import type { CuaCompanionLauncher } from '@ss200052/genhai-cua'
+import type { SubprocessOutcome } from '@ss200052/genhai-subprocess'
 import type { HelperProcess } from './helper.ts'
 import { HelperError } from './protocol.ts'
 
@@ -27,7 +27,7 @@ export function companionSocketPath(platform: NodeJS.Platform, name: string): st
  * @returns The companion as a helper process.
  */
 export function startCompanion(launcher: CuaCompanionLauncher): HelperProcess {
-  const path = companionSocketPath(process.platform, `dsh-app-cast-${randomBytes(6).toString('hex')}`)
+  const path = companionSocketPath(process.platform, `genhai-app-cast-${randomBytes(6).toString('hex')}`)
   const hold = new AbortController()
   const connection = Promise.withResolvers<Socket>()
   const outcome = Promise.withResolvers<SubprocessOutcome>()

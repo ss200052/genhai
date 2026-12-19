@@ -2,24 +2,24 @@
  * Dynamic Cordis Plugin service: immutable package definitions, one active run
  * per Plugin, human-approved Client activation, Host/Client invocation, and the
  * runtime inspection registry with its first-party Host providers.
- * @module @deepseek-ai/dsh-cordis-host-runner
+ * @module @ss200052/genhai-cordis-host-runner
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Fiber } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { Fiber } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { SessionId } from '@ss200052/genhai-session'
+import { createUserMessage } from '@ss200052/genhai-llm'
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'cordis-host-runner': { kind: 'cordis-host-runner' }
   }
 }
 
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { TypertRemoteService, Remote } from '@ss200052/genhai-typert-protocol'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import { isPlugin, normalizeHandler } from './guard.ts'
 import { hostInspectProviders } from './inspect-providers.ts'
 import { CordisInspectRegistryService } from './inspect-registry.ts'
@@ -98,7 +98,7 @@ export {
   brandCordisDynamicPluginRunId as CordisDynamicPluginRunId,
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Process-local dynamic Plugin registry and lifecycle service. */
     dynamicCordisRunner: DynamicCordisRunnerService
@@ -1270,7 +1270,7 @@ function missingFor(ctx: Context, run: DynamicCordisRun): string[] {
 }
 
 function missingPluginMessage(id: CordisDynamicPluginId): string {
-  return `no dynamic plugin "${id}" in this process — it may have been removed or lost on DSH restart`
+  return `no dynamic plugin "${id}" in this process — it may have been removed or lost on GENHAI restart`
 }
 
 function errorDetails(error: unknown): CordisErrorDetails {

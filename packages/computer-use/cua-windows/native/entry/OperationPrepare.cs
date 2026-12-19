@@ -1,7 +1,7 @@
 // A request that asks for it tells the client when it is about to act; pointer input then waits for the client's answer.
-using DeepSeek.Cua.Protocol;
+using ss200052.Cua.Protocol;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 /// <summary>Pointer input that an operation posts: a move, <c>Count</c> presses of which a single one lasts
 /// <c>HoldMs</c> milliseconds, or a press dragged to (<c>ToX</c>, <c>ToY</c>) over <c>DurationMs</c> milliseconds.</summary>

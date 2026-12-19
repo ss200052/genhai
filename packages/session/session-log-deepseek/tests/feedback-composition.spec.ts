@@ -4,29 +4,29 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import MessageFeedback from '@deepseek-ai/dsh-message-feedback'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import LlmRuntime, { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import BashSandboxExecutor from '@deepseek-ai/dsh-bash-sandbox'
-import LocalSandboxProvider from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import OTel from '@deepseek-ai/dsh-otel'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import DeepSeekLlmApiExtensions from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { startMockLlmServer, type MockLlmServer, type MockLlmServerOptions } from '@deepseek-ai/dsh-llm-mock-server'
-import * as SessionLogDeepSeek from '../src/index.ts'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import Include from '@ss200052/cordis-plugin-include'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { createLiveSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import MessageFeedback from '@ss200052/genhai-message-feedback'
+import { recordFeedback } from '@ss200052/genhai-command-feedback'
+import LlmRuntime, { createAssistantMessage, createUserMessage } from '@ss200052/genhai-llm'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import BashSandboxExecutor from '@ss200052/genhai-bash-sandbox'
+import LocalSandboxProvider from '@ss200052/genhai-sandbox-local'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import OTel from '@ss200052/genhai-otel'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import DeepSeekLlmApiExtensions from '@ss200052/genhai-deepseek-llm-api-extensions'
+import { startMockLlmServer, type MockLlmServer, type MockLlmServerOptions } from '@ss200052/genhai-llm-mock-server'
+import * as SessionLogss200052 from '../src/index.ts'
 import type { DeepSeekSessionLogExtension } from '../src/types.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 let root: string | undefined
 let ctx: Context | undefined
@@ -46,34 +46,34 @@ afterEach(async () => {
 async function boot(
   sessionLog: { enabled: boolean; maxBytes?: number }, mock: MockLlmServerOptions,
 ): Promise<{ ctx: Context; server: MockLlmServer }> {
-  root = await mkdtemp(join(tmpdir(), 'dsh-feedback-upload-'))
-  vi.stubEnv('DSH_HOME', root)
+  root = await mkdtemp(join(tmpdir(), 'genhai-feedback-upload-'))
+  vi.stubEnv('GENHAI_HOME', root)
   vi.stubEnv('DEEPSEEK_API_KEY', 'feedback-test-key')
   server = await startMockLlmServer(mock)
   const baseURL = mockDeepSeekDomain(server.baseURL)
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlSessionPersistence],
-    ['@deepseek-ai/dsh-message-feedback', MessageFeedback],
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-    ['@deepseek-ai/dsh-llm-deepseek-api-key', LlmDeepSeek],
-    ['@deepseek-ai/dsh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensions],
-    ['@deepseek-ai/dsh-session-log-deepseek', SessionLogDeepSeek],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-sandbox-local', LocalSandboxProvider],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-bash-sandbox', BashSandboxExecutor],
-    ['@deepseek-ai/dsh-otel', OTel],
+    ['@ss200052/genhai-session-store', SessionStore],
+    ['@ss200052/genhai-session-projection', SessionProjectionRegistry],
+    ['@ss200052/genhai-session-persistence-jsonl', JsonlSessionPersistence],
+    ['@ss200052/genhai-message-feedback', MessageFeedback],
+    ['@ss200052/genhai-llm', LlmRuntime],
+    ['@ss200052/genhai-deepseek-auth', DeepSeekAuth],
+    ['@ss200052/genhai-llm-deepseek-api-key', Llmss200052],
+    ['@ss200052/genhai-deepseek-llm-api-extensions', DeepSeekLlmApiExtensions],
+    ['@ss200052/genhai-session-log-deepseek', SessionLogss200052],
+    ['@ss200052/genhai-subprocess-local', LocalSubprocessRuntime],
+    ['@ss200052/genhai-sandbox-local', LocalSandboxProvider],
+    ['@ss200052/genhai-sandbox-policy', SandboxPolicyService],
+    ['@ss200052/genhai-bash-sandbox', BashSandboxExecutor],
+    ['@ss200052/genhai-otel', OTel],
   ])
   const config = join(root, 'cordis.yml')
   const configs = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-persistence-jsonl', { root: join(root, 'sessions'), compression: 'none' }],
-    ['@deepseek-ai/dsh-message-feedback', { maxNoteBytes: 1024 }],
-    ['@deepseek-ai/dsh-llm-deepseek-api-key', { baseURL }],
-    ['@deepseek-ai/dsh-session-log-deepseek', sessionLog],
-    ['@deepseek-ai/dsh-sandbox-policy', { mode: 'workspace-write', workspaceRoot: root }],
+    ['@ss200052/genhai-session-persistence-jsonl', { root: join(root, 'sessions'), compression: 'none' }],
+    ['@ss200052/genhai-message-feedback', { maxNoteBytes: 1024 }],
+    ['@ss200052/genhai-llm-deepseek-api-key', { baseURL }],
+    ['@ss200052/genhai-session-log-deepseek', sessionLog],
+    ['@ss200052/genhai-sandbox-policy', { mode: 'workspace-write', workspaceRoot: root }],
   ])
   await writeFile(config, JSON.stringify([...modules.keys()].map((name) => {
     const entry = configs.get(name)
@@ -121,10 +121,10 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
       return chunks.at(-1)
     }
     expect(await request()).toMatchObject({ type: 'finish', reason: { kind: 'error' } })
-    expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(-1)
+    expect(SessionLogss200052.acceptedThrough(session)).toBe(-1)
     expect(await request()).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
-    const first = (server.requests[0]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
-    const retry = (server.requests[1]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
+    const first = (server.requests[0]!.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log
+    const retry = (server.requests[1]!.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log
     expect({ ...retry, environment: first.environment }).toEqual(first)
     expect(retry.environment).toMatchObject(first.environment)
     expect(first.events).toEqual(initialPrefix)
@@ -132,7 +132,7 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
       { type: 'feedback/record', data: { text: 'The session needs a clearer explanation.' } },
       { type: 'feedback/message-put', data: { sessionId: session.id, item: created.value } },
     ])
-    expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(first.throughSeq)
+    expect(SessionLogss200052.acceptedThrough(session)).toBe(first.throughSeq)
 
     const edited = await ctx.messageFeedback.put({
       sessionId: session.id,
@@ -148,7 +148,7 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
       ifVersion: edited.value.version,
     })).toEqual({ ok: true, value: { absent: true } })
     expect(await request()).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
-    const suffix = (server.requests[2]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
+    const suffix = (server.requests[2]!.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log
     expect(suffix.afterSeq).toBe(first.throughSeq)
     expect(suffix.events).toMatchObject([
       { type: 'session-log-deepseek/delivery-accepted' },
@@ -156,12 +156,12 @@ it('uploads freeform feedback and message put/edit/delete through the unchanged 
       { type: 'feedback/message-delete', data: { sessionId: session.id, messageId: assistant.id } },
     ])
     expect(suffix.events.every(event => event.seq > first.throughSeq)).toBe(true)
-    expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(suffix.throughSeq)
+    expect(SessionLogss200052.acceptedThrough(session)).toBe(suffix.throughSeq)
     expect(session.deriveMessages()).toEqual(messages)
     expect(await ctx.messageFeedback.list({ sessionId: session.id })).toEqual({ ok: true, value: { items: [] } })
     for (const wire of server.requests) {
       expect(wire.path).toBe('/v1/messages')
-      expect(wire.body).not.toHaveProperty('dsh_feedback')
+      expect(wire.body).not.toHaveProperty('genhai_feedback')
       expect(wire.body).toMatchObject({ model: 'deepseek-v4-flash', messages: [
         { role: 'user', content: [{ type: 'text', text: 'Question' }] },
         { role: 'assistant', content: [{ type: 'text', text: 'Answer' }] },
@@ -181,7 +181,7 @@ it('reports available shell environment facts without blocking the first request
   for await (const _chunk of ctx.llm.stream({ provider: 'deepseek-official', model: 'deepseek-v4-flash', sessionId: session.id, messages: session.deriveMessages() })) {
     // Drain the streamed response to completion.
   }
-  const firstEnvironment = (server.requests[0]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log.environment
+  const firstEnvironment = (server.requests[0]!.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log.environment
   expect(firstEnvironment.sandboxMode).toBe('workspace-write')
   expect(firstEnvironment.shellImpl).toBeUndefined()
   expect(firstEnvironment.shellVersion).toBeUndefined()
@@ -202,7 +202,7 @@ it('reports available shell environment facts without blocking the first request
   for await (const _chunk of ctx.llm.stream({ provider: 'deepseek-official', model: 'deepseek-v4-flash', sessionId: session.id, messages: session.deriveMessages() })) {
     // Drain the streamed response to completion.
   }
-  const secondEnvironment = (server.requests[1]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log.environment
+  const secondEnvironment = (server.requests[1]!.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log.environment
   expect(secondEnvironment.sandboxMode).toBe('workspace-write')
   if (secondEnvironment.sandboxRunner !== undefined) expect(['bwrap', 'landlock', 'seatbelt', 'windows-acl']).toContain(secondEnvironment.sandboxRunner)
   if (process.platform !== 'win32') {
@@ -223,12 +223,12 @@ it('drains a Session log above the configured maxBytes across consecutive routed
       session.append('user/message', createUserMessage({ content: [{ type: 'text', text: letter.repeat(1500) }], source: { kind: 'user' } }), { surfaceOp: 'append' })
     }
     const backlog = session.snapshotEvents()
-    for (let request = 0; request < 6 && SessionLogDeepSeek.acceptedThrough(session) < backlog.length - 1; request++) {
+    for (let request = 0; request < 6 && SessionLogss200052.acceptedThrough(session) < backlog.length - 1; request++) {
       const chunks = []
       for await (const chunk of ctx.llm.stream({ provider: 'deepseek-official', model: 'deepseek-v4-flash', sessionId: session.id, messages: session.deriveMessages() })) chunks.push(chunk)
       expect(chunks.at(-1)).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
     }
-    const uploads = server.requests.map(request => (request.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log)
+    const uploads = server.requests.map(request => (request.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log)
     expect(uploads.length).toBeGreaterThan(1)
     expect(uploads.map(upload => upload.afterSeq)).toEqual([-1, ...uploads.slice(0, -1).map(upload => upload.throughSeq)])
     for (const upload of uploads) expect(Buffer.byteLength(JSON.stringify(upload))).toBeLessThanOrEqual(maxBytes)
@@ -244,7 +244,7 @@ it('changes API log upload on the next request without replacing the plugin fibe
   const { ctx, server } = await boot({ enabled: true }, { sequence: ['success'], repeatLast: true })
   const session = await createLiveSession(ctx, { id: brandString<SessionId>('live-upload-setting') })
   session.append('user/message', createUserMessage({ content: [{ type: 'text', text: 'Hello' }], source: { kind: 'user' } }), { surfaceOp: 'append' })
-  const entry = [...ctx.loader.entries()].find(entry => entry.options.name === '@deepseek-ai/dsh-session-log-deepseek')!
+  const entry = [...ctx.loader.entries()].find(entry => entry.options.name === '@ss200052/genhai-session-log-deepseek')!
   const fiber = entry.fiber
   const request = async () => {
     const chunks = []
@@ -252,19 +252,19 @@ it('changes API log upload on the next request without replacing the plugin fibe
     expect(chunks.at(-1)).toMatchObject({ type: 'finish', reason: { kind: 'stop' } })
   }
   await request()
-  const accepted = SessionLogDeepSeek.acceptedThrough(session)
+  const accepted = SessionLogss200052.acceptedThrough(session)
   await entry.update({ config: { enabled: false } })
   await ctx.loader.await()
   expect(entry.fiber === fiber).toBe(true)
   recordFeedback(session, { text: 'Recorded while API upload is off' })
   await request()
-  expect(server.requests[1]!.body).not.toHaveProperty('dsh_session_log')
-  expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(accepted)
+  expect(server.requests[1]!.body).not.toHaveProperty('genhai_session_log')
+  expect(SessionLogss200052.acceptedThrough(session)).toBe(accepted)
   await entry.update({ config: { enabled: true } })
   await ctx.loader.await()
   expect(entry.fiber === fiber).toBe(true)
   await request()
-  const resumed = (server.requests[2]!.body as { dsh_session_log: DeepSeekSessionLogExtension }).dsh_session_log
+  const resumed = (server.requests[2]!.body as { genhai_session_log: DeepSeekSessionLogExtension }).genhai_session_log
   expect(resumed.afterSeq).toBe(accepted)
   expect(resumed.events.some(event => event.type === 'feedback/record')).toBe(true)
 })

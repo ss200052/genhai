@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import type { ChangeRequestUpdate, ForgeProvider, ForgeReadiness } from '../src/types.ts'
 import ForgeService, { changeRequestKey } from '../src/index.ts'
 import { demo, FakeProvider, forgeContext, provide, ref, snapshot } from './fake-provider.ts'

@@ -1,17 +1,17 @@
 /** Published directory codecs carry device information from independently built plugins. */
 import { existsSync } from 'node:fs'
-import Gateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeviceId, DeviceRevokeResult } from '@deepseek-ai/dsh-device-hub/types'
-import type { InvocationDescriptor, TypertRemoteInfo } from '@deepseek-ai/dsh-typert-protocol'
-import Registry, { type TypertContribution } from '@deepseek-ai/dsh-typert-registry'
+import Gateway from '@ss200052/genhai-api-gateway'
+import RemoteAccess from '@ss200052/genhai-api-remote-access'
+import { brandString } from '@ss200052/genhai-brand'
+import type { DeviceId, DeviceRevokeResult } from '@ss200052/genhai-device-hub/types'
+import type { InvocationDescriptor, TypertRemoteInfo } from '@ss200052/genhai-typert-protocol'
+import Registry, { type TypertContribution } from '@ss200052/genhai-typert-registry'
 import { expect, it, vi } from 'vitest'
 import { fixture, gateway } from './host-fixture.ts'
 
 const lib = new URL('../lib/', import.meta.url)
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface PrincipalMap {
     /** Login-management test issuer subject to explicit Gateway action grants. */
     'device-login-operator': { readonly kind: 'device-login-operator' }
@@ -23,7 +23,7 @@ it.skipIf(!existsSync(new URL('index.js', lib)))('preserves device metadata and 
   const { TYPERT_REMOTE } = await import(new URL('typert.remote-client.js', lib).href) as { TYPERT_REMOTE: TypertRemoteInfo }
   const host = TYPERT.invocations.find(item => item.method === 'list')
   const client = TYPERT_REMOTE.methods['deviceHub/list']
-  const gateway = { source: 'dsh/gateway', status: 'live' }
+  const gateway = { source: 'genhai/gateway', status: 'live' }
   const ssh = { source: 'example/ssh', status: 'reconnecting', streamId: '7448ba26-6ae7-486c-9b91-2c7af9236dc2' }
   const device = { id: 'device-id', kind: 'ssh', states: [gateway, ssh], secure: true }
   const list = { hostId: 'host-id', currentDeviceId: null, devices: [device], pollIntervalMs: 2000 }

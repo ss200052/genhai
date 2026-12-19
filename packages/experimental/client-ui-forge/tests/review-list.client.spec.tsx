@@ -6,10 +6,10 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ChangeRequestLabel, ChangeRequestSummary } from '@deepseek-ai/dsh-experimental-forge/types'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import type { PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type { ChangeRequestLabel, ChangeRequestSummary } from '@ss200052/genhai-experimental-forge/types'
 import { en } from '../src/client/locales.ts'
 import { fittingLabels, ReviewLabels } from '../src/client/review-page/ReviewLabels.tsx'
 import { ReviewList, type ReviewListProps } from '../src/client/review-page/ReviewList.tsx'
@@ -387,7 +387,7 @@ describe('ReviewList compact view', () => {
     Object.defineProperty(title, 'clientWidth', { value: 100, configurable: true })
     fireEvent.pointerEnter(item)
     expect(title.dataset.marquee).toBe('')
-    expect(title.style.getPropertyValue('--dsh-marquee-range')).toBe('200px')
+    expect(title.style.getPropertyValue('--genhai-marquee-range')).toBe('200px')
     fireEvent.pointerLeave(item)
     expect(title.dataset.marquee).toBeUndefined()
   })

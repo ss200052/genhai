@@ -1,15 +1,15 @@
 import { executeTool } from './execute-tool.ts'
 // Independent Host process: use the shipped entry and published SDK, with no network or provider key.
-import { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { SessionAlreadyOwnedError } from '@deepseek-ai/dsh-session-persistence'
-import * as Jsonl from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { Context } from '@ss200052/cordis'
+import { LlmAdapter, ToolCallId } from '@ss200052/genhai-llm'
+import { SessionId } from '@ss200052/genhai-session'
+import { SessionAlreadyOwnedError } from '@ss200052/genhai-session-persistence'
+import * as Jsonl from '@ss200052/genhai-session-persistence-jsonl'
 import {
   mountAgentLoopTestDependencies,
   mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as Timeline from '@deepseek-ai/dsh-timeline'
+} from '@ss200052/genhai-agent-loop-testkit'
+import * as Timeline from '@ss200052/genhai-timeline'
 
 const [mode, root, id] = process.argv.slice(2)
 const ctx = new Context()

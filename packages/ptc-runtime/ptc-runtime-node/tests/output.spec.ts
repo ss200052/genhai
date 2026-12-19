@@ -1,10 +1,10 @@
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
+import type { AttachmentId } from '@ss200052/genhai-attachment'
 import { runInNewContext } from 'node:vm'
-import { PtcImage } from '@deepseek-ai/dsh-ptc-runtime'
-import { Context } from '@deepseek-ai/cordis'
+import { PtcImage } from '@ss200052/genhai-ptc-runtime'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it } from 'vitest'
 import { mountRuntime } from './setup.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const modes = [
   { executionMode: 'per-call', scriptPersistence: false },

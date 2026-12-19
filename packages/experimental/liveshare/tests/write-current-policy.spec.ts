@@ -2,27 +2,27 @@
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import * as FsObservationPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import SandboxedFileSystem from '@deepseek-ai/dsh-fs-sandbox'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SandboxPolicyService, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@ss200052/cordis'
+import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@ss200052/genhai-agent-loop-testkit'
+import type { Agent } from '@ss200052/genhai-agent'
+import * as FsObservationPolicy from '@ss200052/genhai-fs-observation-policy'
+import SandboxedFileSystem from '@ss200052/genhai-fs-sandbox'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import SandboxPolicyService, { setSandboxMode } from '@ss200052/genhai-sandbox-policy'
+import { createScope, type Scope } from '@ss200052/genhai-scope'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@ss200052/genhai-session'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
+import ToolRuntime from '@ss200052/genhai-tools'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { assertWorkspaceOutsideTemp, outsideTempWorkspaceParent } from '../../../../scripts/snapshot-workspace-parent.ts'
 import { installForkEnforcementForAgent, installSourceSessionAccess } from '../src/host/fork-enforcement.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { ForkRegistry } from '../src/host/fork-registry.ts'
 import { executeOneTool } from './tool-call.ts'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 
 const viewer = { providerId: 'feishu', tenantId: 'tenant-a', subjectId: 'viewer' }
 type AccessKind = 'source' | 'fork'
@@ -65,7 +65,7 @@ async function standInAgent(id: SessionId, cwd: string): Promise<Omit<Agent, 'ct
 }
 
 beforeEach(async ({ onTestFinished }) => {
-  base = realpathSync(mkdtempSync(join(outsideTempWorkspaceParent(), '.dsh-liveshare-policy-')))
+  base = realpathSync(mkdtempSync(join(outsideTempWorkspaceParent(), '.genhai-liveshare-policy-')))
   ctx = new Context()
   disposeAccess = undefined
   onTestFinished(async () => {

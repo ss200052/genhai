@@ -3,31 +3,31 @@
  * controlled Office service: model-visible content, canonical values, argument rules, output-path refusals, render
  * bounds, read authority, Office service failures, cancellation, PTC dispatch, and disposal.
  */
-import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import { createUnpublishedSession, MemorySessionDataService, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import * as PtcToolRegistry from '@ss200052/genhai-tool-registry-ptc'
+import { createUnpublishedSession, MemorySessionDataService, provideWorkingDirectoryFixture } from '@ss200052/genhai-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { access, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@deepseek-ai/dsh-ptc-runtime'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter, LlmRuntime, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import OfficeKit, { OfficeKitError, type OfficeKitErrorCode, type OfficeImagesRequest, type OfficeImagesResult, type OfficeKitSource } from '@deepseek-ai/dsh-office-kit'
-import { SESSION_FORMAT_VERSION, type SessionHeader, type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@ss200052/genhai-ptc-runtime'
+import { brandString } from '@ss200052/genhai-brand'
+import { LlmAdapter, LlmRuntime, type ToolCallId } from '@ss200052/genhai-llm'
+import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, StreamChunk } from '@ss200052/genhai-llm'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@ss200052/genhai-tools'
+import { ToolStep } from '@ss200052/genhai-tools/pipeline'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import LocalAttachmentStore from '@ss200052/genhai-attachment-local'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import OfficeKit, { OfficeKitError, type OfficeKitErrorCode, type OfficeImagesRequest, type OfficeImagesResult, type OfficeKitSource } from '@ss200052/genhai-office-kit'
+import { SESSION_FORMAT_VERSION, type SessionHeader, type SessionId } from '@ss200052/genhai-session'
+import type { Session } from '@ss200052/genhai-session-store'
+import { SubagentError } from '@ss200052/genhai-subagent'
 import * as ToolDocument from '../src/index.ts'
 import { renderImagesContent } from '../src/content.ts'
 
@@ -122,8 +122,8 @@ function fakeOfficeKit() {
 let dir: string
 let home: string
 beforeEach(async () => {
-  dir = await realpath(await mkdtemp(join(tmpdir(), 'dsh-tool-document-')))
-  home = await mkdtemp(join(tmpdir(), 'dsh-tool-document-home-'))
+  dir = await realpath(await mkdtemp(join(tmpdir(), 'genhai-tool-document-')))
+  home = await mkdtemp(join(tmpdir(), 'genhai-tool-document-home-'))
   await writeFile(join(dir, 'deck.pptx'), 'pptx bytes')
   await writeFile(join(dir, 'book.xlsx'), 'xlsx bytes')
   await writeFile(join(dir, 'report.docx'), 'docx bytes')
@@ -154,7 +154,7 @@ async function setup(options: SetupOptions = {}) {
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(LocalFileSystem, { cwd: dir })
   if (options.attachments !== false) {
-    await ctx.plugin(LocalAttachmentStore, { dshHome: home, ...typeof options.attachments === 'object' ? options.attachments : {} })
+    await ctx.plugin(LocalAttachmentStore, { genhaiHome: home, ...typeof options.attachments === 'object' ? options.attachments : {} })
   }
   if (options.llm !== false) {
     await ctx.plugin(LlmRuntime)
@@ -702,7 +702,7 @@ describe('arguments and paths', () => {
   })
 
   it('reads an input outside the workspace as the read tool does', async () => {
-    const outside = await realpath(await mkdtemp(join(tmpdir(), 'dsh-tool-document-outside-')))
+    const outside = await realpath(await mkdtemp(join(tmpdir(), 'genhai-tool-document-outside-')))
     onTestFinished(() => rm(outside, { recursive: true, force: true }))
     await writeFile(join(outside, 'shared.docx'), 'docx bytes')
     const { ctx, kit } = await setup()

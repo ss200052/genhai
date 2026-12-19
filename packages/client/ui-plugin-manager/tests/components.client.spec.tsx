@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeSnapshot } from '@deepseek-ai/dsh-client-test-runtime'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { contextMenuHook, responsiveHooks, themeSnapshot } from '@ss200052/genhai-client-test-runtime'
+import { createDocumentPortal } from '@ss200052/genhai-client-ui-renderer/src/client/document-portal.tsx'
 import type { ConfigPageForm } from '../src/client/slot-contract.ts'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { ChangeResult, PluginEntryId, PluginInstallRequestId, PluginUpdateResult, PluginVersion, RegistryAttempt } from '@deepseek-ai/dsh-api-remotes/client'
-import { allowAllAccess, bindSnapshotSelector, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ConfigForm, ConfigFormSnapshot, SettingsMirrorSnapshot, SettingsSectionOwnerProps, SettingsSectionViewProps } from '@deepseek-ai/dsh-client-ui-settings/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ClientEntryState } from '@deepseek-ai/dsh-client-modules/client'
-import { MenuItemButton } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Context } from '@ss200052/cordis'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import type { ChangeResult, PluginEntryId, PluginInstallRequestId, PluginUpdateResult, PluginVersion, RegistryAttempt } from '@ss200052/genhai-api-remotes/client'
+import { allowAllAccess, bindSnapshotSelector, stubConfigForm } from '@ss200052/genhai-client-test-runtime'
+import type { ConfigForm, ConfigFormSnapshot, SettingsMirrorSnapshot, SettingsSectionOwnerProps, SettingsSectionViewProps } from '@ss200052/genhai-client-ui-settings/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { ClientEntryState } from '@ss200052/genhai-client-modules/client'
+import { MenuItemButton } from '@ss200052/genhai-client-ui-primitives/client'
 import { StrictMode, type ReactNode } from 'react'
-import type { LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
+import type { LocaleSnapshot } from '@ss200052/genhai-client-locale/client'
 import { BundleDetailSection } from '../src/client/BundleDetailSection.tsx'
 import { bundleDetailKey, type BundleDetailsState } from '../src/client/detail-store.ts'
 import { createNavigationStore } from '../src/client/navigation-store.ts'
@@ -43,7 +43,7 @@ const t = translate(en)
 
 function pkg(overrides: Partial<PackageView> = {}): PackageView {
   return {
-    name: 'dsh-better-sidebar',
+    name: 'genhai-better-sidebar',
     official: overrides.optional === true,
     availability: overrides.installed === false ? 'installation' : 'profile',
     version: '0.16.0',
@@ -57,13 +57,13 @@ function pkg(overrides: Partial<PackageView> = {}): PackageView {
 }
 
 function row(overrides: Partial<PackageRow> = {}): PackageRow {
-  return { entryId: 'include:sidebar' as PluginEntryId, rowId: 'sidebar', moduleName: 'dsh-better-sidebar', enabled: true, phase: 'active', ...overrides }
+  return { entryId: 'include:sidebar' as PluginEntryId, rowId: 'sidebar', moduleName: 'genhai-better-sidebar', enabled: true, phase: 'active', ...overrides }
 }
 
-const INCOMPATIBLE = { name: 'dsh-late', version: '2.0.0', runtimeVersion: '0.1.0', requirements: { '@deepseek-ai/dsh': '^0.2.0', '@deepseek-ai/dsh-core': '^0.2.0' } }
+const INCOMPATIBLE = { name: 'genhai-late', version: '2.0.0', runtimeVersion: '0.1.0', requirements: { '@ss200052/genhai': '^0.2.0', '@ss200052/genhai-core': '^0.2.0' } }
 /** The English sentence an incompatibility of {@link INCOMPATIBLE}, optionally renamed, reads as. */
 const incompatibleText = (name = INCOMPATIBLE.name): string => en.reasonIncompatibleVersion
-  .replace('{plugin}', `${name}@2.0.0`).replace('{runtime}', '0.1.0').replace('{requirements}', '@deepseek-ai/dsh ^0.2.0, @deepseek-ai/dsh-core ^0.2.0')
+  .replace('{plugin}', `${name}@2.0.0`).replace('{runtime}', '0.1.0').replace('{requirements}', '@ss200052/genhai ^0.2.0, @ss200052/genhai-core ^0.2.0')
 const MIRROR = 'https://registry.npmmirror.com/'
 const OFFICIAL = 'https://registry.npmjs.org/'
 
@@ -171,7 +171,7 @@ function renderTab(
     loadDetail: vi.fn(),
     retryDetail: vi.fn(),
     detailImage: vi.fn((name: string, document: string, destination: string, _fromNpm: boolean): string | undefined =>
-      `https://dsh.example/api/plugin-manager/detail-file?bundle=${name}&document=${document}&path=${destination}`),
+      `https://genhai.example/api/plugin-manager/detail-file?bundle=${name}&document=${document}&path=${destination}`),
   }
   const unusedStandardHook = (): never => { throw new Error('Plugin manager fixture does not provide global state') }
   const useMineCompact = bindSnapshotSelector(mineCompact)
@@ -290,9 +290,9 @@ describe('PluginManagerPage', () => {
         const tab = owner as PluginTabProps
         return (
           <>
-            <button type="button" onClick={() => { tab.install({ spec: 'dsh-a@1.0.0', registry: 'https://r.example/', title: 'Alpha', version: '1.0.0' }) }}>Discover install</button>
-            <button type="button" onClick={() => { tab.update({ packageName: 'dsh-a', version: '1.1.0', spec: 'git+https://git.example/o/a.git#bbbbbbb' }) }}>Discover update</button>
-            <button type="button" onClick={() => { tab.openPackage('dsh-better-sidebar') }}>Discover open</button>
+            <button type="button" onClick={() => { tab.install({ spec: 'genhai-a@1.0.0', registry: 'https://r.example/', title: 'Alpha', version: '1.0.0' }) }}>Discover install</button>
+            <button type="button" onClick={() => { tab.update({ packageName: 'genhai-a', version: '1.1.0', spec: 'git+https://git.example/o/a.git#bbbbbbb' }) }}>Discover update</button>
+            <button type="button" onClick={() => { tab.openPackage('genhai-better-sidebar') }}>Discover open</button>
           </>
         )
       },
@@ -310,20 +310,20 @@ describe('PluginManagerPage', () => {
     expect(document.querySelector('[data-mine-group="installed"]')).toBeNull()
     expect(screen.queryByRole('button', { name: en.refresh })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Discover install' }))
-    expect(actions.installFrom).toHaveBeenCalledWith({ spec: 'dsh-a@1.0.0', registry: 'https://r.example/', title: 'Alpha', version: '1.0.0' })
+    expect(actions.installFrom).toHaveBeenCalledWith({ spec: 'genhai-a@1.0.0', registry: 'https://r.example/', title: 'Alpha', version: '1.0.0' })
     fireEvent.click(screen.getByRole('button', { name: 'Discover update' }))
-    expect(actions.openGitUpdate).toHaveBeenCalledWith({ packageName: 'dsh-a', version: '1.1.0', spec: 'git+https://git.example/o/a.git#bbbbbbb' })
+    expect(actions.openGitUpdate).toHaveBeenCalledWith({ packageName: 'genhai-a', version: '1.1.0', spec: 'git+https://git.example/o/a.git#bbbbbbb' })
     fireEvent.click(screen.getByRole('button', { name: 'Discover open' }))
     expect(navigation.getSnapshot()).toEqual({
       tab: 'installed',
-      view: { kind: 'package', name: 'dsh-better-sidebar', returnTab: 'discover' },
-      detailTabs: { 'dsh-better-sidebar': 'settings' },
+      view: { kind: 'package', name: 'genhai-better-sidebar', returnTab: 'discover' },
+      detailTabs: { 'genhai-better-sidebar': 'settings' },
       expandedGroups: [],
       navScrollTop: 0,
       detailScrollTop: 0,
       sidebarWidth: null,
     })
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
     // The return breadcrumb in detail returns directly to the tab that opened the package.
     expect(screen.getByRole('tablist', { name: en.tabsLabel })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: en.backToList }))
@@ -345,7 +345,7 @@ describe('PluginManagerPage', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Discover' }))
     expect(screen.getByRole('tabpanel', { name: 'Discover' })).toBeTruthy()
     // Enable now publishes the new bundle's mark; the mark scrolls to a visible card and selects no page.
-    set({ highlight: 'dsh-better-sidebar' })
+    set({ highlight: 'genhai-better-sidebar' })
     expect(navigation.getSnapshot().tab).toBe('discover')
     expect(screen.getByRole('tabpanel', { name: 'Discover' })).toBeTruthy()
   })
@@ -365,8 +365,8 @@ describe('PluginManagerPage', () => {
   })
 
   it('keeps the Installed tab panel through loading and folded extensions inside the workspace, and returns a bundle opened from Discover to Discover', () => {
-    const pinned = '@deepseek-ai/dsh-experimental-voice-input-bundle'
-    const inspector = '@deepseek-ai/dsh-experimental-inspector-profile'
+    const pinned = '@ss200052/genhai-experimental-voice-input-bundle'
+    const inspector = '@ss200052/genhai-experimental-inspector-profile'
     const { navigation, set } = renderTab({ status: 'loading', packages: [] }, {}, {
       'plugins.tab:discover': (_view, owner) => (
         <button type="button" onClick={() => { (owner as PluginTabProps).openPackage(inspector) }}>Discover open</button>
@@ -394,18 +394,18 @@ describe('PluginManagerPage', () => {
   })
 
   it('keeps the opening tab through a row page opened from a bundle page', () => {
-    const { navigation, setTabs } = renderTab({ packages: [pkg({ rows: [row()] })] }, { rows: new Set(['dsh-better-sidebar#sidebar']) }, {
+    const { navigation, setTabs } = renderTab({ packages: [pkg({ rows: [row()] })] }, { rows: new Set(['genhai-better-sidebar#sidebar']) }, {
       'plugins.tab:discover': (_view, owner) => (
-        <button type="button" onClick={() => { (owner as PluginTabProps).openPackage('dsh-better-sidebar') }}>Discover open</button>
+        <button type="button" onClick={() => { (owner as PluginTabProps).openPackage('genhai-better-sidebar') }}>Discover open</button>
       ),
-      'plugins.row.config:dsh-better-sidebar#sidebar': view => view === 'summary' ? 'Config summary' : <form aria-label="row settings" />,
+      'plugins.row.config:genhai-better-sidebar#sidebar': view => view === 'summary' ? 'Config summary' : <form aria-label="row settings" />,
     }, {}, [{ id: 'discover', label: 'Discover' }])
     fireEvent.click(screen.getByRole('tab', { name: 'Discover' }))
     fireEvent.click(screen.getByRole('button', { name: 'Discover open' }))
-    fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') }))
-    expect(navigation.getSnapshot().view).toEqual({ kind: 'row', name: 'dsh-better-sidebar', rowId: 'sidebar', returnTab: 'discover' })
-    fireEvent.click(screen.getByRole('button', { name: en.backToPackage.replace('{name}', 'dsh-better-sidebar') }))
-    expect(navigation.getSnapshot().view).toEqual({ kind: 'package', name: 'dsh-better-sidebar', returnTab: 'discover' })
+    fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') }))
+    expect(navigation.getSnapshot().view).toEqual({ kind: 'row', name: 'genhai-better-sidebar', rowId: 'sidebar', returnTab: 'discover' })
+    fireEvent.click(screen.getByRole('button', { name: en.backToPackage.replace('{name}', 'genhai-better-sidebar') }))
+    expect(navigation.getSnapshot().view).toEqual({ kind: 'package', name: 'genhai-better-sidebar', returnTab: 'discover' })
     fireEvent.click(screen.getByRole('button', { name: en.backToList }))
     expect(navigation.getSnapshot()).toMatchObject({ tab: 'discover', view: { kind: 'list' } })
     // A calling tab that left the ledger while the page was open falls back to Installed.
@@ -468,35 +468,35 @@ describe('PluginManagerPage', () => {
         const tab = owner as PluginTabProps
         return tab.page === undefined
           ? <button type="button" onClick={() => { tab.openPage('new') }}>Add server</button>
-          : <button type="button" onClick={() => { tab.openPackage('dsh-better-sidebar') }}>Open bundle</button>
+          : <button type="button" onClick={() => { tab.openPackage('genhai-better-sidebar') }}>Open bundle</button>
       },
     }, {}, [{ id: 'connectors', label: 'Connectors' }])
     fireEvent.click(screen.getByRole('tab', { name: 'Connectors' }))
     fireEvent.click(screen.getByRole('button', { name: 'Add server' }))
     fireEvent.click(screen.getByRole('button', { name: 'Open bundle' }))
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
     fireEvent.click(screen.getByRole('button', { name: en.backToList }))
     expect(navigation.getSnapshot()).toMatchObject({ tab: 'connectors', view: { kind: 'list' } })
     expect(screen.getByRole('button', { name: 'Add server' })).toBeTruthy()
   })
 
   it('shows a confirmed version by name above its spec, as a check and a refusal with retry, without the spec form or another registry', () => {
-    const confirmed: InstallState = { ...IDLE_INSTALL, open: true, spec: 'dsh-a@1.0.0', confirmed: { title: 'Alpha', version: '1.0.0' }, registries: REGISTRIES }
+    const confirmed: InstallState = { ...IDLE_INSTALL, open: true, spec: 'genhai-a@1.0.0', confirmed: { title: 'Alpha', version: '1.0.0' }, registries: REGISTRIES }
     const { actions, set } = renderTab({ install: { ...confirmed, phase: 'checking' } })
     const dialog = screen.getByRole('dialog', { name: en.installConfirmedTitle })
     expect([...dialog.querySelectorAll('[data-install-subject] p')].map(line => line.textContent))
-      .toEqual(['Alpha', en.installVersion.replace('{version}', '1.0.0'), 'dsh-a@1.0.0'])
+      .toEqual(['Alpha', en.installVersion.replace('{version}', '1.0.0'), 'genhai-a@1.0.0'])
     expect(screen.getByRole('status').textContent).toBe(en.installChecking)
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(screen.queryByRole('button', { name: en.retry })).toBeNull()
-    set({ install: { ...confirmed, inputError: { problem: 'not-found', reason: 'dsh-a' } } })
+    set({ install: { ...confirmed, inputError: { problem: 'not-found', reason: 'genhai-a' } } })
     expect(screen.getByRole('dialog', { name: en.installConfirmedRefused })).toBeTruthy()
-    expect(screen.getByRole('alert').textContent).toBe(en.installProblemNotFound.replace('{reason}', 'dsh-a'))
+    expect(screen.getByRole('alert').textContent).toBe(en.installProblemNotFound.replace('{reason}', 'genhai-a'))
     fireEvent.click(screen.getByRole('button', { name: en.retry }))
     expect(actions.runInstall).toHaveBeenCalledOnce()
     set({ install: { ...confirmed, inputError: { problem: 'network', reason: 'r', registries: [null, MIRROR] } } })
     expect(screen.getByRole('alert').textContent).toMatch(/^No registry could be reached/)
-    set({ install: { ...confirmed, registries: null, inputError: { problem: 'not-found', reason: 'dsh-a' } } })
+    set({ install: { ...confirmed, registries: null, inputError: { problem: 'not-found', reason: 'genhai-a' } } })
     expect(screen.getByRole('alert')).toBeTruthy()
     set({ install: confirmed })
     expect(screen.queryByRole('alert')).toBeNull()
@@ -507,7 +507,7 @@ describe('PluginManagerPage', () => {
     expect(actions.closeInstall).toHaveBeenCalled()
     set({
       install: {
-        ...confirmed, phase: 'failed', subject: { spec: 'dsh-a@1.0.0', status: 'accepted', kind: 'registry', bundle: true, registry: null },
+        ...confirmed, phase: 'failed', subject: { spec: 'genhai-a@1.0.0', status: 'accepted', kind: 'registry', bundle: true, registry: null },
         failure: { reason: 'failed', kind: 'network', failedAt: 'registry' },
       },
     })
@@ -529,7 +529,7 @@ describe('PluginManagerPage', () => {
     set({
       install: {
         ...confirmed, phase: 'running', requestId: 'r' as never,
-        subject: { spec: 'dsh-a@1.0.0', status: 'accepted', kind: 'registry', bundle: true, registry: null },
+        subject: { spec: 'genhai-a@1.0.0', status: 'accepted', kind: 'registry', bundle: true, registry: null },
       },
     })
     fireEvent.click(screen.getByRole('button', { name: en.cancel }))
@@ -620,74 +620,74 @@ describe('PluginManagerPage', () => {
 
   it('opens the requested bundle after its inventory arrives and falls back when it is absent', () => {
     const b = renderTab({ status: 'loading' })
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
     b.set({ status: 'ready', packages: [pkg()] })
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
     act(() => { b.navigation.actions.setView({ kind: 'package', name: 'missing' }) })
     expect(document.querySelector('[data-plugin-detail]')).toBeNull()
-    expect(document.querySelector('[data-plugin-package="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-package="genhai-better-sidebar"]')).not.toBeNull()
   })
 
   it('shows a bundle\'s detail document in the overview tab and its failures with a retry', () => {
     const b = renderTab({ packages: [pkg()] })
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
-    expect(b.actions.loadDetail).toHaveBeenCalledWith('dsh-better-sidebar', '0.16.0', 'en', false)
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
+    expect(b.actions.loadDetail).toHaveBeenCalledWith('genhai-better-sidebar', '0.16.0', 'en', false)
     // Before an Overview document arrives, Settings is already shown without waiting for Overview.
     expect(screen.getByRole('tab', { name: en.unifiedSettings }).getAttribute('aria-selected')).toBe('true')
     expect(screen.queryByRole('tab', { name: en.unifiedOverview })).toBeNull()
-    const key = bundleDetailKey('dsh-better-sidebar', '0.16.0', 'en')
+    const key = bundleDetailKey('genhai-better-sidebar', '0.16.0', 'en')
     b.setDetails({ [key]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'guide/DETAIL.md', markdown: '# Sidebar\n\n![shot](img/a.png)' } } })
     expect(screen.getByRole('tab', { name: en.unifiedSettings }).getAttribute('aria-selected')).toBe('true')
     fireEvent.click(screen.getByRole('tab', { name: en.unifiedOverview }))
-    const sections = [...document.querySelectorAll('[data-plugin-detail="dsh-better-sidebar"] section')]
+    const sections = [...document.querySelectorAll('[data-plugin-detail="genhai-better-sidebar"] section')]
     const order = sections.map(section => section.hasAttribute('data-detail-document') ? 'detail' : section.hasAttribute('data-plugin-versions') ? 'version-information' : 'other')
     expect(order).toContain('detail')
     expect(order).toContain('version-information')
     expect(screen.getByRole('heading', { name: 'Sidebar' })).toBeTruthy()
     expect(screen.getByRole('img', { name: 'shot' }).getAttribute('src'))
-      .toBe('https://dsh.example/api/plugin-manager/detail-file?bundle=dsh-better-sidebar&document=guide/DETAIL.md&path=img/a.png')
+      .toBe('https://genhai.example/api/plugin-manager/detail-file?bundle=genhai-better-sidebar&document=guide/DETAIL.md&path=img/a.png')
     const failures = [['too-large', en.detailTooLarge], ['network', en.detailNetwork], ['denied', en.detailFailed], ['invalid', en.detailInvalid], ['other', en.detailFailed]] as const
     for (const [failure, text] of failures) {
       b.setDetails({ [key]: { status: 'error', failure } })
       expect(screen.getByRole('alert').textContent).toBe(text)
     }
     fireEvent.click(screen.getByRole('button', { name: en.retry }))
-    expect(b.actions.retryDetail).toHaveBeenCalledWith('dsh-better-sidebar', '0.16.0', 'en', false)
+    expect(b.actions.retryDetail).toHaveBeenCalledWith('genhai-better-sidebar', '0.16.0', 'en', false)
     b.setDetails({ [key]: { status: 'ready', detail: { status: 'none' } } })
     expect(screen.queryByRole('tab', { name: en.unifiedOverview })).toBeNull()
     expect(document.querySelector('[data-detail-document]')).toBeNull()
     // A read the controller forgot, after a profile change, starts again.
     b.setDetails({})
-    expect(b.actions.loadDetail).toHaveBeenLastCalledWith('dsh-better-sidebar', '0.16.0', 'en', false)
+    expect(b.actions.loadDetail).toHaveBeenLastCalledWith('genhai-better-sidebar', '0.16.0', 'en', false)
   })
 
   it('renders official convention hero previews synchronously without an enlargement modal and never lifts third-party images into the hero', () => {
-    vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', {
-      '@deepseek-ai/dsh-experimental-forge-bundle': { default: true, zh: true },
+    vi.stubGlobal('__GENHAI_OFFICIAL_PREVIEWS__', {
+      '@ss200052/genhai-experimental-forge-bundle': { default: true, zh: true },
     })
     try {
-      const official = pkg({ name: '@deepseek-ai/dsh-experimental-forge-bundle', official: true, installed: false })
-      const thirdParty = pkg({ name: 'dsh-third-party', official: false, installed: true })
+      const official = pkg({ name: '@ss200052/genhai-experimental-forge-bundle', official: true, installed: false })
+      const thirdParty = pkg({ name: 'genhai-third-party', official: false, installed: true })
       const b = renderTab({ packages: [thirdParty, official] })
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-third-party' }))
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-third-party' }))
 
       // Third-party package never gets a hero preview, even when DETAIL.md is a single relative image; it stays in Overview.
-      const thirdPartyKey = bundleDetailKey('dsh-third-party', '0.16.0', 'en')
+      const thirdPartyKey = bundleDetailKey('genhai-third-party', '0.16.0', 'en')
       b.setDetails({ [thirdPartyKey]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'DETAIL.md', markdown: '![Third party shot](preview.svg)' } } })
-      const thirdDetail = document.querySelector('[data-plugin-detail="dsh-third-party"]') as HTMLElement
+      const thirdDetail = document.querySelector('[data-plugin-detail="genhai-third-party"]') as HTMLElement
       expect(thirdDetail.querySelector('[data-plugin-preview]')).toBeNull()
       expect(within(thirdDetail).getByRole('tab', { name: en.unifiedOverview })).toBeTruthy()
 
       // Official package renders its convention hero preview synchronously on first paint before DETAIL.md loads.
-      fireEvent.click(screen.getByRole('button', { name: '@deepseek-ai/dsh-experimental-forge-bundle' }))
-      const officialDetail = document.querySelector('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]') as HTMLElement
+      fireEvent.click(screen.getByRole('button', { name: '@ss200052/genhai-experimental-forge-bundle' }))
+      const officialDetail = document.querySelector('[data-plugin-detail="@ss200052/genhai-experimental-forge-bundle"]') as HTMLElement
       const stage = officialDetail.querySelector('[data-plugin-preview] > [aria-busy]') as HTMLElement
-      const initialImg = within(stage).getByRole('img', { name: en.unifiedPreviewFor.replace('{name}', '@deepseek-ai/dsh-experimental-forge-bundle') })
+      const initialImg = within(stage).getByRole('img', { name: en.unifiedPreviewFor.replace('{name}', '@ss200052/genhai-experimental-forge-bundle') })
       expect(initialImg.getAttribute('src'))
-        .toBe('https://dsh.example/api/plugin-manager/detail-file?bundle=@deepseek-ai/dsh-experimental-forge-bundle&document=docs/DETAIL.md&path=preview.svg')
+        .toBe('https://genhai.example/api/plugin-manager/detail-file?bundle=@ss200052/genhai-experimental-forge-bundle&document=docs/DETAIL.md&path=preview.svg')
 
       // When single-image DETAIL.md arrives for an official bundle, it supplies localized alt and hides the duplicate Overview tab.
-      const officialKey = bundleDetailKey('@deepseek-ai/dsh-experimental-forge-bundle', '0.16.0', 'en')
+      const officialKey = bundleDetailKey('@ss200052/genhai-experimental-forge-bundle', '0.16.0', 'en')
       b.setDetails({ [officialKey]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'docs/DETAIL.md', markdown: '![Forge preview](preview.svg)' } } })
       expect(within(officialDetail).queryByRole('tab', { name: en.unifiedOverview })).toBeNull()
       const img = within(stage).getByRole('img', { name: 'Forge preview' })
@@ -716,15 +716,15 @@ describe('PluginManagerPage', () => {
 
   describe('installed connector hero previews', () => {
     it.each([
-      ['@deepseek-ai/dsh-feishu', 'Feishu'],
-      ['@deepseek-ai/dsh-wecom', 'WeCom'],
-      ['@deepseek-ai/dsh-dingtalk', 'DingTalk'],
-      ['@deepseek-ai/dsh-tencent-meeting', 'Tencent Meeting'],
-      ['@deepseek-ai/dsh-notion', 'Notion'],
-      ['@deepseek-ai/dsh-tencent-docs', 'Tencent Docs'],
-      ['@deepseek-ai/dsh-linear', 'Linear'],
+      ['@ss200052/genhai-feishu', 'Feishu'],
+      ['@ss200052/genhai-wecom', 'WeCom'],
+      ['@ss200052/genhai-dingtalk', 'DingTalk'],
+      ['@ss200052/genhai-tencent-meeting', 'Tencent Meeting'],
+      ['@ss200052/genhai-notion', 'Notion'],
+      ['@ss200052/genhai-tencent-docs', 'Tencent Docs'],
+      ['@ss200052/genhai-linear', 'Linear'],
     ] as const)('shows %s above settings without reclassifying its installed identity', (name, title) => {
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
+      vi.stubGlobal('__GENHAI_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
       try {
         const icon = 'data:image/svg+xml;base64,PHN2Zy8+'
         const connector = pkg({ name, official: false, installed: true, meta: { title, icon } })
@@ -740,7 +740,7 @@ describe('PluginManagerPage', () => {
         const stage = header.querySelector('[data-plugin-preview] > [aria-busy]') as HTMLElement
         const image = within(stage).getByRole('img', { name: en.unifiedPreviewFor.replace('{name}', title) })
         expect(image.getAttribute('src'))
-          .toBe(`https://dsh.example/api/plugin-manager/detail-file?bundle=${name}&document=docs/DETAIL.md&path=preview.svg`)
+          .toBe(`https://genhai.example/api/plugin-manager/detail-file?bundle=${name}&document=docs/DETAIL.md&path=preview.svg`)
         expect(stage.getAttribute('aria-busy')).toBe('true')
         expect(stage.tagName).toBe('DIV')
         const skeleton = stage.querySelector('[data-plugin-preview-skeleton]') as HTMLElement
@@ -784,8 +784,8 @@ describe('PluginManagerPage', () => {
       '# Connector guide\n\n![Connector preview](preview.svg)',
       '![First preview](preview.svg)\n\n![Second preview](another.svg)',
     ])('keeps connector document content in Overview: %s', (markdown) => {
-      const name = '@deepseek-ai/dsh-feishu'
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true } })
+      const name = '@ss200052/genhai-feishu'
+      vi.stubGlobal('__GENHAI_OFFICIAL_PREVIEWS__', { [name]: { default: true } })
       try {
         const fixture = renderTab({ packages: [pkg({ name, official: false, installed: true })] })
         fireEvent.click(screen.getByRole('button', { name }))
@@ -804,14 +804,14 @@ describe('PluginManagerPage', () => {
     })
 
     it.each(['missing artwork', 'unresolved hero URL'] as const)('keeps an image-only connector document in Overview with %s', (missing) => {
-      const name = '@deepseek-ai/dsh-feishu'
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', missing === 'missing artwork' ? {} : { [name]: { default: true } })
+      const name = '@ss200052/genhai-feishu'
+      vi.stubGlobal('__GENHAI_OFFICIAL_PREVIEWS__', missing === 'missing artwork' ? {} : { [name]: { default: true } })
       try {
         const fixture = renderTab({ packages: [pkg({ name, official: false, installed: true })] })
         if (missing === 'unresolved hero URL') {
           fixture.actions.detailImage.mockImplementation((bundle, document, destination) => document === 'docs/DETAIL.md'
             ? undefined
-            : `https://dsh.example/api/plugin-manager/detail-file?bundle=${bundle}&document=${document}&path=${destination}`)
+            : `https://genhai.example/api/plugin-manager/detail-file?bundle=${bundle}&document=${document}&path=${destination}`)
         }
         fireEvent.click(screen.getByRole('button', { name }))
         const key = bundleDetailKey(name, '0.16.0', 'en')
@@ -822,7 +822,7 @@ describe('PluginManagerPage', () => {
         expect(detail.querySelector('[data-plugin-preview]')).toBeNull()
         fireEvent.click(within(detail).getByRole('tab', { name: en.unifiedOverview }))
         expect(within(detail).getByRole('img', { name: 'Connector document preview' }).getAttribute('src'))
-          .toBe(`https://dsh.example/api/plugin-manager/detail-file?bundle=${name}&document=guide/DETAIL.md&path=preview.svg`)
+          .toBe(`https://genhai.example/api/plugin-manager/detail-file?bundle=${name}&document=guide/DETAIL.md&path=preview.svg`)
       } finally {
         vi.unstubAllGlobals()
       }
@@ -830,10 +830,10 @@ describe('PluginManagerPage', () => {
   })
 
   describe('hero preview loading', () => {
-    const name = '@deepseek-ai/dsh-experimental-forge-bundle'
+    const name = '@ss200052/genhai-experimental-forge-bundle'
     const key = bundleDetailKey(name, '0.16.0', 'en')
     const openPreview = () => {
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
+      vi.stubGlobal('__GENHAI_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
       const fixture = renderTab({ packages: [pkg({ name, official: true, installed: false })] })
       fireEvent.click(screen.getByRole('button', { name }))
       return fixture
@@ -941,14 +941,14 @@ describe('PluginManagerPage', () => {
     const load = vi.fn()
     const retry = vi.fn()
     const image = vi.fn(() => undefined)
-    const key = bundleDetailKey('dsh-direct', '1.0.0', 'en')
+    const key = bundleDetailKey('genhai-direct', '1.0.0', 'en')
     const { rerender, container } = render(
-      <BundleDetailSection name="dsh-direct" version="1.0.0" fromNpm={false} language="en" details={{}} t={translate(en)} load={load} retry={retry} image={image} />,
+      <BundleDetailSection name="genhai-direct" version="1.0.0" fromNpm={false} language="en" details={{}} t={translate(en)} load={load} retry={retry} image={image} />,
     )
     expect(screen.getByRole('status', { name: en.detailLoading })).toBeTruthy()
     rerender(
       <BundleDetailSection
-        name="dsh-direct" version="1.0.0" fromNpm={false} language="en"
+        name="genhai-direct" version="1.0.0" fromNpm={false} language="en"
         details={{ [key]: { status: 'ready', detail: { status: 'none' } } }}
         t={translate(en)} load={load} retry={retry} image={image}
       />,
@@ -958,26 +958,26 @@ describe('PluginManagerPage', () => {
 
   it('says where a bundle comes from: the spec that installs it, or built in, with its version', () => {
     const b = renderTab({ packages: [
-      pkg({ source: 'github:someone/dsh-better-sidebar' }),
-      { name: 'dsh-official', installed: false, official: true, availability: 'installation', optional: true, removable: false, enabled: false, rows: [] },
-      { name: 'dsh-shadowed', installed: true, official: false, availability: 'profile', optional: false, removable: false, enabled: true, rows: [] },
-      { name: 'dsh-missing', installed: false, official: false, availability: 'missing', optional: false, removable: true, enabled: true, error: { code: 'unknown-plugin' }, rows: [] },
+      pkg({ source: 'github:someone/genhai-better-sidebar' }),
+      { name: 'genhai-official', installed: false, official: true, availability: 'installation', optional: true, removable: false, enabled: false, rows: [] },
+      { name: 'genhai-shadowed', installed: true, official: false, availability: 'profile', optional: false, removable: false, enabled: true, rows: [] },
+      { name: 'genhai-missing', installed: false, official: false, availability: 'missing', optional: false, removable: true, enabled: true, error: { code: 'unknown-plugin' }, rows: [] },
     ] })
     const facts = (): string[] => [...document.querySelectorAll('[data-plugin-source] dt, [data-plugin-source] dd')].map(node => node.textContent)
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
     expect(within(document.querySelector('[data-plugin-versions]') as HTMLElement).getByRole('heading').textContent).toBe(en.versionsTitle)
-    expect(facts()).toEqual([en.sourceVersion, '0.16.0', en.sourceSpec, 'github:someone/dsh-better-sidebar', en.sourcePackageName, 'dsh-better-sidebar'])
+    expect(facts()).toEqual([en.sourceVersion, '0.16.0', en.sourceSpec, 'github:someone/genhai-better-sidebar', en.sourcePackageName, 'genhai-better-sidebar'])
     expect(document.querySelector('[data-plugin-name]')?.closest('[data-plugin-source]')).not.toBeNull()
     expect(document.querySelector('[data-plugin-detail] [class*="hero"] [data-plugin-name]')).toBeNull()
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-official' }) })
-    expect(facts()).toEqual([en.sourceSpec, en.sourceBuiltIn, en.sourcePackageName, 'dsh-official'])
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-official' }) })
+    expect(facts()).toEqual([en.sourceSpec, en.sourceBuiltIn, en.sourcePackageName, 'genhai-official'])
     // A profile dependency the installation also supplies loads the installation's copy.
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-shadowed' }) })
-    expect(facts()).toEqual([en.sourceSpec, en.sourceBuiltIn, en.sourcePackageName, 'dsh-shadowed'])
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-missing' }) })
-    expect(facts()).toEqual([en.sourceSpec, en.sourceNotInstalled, en.sourcePackageName, 'dsh-missing'])
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-shadowed' }) })
+    expect(facts()).toEqual([en.sourceSpec, en.sourceBuiltIn, en.sourcePackageName, 'genhai-shadowed'])
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-missing' }) })
+    expect(facts()).toEqual([en.sourceSpec, en.sourceNotInstalled, en.sourcePackageName, 'genhai-missing'])
     // A bundle whose files are not installed is read from the npm file CDNs.
-    expect(b.actions.loadDetail).toHaveBeenLastCalledWith('dsh-missing', undefined, 'en', true)
+    expect(b.actions.loadDetail).toHaveBeenLastCalledWith('genhai-missing', undefined, 'en', true)
   })
 
   it.each([en, zh])('keeps the package identity in source information for an installation-provided bundle', (dictionary) => {
@@ -1000,12 +1000,12 @@ describe('PluginManagerPage', () => {
   it('preserves the requested bundle through StrictMode effect replay and page remounts', () => {
     const b = renderTab({ packages: [pkg()] })
     b.unmount()
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
     const view = render(<StrictMode><PluginManagerPage {...b.props} /></StrictMode>)
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
     view.unmount()
     render(<PluginManagerPage {...b.props} />)
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
   })
 
   it('asks the store once mounted and renders the loading, unavailable, error, and empty states', () => {
@@ -1020,7 +1020,7 @@ describe('PluginManagerPage', () => {
     expect(document.querySelector('[data-plugin-panel]')?.getAttribute('aria-busy')).toBe('true')
     expect(screen.getByRole('button', { name: en.addPlugin })).toHaveProperty('disabled', true)
     expect(screen.getByRole('button', { name: en.chooseAddMethod })).toHaveProperty('disabled', true)
-    act(() => { navigation.actions.setView({ kind: 'package', name: 'dsh-pending' }) })
+    act(() => { navigation.actions.setView({ kind: 'package', name: 'genhai-pending' }) })
     set({ status: 'idle' })
     expect(document.querySelector('[data-plugin-loading]')).toBeNull()
     expect(screen.queryByRole('status')).toBeNull()
@@ -1063,9 +1063,9 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([
-      { kind: 'package', name: 'dsh-better-sidebar' },
+      { kind: 'package', name: 'genhai-better-sidebar' },
       { kind: 'item', id: 'subagent' },
-      { kind: 'row', name: 'dsh-better-sidebar', rowId: 'sidebar' },
+      { kind: 'row', name: 'genhai-better-sidebar', rowId: 'sidebar' },
       { kind: 'section', sectionId: 'settings', entryId: 'settings-entry' },
     ] as const)('keeps the detail skeleton only for an explicit loading $kind target', (target) => {
       const fixture = renderTab({ status: 'loading' })
@@ -1083,12 +1083,12 @@ describe('PluginManagerPage', () => {
 
     it('preserves an explicitly selected loading package when inventory becomes ready', () => {
       const fixture = renderTab({ status: 'loading' })
-      act(() => { fixture.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
+      act(() => { fixture.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
       expect(document.querySelector('[data-plugin-loading]')).not.toBeNull()
       fixture.set({ status: 'ready', packages: [pkg()] })
       expect(document.querySelector('[data-plugin-loading]')).toBeNull()
-      expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
-      expect(screen.getByRole('button', { name: 'dsh-better-sidebar' }).getAttribute('aria-current')).toBe('page')
+      expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
+      expect(screen.getByRole('button', { name: 'genhai-better-sidebar' }).getAttribute('aria-current')).toBe('page')
     })
 
     it('keeps the compact default loading view on the list and preserves unavailable copy', () => {
@@ -1118,10 +1118,10 @@ describe('PluginManagerPage', () => {
     expect(document.querySelector('[data-plugin-panel]')?.getAttribute('aria-busy')).toBe('false')
     fireEvent.click(screen.getByRole('button', { name: en.refresh }))
     expect(actions.refresh).toHaveBeenCalledTimes(1)
-    set({ busy: ['dsh-better-sidebar'] })
+    set({ busy: ['genhai-better-sidebar'] })
     expect(screen.queryByRole('status', { name: en.loading })).toBeNull()
-    expect(screen.getByRole('button', { name: 'dsh-better-sidebar' })).toBeTruthy()
-    for (const toggle of screen.getAllByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') })) {
+    expect(screen.getByRole('button', { name: 'genhai-better-sidebar' })).toBeTruthy()
+    for (const toggle of screen.getAllByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') })) {
       expect(toggle).toHaveProperty('disabled', true)
     }
   })
@@ -1129,7 +1129,7 @@ describe('PluginManagerPage', () => {
   it('shows refresh progress on the disabled button while preserving cards, then restores it without a toast', () => {
     const { actions, set } = renderTab({ packages: [pkg()] })
     const refresh = screen.getByRole('button', { name: en.refresh })
-    const card = screen.getByRole('button', { name: 'dsh-better-sidebar' })
+    const card = screen.getByRole('button', { name: 'genhai-better-sidebar' })
     expect(refresh).toHaveProperty('disabled', false)
     expect(refresh.getAttribute('title')).toBeNull()
     fireEvent.click(refresh)
@@ -1138,7 +1138,7 @@ describe('PluginManagerPage', () => {
     expect(refresh).toHaveProperty('disabled', true)
     expect(refresh.getAttribute('aria-busy')).toBe('true')
     expect(refresh.querySelector('[data-state="ongoing"]')).not.toBeNull()
-    expect(screen.getByRole('button', { name: 'dsh-better-sidebar' })).toBe(card)
+    expect(screen.getByRole('button', { name: 'genhai-better-sidebar' })).toBe(card)
     expect(screen.queryByRole('status', { name: en.loading })).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()
     fireEvent.click(refresh)
@@ -1147,14 +1147,14 @@ describe('PluginManagerPage', () => {
     expect(refresh).toHaveProperty('disabled', false)
     expect(refresh.getAttribute('aria-busy')).toBe('false')
     expect(refresh.querySelector('[data-state="ongoing"]')).toBeNull()
-    expect(screen.getByRole('button', { name: 'dsh-better-sidebar' })).toBe(card)
+    expect(screen.getByRole('button', { name: 'genhai-better-sidebar' })).toBe(card)
     expect(screen.queryByRole('alert')).toBeNull()
     expect(actions.dismissNotice).not.toHaveBeenCalled()
   })
 
   it.each(['list', 'detail'] as const)('keeps cached %s content with one localized refresh toast and no inline retry', (view) => {
     const { set, setLanguage } = renderTab({ packages: [pkg()] })
-    if (view === 'detail') fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    if (view === 'detail') fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     const content = document.querySelector(view === 'detail' ? '[data-plugin-detail]' : '[data-plugin-package]')
     for (const dict of [en, zh]) {
       setLanguage(dict)
@@ -1206,7 +1206,7 @@ describe('PluginManagerPage', () => {
       if (navigation === 'after') hidePage()
       expect(document.querySelector('[data-plugin-panel]')).toBeNull()
       expect(screen.getByRole('alert')).toBe(toast)
-      expect(toast.style.getPropertyValue('--dsh-toast-hold')).toBe('3000ms')
+      expect(toast.style.getPropertyValue('--genhai-toast-hold')).toBe('3000ms')
       act(() => { vi.advanceTimersByTime(3_999) })
       expect(actions.dismissNotice).not.toHaveBeenCalled()
       act(() => { vi.advanceTimersByTime(1) })
@@ -1239,7 +1239,7 @@ describe('PluginManagerPage', () => {
 
   it('keeps the read failure and its retry visible while a detail page is open', () => {
     const { actions, set } = renderTab({ packages: [pkg()] })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     expect(screen.queryByRole('alert')).toBeNull()
     set({ status: 'error' })
     expect(screen.getByRole('alert').textContent).toBe(en.error)
@@ -1253,26 +1253,26 @@ describe('PluginManagerPage', () => {
     const { actions } = renderTab({
       packages: [
         pkg({ meta: { description: { en: 'A sidebar.' } } }),
-        pkg({ name: 'dsh-broken', enabled: false, error: { code: 'not-bundle' } }),
-        pkg({ name: '@deepseek-ai/dsh-web-app', installed: false, removable: false }),
-        pkg({ name: 'dsh-protected', readOnlyReason: 'management-required' }),
-        pkg({ name: '@acme/dsh-tool', enabled: false }),
+        pkg({ name: 'genhai-broken', enabled: false, error: { code: 'not-bundle' } }),
+        pkg({ name: '@ss200052/genhai-web-app', installed: false, removable: false }),
+        pkg({ name: 'genhai-protected', readOnlyReason: 'management-required' }),
+        pkg({ name: '@acme/genhai-tool', enabled: false }),
         // Selected by the profile but not a bundle: its layer is skipped, so it reads as not running.
-        pkg({ name: 'dsh-selected', installed: false, error: { code: 'not-bundle' } }),
-        pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
+        pkg({ name: 'genhai-selected', installed: false, error: { code: 'not-bundle' } }),
+        pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
       ],
-      busy: ['dsh-protected'],
+      busy: ['genhai-protected'],
     })
     const installedGroup = document.querySelector('[data-mine-group="installed"]') as HTMLElement
     const experimentalGroup = document.querySelector('[data-mine-group="experimental"]') as HTMLElement
     const installedRows = [...installedGroup.querySelectorAll('[data-plugin-package]')]
     const experimentalRows = [...experimentalGroup.querySelectorAll('[data-plugin-package]')]
     expect(installedRows.map(row => row.getAttribute('data-plugin-package'))).toEqual([
-      'dsh-better-sidebar', 'dsh-broken', 'dsh-protected', '@acme/dsh-tool', 'dsh-selected',
+      'genhai-better-sidebar', 'genhai-broken', 'genhai-protected', '@acme/genhai-tool', 'genhai-selected',
     ])
     expect(installedRows.map(row => row.getAttribute('data-enabled'))).toEqual(['true', 'false', 'true', 'false', 'true'])
     expect(experimentalRows.map(row => row.getAttribute('data-plugin-package'))).toEqual([
-      '@deepseek-ai/dsh-experimental-voice-input-bundle',
+      '@ss200052/genhai-experimental-voice-input-bundle',
     ])
     expect(experimentalRows.map(row => row.getAttribute('data-enabled'))).toEqual(['false'])
     expect(within(installedGroup).getByRole('heading', { name: en.bundlesTitle })).toBeTruthy()
@@ -1280,31 +1280,31 @@ describe('PluginManagerPage', () => {
     expect(document.querySelector('[data-plugin-count]')).toBeNull()
 
     expect(document.querySelector('[data-plugin-detail]')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     const detail = (): HTMLElement => document.querySelector('[data-plugin-detail]') as HTMLElement
-    expect(detail().getAttribute('data-plugin-detail')).toBe('dsh-better-sidebar')
+    expect(detail().getAttribute('data-plugin-detail')).toBe('genhai-better-sidebar')
     expect(within(detail()).getByText('A sidebar.')).toBeTruthy()
-    fireEvent.click(within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') }))
-    expect(actions.setEnabled).toHaveBeenCalledWith('dsh-better-sidebar', false)
+    fireEvent.click(within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') }))
+    expect(actions.setEnabled).toHaveBeenCalledWith('genhai-better-sidebar', false)
 
     // Unselected rows also support sidebar quick toggle.
-    const acmeRow = document.querySelector('[data-plugin-package="@acme/dsh-tool"]') as HTMLElement
-    expect(within(acmeRow).getByRole('switch', { name: en.enableToggle.replace('{name}', '@acme/dsh-tool') })).toHaveProperty('disabled', false)
+    const acmeRow = document.querySelector('[data-plugin-package="@acme/genhai-tool"]') as HTMLElement
+    expect(within(acmeRow).getByRole('switch', { name: en.enableToggle.replace('{name}', '@acme/genhai-tool') })).toHaveProperty('disabled', false)
 
     // Select broken, protected, selected, and experimental entries to inspect detail states.
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-broken' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-broken' }))
     expect(within(detail()).getByText(en.statusProblem)).toBeTruthy()
-    expect(within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-broken') })).toHaveProperty('disabled', true)
+    expect(within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-broken') })).toHaveProperty('disabled', true)
 
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-protected' }))
-    const locked = within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-protected') })
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-protected' }))
+    const locked = within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-protected') })
     expect(locked).toHaveProperty('disabled', true)
     expect(locked.getAttribute('title')).toBe(en.reasonManagementRequired)
 
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-selected' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-selected' }))
     expect(within(detail()).getByText(en.statusNotRunning)).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: '@deepseek-ai/dsh-experimental-voice-input-bundle' }))
+    fireEvent.click(screen.getByRole('button', { name: '@ss200052/genhai-experimental-voice-input-bundle' }))
     expect(within(detail()).getByText(en.statusBeta)).toBeTruthy()
   })
 
@@ -1312,36 +1312,36 @@ describe('PluginManagerPage', () => {
     renderTab({
       packages: [
         ...[
-          '@deepseek-ai/dsh-base',
-          '@deepseek-ai/dsh-web-app',
-          '@deepseek-ai/dsh-desktop-host',
-          '@deepseek-ai/dsh-headless',
-          '@deepseek-ai/dsh-sdk-app',
-          '@deepseek-ai/dsh-sdk-preset',
-          '@deepseek-ai/dsh-acp-app',
-          '@deepseek-ai/dsh-sdk-minimal',
-          '@deepseek-ai/dsh-experimental-tool-worktree',
+          '@ss200052/genhai-base',
+          '@ss200052/genhai-web-app',
+          '@ss200052/genhai-desktop-host',
+          '@ss200052/genhai-headless',
+          '@ss200052/genhai-sdk-app',
+          '@ss200052/genhai-sdk-preset',
+          '@ss200052/genhai-acp-app',
+          '@ss200052/genhai-sdk-minimal',
+          '@ss200052/genhai-experimental-tool-worktree',
         ].map(name => pkg({ name })),
-        pkg({ name: '@acme/dsh-base', readOnlyReason: 'management-required' }),
-        pkg({ name: 'dsh-better-sidebar' }),
-        pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, removable: false }),
+        pkg({ name: '@acme/genhai-base', readOnlyReason: 'management-required' }),
+        pkg({ name: 'genhai-better-sidebar' }),
+        pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', installed: false, optional: true, removable: false }),
       ],
     })
     expect([...document.querySelectorAll('[data-mine-group] [data-plugin-package]')].map(card => card.getAttribute('data-plugin-package'))).toEqual([
-      '@acme/dsh-base', 'dsh-better-sidebar', '@deepseek-ai/dsh-experimental-voice-input-bundle',
+      '@acme/genhai-base', 'genhai-better-sidebar', '@ss200052/genhai-experimental-voice-input-bundle',
     ])
     expect(document.querySelector('[data-plugin-count]')).toBeNull()
   })
 
   it.each([false, true])('lists enabled Office preview and opens its details only in Desktop (desktop=%s)', (desktop) => {
     if (desktop) {
-      vi.stubGlobal('dshDesktop', {})
+      vi.stubGlobal('genhaiDesktop', {})
       onTestFinished(() => { vi.unstubAllGlobals() })
     }
-    const name = '@deepseek-ai/dsh-office-frame-forwarding-bundle'
+    const name = '@ss200052/genhai-office-frame-forwarding-bundle'
     const b = renderTab({ packages: [
       pkg({ name, optional: true, enabled: true }),
-      pkg({ name: '@deepseek-ai/dsh-timeline', optional: true, enabled: false }),
+      pkg({ name: '@ss200052/genhai-timeline', optional: true, enabled: false }),
     ] })
     const card = `[data-plugin-package="${name}"]`
     expect(document.querySelector(card) !== null).toBe(desktop)
@@ -1352,17 +1352,17 @@ describe('PluginManagerPage', () => {
   })
 
   it.each([false, true])('offers persistent terminals after Timeline with enabled=%s', (enabled) => {
-    const name = '@deepseek-ai/dsh-experimental-terminal-bundle'
+    const name = '@ss200052/genhai-experimental-terminal-bundle'
     const b = renderTab({ packages: [
       pkg({ name, optional: true, installed: false, removable: false, enabled, rows: [row()] }),
-      pkg({ name: '@deepseek-ai/dsh-timeline', optional: true, installed: false, removable: false, enabled: false }),
-      pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', official: true }),
+      pkg({ name: '@ss200052/genhai-timeline', optional: true, installed: false, removable: false, enabled: false }),
+      pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', official: true }),
     ] })
     const experimental = document.querySelector('[data-mine-group="experimental"]') as HTMLElement
     expect(experimental.querySelectorAll(`[data-plugin-package="${name}"]`).length > 0).toBe(enabled)
     fireEvent.click(within(experimental).getByRole('button', { name: en.mineExpandMore.replace('{count}', enabled ? '1' : '2') }))
     expect(Array.from(experimental.querySelectorAll('[data-plugin-package]'), card => card.getAttribute('data-plugin-package'))).toEqual([
-      '@deepseek-ai/dsh-experimental-voice-input-bundle', '@deepseek-ai/dsh-timeline', name,
+      '@ss200052/genhai-experimental-voice-input-bundle', '@ss200052/genhai-timeline', name,
     ])
     const card = experimental.querySelector(`[data-plugin-package="${name}"]`) as HTMLElement
     expect(within(card).getByRole('switch').getAttribute('aria-checked')).toBe(String(enabled))
@@ -1380,8 +1380,8 @@ describe('PluginManagerPage', () => {
   })
 
   it('keeps a shipped bundle out of both collapsed and expanded lists until one of its declared rows runs', () => {
-    const hidden = '@deepseek-ai/dsh-experimental-liveshare'
-    const shown = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+    const hidden = '@ss200052/genhai-experimental-liveshare'
+    const shown = '@ss200052/genhai-experimental-voice-input-bundle'
     const offer = (rows: readonly PackageRow[]): PackageView => pkg({
       name: hidden, official: true, installed: false, optional: true, removable: false, enabled: false, listedByDefault: false, rows,
     })
@@ -1416,7 +1416,7 @@ describe('PluginManagerPage', () => {
   })
 
   it('does not open a default-hidden bundle by id while its card is hidden', () => {
-    const hidden = '@deepseek-ai/dsh-experimental-liveshare'
+    const hidden = '@ss200052/genhai-experimental-liveshare'
     const b = renderTab({
       packages: [pkg({
         name: hidden, official: true, installed: false, optional: true, removable: false, enabled: false,
@@ -1430,7 +1430,7 @@ describe('PluginManagerPage', () => {
 
   it.each([false, true])('shows an empty list for hidden bundles with errors and installed=%s', (installed) => {
     renderTab({
-      packages: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-experimental-tool-worktree'].map(name => pkg({
+      packages: ['@ss200052/genhai-base', '@ss200052/genhai-web-app', '@ss200052/genhai-experimental-tool-worktree'].map(name => pkg({
         name, installed, error: { code: 'operation-error', diagnostic: 'Unreadable bundle' },
       })),
     })
@@ -1441,25 +1441,25 @@ describe('PluginManagerPage', () => {
 
   it('offers uninstall for a selected bundle that no dependency holds', () => {
     const { actions } = renderTab({
-      packages: [pkg({ name: 'dsh-retired', installed: false, removable: true, error: { code: 'operation-error', diagnostic: 'cannot resolve' } })],
+      packages: [pkg({ name: 'genhai-retired', installed: false, removable: true, error: { code: 'operation-error', diagnostic: 'cannot resolve' } })],
     })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-retired' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-retired' }))
     const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
-    fireEvent.click(within(detail).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'dsh-retired') }))
-    expect(actions.uninstall).toHaveBeenCalledExactlyOnceWith('dsh-retired')
+    fireEvent.click(within(detail).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'genhai-retired') }))
+    expect(actions.uninstall).toHaveBeenCalledExactlyOnceWith('genhai-retired')
   })
 
   it('opens an official bundle\'s page with its beta tag and no uninstall, and switches it on', () => {
     const title = 'Voice input'
     const { actions } = renderTab({
-      packages: [pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', meta: { title }, installed: false, optional: true, removable: false, enabled: false })],
+      packages: [pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', meta: { title }, installed: false, optional: true, removable: false, enabled: false })],
     })
     fireEvent.click(screen.getByRole('button', { name: title }))
     const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
     expect(within(detail).getByText(en.statusBeta)).toBeTruthy()
     expect(within(detail).queryByRole('button', { name: en.uninstallLabel.replace('{name}', title) })).toBeNull()
     fireEvent.click(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', title) }))
-    expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith('@deepseek-ai/dsh-experimental-voice-input-bundle', true)
+    expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith('@ss200052/genhai-experimental-voice-input-bundle', true)
   })
 
   it('keeps the persisted selection while marking a failed component as a problem', () => {
@@ -1472,7 +1472,7 @@ describe('PluginManagerPage', () => {
   })
 
   it.each([en, zh])('marks a selected bundle the Host skipped as not running with its reason, keeping its switch on', (dict) => {
-    const name = 'dsh-late'
+    const name = 'genhai-late'
     const { actions, setLanguage } = renderTab({ packages: [pkg({ name, error: { code: 'incompatible-version', incompatible: [INCOMPATIBLE] } })] })
     setLanguage(dict)
     fireEvent.click(screen.getByRole('button', { name }))
@@ -1489,14 +1489,14 @@ describe('PluginManagerPage', () => {
 
   it('keeps a selected bundle whose rows run as a problem when the Host reports an error beside them', () => {
     renderTab({ packages: [pkg({ error: { code: 'unsupported-platform' }, rows: [row()] })] })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-    const detail = document.querySelector('[data-plugin-detail="dsh-better-sidebar"]') as HTMLElement
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+    const detail = document.querySelector('[data-plugin-detail="genhai-better-sidebar"]') as HTMLElement
     expect(within(detail).getByText(en.statusProblem)).toBeTruthy()
   })
 
   it('keeps a selected bundle running when only its metadata carries a diagnostic', () => {
-    const name = 'dsh-better-sidebar'
-    const error = 'dsh.bundle.listedByDefault must be a boolean'
+    const name = 'genhai-better-sidebar'
+    const error = 'genhai.bundle.listedByDefault must be a boolean'
     renderTab({ packages: [pkg({ meta: { error }, rows: [row()] })] })
     fireEvent.click(screen.getByRole('button', { name }))
     const detail = document.querySelector(`[data-plugin-detail="${name}"]`) as HTMLElement
@@ -1507,7 +1507,7 @@ describe('PluginManagerPage', () => {
   })
 
   it('lists the rows of a skipped layer whose patch the Host read, none of them live', () => {
-    const name = 'dsh-late'
+    const name = 'genhai-late'
     renderTab({ packages: [pkg({ name, error: { code: 'unsupported-platform' }, rows: [{ rowId: 'late', moduleName: name, enabled: false, phase: null }] })] })
     fireEvent.click(screen.getByRole('button', { name }))
     const detail = document.querySelector(`[data-plugin-detail="${name}"]`) as HTMLElement
@@ -1517,10 +1517,10 @@ describe('PluginManagerPage', () => {
 
 
   it.each([
-    ['@deepseek-ai/dsh-experimental-voice-input-bundle', true],
-    ['@deepseek-ai/dsh-experimental-auto-review', true],
-    ['@deepseek-ai/dsh-experimental-fixture-input', false],
-    ['@acme/dsh-local-tools', false],
+    ['@ss200052/genhai-experimental-voice-input-bundle', true],
+    ['@ss200052/genhai-experimental-auto-review', true],
+    ['@ss200052/genhai-experimental-fixture-input', false],
+    ['@acme/genhai-local-tools', false],
   ] as const)('localizes Host metadata for %s across sidebar rows, details, switches, and uninstall confirmation', (name, experimental) => {
     const meta = {
       title: { en: 'Installed tools', zh: '已安装工具' },
@@ -1563,8 +1563,8 @@ describe('PluginManagerPage', () => {
     const icon = 'data:image/svg+xml;base64,PHN2Zy8+'
     const updatedIcon = 'data:image/png;base64,cG5n'
     const bundle = pkg({ meta: { icon }, rows: [row({ meta: { icon } }), row({ entryId: 'plain' as PluginEntryId, rowId: 'plain', moduleName: 'plain' })] })
-    const { set } = renderTab({ packages: [bundle] }, { rows: new Set(['dsh-better-sidebar#sidebar']) })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    const { set } = renderTab({ packages: [bundle] }, { rows: new Set(['genhai-better-sidebar#sidebar']) })
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     const sidebarImage = () => document.querySelector<HTMLImageElement>('[data-mine-group] [data-plugin-package] img')!
     const detailImage = () => document.querySelector<HTMLImageElement>('[data-plugin-detail] img')!
     expect(sidebarImage().getAttribute('src')).toBe(icon)
@@ -1590,7 +1590,7 @@ describe('PluginManagerPage', () => {
     fireEvent.error(rowImage)
     expect(document.querySelector('[data-plugin-row] img')).toBeNull()
     expect(document.querySelector('[data-plugin-row] svg')).not.toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Configure dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Configure genhai-better-sidebar' }))
     const rowDetailImage = document.querySelector<HTMLImageElement>('[data-plugin-row-detail] img')!
     expect(rowDetailImage.getAttribute('src')).toBe(icon)
     expect(rowDetailImage.width).toBe(36)
@@ -1601,18 +1601,18 @@ describe('PluginManagerPage', () => {
     const { actions, set, setLanguage } = renderTab({
       packages: [pkg({ enabled: false, description: 'Legacy description.', meta: { error } })],
     })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     const detail = () => document.querySelector('[data-plugin-detail]') as HTMLElement
     expect(within(detail()).getByText(en.metadataError.replace('{error}', error))).toBeTruthy()
     expect(screen.queryByText('Legacy description.')).toBeNull()
-    const enable = within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') })
+    const enable = within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') })
     expect(enable).toHaveProperty('disabled', false)
     fireEvent.click(enable)
-    expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith('dsh-better-sidebar', true)
-    const uninstall = within(detail()).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'dsh-better-sidebar') })
+    expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith('genhai-better-sidebar', true)
+    const uninstall = within(detail()).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'genhai-better-sidebar') })
     expect(uninstall).toHaveProperty('disabled', false)
     fireEvent.click(uninstall)
-    expect(actions.uninstall).toHaveBeenCalledExactlyOnceWith('dsh-better-sidebar')
+    expect(actions.uninstall).toHaveBeenCalledExactlyOnceWith('genhai-better-sidebar')
 
     setLanguage(zh)
     expect(within(detail()).getByText(zh.metadataError.replace('{error}', error))).toBeTruthy()
@@ -1632,8 +1632,8 @@ describe('PluginManagerPage', () => {
   }>([
     {
       field: 'title',
-      meta: { title: { en: '@acme/dsh-sidebar', zh: '侧栏套件' }, description: 'Package description.' },
-      englishTitle: '@acme/dsh-sidebar', chineseTitle: '侧栏套件',
+      meta: { title: { en: '@acme/genhai-sidebar', zh: '侧栏套件' }, description: 'Package description.' },
+      englishTitle: '@acme/genhai-sidebar', chineseTitle: '侧栏套件',
       englishDescription: 'Package description.', chineseDescription: 'Package description.',
     },
     {
@@ -1642,14 +1642,14 @@ describe('PluginManagerPage', () => {
       englishTitle: 'English title', chineseTitle: 'English title', chineseDescription: '中文套件说明。',
     },
   ])('resolves bundle $field independently and hides empty descriptions on sidebar rows and details', ({ meta, englishTitle, chineseTitle, englishDescription, chineseDescription }) => {
-    const { setLanguage } = renderTab({ packages: [pkg({ name: '@acme/dsh-sidebar', meta })] })
+    const { setLanguage } = renderTab({ packages: [pkg({ name: '@acme/genhai-sidebar', meta })] })
     fireEvent.click(screen.getByRole('button', { name: englishTitle }))
     const languages = [
       { dict: en, title: englishTitle, description: englishDescription },
       { dict: zh, title: chineseTitle, description: chineseDescription },
       { dict: en, title: englishTitle, description: englishDescription },
     ]
-    const detail = () => document.querySelector('[data-plugin-detail="@acme/dsh-sidebar"]') as HTMLElement
+    const detail = () => document.querySelector('[data-plugin-detail="@acme/genhai-sidebar"]') as HTMLElement
     for (const { dict, title, description } of languages) {
       setLanguage(dict)
       const row = within(document.querySelector('[data-mine-group="installed"]') as HTMLElement).getByRole('button', { name: title })
@@ -1666,49 +1666,49 @@ describe('PluginManagerPage', () => {
 
   it('resolves row fields independently from bundle metadata and preserves subpath specifiers', () => {
     const rows = [
-      row({ moduleName: '@acme/dsh-sidebar/navigation', meta: { description: { en: 'Navigation description.' } } }),
+      row({ moduleName: '@acme/genhai-sidebar/navigation', meta: { description: { en: 'Navigation description.' } } }),
       row({
-        rowId: 'theme', entryId: 'include:theme' as PluginEntryId, moduleName: '@acme/dsh-theme/client',
-        meta: { title: { en: '@acme/dsh-theme', zh: '主题插件' }, description: { en: '', zh: '中文主题说明。' } },
+        rowId: 'theme', entryId: 'include:theme' as PluginEntryId, moduleName: '@acme/genhai-theme/client',
+        meta: { title: { en: '@acme/genhai-theme', zh: '主题插件' }, description: { en: '', zh: '中文主题说明。' } },
       }),
     ]
     const { actions, setLanguage } = renderTab(
       { packages: [pkg({ meta: { title: 'Bundle title', description: 'Bundle description.' }, rows })] },
-      { rows: new Set(['dsh-better-sidebar#theme']) },
-      { 'plugins.row.config:dsh-better-sidebar#theme': view => view === 'page' ? <form aria-label="theme settings" /> : null },
+      { rows: new Set(['genhai-better-sidebar#theme']) },
+      { 'plugins.row.config:genhai-better-sidebar#theme': view => view === 'page' ? <form aria-label="theme settings" /> : null },
     )
     fireEvent.click(screen.getByRole('button', { name: 'Bundle title' }))
-    expect(screen.getByRole('switch', { name: en.partToggle.replace('{name}', '@acme/dsh-sidebar/navigation') })).toBeTruthy()
-    expect(screen.getByRole('switch', { name: en.partToggle.replace('{name}', '@acme/dsh-theme') })).toBeTruthy()
+    expect(screen.getByRole('switch', { name: en.partToggle.replace('{name}', '@acme/genhai-sidebar/navigation') })).toBeTruthy()
+    expect(screen.getByRole('switch', { name: en.partToggle.replace('{name}', '@acme/genhai-theme') })).toBeTruthy()
     expect(screen.queryByText('中文主题说明。')).toBeNull()
     setLanguage(zh)
     const navigation = document.querySelector('[data-plugin-row="include:sidebar"]') as HTMLElement
     expect(within(navigation).getByText('Navigation description.')).toBeTruthy()
     expect(within(navigation).queryByText('Bundle title')).toBeNull()
     expect(within(navigation).queryByText('Bundle description.')).toBeNull()
-    fireEvent.click(within(navigation).getByRole('switch', { name: zh.partToggle.replace('{name}', '@acme/dsh-sidebar/navigation') }))
+    fireEvent.click(within(navigation).getByRole('switch', { name: zh.partToggle.replace('{name}', '@acme/genhai-sidebar/navigation') }))
     expect(actions.setRowEnabled).toHaveBeenCalledExactlyOnceWith('include:sidebar', false)
     expect(screen.getByText('中文主题说明。')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: zh.configureRow.replace('{name}', '主题插件') }))
-    expect(document.querySelector('[data-plugin-row-detail]')?.getAttribute('data-plugin-row-detail')).toBe('dsh-better-sidebar#theme')
+    expect(document.querySelector('[data-plugin-row-detail]')?.getAttribute('data-plugin-row-detail')).toBe('genhai-better-sidebar#theme')
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('主题插件')
     expect(screen.getByText('中文主题说明。')).toBeTruthy()
     setLanguage(en)
-    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('@acme/dsh-theme')
-    expect(screen.getByText('@acme/dsh-theme/client')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('@acme/genhai-theme')
+    expect(screen.getByText('@acme/genhai-theme/client')).toBeTruthy()
     expect(screen.getByText('theme')).toBeTruthy()
     expect(screen.queryByText('中文主题说明。')).toBeNull()
     expect(screen.getByRole('form', { name: 'theme settings' })).toBeTruthy()
   })
 
   it('shows a row id only once when it is the localized title in lists and configuration pages', () => {
-    const moduleName = '@acme/dsh-sidebar/navigation'
+    const moduleName = '@acme/genhai-sidebar/navigation'
     const { setLanguage } = renderTab(
       { packages: [pkg({ rows: [row({ moduleName, meta: { title: { en: 'Sidebar component', zh: 'sidebar' } } })] })] },
-      { rows: new Set(['dsh-better-sidebar#sidebar']) },
-      { 'plugins.row.config:dsh-better-sidebar#sidebar': view => view === 'page' ? <form aria-label="sidebar settings" /> : null },
+      { rows: new Set(['genhai-better-sidebar#sidebar']) },
+      { 'plugins.row.config:genhai-better-sidebar#sidebar': view => view === 'page' ? <form aria-label="sidebar settings" /> : null },
     )
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     const listed = document.querySelector('[data-plugin-row="include:sidebar"]') as HTMLElement
     expect(within(listed).getByText('Sidebar component')).toBeTruthy()
     expect(within(listed).getByText('sidebar', { selector: 'code' })).toBeTruthy()
@@ -1718,7 +1718,7 @@ describe('PluginManagerPage', () => {
     expect(within(listed).getByText(moduleName, { selector: 'code' })).toBeTruthy()
 
     fireEvent.click(within(listed).getByRole('button', { name: zh.configureRow.replace('{name}', 'sidebar') }))
-    const detail = document.querySelector('[data-plugin-row-detail="dsh-better-sidebar#sidebar"]') as HTMLElement
+    const detail = document.querySelector('[data-plugin-row-detail="genhai-better-sidebar#sidebar"]') as HTMLElement
     expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe('sidebar')
     expect(within(detail).getAllByText('sidebar')).toHaveLength(1)
     expect(within(detail).queryByText('sidebar', { selector: 'code' })).toBeNull()
@@ -1732,7 +1732,7 @@ describe('PluginManagerPage', () => {
   it('translates row text, searches every declared language and technical identities, and keeps configuration keys unchanged', () => {
     const error = 'locale/zh.json: invalid description'
     const localized = row({
-      moduleName: '@acme/dsh-sidebar-widget',
+      moduleName: '@acme/genhai-sidebar-widget',
       meta: {
         title: { en: 'Sidebar component', zh: '导航组件' },
         description: { en: 'Sidebar navigation', zh: '侧边导航' },
@@ -1745,13 +1745,13 @@ describe('PluginManagerPage', () => {
     }))]
     const { actions, setLanguage } = renderTab(
       { packages: [pkg({ meta: { title: { en: 'Personal tools', zh: '个人工具' } }, rows })] },
-      { rows: new Set(['dsh-better-sidebar#sidebar']) },
-      { 'plugins.row.config:dsh-better-sidebar#sidebar': view => view === 'summary' ? 'Config summary' : <form aria-label="row settings" /> },
+      { rows: new Set(['genhai-better-sidebar#sidebar']) },
+      { 'plugins.row.config:genhai-better-sidebar#sidebar': view => view === 'summary' ? 'Config summary' : <form aria-label="row settings" /> },
     )
     fireEvent.click(screen.getByRole('button', { name: 'Personal tools' }))
     setLanguage(zh)
     const search = screen.getByRole('searchbox', { name: zh.partsFilter })
-    for (const query of ['导航组件', '侧边导航', 'sidebar', '@acme/dsh-sidebar-widget']) {
+    for (const query of ['导航组件', '侧边导航', 'sidebar', '@acme/genhai-sidebar-widget']) {
       fireEvent.change(search, { target: { value: query } })
       expect(document.querySelectorAll('[data-plugin-row]')).toHaveLength(1)
       expect(screen.getByRole('button', { name: zh.configureRow.replace('{name}', '导航组件') })).toBeTruthy()
@@ -1762,7 +1762,7 @@ describe('PluginManagerPage', () => {
     expect(document.querySelector('[data-plugin-row="include:extra-0"]')).toBeTruthy()
     fireEvent.change(search, { target: { value: '' } })
     expect(screen.getByText('sidebar')).toBeTruthy()
-    expect(screen.getByText('@acme/dsh-sidebar-widget')).toBeTruthy()
+    expect(screen.getByText('@acme/genhai-sidebar-widget')).toBeTruthy()
     expect(screen.getByText('侧边导航')).toBeTruthy()
     expect(screen.getByText(zh.metadataError.replace('{error}', error))).toBeTruthy()
     const toggle = screen.getByRole('switch', { name: zh.partToggle.replace('{name}', '导航组件') })
@@ -1785,7 +1785,7 @@ describe('PluginManagerPage', () => {
     fireEvent.change(search, { target: { value: 'Sidebar component' } })
     expect(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'Sidebar component') })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'Sidebar component') }))
-    expect(document.querySelector('[data-plugin-row-detail]')?.getAttribute('data-plugin-row-detail')).toBe('dsh-better-sidebar#sidebar')
+    expect(document.querySelector('[data-plugin-row-detail]')?.getAttribute('data-plugin-row-detail')).toBe('genhai-better-sidebar#sidebar')
     expect(screen.getByRole('form', { name: 'row settings' })).toBeTruthy()
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Sidebar component')
     expect(screen.getByText('Sidebar navigation')).toBeTruthy()
@@ -1794,7 +1794,7 @@ describe('PluginManagerPage', () => {
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('导航组件')
     expect(screen.getByText('侧边导航')).toBeTruthy()
     expect(screen.getByText('sidebar')).toBeTruthy()
-    expect(screen.getByText('@acme/dsh-sidebar-widget')).toBeTruthy()
+    expect(screen.getByText('@acme/genhai-sidebar-widget')).toBeTruthy()
     expect(screen.getByText(zh.metadataError.replace('{error}', error))).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: zh.backToPackage.replace('{name}', '个人工具') }))
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('个人工具')
@@ -1803,40 +1803,40 @@ describe('PluginManagerPage', () => {
   describe('plugin settings pages', () => {
     it('shows a settings page on the row whose module registered it, and its close returns to the bundle', () => {
       renderTab(
-        { packages: [pkg({ rows: [row(), row({ rowId: 'other', entryId: 'include:other' as PluginEntryId, moduleName: 'dsh-other' })] })] },
-        { sections: [{ id: 'sidebar-settings', label: 'Sidebar settings', module: 'dsh-better-sidebar' }] },
+        { packages: [pkg({ rows: [row(), row({ rowId: 'other', entryId: 'include:other' as PluginEntryId, moduleName: 'genhai-other' })] })] },
+        { sections: [{ id: 'sidebar-settings', label: 'Sidebar settings', module: 'genhai-better-sidebar' }] },
         { 'settings.section:sidebar-settings': (_view, owner) => (
           <button type="button" onClick={(owner as SettingsSectionOwnerProps).close}>Leave settings</button>
         ) },
       )
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-      expect(screen.queryByRole('button', { name: en.configureRow.replace('{name}', 'dsh-other') })).toBeNull()
-      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') }))
-      const detail = document.querySelector('[data-plugin-row-detail="dsh-better-sidebar#sidebar"]') as HTMLElement
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+      expect(screen.queryByRole('button', { name: en.configureRow.replace('{name}', 'genhai-other') })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') }))
+      const detail = document.querySelector('[data-plugin-row-detail="genhai-better-sidebar#sidebar"]') as HTMLElement
       fireEvent.click(within(detail).getByRole('button', { name: 'Leave settings' }))
       expect(document.querySelector('[data-plugin-row-detail]')).toBeNull()
-      expect(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') })).toBeTruthy()
+      expect(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') })).toBeTruthy()
     })
 
     it('keeps a row\'s own configuration instead of its settings page, and lists no unclaimed page', () => {
       renderTab(
         { packages: [pkg({ rows: [row()] })] },
         {
-          rows: new Set(['dsh-better-sidebar#sidebar']),
+          rows: new Set(['genhai-better-sidebar#sidebar']),
           sections: [
-            { id: 'sidebar-settings', label: 'Sidebar settings', module: 'dsh-better-sidebar' },
+            { id: 'sidebar-settings', label: 'Sidebar settings', module: 'genhai-better-sidebar' },
             { id: 'loose', label: 'Loose settings', module: '@acme/loose' },
           ],
         },
         {
-          'plugins.row.config:dsh-better-sidebar#sidebar': view => view === 'page' ? <form aria-label="own form" /> : null,
+          'plugins.row.config:genhai-better-sidebar#sidebar': view => view === 'page' ? <form aria-label="own form" /> : null,
           'settings.section:sidebar-settings': () => <form aria-label="mirrored form" />,
           'settings.section:loose': () => <form aria-label="loose form" />,
         },
       )
       expect(screen.queryByText('Loose settings')).toBeNull()
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') }))
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') }))
       expect(screen.getByRole('form', { name: 'own form' })).toBeTruthy()
       expect(screen.queryByRole('form', { name: 'mirrored form' })).toBeNull()
       expect(screen.queryByRole('form', { name: 'loose form' })).toBeNull()
@@ -1844,28 +1844,28 @@ describe('PluginManagerPage', () => {
 
     it('shows a settings page the bundle package registered on the bundle page when no row is that package', () => {
       renderTab(
-        { packages: [pkg({ rows: [row({ moduleName: 'dsh-other' })] })] },
-        { sections: [{ id: 'bundle-settings', label: 'Bundle settings', module: 'dsh-better-sidebar' }] },
+        { packages: [pkg({ rows: [row({ moduleName: 'genhai-other' })] })] },
+        { sections: [{ id: 'bundle-settings', label: 'Bundle settings', module: 'genhai-better-sidebar' }] },
         { 'settings.section:bundle-settings': (_view, owner) => (
           <button type="button" onClick={(owner as SettingsSectionOwnerProps).close}>Leave bundle settings</button>
         ) },
       )
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-      expect(screen.queryByRole('button', { name: en.configureRow.replace('{name}', 'dsh-other') })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+      expect(screen.queryByRole('button', { name: en.configureRow.replace('{name}', 'genhai-other') })).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: 'Leave bundle settings' }))
-      expect(screen.getByRole('button', { name: 'dsh-better-sidebar' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'genhai-better-sidebar' })).toBeTruthy()
     })
 
     it('keeps a bundle\'s own configuration instead of the settings page its package registered', () => {
       renderTab(
-        { packages: [pkg({ rows: [row({ moduleName: 'dsh-other' })] })] },
-        { bundles: new Set(['dsh-better-sidebar']), sections: [{ id: 'bundle-settings', label: 'Bundle settings', module: 'dsh-better-sidebar' }] },
+        { packages: [pkg({ rows: [row({ moduleName: 'genhai-other' })] })] },
+        { bundles: new Set(['genhai-better-sidebar']), sections: [{ id: 'bundle-settings', label: 'Bundle settings', module: 'genhai-better-sidebar' }] },
         {
-          'plugins.bundle.config:dsh-better-sidebar': () => <form aria-label="bundle form" />,
+          'plugins.bundle.config:genhai-better-sidebar': () => <form aria-label="bundle form" />,
           'settings.section:bundle-settings': () => <form aria-label="mirrored bundle form" />,
         },
       )
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
       expect(screen.getByRole('form', { name: 'bundle form' })).toBeTruthy()
       expect(screen.queryByRole('form', { name: 'mirrored bundle form' })).toBeNull()
     })
@@ -1874,8 +1874,8 @@ describe('PluginManagerPage', () => {
   describe('configuration pages', () => {
     const bodies: SlotBodies = {
       'plugins.item:bash': view => view === 'summary' ? 'Limits every command.' : <form aria-label="bash form" />,
-      'plugins.bundle.config:dsh-better-sidebar': view => view === 'page' ? <form aria-label="sidebar form" /> : null,
-      'plugins.row.config:dsh-better-sidebar#sidebar': view => view === 'summary' ? 'The sidebar row.' : <form aria-label="row form" />,
+      'plugins.bundle.config:genhai-better-sidebar': view => view === 'page' ? <form aria-label="sidebar form" /> : null,
+      'plugins.row.config:genhai-better-sidebar#sidebar': view => view === 'summary' ? 'The sidebar row.' : <form aria-label="row form" />,
     }
 
     it('places a built-in item control on its card and page header and draws the icon of its profile row', () => {
@@ -1899,15 +1899,15 @@ describe('PluginManagerPage', () => {
     })
 
     it('groups installed bundles, built-in settings, and expandable official extensions in place', () => {
-      const team = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+      const team = '@ss200052/genhai-experimental-voice-input-bundle'
       renderTab(
         { packages: [
-          pkg({ name: '@deepseek-ai/dsh-experimental-badge-skill-bundle', official: true, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-subagent-claude-code', official: true, availability: 'missing', installed: false, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-subagent-codex', official: true, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-experimental-tool-worktree', official: true, enabled: false }),
-          pkg({ name: '@deepseek-ai/dsh-experimental-session-search', installed: false, optional: true, enabled: false, listedByDefault: false }),
+          pkg({ name: '@ss200052/genhai-experimental-badge-skill-bundle', official: true, enabled: false }),
+          pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', installed: false, optional: true, removable: false, enabled: false }),
+          pkg({ name: '@ss200052/genhai-subagent-claude-code', official: true, availability: 'missing', installed: false, enabled: false }),
+          pkg({ name: '@ss200052/genhai-subagent-codex', official: true, enabled: false }),
+          pkg({ name: '@ss200052/genhai-experimental-tool-worktree', official: true, enabled: false }),
+          pkg({ name: '@ss200052/genhai-experimental-session-search', installed: false, optional: true, enabled: false, listedByDefault: false }),
           pkg({ name: '@acme/new-official', official: true }),
           pkg(),
         ] },
@@ -1920,18 +1920,18 @@ describe('PluginManagerPage', () => {
       expect([...document.querySelectorAll('[data-mine-group]')].map(group => group.getAttribute('data-mine-group')))
         .toEqual(['installed', 'builtin', 'experimental'])
       expect([...installed.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
-        .toEqual(['dsh-better-sidebar'])
+        .toEqual(['genhai-better-sidebar'])
       expect([...builtin.querySelectorAll('[data-plugin-item]')].map(card => card.getAttribute('data-plugin-item')))
         .toEqual(['bash'])
       expect(within(builtin).queryByRole('switch', { name: en.enableToggle.replace('{name}', 'Shell') })).toBeNull()
       expect(within(experimental).getByRole('heading', { name: en.extensionsTitle })).toBeTruthy()
       expect([...experimental.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
-        .toEqual(['@deepseek-ai/dsh-experimental-voice-input-bundle', '@acme/new-official'])
+        .toEqual(['@ss200052/genhai-experimental-voice-input-bundle', '@acme/new-official'])
       expect(document.querySelector('[data-plugin-count]')).toBeNull()
 
       fireEvent.click(within(experimental).getByRole('button', { name: en.mineExpandMore.replace('{count}', '3') }))
       expect([...experimental.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
-        .toEqual([team, '@acme/new-official', '@deepseek-ai/dsh-experimental-badge-skill-bundle', '@deepseek-ai/dsh-subagent-codex', '@deepseek-ai/dsh-subagent-claude-code'])
+        .toEqual([team, '@acme/new-official', '@ss200052/genhai-experimental-badge-skill-bundle', '@ss200052/genhai-subagent-codex', '@ss200052/genhai-subagent-claude-code'])
       fireEvent.click(within(experimental).getByRole('button', { name: en.mineCollapse }))
       expect([...experimental.querySelectorAll('[data-plugin-package]')].map(card => card.getAttribute('data-plugin-package')))
         .toEqual([team, '@acme/new-official'])
@@ -1944,10 +1944,10 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([false, true])('shows one forge entry and hides the standalone worktree entry when enabled is %s', (enabled) => {
-      const forge = '@deepseek-ai/dsh-experimental-forge-bundle'
-      const worktree = '@deepseek-ai/dsh-experimental-tool-worktree'
+      const forge = '@ss200052/genhai-experimental-forge-bundle'
+      const worktree = '@ss200052/genhai-experimental-tool-worktree'
       renderTab({ packages: [
-        pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', official: true }),
+        pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', official: true }),
         pkg({ name: forge, official: true, enabled }),
         pkg({ name: worktree, official: true, enabled }),
       ] })
@@ -1956,11 +1956,11 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([
-      '@deepseek-ai/dsh-experimental-session-search',
+      '@ss200052/genhai-experimental-session-search',
       '@acme/shipped-exploration',
     ])('omits %s from default lists while retaining explicit profile selections and installations', (name) => {
       const entry = pkg({ name, installed: false, optional: true, removable: false, enabled: false, listedByDefault: false })
-      const other = pkg({ name: '@deepseek-ai/dsh-experimental-voice-input-bundle', installed: false, optional: true, enabled: false })
+      const other = pkg({ name: '@ss200052/genhai-experimental-voice-input-bundle', installed: false, optional: true, enabled: false })
       const { actions, set, setLanguage } = renderTab({ packages: [other, entry] })
       const row = () => document.querySelector(`[data-plugin-package="${name}"]`)
       for (const dict of [en, zh]) {
@@ -1983,9 +1983,9 @@ describe('PluginManagerPage', () => {
 
 
     it.each([
-      '@deepseek-ai/dsh-experimental-session-titles-bundle',
+      '@ss200052/genhai-experimental-session-titles-bundle',
     ])('pins selected %s in its sidebar group and retains selection across React remounts', (name) => {
-      const voice = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+      const voice = '@ss200052/genhai-experimental-voice-input-bundle'
       const b = renderTab({ packages: [pkg({ name: voice, official: true }), pkg({ name, official: true, enabled: false })] })
       const experimental = () => document.querySelector('[data-mine-group="experimental"]') as HTMLElement
       expect(document.querySelector(`[data-plugin-package="${name}"]`)).toBeNull()
@@ -1999,11 +1999,11 @@ describe('PluginManagerPage', () => {
     })
 
     it.each([
-      '@deepseek-ai/dsh-experimental-inspector-profile',
+      '@ss200052/genhai-experimental-inspector-profile',
     ])('pins enabled %s onto the collapsed experimental group and folds it back when disabled', (first) => {
-      const team = '@deepseek-ai/dsh-experimental-voice-input-bundle'
-      const second = '@deepseek-ai/dsh-experimental-cot-translation-bundle'
-      const third = '@deepseek-ai/dsh-subagent-codex'
+      const team = '@ss200052/genhai-experimental-voice-input-bundle'
+      const second = '@ss200052/genhai-experimental-cot-translation-bundle'
+      const third = '@ss200052/genhai-subagent-codex'
       const entry = (name: string, enabled: boolean): PackageView => pkg({ name, official: true, enabled })
       const b = renderTab({ packages: [entry(second, true), entry(team, true), entry(first, false), entry(third, false)] })
       const rows = (): (string | null)[] => {
@@ -2029,7 +2029,7 @@ describe('PluginManagerPage', () => {
 
     it('starts on the default list view with empty detail tabs when the navigation store is recreated', () => {
       const first = createNavigationStore().create()
-      first.actions.setDetailTab('dsh-better-sidebar', 'overview')
+      first.actions.setDetailTab('genhai-better-sidebar', 'overview')
       expect(createNavigationStore().create().getSnapshot()).toEqual({
         tab: 'installed', view: { kind: 'list' }, detailTabs: {}, expandedGroups: [], navScrollTop: 0, detailScrollTop: 0, sidebarWidth: null,
       })
@@ -2053,28 +2053,28 @@ describe('PluginManagerPage', () => {
     })
 
     it('renders a bundle\'s own configuration on its page, and no configure control on a row without one', () => {
-      renderTab({ packages: [pkg({ rows: [row()] })] }, { bundles: new Set(['dsh-better-sidebar']) }, bodies)
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+      renderTab({ packages: [pkg({ rows: [row()] })] }, { bundles: new Set(['genhai-better-sidebar']) }, bodies)
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
       const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
       expect(within(detail).getByRole('form', { name: 'sidebar form' })).toBeTruthy()
-      expect(within(detail).queryByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') })).toBeNull()
+      expect(within(detail).queryByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') })).toBeNull()
     })
 
     it.each([false, true])('opens row configuration and returns to the bundle page (official: %s)', (official) => {
-      const theme = row({ rowId: 'theme', moduleName: 'dsh-better-sidebar/theme', entryId: 'include:theme' as PluginEntryId })
-      renderTab({ packages: [pkg({ official, rows: [row(), theme] })] }, { rows: new Set(['dsh-better-sidebar#sidebar']) }, bodies)
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-      expect(screen.queryByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar/theme') })).toBeNull()
-      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') }))
-      const page = document.querySelector('[data-plugin-row-detail="dsh-better-sidebar#sidebar"]') as HTMLElement
-      expect(within(page).getByRole('heading', { level: 3 }).textContent).toBe('dsh-better-sidebar')
-      expect(within(page).getByText('dsh-better-sidebar', { selector: 'code' })).toBeTruthy()
+      const theme = row({ rowId: 'theme', moduleName: 'genhai-better-sidebar/theme', entryId: 'include:theme' as PluginEntryId })
+      renderTab({ packages: [pkg({ official, rows: [row(), theme] })] }, { rows: new Set(['genhai-better-sidebar#sidebar']) }, bodies)
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+      expect(screen.queryByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar/theme') })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') }))
+      const page = document.querySelector('[data-plugin-row-detail="genhai-better-sidebar#sidebar"]') as HTMLElement
+      expect(within(page).getByRole('heading', { level: 3 }).textContent).toBe('genhai-better-sidebar')
+      expect(within(page).getByText('genhai-better-sidebar', { selector: 'code' })).toBeTruthy()
       expect(within(page).getByText('sidebar', { selector: 'code' })).toBeTruthy()
       expect(within(page).getByText('The sidebar row.')).toBeTruthy()
       expect(within(page).getByRole('form', { name: 'row form' })).toBeTruthy()
-      fireEvent.click(within(page).getByRole('button', { name: en.backToPackage.replace('{name}', 'dsh-better-sidebar') }))
+      fireEvent.click(within(page).getByRole('button', { name: en.backToPackage.replace('{name}', 'genhai-better-sidebar') }))
       expect(document.querySelector('[data-plugin-row-detail]')).toBeNull()
-      expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).toBeTruthy()
+      expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).toBeTruthy()
     })
   })
 
@@ -2090,7 +2090,7 @@ describe('PluginManagerPage', () => {
     }
     const bodies: SlotBodies = {
       'plugins.item:bash': view => view === 'summary' ? 'Limits every command.' : <form aria-label="bash form" />,
-      'plugins.row.config:dsh-better-sidebar#sidebar': view => view === 'summary' ? 'The sidebar row.' : <form aria-label="row form" />,
+      'plugins.row.config:genhai-better-sidebar#sidebar': view => view === 'summary' ? 'The sidebar row.' : <form aria-label="row form" />,
       'plugins.detail.actions:': (_view, owner) => <button type="button">{`act ${label(owner)}`}</button>,
       'plugins.detail.badge:': (_view, owner) => <span>{`badge ${label(owner)}`}</span>,
       'plugins.detail.section:': (_view, owner) => <section aria-label={`section ${label(owner)}`} />,
@@ -2099,35 +2099,35 @@ describe('PluginManagerPage', () => {
     it('renders the contributed actions, badges, and sections on each page, told what the page is about', () => {
       renderTab(
         { packages: [pkg({ rows: [row()] })] },
-        { items: [{ id: 'bash', label: 'Shell' }], rows: new Set(['dsh-better-sidebar#sidebar']) },
+        { items: [{ id: 'bash', label: 'Shell' }], rows: new Set(['genhai-better-sidebar#sidebar']) },
         bodies,
       )
       // Sidebar rows themselves omit detail slot contributions.
       expect(within(document.querySelector('[data-mine-group="installed"]') as HTMLElement).queryByRole('button', { name: /^act / })).toBeNull()
 
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
       const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
-      const act = within(detail).getByRole('button', { name: 'act bundle dsh-better-sidebar' })
-      expect(within(detail).getByText('badge bundle dsh-better-sidebar')).toBeTruthy()
-      const section = within(detail).getByRole('region', { name: 'section bundle dsh-better-sidebar' })
+      const act = within(detail).getByRole('button', { name: 'act bundle genhai-better-sidebar' })
+      expect(within(detail).getByText('badge bundle genhai-better-sidebar')).toBeTruthy()
+      const section = within(detail).getByRole('region', { name: 'section bundle genhai-better-sidebar' })
       // The contributed actions sit at the end of the actions row (after the page's own switch); sections after rows.
-      const toggle = within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') })
+      const toggle = within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') })
       expect(toggle.compareDocumentPosition(act) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       const rows = detail.querySelector('[data-plugin-rows]') as HTMLElement
       expect(rows.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       // A contribution sees the bundle's facts, not the page's own state.
       expect(subjects.at(-1)).toEqual({
         kind: 'bundle',
-        pkg: { name: 'dsh-better-sidebar', version: '0.16.0', installed: true, official: false, availability: 'profile', enabled: true, rows: [{ rowId: 'sidebar', moduleName: 'dsh-better-sidebar', enabled: true }] },
+        pkg: { name: 'genhai-better-sidebar', version: '0.16.0', installed: true, official: false, availability: 'profile', enabled: true, rows: [{ rowId: 'sidebar', moduleName: 'genhai-better-sidebar', enabled: true }] },
       })
 
-      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'dsh-better-sidebar') }))
+      fireEvent.click(screen.getByRole('button', { name: en.configureRow.replace('{name}', 'genhai-better-sidebar') }))
       const page = document.querySelector('[data-plugin-row-detail]') as HTMLElement
-      expect(within(page).getByRole('button', { name: 'act row dsh-better-sidebar#sidebar' })).toBeTruthy()
-      expect(within(page).getByText('badge row dsh-better-sidebar#sidebar')).toBeTruthy()
-      expect(within(page).getByRole('region', { name: 'section row dsh-better-sidebar#sidebar' })).toBeTruthy()
-      expect(subjects.at(-1)).toMatchObject({ kind: 'row', row: { rowId: 'sidebar', moduleName: 'dsh-better-sidebar', enabled: true } })
-      fireEvent.click(within(page).getByRole('button', { name: en.backToPackage.replace('{name}', 'dsh-better-sidebar') }))
+      expect(within(page).getByRole('button', { name: 'act row genhai-better-sidebar#sidebar' })).toBeTruthy()
+      expect(within(page).getByText('badge row genhai-better-sidebar#sidebar')).toBeTruthy()
+      expect(within(page).getByRole('region', { name: 'section row genhai-better-sidebar#sidebar' })).toBeTruthy()
+      expect(subjects.at(-1)).toMatchObject({ kind: 'row', row: { rowId: 'sidebar', moduleName: 'genhai-better-sidebar', enabled: true } })
+      fireEvent.click(within(page).getByRole('button', { name: en.backToPackage.replace('{name}', 'genhai-better-sidebar') }))
 
       fireEvent.click(screen.getByRole('button', { name: 'Shell' }))
       const item = document.querySelector('[data-plugin-item-detail="bash"]') as HTMLElement
@@ -2138,15 +2138,15 @@ describe('PluginManagerPage', () => {
     })
 
     it('leaves the version out of a bundle the Host reports none for', () => {
-      const unversioned: PackageView = { name: 'dsh-better-sidebar', installed: true, official: false, availability: 'profile', optional: false, removable: true, enabled: true, rows: [] }
+      const unversioned: PackageView = { name: 'genhai-better-sidebar', installed: true, official: false, availability: 'profile', optional: false, removable: true, enabled: true, rows: [] }
       renderTab({ packages: [unversioned] }, {}, bodies)
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-      expect(subjects.at(-1)).toEqual({ kind: 'bundle', pkg: { name: 'dsh-better-sidebar', installed: true, official: false, availability: 'profile', enabled: true, rows: [] } })
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+      expect(subjects.at(-1)).toEqual({ kind: 'bundle', pkg: { name: 'genhai-better-sidebar', installed: true, official: false, availability: 'profile', enabled: true, rows: [] } })
     })
   })
 
   it('preserves the full package name and description for a third-party scope', () => {
-    const name = '@acme/dsh-experimental-agent-team-profile'
+    const name = '@acme/genhai-experimental-agent-team-profile'
     const { setLanguage } = renderTab({ packages: [pkg({ name, meta: { description: { en: 'Third-party description.' } } })] })
     setLanguage(zh)
     fireEvent.click(screen.getByRole('button', { name }))
@@ -2156,17 +2156,17 @@ describe('PluginManagerPage', () => {
   })
 
   it.each([
-    { locale: en, placeholder: 'for example dsh-plugin-whale-pet' },
-    { locale: zh, placeholder: '例如 dsh-plugin-whale-pet' },
+    { locale: en, placeholder: 'for example genhai-plugin-whale-pet' },
+    { locale: zh, placeholder: '例如 genhai-plugin-whale-pet' },
   ])('uses the package example in $placeholder and the install guide', ({ locale, placeholder }) => {
     const { actions, setLanguage } = renderTab({ install: { ...IDLE_INSTALL, open: true } })
     setLanguage(locale)
     expect(screen.getByPlaceholderText(placeholder)).toBeTruthy()
     expect(screen.getByText(locale.installUpgradeNotice)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: locale.installGuideToggle }))
-    expect(screen.getByText('dsh-plugin-whale-pet')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: locale.installGuideFillAria.replace('{example}', 'dsh-plugin-whale-pet') }))
-    expect(actions.editInstallSpec).toHaveBeenCalledExactlyOnceWith('dsh-plugin-whale-pet')
+    expect(screen.getByText('genhai-plugin-whale-pet')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: locale.installGuideFillAria.replace('{example}', 'genhai-plugin-whale-pet') }))
+    expect(actions.editInstallSpec).toHaveBeenCalledExactlyOnceWith('genhai-plugin-whale-pet')
   })
 
   it.each([
@@ -2205,28 +2205,28 @@ describe('PluginManagerPage', () => {
     const { actions, set } = renderTab({
       packages: [pkg({
         meta: { description: { en: 'A sidebar.' } },
-        rows: [row(), row({ rowId: 'theme', moduleName: 'dsh-better-sidebar/theme', entryId: 'include:theme' as PluginEntryId, enabled: false, phase: null })],
+        rows: [row(), row({ rowId: 'theme', moduleName: 'genhai-better-sidebar/theme', entryId: 'include:theme' as PluginEntryId, enabled: false, phase: null })],
       })],
     })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-    const detail = document.querySelector('[data-plugin-detail="dsh-better-sidebar"]') as HTMLElement
-    expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe('dsh-better-sidebar')
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+    const detail = document.querySelector('[data-plugin-detail="genhai-better-sidebar"]') as HTMLElement
+    expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe('genhai-better-sidebar')
     // The version sits beside the name as a tag.
     expect(within(detail).getByText('v0.16.0')).toBeTruthy()
-    expect(document.querySelector('[data-plugin-name]')?.textContent).toBe('dsh-better-sidebar')
+    expect(document.querySelector('[data-plugin-name]')?.textContent).toBe('genhai-better-sidebar')
     expect(within(detail).getByText('A sidebar.')).toBeTruthy()
     // The rows, in order, with their state and their module.
     const rows = within(detail).getAllByRole('listitem').filter(item => item.hasAttribute('data-plugin-row'))
     expect(rows.map(item => item.getAttribute('data-plugin-row'))).toEqual(['include:sidebar', 'include:theme'])
     expect(rows[1]?.getAttribute('data-state')).toBe('off')
     expect(within(detail).getByText(en.partsCountTotal.replace('{count}', '2'), { exact: false })).toBeTruthy()
-    expect(within(detail).getByRole('switch', { name: en.partToggle.replace('{name}', 'dsh-better-sidebar/theme') })).toBeTruthy()
+    expect(within(detail).getByRole('switch', { name: en.partToggle.replace('{name}', 'genhai-better-sidebar/theme') })).toBeTruthy()
     expect(within(detail).getByText(en.rowPhaseActive)).toBeTruthy()
     expect(within(detail).getByText(en.partOff)).toBeTruthy()
-    fireEvent.click(within(detail).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'dsh-better-sidebar') }))
-    expect(actions.uninstall).toHaveBeenCalledWith('dsh-better-sidebar')
-    fireEvent.click(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') }))
-    expect(actions.setEnabled).toHaveBeenCalledWith('dsh-better-sidebar', false)
+    fireEvent.click(within(detail).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'genhai-better-sidebar') }))
+    expect(actions.uninstall).toHaveBeenCalledWith('genhai-better-sidebar')
+    fireEvent.click(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') }))
+    expect(actions.setEnabled).toHaveBeenCalledWith('genhai-better-sidebar', false)
     // A bundle without rows says so.
     set({ packages: [pkg()] })
     expect(within(detail).getByText(en.partsEmpty)).toBeTruthy()
@@ -2234,7 +2234,7 @@ describe('PluginManagerPage', () => {
     set({ packages: [pkg({ error: { code: 'operation-error', diagnostic: 'unreadable' }, readOnlyReason: 'management-required' })] })
     expect(within(detail).getByText(`${en.reasonLabel}: unreadable`)).toBeTruthy()
     expect(within(detail).getByText(en.reasonManagementRequired)).toBeTruthy()
-    expect(within(detail).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'dsh-better-sidebar') })).toHaveProperty('disabled', true)
+    expect(within(detail).getByRole('button', { name: en.uninstallLabel.replace('{name}', 'genhai-better-sidebar') })).toHaveProperty('disabled', true)
     set({ packages: [pkg({ error: { code: 'not-bundle' } })] })
     expect(within(detail).getByText(`${en.reasonLabel}: ${en.reasonNotBundle}`)).toBeTruthy()
     // The Host skipped this selected bundle's layer without reading its patch: it is not running, and its rows are unknown.
@@ -2250,21 +2250,21 @@ describe('PluginManagerPage', () => {
     expect(within(detail).getByText(`${en.reasonLabel}: ${en.reasonIncompatibleVersionUnnamed} ${en.reasonIncompatibleInstalled}`)).toBeTruthy()
     set({ packages: [pkg({ enabled: false, error: { code: 'unsupported-platform' } })] })
     expect(within(detail).getByText(`${en.reasonLabel}: ${en.reasonUnsupportedPlatform}`)).toBeTruthy()
-    expect(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') })).toHaveProperty('disabled', true)
+    expect(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') })).toHaveProperty('disabled', true)
     set({ packages: [pkg({ enabled: true, error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] } })] })
     expect(within(detail).getByText(`${en.reasonLabel}: This plugin only supports macOS and Windows.`)).toBeTruthy()
-    expect(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'dsh-better-sidebar') })).toHaveProperty('disabled', false)
+    expect(within(detail).getByRole('switch', { name: en.enableToggle.replace('{name}', 'genhai-better-sidebar') })).toHaveProperty('disabled', false)
     set({ packages: [pkg({ enabled: false, error: { code: 'unsupported-platform', platforms: ['freebsd'] } })] })
     expect(within(detail).getByText(`${en.reasonLabel}: This plugin only supports freebsd.`)).toBeTruthy()
-    set({ notice: { kind: 'failed', action: 'enable', error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '', packageName: 'dsh-better-sidebar', seq: 1 } })
+    set({ notice: { kind: 'failed', action: 'enable', error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '', packageName: 'genhai-better-sidebar', seq: 1 } })
     expect(screen.getByRole('alert').textContent).toContain('This plugin only supports macOS and Windows.')
-    set({ notice: null, install: { ...IDLE_INSTALL, open: true, spec: 'dsh-cua', phase: 'failed', failure: { error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '' } } })
+    set({ notice: null, install: { ...IDLE_INSTALL, open: true, spec: 'genhai-cua', phase: 'failed', failure: { error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '' } } })
     expect(screen.getByText('This plugin only supports macOS and Windows.')).toBeTruthy()
     set({ install: IDLE_INSTALL })
     // A bundle that leaves the list drops back cleanly.
     const { version: _version, ...unversioned } = pkg()
     set({ packages: [unversioned] })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     expect(screen.queryByText('No description.')).toBeNull()
     expect(screen.queryByText(en.versionTag.replace('{version}', '0.16.0'))).toBeNull()
     set({ packages: [] })
@@ -2287,10 +2287,10 @@ describe('PluginManagerPage', () => {
       return { ...unmounted, enabled: false, phase: null }
     })
     const { actions, set } = renderTab({ packages: [pkg({ rows })], busy: [rowKey('include:row-5')] })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
     const toggle = (id: string): HTMLElement => within(detail.querySelector<HTMLElement>(`[data-plugin-row="${id}"]`)!)
-      .getByRole('switch', { name: en.partToggle.replace('{name}', 'dsh-better-sidebar') })
+      .getByRole('switch', { name: en.partToggle.replace('{name}', 'genhai-better-sidebar') })
     expect(within(detail).getByText(en.partsCountTotal.replace('{count}', '12'), { exact: true })).toBeTruthy()
     expect(within(detail).queryByText(en.partsCountRunning.replace('{count}', '8'))).toBeNull()
     expect(within(detail).queryByText(en.partsCountOff.replace('{count}', '1'))).toBeNull()
@@ -2320,7 +2320,7 @@ describe('PluginManagerPage', () => {
     fireEvent.change(filter, { target: { value: '' } })
     // A bundle that is off shows its rows without switches.
     set({ packages: [pkg({ enabled: false, rows: rows.slice(0, 2).map(item => ({ ...item, enabled: false, phase: null })) })] })
-    expect(within(detail).queryByRole('switch', { name: en.partToggle.replace('{name}', 'dsh-better-sidebar') })).toBeNull()
+    expect(within(detail).queryByRole('switch', { name: en.partToggle.replace('{name}', 'genhai-better-sidebar') })).toBeNull()
     expect(within(detail).getAllByText(en.partOff)).toHaveLength(2)
     // A row without a fiber, on a bundle that is on, reads idle.
     set({ packages: [pkg({ rows: [row({ phase: null })] })] })
@@ -2332,7 +2332,7 @@ describe('PluginManagerPage', () => {
     afterEach(() => { cleanup(); vi.useRealTimers() })
     const inputName = input === 'package' ? en.installSpecLabel : en.registryCustom
     const open: InstallState = {
-      ...IDLE_INSTALL, open: true, spec: 'dsh-new', registryOpen: true,
+      ...IDLE_INSTALL, open: true, spec: 'genhai-new', registryOpen: true,
       registry: { kind: 'custom', url: 'https://npm.corp.example/' },
     }
     const enter = (field: HTMLElement) => {
@@ -2402,7 +2402,7 @@ describe('PluginManagerPage', () => {
     ])('leaves $signal Enter to the IME and installs on the next ordinary Enter', ({ isComposing, keyCode }) => {
       const { actions } = renderTab({
         install: {
-          ...IDLE_INSTALL, open: true, spec: 'dsh-new', registryOpen: input === 'custom registry',
+          ...IDLE_INSTALL, open: true, spec: 'genhai-new', registryOpen: input === 'custom registry',
           registry: { kind: 'custom', url: 'https://npm.corp.example/' },
         },
       })
@@ -2427,17 +2427,17 @@ describe('PluginManagerPage', () => {
     const install = () => screen.getByRole('button', { name: en.installRun })
     expect(install()).toHaveProperty('disabled', true)
     const field = screen.getByRole('textbox', { name: en.installSpecLabel })
-    fireEvent.change(field, { target: { value: 'dsh-x' } })
-    expect(actions.editInstallSpec).toHaveBeenCalledWith('dsh-x')
+    fireEvent.change(field, { target: { value: 'genhai-x' } })
+    expect(actions.editInstallSpec).toHaveBeenCalledWith('genhai-x')
     expect(document.querySelector('[data-terminal]')).toBeNull()
     expect(screen.queryByRole('checkbox')).toBeNull()
 
-    set({ install: { ...IDLE_INSTALL, open: true, spec: ' dsh-x ' } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: ' genhai-x ' } })
     fireEvent.keyDown(screen.getByRole('textbox', { name: en.installSpecLabel }), { key: 'Enter' })
     fireEvent.click(install())
     expect(actions.runInstall).toHaveBeenCalledTimes(2)
     // The check keeps the field and the button inert.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'checking' } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'checking' } })
     expect(screen.getByRole('textbox', { name: en.installSpecLabel })).toHaveProperty('disabled', true)
     const checking = screen.getByRole('button', { name: en.installChecking })
     expect(checking).toHaveProperty('disabled', true)
@@ -2457,24 +2457,24 @@ describe('PluginManagerPage', () => {
       ['unknown', en.installProblemUnknown.replace('{reason}', 'r')],
     ]
     for (const [problem, sentence] of problems) {
-      set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', inputError: { problem: problem as never, reason: 'r' } } })
+      set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', inputError: { problem: problem as never, reason: 'r' } } })
       expect(screen.getByRole('alert').textContent).toBe(sentence)
       expect(screen.getByRole('textbox', { name: en.installSpecLabel }).getAttribute('aria-invalid')).toBe('true')
     }
     // A check no registry answered names them all.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', inputError: { problem: 'network', reason: 'r', registries: [null, MIRROR] } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', inputError: { problem: 'network', reason: 'r', registries: [null, MIRROR] } } })
     expect(screen.getByRole('alert').textContent).toBe(en.installProblemNetworkAll.replace('{registries}', `${en.registryDefault}, ${en.registryNpmmirror}`))
     fireEvent.click(screen.getByRole('button', { name: en.close }))
     expect(actions.closeInstall).toHaveBeenCalledTimes(1)
   })
 
   it('shows the subject while installing, folds the pnpm output behind the details, and stops through the Host', () => {
-    const subject = { spec: 'dsh-x', status: 'accepted', kind: 'registry', name: 'dsh-x', version: '1.4.2', description: 'A sidebar.', bundle: true, registry: null } as const
-    const run = { jobId: 'j1', command: 'pnpm add dsh-x', cwd: '/home/u/.dsh/profiles/web', output: 'Progress: resolved \x1b[96m1\x1b[39m\n' }
-    const { actions, set } = renderTab({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'running', subject, runs: [run] } })
+    const subject = { spec: 'genhai-x', status: 'accepted', kind: 'registry', name: 'genhai-x', version: '1.4.2', description: 'A sidebar.', bundle: true, registry: null } as const
+    const run = { jobId: 'j1', command: 'pnpm add genhai-x', cwd: '/home/u/.genhai/profiles/web', output: 'Progress: resolved \x1b[96m1\x1b[39m\n' }
+    const { actions, set } = renderTab({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'running', subject, runs: [run] } })
     expect(screen.getByRole('status').textContent).toBe(en.installingTitle)
     expect(screen.getByRole('status').parentElement?.querySelector('[data-state="ongoing"]')).not.toBeNull()
-    expect(screen.getByText('dsh-x')).toBeTruthy()
+    expect(screen.getByText('genhai-x')).toBeTruthy()
     expect(screen.getByText('A sidebar.')).toBeTruthy()
     expect(screen.getByText(en.installVersion.replace('{version}', '1.4.2'))).toBeTruthy()
     expect(screen.queryByRole('textbox')).toBeNull()
@@ -2484,23 +2484,23 @@ describe('PluginManagerPage', () => {
     expect(details.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(details)
     expect(actions.toggleInstallDetails).toHaveBeenCalledTimes(1)
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'running', subject, runs: [run], detailsOpen: true } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'running', subject, runs: [run], detailsOpen: true } })
     expect(screen.getByRole('button', { name: en.installDetailsHide }).getAttribute('aria-expanded')).toBe('true')
-    expect(screen.getByText(en.installLocation.replace('{dir}', '/home/u/.dsh/profiles/web'))).toBeTruthy()
+    expect(screen.getByText(en.installLocation.replace('{dir}', '/home/u/.genhai/profiles/web'))).toBeTruthy()
     // The run streams as a terminal: its command line, its coloured output so far, the running label.
-    expect(screen.getByText('pnpm add dsh-x')).toBeTruthy()
+    expect(screen.getByText('pnpm add genhai-x')).toBeTruthy()
     const terminal = document.querySelector('[data-terminal]') as HTMLElement
     expect(terminal.hasAttribute('data-running')).toBe(true)
     expect(within(terminal).getByText('1').getAttribute('style')).toContain('--dsw-static-blue-500')
     expect(within(terminal).getByText(en.terminalRunning)).toBeTruthy()
     // A long log folds its middle behind an expand control, so the dialog keeps its height while pnpm talks.
     const lines = Array.from({ length: 15 }, (_line, index) => `line ${String(index + 1)}`).join('\n')
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'running', subject, detailsOpen: true, runs: [{ ...run, output: `${lines}\n` }] } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'running', subject, detailsOpen: true, runs: [{ ...run, output: `${lines}\n` }] } })
     expect(screen.queryByText('line 8')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: en.terminalExpandAria.replace('{n}', '3') }))
     expect(screen.getByText('line 8')).toBeTruthy()
     // Before the first chunk there is no location to name, and a running install claims no output yet.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'running', subject, detailsOpen: true } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'running', subject, detailsOpen: true } })
     expect(screen.queryByText(en.installDetailsNoOutput)).toBeNull()
     // Cancel and the back control each ask the Host to stop the run; the close control asks too, and closes once the Host confirms.
     fireEvent.click(screen.getByRole('button', { name: en.installCancel }))
@@ -2545,34 +2545,34 @@ describe('PluginManagerPage', () => {
   })
 
   it('offers to enable what a finished install added, and says when it waits for a restart', () => {
-    const subject = { spec: '/plugins/dsh-x', status: 'accepted', kind: 'path', name: 'dsh-x', bundle: true, registry: null } as const
+    const subject = { spec: '/plugins/genhai-x', status: 'accepted', kind: 'path', name: 'genhai-x', bundle: true, registry: null } as const
     const { actions, set } = renderTab({
       install: {
         ...IDLE_INSTALL,
         open: true,
-        spec: '/plugins/dsh-x',
+        spec: '/plugins/genhai-x',
         phase: 'done',
         subject,
-        runs: [{ jobId: 'j1', command: 'pnpm add /plugins/dsh-x', cwd: '/p', output: 'Done in 1s\n', exitCode: 0 }],
-        installed: 'dsh-x',
+        runs: [{ jobId: 'j1', command: 'pnpm add /plugins/genhai-x', cwd: '/p', output: 'Done in 1s\n', exitCode: 0 }],
+        installed: 'genhai-x',
       },
     })
     expect(screen.getByText(en.installedTitle)).toBeTruthy()
     expect(screen.getByText(en.installedTitle).parentElement?.querySelector('[data-state="done"]')).not.toBeNull()
     // A path without a description reads by its kind.
-    expect(screen.getByText('dsh-x')).toBeTruthy()
+    expect(screen.getByText('genhai-x')).toBeTruthy()
     expect(screen.getByText(en.installSubjectPath)).toBeTruthy()
     expect(screen.queryByText(en.installDoneRestart)).toBeNull()
     // No way back to the spec from here; enabling is the one action.
     expect(screen.queryByRole('button', { name: en.installEditAria })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: en.installEnableNow }))
     expect(actions.enableInstalled).toHaveBeenCalledTimes(1)
-    set({ install: { ...IDLE_INSTALL, open: true, spec: '/plugins/dsh-x', phase: 'done', subject, installed: 'dsh-x', restartRequired: true, restartReason: 'host-module', enabling: true } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: '/plugins/genhai-x', phase: 'done', subject, installed: 'genhai-x', restartRequired: true, restartReason: 'host-module', enabling: true } })
     expect(screen.getByRole('button', { name: en.installEnableNow })).toHaveProperty('disabled', true)
     expect(screen.getByText(en.installDoneRestart.replace('{reason}', en.restartReasonHostModule))).toBeTruthy()
 
     // A run that named no bundle leaves only Done.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'done', subject: { spec: 'dsh-x', status: 'accepted', kind: 'registry', name: 'dsh-x', bundle: true, registry: null } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'done', subject: { spec: 'genhai-x', status: 'accepted', kind: 'registry', name: 'genhai-x', bundle: true, registry: null } } })
     expect(screen.getByText(en.installDoneNothing)).toBeTruthy()
     expect(screen.queryByRole('button', { name: en.installEnableNow })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: en.installClose }))
@@ -2580,8 +2580,8 @@ describe('PluginManagerPage', () => {
   })
 
   it.each([
-    '@deepseek-ai/dsh-subagent-codex',
-    '@deepseek-ai/dsh-subagent-claude-code',
+    '@ss200052/genhai-subagent-codex',
+    '@ss200052/genhai-subagent-claude-code',
   ])('offers explicit enablement after installing a disabled catalog bundle: %s', (name) => {
     const spec = `link:/plugins/${name.split('/').at(-1)}`
     const { actions } = renderTab({ install: {
@@ -2622,10 +2622,10 @@ describe('PluginManagerPage', () => {
   })
 
   it('asks to allow the scripts a blocked install left pending, retries with them, and says what was allowed', () => {
-    const subject = { spec: 'dsh-x', status: 'accepted', kind: 'registry', name: 'dsh-x', bundle: true, registry: null } as const
+    const subject = { spec: 'genhai-x', status: 'accepted', kind: 'registry', name: 'genhai-x', bundle: true, registry: null } as const
     const { actions, set } = renderTab({
       install: {
-        ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject,
+        ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject,
         failure: { reason: 'ERR', kind: 'build-blocked', pendingBuilds: ['native', '@scope/other'] },
       },
     })
@@ -2639,20 +2639,20 @@ describe('PluginManagerPage', () => {
     fireEvent.click(within(group).getByRole('button', { name: en.installApproveAndRetry }))
     expect(actions.approveBuildsAndRetry).toHaveBeenCalledTimes(1)
     // Without the pending names the failure reads as the manual instruction, and plain retry is back.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject, failure: { reason: 'ERR', kind: 'build-blocked' } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject, failure: { reason: 'ERR', kind: 'build-blocked' } } })
     expect(screen.getByText(en.installFailureBuildBlockedManual)).toBeTruthy()
     expect(screen.queryByRole('group', { name: en.installApprovalTitle })).toBeNull()
     expect(screen.getByRole('button', { name: en.installRetry })).toBeTruthy()
     // The installed screen says which scripts were allowed.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'done', subject, installed: 'dsh-x', approvedBuilds: ['native'] } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'done', subject, installed: 'genhai-x', approvedBuilds: ['native'] } })
     expect(screen.getByText(en.installDoneApproved.replace('{names}', 'native'))).toBeTruthy()
   })
 
   it('names the exact spec when pnpm installed another version than the one inspected', () => {
-    const subject = { spec: 'dsh-x', status: 'accepted', kind: 'registry', name: 'dsh-x', version: '1.4.2', bundle: true, registry: null } as const
+    const subject = { spec: 'genhai-x', status: 'accepted', kind: 'registry', name: 'genhai-x', version: '1.4.2', bundle: true, registry: null } as const
     const other = en.installDoneOtherVersion
-      .replace('{installed}', '1.4.1').replaceAll('{version}', '1.4.2').replace('{exact}', 'dsh-x@1.4.2')
-    const done = { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'done', installed: 'dsh-x' } as const
+      .replace('{installed}', '1.4.1').replaceAll('{version}', '1.4.2').replace('{exact}', 'genhai-x@1.4.2')
+    const done = { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'done', installed: 'genhai-x' } as const
     const { set } = renderTab({ install: { ...done, subject, installedVersion: '1.4.1' } })
     expect(screen.getByText(other)).toBeTruthy()
     // The subject card shows the version pnpm installed.
@@ -2731,10 +2731,10 @@ describe('PluginManagerPage', () => {
   })
 
   it('names an enable-stage failure and points the details at the complete Host log', () => {
-    const subject = { spec: 'dsh-x', status: 'accepted', kind: 'registry', name: 'dsh-x', bundle: true, registry: null } as const
-    const logPath = '/home/u/.dsh/profiles/web/plugin-manager/runs/install.log'
+    const subject = { spec: 'genhai-x', status: 'accepted', kind: 'registry', name: 'genhai-x', bundle: true, registry: null } as const
+    const logPath = '/home/u/.genhai/profiles/web/plugin-manager/runs/install.log'
     const enabling: InstallState = {
-      ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject, detailsOpen: true, logPath,
+      ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject, detailsOpen: true, logPath,
       failure: { reason: 'activation refused', stage: 'enable', enabled: true },
     }
     const { set } = renderTab({ install: enabling })
@@ -2922,7 +2922,7 @@ describe('PluginManagerPage', () => {
   })
 
   it('focuses an invalid custom address when submission opens its registry menu', () => {
-    const open = { ...IDLE_INSTALL, open: true, spec: 'dsh-new', registry: { kind: 'custom' as const, url: 'invalid' } }
+    const open = { ...IDLE_INSTALL, open: true, spec: 'genhai-new', registry: { kind: 'custom' as const, url: 'invalid' } }
     const { actions, set } = renderTab({ install: open })
     fireEvent.click(screen.getByRole('button', { name: en.installRun }))
     expect(actions.runInstall).toHaveBeenCalledOnce()
@@ -2980,7 +2980,7 @@ describe('PluginManagerPage', () => {
     // Enter in the field installs, once there is a spec.
     fireEvent.keyDown(field, { key: 'Enter' })
     expect(actions.runInstall).not.toHaveBeenCalled()
-    set({ install: { ...open, spec: 'dsh-x', registryOpen: true, registry: { kind: 'custom', url: 'https://npm.corp/' } } })
+    set({ install: { ...open, spec: 'genhai-x', registryOpen: true, registry: { kind: 'custom', url: 'https://npm.corp/' } } })
     fireEvent.keyDown(screen.getByRole('textbox', { name: en.registryCustom }), { key: 'Enter' })
     expect(actions.runInstall).toHaveBeenCalledTimes(1)
     // A remembered registry that does not parse as a URL reads as written.
@@ -3010,14 +3010,14 @@ describe('PluginManagerPage', () => {
   })
 
   it('names the registry each attempt asks while installing, badges each run, and says when every registry failed', () => {
-    const subject = { spec: 'dsh-x', status: 'accepted', kind: 'registry', name: 'dsh-x', bundle: true, registry: null } as const
+    const subject = { spec: 'genhai-x', status: 'accepted', kind: 'registry', name: 'genhai-x', bundle: true, registry: null } as const
     const runs = [
-      { jobId: 'j1', command: 'pnpm add dsh-x', cwd: '/p', output: 'ERR\n', exitCode: 1 },
-      { jobId: 'j2', command: `pnpm add dsh-x --registry=${MIRROR}`, cwd: '/p', output: 'Progress\n' },
+      { jobId: 'j1', command: 'pnpm add genhai-x', cwd: '/p', output: 'ERR\n', exitCode: 1 },
+      { jobId: 'j2', command: `pnpm add genhai-x --registry=${MIRROR}`, cwd: '/p', output: 'Progress\n' },
     ]
     const { actions, set } = renderTab({
       install: {
-        ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'running', subject, runs, detailsOpen: true, attempts: { registries: [null, MIRROR], total: 2 },
+        ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'running', subject, runs, detailsOpen: true, attempts: { registries: [null, MIRROR], total: 2 },
       },
     })
     expect(screen.getByRole('status').textContent).toBe(en.installingTitle)
@@ -3026,13 +3026,13 @@ describe('PluginManagerPage', () => {
     expect(screen.getByText(en.installAttemptBadge.replace('{index}', '1').replace('{registry}', en.registryDefault))).toBeTruthy()
     expect(screen.getByText(en.installAttemptBadge.replace('{index}', '2').replace('{registry}', en.registryNpmmirror))).toBeTruthy()
     // The first attempt says nothing about a registry before it; a single run carries no badge.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'running', subject, runs: [runs[0] as never], detailsOpen: true, attempts: { registries: [null], total: 2 } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'running', subject, runs: [runs[0] as never], detailsOpen: true, attempts: { registries: [null], total: 2 } } })
     expect(screen.queryByText(en.installAttemptBadge.replace('{index}', '1').replace('{registry}', en.registryDefault))).toBeNull()
     expect(screen.getByRole('status').parentElement?.textContent).toBe(en.installingTitle)
     // Every registry failed: the failure names them all, and the registries can be changed from here.
     set({
       install: {
-        ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject, runs,
+        ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject, runs,
         attempts: { registries: [null, MIRROR], total: 2 }, failure: { reason: 'ERR', kind: 'network', failedAt: 'registry' },
       },
     })
@@ -3040,13 +3040,13 @@ describe('PluginManagerPage', () => {
     fireEvent.click(screen.getByRole('button', { name: en.installChangeRegistry }))
     expect(actions.changeRegistry).toHaveBeenCalledTimes(1)
     // One registry that failed reads as the plain network failure; a stale copy on it still offers another registry.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject, attempts: { registries: [null], total: 1 }, failure: { reason: 'ERR', kind: 'network', failedAt: 'registry' } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject, attempts: { registries: [null], total: 1 }, failure: { reason: 'ERR', kind: 'network', failedAt: 'registry' } } })
     expect(screen.getByText(en.installFailureNetwork)).toBeTruthy()
     expect(screen.getByRole('button', { name: en.installChangeRegistry })).toBeTruthy()
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject, attempts: { registries: [null], total: 1 }, failure: { reason: 'ERR', kind: 'not-found', failedAt: 'registry' } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject, attempts: { registries: [null], total: 1 }, failure: { reason: 'ERR', kind: 'not-found', failedAt: 'registry' } } })
     expect(screen.getByRole('button', { name: en.installChangeRegistry })).toBeTruthy()
     // A failure the Host laid at neither offers no other registry.
-    set({ install: { ...IDLE_INSTALL, open: true, spec: 'dsh-x', phase: 'failed', subject, attempts: { registries: [null], total: 1 }, failure: { reason: 'ERR', kind: 'disk-full' } } })
+    set({ install: { ...IDLE_INSTALL, open: true, spec: 'genhai-x', phase: 'failed', subject, attempts: { registries: [null], total: 1 }, failure: { reason: 'ERR', kind: 'disk-full' } } })
     expect(screen.queryByRole('button', { name: en.installChangeRegistry })).toBeNull()
   })
 
@@ -3057,7 +3057,7 @@ describe('PluginManagerPage', () => {
     const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView')
     Object.defineProperty(Element.prototype, 'scrollIntoView', { value: scrollIntoView, configurable: true })
     try {
-      const { actions, set } = renderTab({ packages: [pkg(), pkg({ name: '@deepseek-ai/dsh-experimental-session-titles-bundle', official: true })] })
+      const { actions, set } = renderTab({ packages: [pkg(), pkg({ name: '@ss200052/genhai-experimental-session-titles-bundle', official: true })] })
       const rail = screen.getByRole('navigation', { name: en.mineNavigation })
       const body = document.querySelector('[data-plugin-body]') as HTMLDivElement
       body.scrollTop = 700
@@ -3071,9 +3071,9 @@ describe('PluginManagerPage', () => {
       expect(scrollIntoView).not.toHaveBeenCalled()
       act(() => { vi.advanceTimersByTime(2_400) })
       expect(actions.clearHighlight).toHaveBeenCalledTimes(1)
-      const entry = document.querySelector('[data-plugin-package="dsh-better-sidebar"]') as HTMLElement
+      const entry = document.querySelector('[data-plugin-package="genhai-better-sidebar"]') as HTMLElement
       vi.spyOn(entry, 'getBoundingClientRect').mockReturnValue({ top: 310, height: 40 } as DOMRect)
-      set({ highlight: 'dsh-better-sidebar' })
+      set({ highlight: 'genhai-better-sidebar' })
       expect(screen.getByRole('heading', { name: en.title, level: 1 })).toBeTruthy()
       expect(entry.hasAttribute('data-plugin-highlight')).toBe(true)
       expect(scrollTo).toHaveBeenCalledWith({ top: 280, behavior: 'smooth' })
@@ -3092,14 +3092,14 @@ describe('PluginManagerPage', () => {
 
   it('highlights only the visible list and does not extend the mark when navigating or refreshing', () => {
     vi.useFakeTimers()
-    const name = '@deepseek-ai/dsh-experimental-session-titles-bundle'
-    const voice = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+    const name = '@ss200052/genhai-experimental-session-titles-bundle'
+    const voice = '@ss200052/genhai-experimental-voice-input-bundle'
     const scrollTo = vi.fn()
     try {
       const { actions, set } = renderTab({ packages: [
         pkg({ name: voice, official: true }),
         pkg({ name, official: true, enabled: false }),
-        pkg({ name: '@deepseek-ai/dsh-subagent-codex', official: true, enabled: false }),
+        pkg({ name: '@ss200052/genhai-subagent-codex', official: true, enabled: false }),
       ] })
       const rail = screen.getByRole('navigation', { name: en.mineNavigation })
       Object.defineProperty(rail, 'scrollTo', { value: scrollTo, configurable: true })
@@ -3134,14 +3134,14 @@ describe('PluginManagerPage', () => {
     act(() => { b.navigation.actions.setView({ kind: 'item', id: 'bash' }) })
     const draft = screen.getByRole('textbox', { name: 'Draft setting' })
     fireEvent.change(draft, { target: { value: 'unsaved change' } })
-    b.set({ highlight: 'dsh-better-sidebar' })
+    b.set({ highlight: 'genhai-better-sidebar' })
     expect(screen.getByRole('textbox', { name: 'Draft setting' })).toBe(draft)
     expect(draft).toHaveProperty('value', 'unsaved change')
 
     b.hidePage()
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
     b.showPage()
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
   })
 
   it('handles desktop scrollTop fallback, mobile list/detail highlight scrolling, and non-installed tabs cleanly', () => {
@@ -3161,33 +3161,33 @@ describe('PluginManagerPage', () => {
       Object.defineProperty(rail, 'scrollTo', { value: undefined, configurable: true })
       Object.defineProperty(rail, 'clientHeight', { value: 100, configurable: true })
       vi.spyOn(rail, 'getBoundingClientRect').mockReturnValue({ top: 0, height: 100 } as DOMRect)
-      const entry = document.querySelector('[data-plugin-package="dsh-better-sidebar"]') as HTMLElement
+      const entry = document.querySelector('[data-plugin-package="genhai-better-sidebar"]') as HTMLElement
       vi.spyOn(entry, 'getBoundingClientRect').mockReturnValue({ top: 200, height: 40 } as DOMRect)
-      b.set({ highlight: 'dsh-better-sidebar' })
+      b.set({ highlight: 'genhai-better-sidebar' })
       expect(rail.scrollTop).toBe(170)
 
       // Compact mobile list scrolls via scrollIntoView when available and tolerates its absence.
       b.set({ highlight: null })
       b.setMineCompact(true)
       Object.defineProperty(Element.prototype, 'scrollIntoView', { value: scrollIntoView, configurable: true })
-      b.set({ highlight: 'dsh-better-sidebar' })
+      b.set({ highlight: 'genhai-better-sidebar' })
       expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'center', behavior: 'smooth' })
       b.set({ highlight: null })
       delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView
-      b.set({ highlight: 'dsh-better-sidebar' })
+      b.set({ highlight: 'genhai-better-sidebar' })
       expect(entry.hasAttribute('data-plugin-highlight')).toBe(true)
 
       // Compact mobile detail hides the rail so highlight does not scroll it.
       b.set({ highlight: null })
       Object.defineProperty(Element.prototype, 'scrollIntoView', { value: scrollIntoView, configurable: true })
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
-      b.set({ highlight: 'dsh-better-sidebar' })
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
+      b.set({ highlight: 'genhai-better-sidebar' })
       expect(scrollIntoView).toHaveBeenCalledTimes(1)
 
       // Contributed tabs have no My Plugins rail; highlighting is a no-op that still clears on timer.
       b.set({ highlight: null })
       fireEvent.click(screen.getByRole('tab', { name: 'Discover' }))
-      b.set({ highlight: 'dsh-better-sidebar' })
+      b.set({ highlight: 'genhai-better-sidebar' })
       expect(scrollIntoView).toHaveBeenCalledTimes(1)
     } finally {
       if (descriptor === undefined) delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView
@@ -3198,17 +3198,17 @@ describe('PluginManagerPage', () => {
 
   it('confirms an uninstall by the package\'s title and runs the action through it', () => {
     const { actions, set } = renderTab({
-      packages: [pkg(), pkg({ name: 'dsh-other' })],
-      confirm: { action: 'uninstall', packageName: 'dsh-better-sidebar' },
+      packages: [pkg(), pkg({ name: 'genhai-other' })],
+      confirm: { action: 'uninstall', packageName: 'genhai-better-sidebar' },
     })
-    expect(screen.getByRole('dialog', { name: en.confirmUninstallTitle.replace('{name}', 'dsh-better-sidebar') })).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: en.confirmUninstallTitle.replace('{name}', 'genhai-better-sidebar') })).toBeTruthy()
     expect(screen.getByText(en.confirmUninstallDescription)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: en.cancel }))
     expect(actions.cancelConfirm).toHaveBeenCalledTimes(1)
-    set({ confirm: { action: 'uninstall', packageName: 'dsh-other' } })
-    expect(screen.getByRole('dialog', { name: en.confirmUninstallTitle.replace('{name}', 'dsh-other') })).toBeTruthy()
+    set({ confirm: { action: 'uninstall', packageName: 'genhai-other' } })
+    expect(screen.getByRole('dialog', { name: en.confirmUninstallTitle.replace('{name}', 'genhai-other') })).toBeTruthy()
     set({ packages: [] })
-    expect(screen.getByRole('dialog', { name: en.confirmUninstallTitle.replace('{name}', 'dsh-other') })).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: en.confirmUninstallTitle.replace('{name}', 'genhai-other') })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: en.confirmUninstall }))
     expect(actions.confirm).toHaveBeenCalledTimes(1)
   })
@@ -3296,11 +3296,11 @@ describe('PluginManagerPage', () => {
 })
 
 it.each([false, true])('shows progress only for the changing bundle and clears it when settled (enabled=%s)', (enabled) => {
-  const name = 'dsh-better-sidebar'
-  const { set, setLanguage, actions } = renderTab({ packages: [pkg({ enabled }), pkg({ name: 'dsh-other' })] })
+  const name = 'genhai-better-sidebar'
+  const { set, setLanguage, actions } = renderTab({ packages: [pkg({ enabled }), pkg({ name: 'genhai-other' })] })
   fireEvent.click(screen.getByRole('button', { name }))
   const detail = document.querySelector(`[data-plugin-detail="${name}"]`) as HTMLElement
-  const otherRow = document.querySelector('[data-plugin-package="dsh-other"]') as HTMLElement
+  const otherRow = document.querySelector('[data-plugin-package="genhai-other"]') as HTMLElement
   const toggle = within(detail).getByRole('switch', { name: `Enable ${name}` })
   const status = within(toggle.parentElement!).getByRole('status')
   expect(status.textContent).toBe('')
@@ -3315,7 +3315,7 @@ it.each([false, true])('shows progress only for the changing bundle and clears i
   expect(toggle).toHaveProperty('disabled', true)
   fireEvent.click(toggle)
   expect(actions.setEnabled).toHaveBeenCalledOnce()
-  expect(within(otherRow).getByRole('switch', { name: '启用 dsh-other' })).toHaveProperty('disabled', false)
+  expect(within(otherRow).getByRole('switch', { name: '启用 genhai-other' })).toHaveProperty('disabled', false)
   set({ busy: [] })
   expect(within(toggle.parentElement!).getByRole('status')).toBe(status)
   expect(status.textContent).toBe('')
@@ -3323,7 +3323,7 @@ it.each([false, true])('shows progress only for the changing bundle and clears i
 })
 
 it.each([false, true])('opens activation guidance details in the settings tab (experimental: %s)', (experimental) => {
-  const name = experimental ? '@deepseek-ai/dsh-experimental-session-titles-bundle' : 'dsh-better-sidebar'
+  const name = experimental ? '@ss200052/genhai-experimental-session-titles-bundle' : 'genhai-better-sidebar'
   const bundle = pkg({ name, official: experimental })
   const { set, setDetails, actions } = renderTab({ packages: [{ ...bundle, enabled: false }] }, { bundles: new Set([name]) }, {
     [`plugins.bundle.activation:${name}`]: (_view, owner) => <button onClick={(owner as PluginActivationOwnerProps).onOpenDetails}>Go to setup</button>,
@@ -3351,7 +3351,7 @@ it.each([false, true])('opens activation guidance details in the settings tab (e
 })
 
 it('dismisses activation guidance until the user enables the bundle again', () => {
-  const name = 'dsh-better-sidebar'
+  const name = 'genhai-better-sidebar'
   const { set } = renderTab({ packages: [pkg({ enabled: false })] }, {}, {
     [`plugins.bundle.activation:${name}`]: (_view, owner) => <button onClick={(owner as PluginActivationOwnerProps).onDismiss}>Later</button>,
   })
@@ -3370,7 +3370,7 @@ it('dismisses activation guidance until the user enables the bundle again', () =
 })
 
 it('keeps activation guidance with the Installed list when a contributed tab enables the bundle', () => {
-  const name = 'dsh-better-sidebar'
+  const name = 'genhai-better-sidebar'
   const subject = { spec: `${name}@0.16.0`, status: 'accepted', kind: 'registry', name, bundle: true, registry: null } as const
   const { set } = renderTab({
     install: { ...IDLE_INSTALL, open: true, phase: 'done', subject, installed: name },
@@ -3402,7 +3402,7 @@ it('supplies the accepted entry values and atomic mutation action to a custom pl
 })
 
 describe('on-demand Official bundles', () => {
-  const name = '@deepseek-ai/dsh-subagent-codex'
+  const name = '@ss200052/genhai-subagent-codex'
   const title = 'Codex subagent'
   const openCatalog = () => {
     if (screen.queryByRole('button', { name: title }) === null) {
@@ -3492,9 +3492,9 @@ describe('on-demand Official bundles', () => {
   })
 
   it.each([
-    '@deepseek-ai/dsh-subagent-codex',
-    '@deepseek-ai/dsh-subagent-claude-code',
-  ])('omits DSH target facts for %s regardless of target equality or installation state', (packageName) => {
+    '@ss200052/genhai-subagent-codex',
+    '@ss200052/genhai-subagent-claude-code',
+  ])('omits GENHAI target facts for %s regardless of target equality or installation state', (packageName) => {
     const source = `link:/plugins/${packageName.split('/').at(-1)}`
     const entry: PackageView = {
       ...catalog(), name: packageName, meta: { title: packageName }, installed: true, availability: 'profile',
@@ -3519,9 +3519,9 @@ describe('on-demand Official bundles', () => {
     expect(within(facts()).getByText(en.sourceNotInstalled)).toBeTruthy()
   })
 
-  it('retains DSH target facts for other packages even when their values repeat current facts', () => {
-    const entry = pkg({ source: 'dsh-better-sidebar@1.0.0', version: '1.0.0',
-      installTarget: { spec: 'dsh-better-sidebar@1.0.0', version: '1.0.0' } })
+  it('retains GENHAI target facts for other packages even when their values repeat current facts', () => {
+    const entry = pkg({ source: 'genhai-better-sidebar@1.0.0', version: '1.0.0',
+      installTarget: { spec: 'genhai-better-sidebar@1.0.0', version: '1.0.0' } })
     const { navigation } = renderTab({ packages: [entry] })
     act(() => { navigation.actions.setView({ kind: 'package', name: entry.name }) })
     const facts = within(document.querySelector('[data-plugin-source]') as HTMLElement)
@@ -3554,7 +3554,7 @@ describe('on-demand Official bundles', () => {
 })
 
 it('uses the same activation guidance from a package detail switch', () => {
-  const name = 'dsh-better-sidebar'
+  const name = 'genhai-better-sidebar'
   const { set, actions } = renderTab({ packages: [pkg({ enabled: false })] }, { bundles: new Set([name]) }, {
     [`plugins.bundle.activation:${name}`]: (_view, owner) => <button onClick={(owner as PluginActivationOwnerProps).onDismiss}>Finish setup</button>,
     [`plugins.bundle.config:${name}`]: () => <div>Bundle setup</div>,
@@ -3576,7 +3576,7 @@ it('uses the same activation guidance from a package detail switch', () => {
 })
 
 it('keeps bundle configuration mounted while its operation is pending', () => {
-  const name = 'dsh-better-sidebar'
+  const name = 'genhai-better-sidebar'
   const { set } = renderTab({ packages: [pkg()] }, { bundles: new Set([name]) }, {
     [`plugins.bundle.config:${name}`]: () => <div data-testid="bundle-config">Configuration</div>,
   })
@@ -3606,8 +3606,8 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     const labelByKind = {
       item: 'Custom tool',
       section: 'Custom entry',
-      package: 'dsh-better-sidebar',
-      'official package': 'dsh-better-sidebar',
+      package: 'genhai-better-sidebar',
+      'official package': 'genhai-better-sidebar',
     } as const
     const detailSelectorByKind = {
       item: '[data-plugin-item-detail]',
@@ -3655,36 +3655,36 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     expect(screen.getByText(en.error)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: en.retry }))
     expect(b.actions.refresh).toHaveBeenCalledOnce()
-    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
-    expect(document.querySelector('[data-plugin-detail="dsh-better-sidebar"]')).not.toBeNull()
+    act(() => { b.navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
+    expect(document.querySelector('[data-plugin-detail="genhai-better-sidebar"]')).not.toBeNull()
     expect(screen.getByText(en.error)).toBeTruthy()
   })
 
   it('defaults detail tabs to Settings when switching packages and persists the current detail tab across edits', () => {
-    const first = pkg({ name: 'dsh-first', version: '1.0.0' })
-    const second = pkg({ name: 'dsh-second', version: '2.0.0' })
+    const first = pkg({ name: 'genhai-first', version: '1.0.0' })
+    const second = pkg({ name: 'genhai-second', version: '2.0.0' })
     const { navigation, setDetails } = renderTab({ packages: [first, second] })
     setDetails({
-      [bundleDetailKey('dsh-first', '1.0.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# First' } },
-      [bundleDetailKey('dsh-second', '2.0.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# Second' } },
+      [bundleDetailKey('genhai-first', '1.0.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# First' } },
+      [bundleDetailKey('genhai-second', '2.0.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# Second' } },
     })
     expect(document.querySelector('[data-plugin-detail]')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-first' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-first' }))
     const detail = () => document.querySelector('[data-plugin-detail]') as HTMLElement
-    expect(detail().getAttribute('data-plugin-detail')).toBe('dsh-first')
+    expect(detail().getAttribute('data-plugin-detail')).toBe('genhai-first')
     expect(within(detail()).getByRole('tab', { name: en.unifiedSettings }).getAttribute('aria-selected')).toBe('true')
     fireEvent.click(within(detail()).getByRole('tab', { name: en.unifiedOverview }))
     expect(within(detail()).getByRole('tab', { name: en.unifiedOverview }).getAttribute('aria-selected')).toBe('true')
-    expect(navigation.getSnapshot().detailTabs['dsh-first']).toBe('overview')
+    expect(navigation.getSnapshot().detailTabs['genhai-first']).toBe('overview')
 
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-second' }))
-    expect(detail().getAttribute('data-plugin-detail')).toBe('dsh-second')
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-second' }))
+    expect(detail().getAttribute('data-plugin-detail')).toBe('genhai-second')
     expect(within(detail()).getByRole('tab', { name: en.unifiedSettings }).getAttribute('aria-selected')).toBe('true')
-    expect(navigation.getSnapshot().detailTabs['dsh-second']).toBe('settings')
+    expect(navigation.getSnapshot().detailTabs['genhai-second']).toBe('settings')
   })
 
   it('shows mobile list -> detail navigation with focus/scroll restoration on compact viewports', () => {
-    const b = renderTab({ packages: [pkg({ name: 'dsh-first' }), pkg({ name: 'dsh-second' })] })
+    const b = renderTab({ packages: [pkg({ name: 'genhai-first' }), pkg({ name: 'genhai-second' })] })
     b.setMineCompact(true)
     const nav = document.querySelector('nav') as HTMLElement
     const pane = nav.parentElement!.nextElementSibling as HTMLElement
@@ -3692,9 +3692,9 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     expect(pane.hidden).toBe(true)
     expect(b.navigation.getSnapshot().view).toEqual({ kind: 'list' })
     expect(document.querySelector('[data-plugin-detail]')).toBeNull()
-    expect(within(nav).getByRole('button', { name: 'dsh-first' }).hasAttribute('aria-current')).toBe(false)
+    expect(within(nav).getByRole('button', { name: 'genhai-first' }).hasAttribute('aria-current')).toBe(false)
 
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-second' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-second' }))
     expect(nav.hidden).toBe(true)
     expect(pane.hidden).toBe(false)
     const back = within(pane).getByRole('button', { name: en.mineBackToList })
@@ -3703,7 +3703,7 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     fireEvent.click(back)
     expect(nav.hidden).toBe(false)
     expect(pane.hidden).toBe(true)
-    expect(document.activeElement).toBe(within(nav).getByRole('button', { name: 'dsh-second' }))
+    expect(document.activeElement).toBe(within(nav).getByRole('button', { name: 'genhai-second' }))
   })
 
   it('keeps inventory read failure and retry visible on mobile before opening any detail', () => {
@@ -3721,26 +3721,26 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
   it('resets component row filter when switching directly between packages in the two-column workspace', () => {
     const manyRows = Array.from({ length: 11 }, (_, index) => row({
       rowId: `row-${index}`,
-      moduleName: `dsh-big/mod-${index}`,
+      moduleName: `genhai-big/mod-${index}`,
       entryId: `entry-${index}` as PluginEntryId,
     }))
     const smallRows = [row({
       rowId: 'only-row',
-      moduleName: 'dsh-small/only',
+      moduleName: 'genhai-small/only',
       entryId: 'small-entry' as PluginEntryId,
     })]
     renderTab({
       packages: [
-        pkg({ name: 'dsh-big', rows: manyRows }),
-        pkg({ name: 'dsh-small', rows: smallRows }),
+        pkg({ name: 'genhai-big', rows: manyRows }),
+        pkg({ name: 'genhai-small', rows: smallRows }),
       ],
     })
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-big' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-big' }))
     const filter = screen.getByRole('searchbox', { name: en.partsFilter })
     fireEvent.change(filter, { target: { value: 'mod-9' } })
     expect(document.querySelectorAll('[data-plugin-row]')).toHaveLength(1)
 
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-small' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-small' }))
     expect(screen.queryByRole('searchbox', { name: en.partsFilter })).toBeNull()
     expect(document.querySelector('[data-plugin-row="small-entry"]')).not.toBeNull()
   })
@@ -3760,8 +3760,8 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     ))
     try {
       const b = renderTab({ packages: [pkg({ update: 'registry', version: '0.16.0' })] })
-      b.setDetails({ [bundleDetailKey('dsh-better-sidebar', '0.16.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# Docs' } } })
-      fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+      b.setDetails({ [bundleDetailKey('genhai-better-sidebar', '0.16.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# Docs' } } })
+      fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
       const detail = () => document.querySelector('[data-plugin-detail]') as HTMLElement
       expect(within(detail()).queryByRole('tab', { name: en.versionsTitle })).toBeNull()
       width = 520
@@ -3782,14 +3782,14 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
   })
 
   it('triggers ensureVersions for unselected installed registry plugins and renders pending-update dot when >= 1 updatable', () => {
-    const p1 = pkg({ name: 'dsh-one', update: 'registry', version: '1.0.0', source: 'dsh-one@1.0.0' })
-    const p2 = pkg({ name: 'dsh-two', update: 'registry', version: '1.0.0', source: 'dsh-two@1.0.0' })
+    const p1 = pkg({ name: 'genhai-one', update: 'registry', version: '1.0.0', source: 'genhai-one@1.0.0' })
+    const p2 = pkg({ name: 'genhai-two', update: 'registry', version: '1.0.0', source: 'genhai-two@1.0.0' })
     const b = renderTab({ packages: [p1, p2] })
-    expect(b.actions.ensureVersions).toHaveBeenCalledWith('dsh-two')
+    expect(b.actions.ensureVersions).toHaveBeenCalledWith('genhai-two')
 
     b.set({
       versions: {
-        'dsh-two': {
+        'genhai-two': {
           phase: 'done',
           checkedAt: 1,
           list: {
@@ -3803,7 +3803,7 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
         },
       },
     })
-    expect(document.querySelector('[data-plugin-package="dsh-two"] [role="img"]')).not.toBeNull()
+    expect(document.querySelector('[data-plugin-package="genhai-two"] [role="img"]')).not.toBeNull()
 
     // Reserved certified icon stays unlit by default on workspace rows.
     expect(document.querySelector('[aria-label="Certified"]')).toBeNull()
@@ -3821,7 +3821,7 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
 
 describe('registry versions and updates', () => {
   const MIRROR = 'https://registry.npmmirror.com/'
-  const updatable = (more: Partial<PackageView> = {}): PackageView => pkg({ update: 'registry', version: '0.16.0', source: 'dsh-better-sidebar@0.16.0', ...more })
+  const updatable = (more: Partial<PackageView> = {}): PackageView => pkg({ update: 'registry', version: '0.16.0', source: 'genhai-better-sidebar@0.16.0', ...more })
   const runtime = '0.8.3'
   const listed = (versions: PluginVersion[], attempts: RegistryAttempt[] = [{ registry: null }]): VersionCheck => ({
     phase: 'done', checkedAt: 0,
@@ -3830,21 +3830,21 @@ describe('registry versions and updates', () => {
   const v = (version: string, more: Partial<PluginVersion> = {}): PluginVersion => ({
     version, tags: [], prerelease: false, bundle: true, ...more,
   })
-  const incompatible = (version: string) => ({ name: 'dsh-better-sidebar', version, runtimeVersion: runtime, requirements: { '@deepseek-ai/dsh': '>=0.9.0' } })
+  const incompatible = (version: string) => ({ name: 'genhai-better-sidebar', version, runtimeVersion: runtime, requirements: { '@ss200052/genhai': '>=0.9.0' } })
   const detail = (): HTMLElement => document.querySelector('[data-plugin-detail]') as HTMLElement
   const section = (): HTMLElement => document.querySelector('[data-plugin-versions]') as HTMLElement
   const open = (navigation: ReturnType<typeof renderTab>['navigation']) => {
-    act(() => { navigation.actions.setView({ kind: 'package', name: 'dsh-better-sidebar' }) })
+    act(() => { navigation.actions.setView({ kind: 'package', name: 'genhai-better-sidebar' }) })
   }
 
   it.each([
     { name: 'upgrade before enable', entry: updatable({ enabled: false }), check: listed([v('1.0.0')]), primary: 'Update to 1.0.0' },
     { name: 'enable without an upgrade', entry: updatable({ enabled: false }), check: listed([]), primary: en.unifiedEnablePlugin },
     { name: 'no primary for an enabled package without updates', entry: updatable(), check: listed([]), primary: undefined },
-    { name: 'update target before enable', entry: updatable({ enabled: false, installTarget: { spec: 'dsh-better-sidebar@1.0.0', version: '1.0.0' } }), check: listed([]), primary: en.update },
-    { name: 'upgrade before a separate update target', entry: updatable({ enabled: false, installTarget: { spec: 'dsh-better-sidebar@1.0.0', version: '1.0.0' } }), check: listed([v('1.1.0')]), primary: 'Update to 1.1.0' },
+    { name: 'update target before enable', entry: updatable({ enabled: false, installTarget: { spec: 'genhai-better-sidebar@1.0.0', version: '1.0.0' } }), check: listed([]), primary: en.update },
+    { name: 'upgrade before a separate update target', entry: updatable({ enabled: false, installTarget: { spec: 'genhai-better-sidebar@1.0.0', version: '1.0.0' } }), check: listed([v('1.1.0')]), primary: 'Update to 1.1.0' },
   ])('keeps at most one primary detail action: $name', ({ entry, check, primary }) => {
-    const { navigation } = renderTab({ packages: [entry], versions: { 'dsh-better-sidebar': check } })
+    const { navigation } = renderTab({ packages: [entry], versions: { 'genhai-better-sidebar': check } })
     open(navigation)
     const actions = detail().querySelector('[class*="actions"]')!
     const primaryLabels = [...actions.querySelectorAll('button')]
@@ -3864,18 +3864,18 @@ describe('registry versions and updates', () => {
       v('1.3.1', { bundle: false }),
     ]
     const check = listed(versions, [{ registry: null, problem: 'network', reason: 'ETIMEDOUT' }, { registry: MIRROR }])
-    const { actions, navigation } = renderTab({ packages: [updatable()], versions: { 'dsh-better-sidebar': check } })
+    const { actions, navigation } = renderTab({ packages: [updatable()], versions: { 'genhai-better-sidebar': check } })
     expect(screen.getByRole('img', { name: en.statusUpdateAvailable })).toBeTruthy()
     expect(screen.queryByText(en.statusUpdateAvailable)).toBeNull()
     open(navigation)
-    expect(actions.ensureVersions).toHaveBeenCalledWith('dsh-better-sidebar')
+    expect(actions.ensureVersions).toHaveBeenCalledWith('genhai-better-sidebar')
     expect(actions.ensureVersions).toHaveBeenCalledOnce()
     expect(within(section()).getByText('Update to 1.4.0 available')).toBeTruthy()
     expect(within(section()).getByText('Published 2026-09-28')).toBeTruthy()
     const upgrade = within(detail()).getAllByRole('button', { name: 'Update to 1.4.0' })[0]!
     expect(upgrade.querySelector('[data-icon="dsw-icon-arrow-big-up-outline-regular"]')).not.toBeNull()
     fireEvent.click(upgrade)
-    expect(actions.openUpdate).toHaveBeenCalledWith('dsh-better-sidebar', '1.4.0')
+    expect(actions.openUpdate).toHaveBeenCalledWith('genhai-better-sidebar', '1.4.0')
     const summary = within(section()).getByRole('button', { name: /Update to 1\.4\.0 available/ })
     expect(summary.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(summary)
@@ -3883,20 +3883,20 @@ describe('registry versions and updates', () => {
     const rows = [...section().querySelectorAll('[data-plugin-version]')].map(row => row.getAttribute('data-plugin-version'))
     expect(rows).toEqual(['2.0.0', '1.4.0', '1.3.2', '1.3.1', '0.16.0'])
     const row = (version: string) => section().querySelector(`[data-plugin-version="${version}"]`) as HTMLElement
-    expect(within(row('2.0.0')).getByText('Needs @deepseek-ai/dsh >=0.9.0')).toBeTruthy()
+    expect(within(row('2.0.0')).getByText('Needs @ss200052/genhai >=0.9.0')).toBeTruthy()
     expect(within(row('2.0.0')).queryByRole('button')).toBeNull()
     expect(within(row('1.3.1')).getByText(en.versionsNotBundle)).toBeTruthy()
     expect(within(row('1.3.2')).getByText('use 1.4.0')).toBeTruthy()
     expect(within(row('0.16.0')).getByText(en.versionsInstalledTag)).toBeTruthy()
     fireEvent.click(within(row('1.3.2')).getByRole('button', { name: 'Update to 1.3.2' }))
-    expect(actions.openUpdate).toHaveBeenLastCalledWith('dsh-better-sidebar', '1.3.2')
+    expect(actions.openUpdate).toHaveBeenLastCalledWith('genhai-better-sidebar', '1.3.2')
     // The registry that answered, marked as a fallback after the first one failed.
     expect(within(section()).getByText(en.registryNpmmirror)).toBeTruthy()
     expect(within(section()).getByText(en.versionsFallbackTag)).toBeTruthy()
     fireEvent.click(within(section()).getByRole('checkbox', { name: en.versionsShowPrerelease }))
     expect(row('2.1.0-beta.1')).toBeTruthy()
     fireEvent.click(within(section()).getByRole('button', { name: en.versionsRecheck }))
-    expect(actions.checkVersions).toHaveBeenCalledWith('dsh-better-sidebar')
+    expect(actions.checkVersions).toHaveBeenCalledWith('genhai-better-sidebar')
     fireEvent.click(summary)
     expect(row('1.4.0')).toBeNull()
   })
@@ -3907,11 +3907,11 @@ describe('registry versions and updates', () => {
     ['blocked', listed([v('2.0.0', { incompatible: incompatible('2.0.0') })]), en.versionsBlocked],
     ['not installable', listed([v('1.0.0', { deprecated: 'old' })]), en.versionsNoneInstallable],
   ] as const)('summarizes a %s check', (_name, check, title) => {
-    const { navigation } = renderTab({ packages: [updatable()], versions: { 'dsh-better-sidebar': check } })
+    const { navigation } = renderTab({ packages: [updatable()], versions: { 'genhai-better-sidebar': check } })
     open(navigation)
     expect(within(section()).getByText(title)).toBeTruthy()
     expect(within(detail()).queryByRole('button', { name: /^Update to / })).toBeNull()
-    if (title === en.versionsBlocked) expect(within(section()).getByText(`2.0.0 needs @deepseek-ai/dsh >=0.9.0; this DSH is ${runtime}`)).toBeTruthy()
+    if (title === en.versionsBlocked) expect(within(section()).getByText(`2.0.0 needs @ss200052/genhai >=0.9.0; this GENHAI is ${runtime}`)).toBeTruthy()
   })
 
   it('reports a refused check with the registries asked and a retry', () => {
@@ -3920,7 +3920,7 @@ describe('registry versions and updates', () => {
       { registry: MIRROR, problem: 'network', reason: 'getaddrinfo ENOTFOUND registry.npmmirror.com' },
     ]
     const { actions, navigation } = renderTab({ packages: [updatable()], versions: {
-      'dsh-better-sidebar': { phase: 'done', checkedAt: 0, list: { status: 'refused', problem: 'network', reason: 'down', attempts } },
+      'genhai-better-sidebar': { phase: 'done', checkedAt: 0, list: { status: 'refused', problem: 'network', reason: 'down', attempts } },
     } })
     open(navigation)
     expect(within(section()).getByText(en.versionsFailedNetwork)).toBeTruthy()
@@ -3930,23 +3930,23 @@ describe('registry versions and updates', () => {
     expect(within(section()).getByText('getaddrinfo ENOTFOUND registry.npmmirror.com')).toBeTruthy()
     expect(within(section()).getByText(en.versionsPrimaryTag)).toBeTruthy()
     fireEvent.click(within(section()).getByRole('button', { name: en.retry }))
-    expect(actions.checkVersions).toHaveBeenCalledWith('dsh-better-sidebar')
+    expect(actions.checkVersions).toHaveBeenCalledWith('genhai-better-sidebar')
   })
 
   it('reports a check the transport lost by its words, and lists a single registry\'s answer without a fallback mark', () => {
     const { navigation, set } = renderTab({ packages: [updatable()], versions: {
-      'dsh-better-sidebar': { phase: 'done', checkedAt: 0, list: { status: 'refused', problem: 'unknown', reason: 'socket closed', attempts: [] } },
+      'genhai-better-sidebar': { phase: 'done', checkedAt: 0, list: { status: 'refused', problem: 'unknown', reason: 'socket closed', attempts: [] } },
     } })
     open(navigation)
     expect(within(section()).getByText(en.versionsFailedOther)).toBeTruthy()
     expect(within(section()).getByText('socket closed')).toBeTruthy()
     expect(within(section()).queryByRole('button', { name: en.versionsDetails })).toBeNull()
     // A refused list can name a registry that answered before a later lookup failed.
-    set({ versions: { 'dsh-better-sidebar': { phase: 'done', checkedAt: 0, list: { status: 'refused', problem: 'unknown', reason: 'boom', attempts: [{ registry: null }] } } } })
+    set({ versions: { 'genhai-better-sidebar': { phase: 'done', checkedAt: 0, list: { status: 'refused', problem: 'unknown', reason: 'boom', attempts: [{ registry: null }] } } } })
     fireEvent.click(within(section()).getByRole('button', { name: en.versionsDetails }))
     expect(within(section()).getByText(en.registryDefault)).toBeTruthy()
     expect(within(section()).queryByText(en.versionsProblemUnknown)).toBeNull()
-    set({ versions: { 'dsh-better-sidebar': { ...listed([v('0.17.0')]), list: { ...(listed([v('0.17.0')]) as Extract<VersionCheck, { phase: 'done' }>).list, omitted: 3 } } as VersionCheck } })
+    set({ versions: { 'genhai-better-sidebar': { ...listed([v('0.17.0')]), list: { ...(listed([v('0.17.0')]) as Extract<VersionCheck, { phase: 'done' }>).list, omitted: 3 } } as VersionCheck } })
     expect(within(section()).queryByText(/^Published/)).toBeNull()
     // The section stays unfolded across the new answer.
     expect(within(section()).getByRole('button', { name: /Update to 0\.17\.0 available/ }).getAttribute('aria-expanded')).toBe('true')
@@ -3956,7 +3956,7 @@ describe('registry versions and updates', () => {
   })
 
   it.each([
-    ['linked', pkg({ source: 'link:/dev/dsh-better-sidebar' })],
+    ['linked', pkg({ source: 'link:/dev/genhai-better-sidebar' })],
     ['Git', pkg({ update: 'git', version: '0.16.0', source: 'git+https://git.example/o/plugins.git#aaaaaaa' })],
   ])('shows version information without registry checks for a %s package', (_name, linked) => {
     const { actions, navigation } = renderTab({ packages: [linked] })
@@ -3968,26 +3968,26 @@ describe('registry versions and updates', () => {
   })
 
   it('counts a manual refresh\'s checks on the Refresh button and announces its progress', () => {
-    const second = updatable({ name: 'dsh-second' })
+    const second = updatable({ name: 'genhai-second' })
     const { set } = renderTab({ packages: [updatable(), second], refreshStatus: 'refreshing', refreshProgress: { phase: 'loading' } })
     const toolbar = (): HTMLElement => document.querySelector<HTMLElement>('[data-plugin-toolbar]')!
     const note = (): HTMLElement => within(toolbar()).getByRole('status')
     const refresh = (): HTMLElement => within(toolbar()).getByRole('button', { name: en.refresh })
     expect(note().textContent).toBe(en.loading)
     expect(refresh().textContent).toBe(en.refresh)
-    set({ versions: { 'dsh-better-sidebar': listed([]), 'dsh-second': { phase: 'checking' } }, refreshProgress: { phase: 'checking', current: 2, total: 2 } })
+    set({ versions: { 'genhai-better-sidebar': listed([]), 'genhai-second': { phase: 'checking' } }, refreshProgress: { phase: 'checking', current: 2, total: 2 } })
     expect(note().textContent).toBe(en.refreshChecking.replace('{current}', '2').replace('{total}', '2'))
     expect(refresh().textContent).toBe(en.refreshCount.replace('{current}', '2').replace('{total}', '2'))
-    set({ versions: { 'dsh-better-sidebar': listed([]), 'dsh-second': listed([]) }, refreshProgress: null })
+    set({ versions: { 'genhai-better-sidebar': listed([]), 'genhai-second': listed([]) }, refreshProgress: null })
     expect(within(toolbar()).queryByRole('status')).toBeNull()
     expect(refresh().textContent).toBe(en.refresh)
   })
 
   const base: UpdateState = {
-    packageName: 'dsh-better-sidebar', from: '1.3.0', to: '1.4.0', source: { kind: 'registry', registry: MIRROR }, phase: 'confirm', steps: [], result: null, outputOpen: false,
+    packageName: 'genhai-better-sidebar', from: '1.3.0', to: '1.4.0', source: { kind: 'registry', registry: MIRROR }, phase: 'confirm', steps: [], result: null, outputOpen: false,
   }
   const change = (application: ChangeResult['application'], more: Partial<ChangeResult> = {}): ChangeResult => ({
-    changed: true, application, stage: 'install', target: 'dsh-better-sidebar', ...more,
+    changed: true, application, stage: 'install', target: 'genhai-better-sidebar', ...more,
   })
   const dialog = (): HTMLElement => screen.getByRole('dialog')
 
@@ -4012,7 +4012,7 @@ describe('registry versions and updates', () => {
 
   it('names a package that left the list by its package name', () => {
     renderTab({ packages: [], update: base })
-    expect(within(dialog()).getByText(en.updateTitle.replace('{name}', 'dsh-better-sidebar'))).toBeTruthy()
+    expect(within(dialog()).getByText(en.updateTitle.replace('{name}', 'genhai-better-sidebar'))).toBeTruthy()
   })
 
   it('follows the running steps and keeps the dialog open', () => {
@@ -4122,8 +4122,8 @@ it('handles compact transitions across contributed tabs, hidden focus recovery, 
   ))
   try {
     const b = renderTab(
-      { packages: [pkg({ availability: 'missing', installed: false, official: true }), pkg({ name: 'dsh-local', enabled: false })] },
-      { sections: [{ id: 'local-sec', label: 'Local settings', module: 'dsh-local' }] },
+      { packages: [pkg({ availability: 'missing', installed: false, official: true }), pkg({ name: 'genhai-local', enabled: false })] },
+      { sections: [{ id: 'local-sec', label: 'Local settings', module: 'genhai-local' }] },
       {
         'plugins.tab:discover': () => 'Discover',
         'settings.section:local-sec': (_view, owner) => (
@@ -4135,32 +4135,32 @@ it('handles compact transitions across contributed tabs, hidden focus recovery, 
     )
     // Absent package without Overview keeps Version/Source visible without tabs;
     // with Overview it exposes the Information tab at <= 740px.
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
     act(() => { callback?.([], {} as ResizeObserver) })
-    const detail = document.querySelector('[data-plugin-detail="dsh-better-sidebar"]') as HTMLElement
+    const detail = document.querySelector('[data-plugin-detail="genhai-better-sidebar"]') as HTMLElement
     expect(within(detail).queryByRole('tab')).toBeNull()
     expect(detail.querySelector('[data-package-info]')?.hasAttribute('hidden')).toBe(false)
-    b.setDetails({ [bundleDetailKey('dsh-better-sidebar', '0.16.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# Missing pkg' } } })
+    b.setDetails({ [bundleDetailKey('genhai-better-sidebar', '0.16.0', 'en')]: { status: 'ready', detail: { status: 'found', origin: 'locale', path: 'README.md', markdown: '# Missing pkg' } } })
     expect(within(detail).queryByRole('tab', { name: en.unifiedSettings })).toBeNull()
     expect(within(detail).getByRole('tab', { name: en.versionsTitle })).toBeTruthy()
 
     // Enabling a plugin sets activation jump once, then stays stable across tab switches.
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-local' }))
-    fireEvent.click(within(document.querySelector('[data-plugin-detail="dsh-local"]') as HTMLElement).getByRole('switch'))
-    b.set({ packages: [pkg({ availability: 'missing', installed: false, official: true }), pkg({ name: 'dsh-local', enabled: true })] })
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-local' }))
+    fireEvent.click(within(document.querySelector('[data-plugin-detail="genhai-local"]') as HTMLElement).getByRole('switch'))
+    b.set({ packages: [pkg({ availability: 'missing', installed: false, official: true }), pkg({ name: 'genhai-local', enabled: true })] })
     fireEvent.click(screen.getByRole('tab', { name: 'Discover' }))
     b.setMineCompact(true)
     b.setMineCompact(false)
     fireEvent.click(screen.getByRole('tab', { name: en.installedTab }))
 
     // Shrinking viewport while detail control holds focus recovers focus to sidebar without scrolling.
-    const detailSwitch = within(document.querySelector('[data-plugin-detail="dsh-local"]') as HTMLElement).getByRole('switch')
+    const detailSwitch = within(document.querySelector('[data-plugin-detail="genhai-local"]') as HTMLElement).getByRole('switch')
     detailSwitch.focus()
     b.setMineCompact(true)
     expect(document.activeElement).not.toBe(detailSwitch)
 
     // Opening mobile detail and closing via claimed settings section returns cleanly to list.
-    fireEvent.click(screen.getByRole('button', { name: 'dsh-local' }))
+    fireEvent.click(screen.getByRole('button', { name: 'genhai-local' }))
     fireEvent.click(screen.getByRole('button', { name: 'Close section' }))
     expect((document.querySelector('nav') as HTMLElement).hidden).toBe(false)
 
@@ -4176,19 +4176,19 @@ it('handles compact transitions across contributed tabs, hidden focus recovery, 
 
 it('renders contributed workspace sections before Experimental with header action, package deduplication, switches, and detail callbacks', () => {
   const onToggleCustom = vi.fn()
-  const feishuPkg = pkg({ name: '@deepseek-ai/dsh-feishu', official: false, enabled: true, installed: true })
-  const expPkg = pkg({ name: 'dsh-exp', official: true, enabled: false, installed: false })
+  const feishuPkg = pkg({ name: '@ss200052/genhai-feishu', official: false, enabled: true, installed: true })
+  const expPkg = pkg({ name: 'genhai-exp', official: true, enabled: false, installed: false })
   const section: ContributedSection = {
     id: 'connectors',
     snapshot: {
       label: 'Connectors',
-      ownedPackages: ['@deepseek-ai/dsh-feishu', '@deepseek-ai/dsh-linear'],
+      ownedPackages: ['@ss200052/genhai-feishu', '@ss200052/genhai-linear'],
       initiallyVisibleCount: 2,
       action: { id: 'add-server', label: 'Add MCP server', entryId: 'new' },
       entries: [
-        { id: 'official:feishu', label: 'Feishu', packageName: '@deepseek-ai/dsh-feishu', enabled: true, iconSrc: '/feishu.svg' },
-        { id: 'official:linear', label: 'Linear', packageName: '@deepseek-ai/dsh-linear', enabled: false, iconSrc: '/linear.svg' },
-        { id: 'official:notion', label: 'Notion', packageName: '@deepseek-ai/dsh-notion', enabled: false, iconSrc: '/notion.svg' },
+        { id: 'official:feishu', label: 'Feishu', packageName: '@ss200052/genhai-feishu', enabled: true, iconSrc: '/feishu.svg' },
+        { id: 'official:linear', label: 'Linear', packageName: '@ss200052/genhai-linear', enabled: false, iconSrc: '/linear.svg' },
+        { id: 'official:notion', label: 'Notion', packageName: '@ss200052/genhai-notion', enabled: false, iconSrc: '/notion.svg' },
         {
           id: 'server:mcp-server-docs',
           label: 'docs',
@@ -4211,7 +4211,7 @@ it('renders contributed workspace sections before Experimental with header actio
         }
         return (
           <div data-section-detail={detail.entryId}>
-            <button type="button" onClick={() => { detail.openPackage('@deepseek-ai/dsh-feishu') }}>open-feishu</button>
+            <button type="button" onClick={() => { detail.openPackage('@ss200052/genhai-feishu') }}>open-feishu</button>
             <button type="button" onClick={() => { detail.selectEntry('server:mcp-server-docs') }}>select-docs</button>
             <button type="button" onClick={() => { detail.clearSelection() }}>clear-selection</button>
           </div>
@@ -4230,7 +4230,7 @@ it('renders contributed workspace sections before Experimental with header actio
   expect(document.querySelector('[data-section-detail]')).toBeNull()
   expect(screen.getByText(en.mineSelectTitle)).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Feishu' }))
-  expect(document.querySelector('[data-plugin-detail="@deepseek-ai/dsh-feishu"]')).not.toBeNull()
+  expect(document.querySelector('[data-plugin-detail="@ss200052/genhai-feishu"]')).not.toBeNull()
   // Disabled entries fold past the cap; expanding reveals them, and selecting keeps Linear last when collapsed.
   expect(screen.queryByRole('button', { name: 'Linear' })).toBeNull()
   const connectorsGroup = document.querySelector('[data-mine-group="connectors"]') as HTMLElement
@@ -4246,7 +4246,7 @@ it('renders contributed workspace sections before Experimental with header actio
   fireEvent.click(screen.getByRole('button', { name: 'select-docs' }))
   expect(document.querySelector('[data-section-detail="server:mcp-server-docs"]')).not.toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'open-feishu' }))
-  expect(document.querySelector('[data-plugin-detail="@deepseek-ai/dsh-feishu"]')).not.toBeNull()
+  expect(document.querySelector('[data-plugin-detail="@ss200052/genhai-feishu"]')).not.toBeNull()
 
   // Clicking the `+` header action selects the action entry id (also in compact mode).
   b.setMineCompact(true)
@@ -4312,41 +4312,41 @@ it('renders contributed workspace sections before Experimental with header actio
 
 it('renders detail activation as enable and enabled buttons without changing sidebar switches', () => {
   const b = renderTab({ packages: [pkg({ enabled: false })] })
-  fireEvent.click(screen.getByRole('button', { name: 'dsh-better-sidebar' }))
+  fireEvent.click(screen.getByRole('button', { name: 'genhai-better-sidebar' }))
   const detail = document.querySelector('[data-plugin-detail]') as HTMLElement
-  const action = within(detail).getByRole('switch', { name: 'Enable dsh-better-sidebar' })
+  const action = within(detail).getByRole('switch', { name: 'Enable genhai-better-sidebar' })
   expect(action.tagName).toBe('BUTTON')
   expect(action.textContent).toBe(en.unifiedEnablePlugin)
   expect(action.querySelector('[data-icon="dsw-icon-enable-fill-medium"]')?.getAttribute('width')).toBe('13')
   expect(action.querySelector('[data-icon="dsw-icon-enable-fill-medium"]')?.getAttribute('height')).toBe('13')
   fireEvent.click(action)
-  expect(b.actions.setEnabled).toHaveBeenCalledWith('dsh-better-sidebar', true)
+  expect(b.actions.setEnabled).toHaveBeenCalledWith('genhai-better-sidebar', true)
   b.set({ packages: [pkg({ enabled: true })] })
   expect(action.textContent).toBe(en.unifiedDisablePlugin)
   expect(action.querySelector('[data-icon="dsw-icon-disable-outline-regular"]')).not.toBeNull()
   fireEvent.click(action)
-  expect(b.actions.setEnabled).toHaveBeenCalledWith('dsh-better-sidebar', false)
-  const row = document.querySelector('[data-plugin-package="dsh-better-sidebar"]') as HTMLElement
-  const sidebar = within(row).getByRole('switch', { name: 'Enable dsh-better-sidebar' })
+  expect(b.actions.setEnabled).toHaveBeenCalledWith('genhai-better-sidebar', false)
+  const row = document.querySelector('[data-plugin-package="genhai-better-sidebar"]') as HTMLElement
+  const sidebar = within(row).getByRole('switch', { name: 'Enable genhai-better-sidebar' })
   expect(sidebar.querySelector('[data-icon="dsw-icon-enable-fill-medium"]')).toBeNull()
 })
 
 it('keeps detail activation controls scoped to the selected package', () => {
-  const first = pkg({ name: 'dsh-alpha', official: false, enabled: true, installed: true })
-  const second = pkg({ name: 'dsh-beta', official: false, enabled: false, installed: true })
+  const first = pkg({ name: 'genhai-alpha', official: false, enabled: true, installed: true })
+  const second = pkg({ name: 'genhai-beta', official: false, enabled: false, installed: true })
   renderTab({ packages: [first, second] })
-  fireEvent.click(screen.getByRole('button', { name: 'dsh-alpha' }))
-  const firstSwitch = within(document.querySelector('[data-plugin-detail="dsh-alpha"]') as HTMLElement).getByRole('switch')
+  fireEvent.click(screen.getByRole('button', { name: 'genhai-alpha' }))
+  const firstSwitch = within(document.querySelector('[data-plugin-detail="genhai-alpha"]') as HTMLElement).getByRole('switch')
   expect(firstSwitch.getAttribute('aria-checked')).toBe('true')
-  fireEvent.click(screen.getByRole('button', { name: 'dsh-beta' }))
-  const secondSwitch = within(document.querySelector('[data-plugin-detail="dsh-beta"]') as HTMLElement).getByRole('switch')
+  fireEvent.click(screen.getByRole('button', { name: 'genhai-beta' }))
+  const secondSwitch = within(document.querySelector('[data-plugin-detail="genhai-beta"]') as HTMLElement).getByRole('switch')
   expect(secondSwitch.getAttribute('aria-checked')).toBe('false')
   expect(secondSwitch).not.toBe(firstSwitch)
 })
 
 it('remembers sidebar group expansion and navigation/detail scroll offsets across remounts and tab switches', () => {
   const packages = Array.from({ length: 12 }, (_, index) => pkg({
-    name: `dsh-plugin-${String(index + 1).padStart(2, '0')}`,
+    name: `genhai-plugin-${String(index + 1).padStart(2, '0')}`,
     official: false,
     installed: true,
     enabled: true,
@@ -4355,7 +4355,7 @@ it('remembers sidebar group expansion and navigation/detail scroll offsets acros
   const installedGroup = () => within(document.querySelector('[data-mine-group="installed"]') as HTMLElement)
   fireEvent.click(installedGroup().getByRole('button', { name: en.mineExpandMore.replace('{count}', '2') }))
   expect(b.navigation.getSnapshot().expandedGroups).toEqual(['installed'])
-  fireEvent.click(screen.getByRole('button', { name: 'dsh-plugin-12' }))
+  fireEvent.click(screen.getByRole('button', { name: 'genhai-plugin-12' }))
 
   const nav = screen.getByRole('navigation', { name: en.mineNavigation })
   const body = document.querySelector('[data-plugin-body]') as HTMLDivElement
@@ -4367,13 +4367,13 @@ it('remembers sidebar group expansion and navigation/detail scroll offsets acros
   // Simulate switching to a Session (page unmounts) and returning to Plugins.
   b.hidePage()
   expect(b.navigation.getSnapshot()).toMatchObject({
-    view: { kind: 'package', name: 'dsh-plugin-12' },
+    view: { kind: 'package', name: 'genhai-plugin-12' },
     expandedGroups: ['installed'],
     navScrollTop: 240,
     detailScrollTop: 310,
   })
   b.showPage()
-  expect(document.querySelector('[data-plugin-detail="dsh-plugin-12"]')).not.toBeNull()
+  expect(document.querySelector('[data-plugin-detail="genhai-plugin-12"]')).not.toBeNull()
   expect(installedGroup().getByRole('button', { name: en.mineCollapse })).toBeTruthy()
   expect(screen.getByRole('navigation', { name: en.mineNavigation }).scrollTop).toBe(240)
   expect((document.querySelector('[data-plugin-body]') as HTMLDivElement).scrollTop).toBe(310)
@@ -4388,7 +4388,7 @@ it('remembers sidebar group expansion and navigation/detail scroll offsets acros
   expect((document.querySelector('[data-plugin-body]') as HTMLDivElement).scrollTop).toBe(310)
 
   // Selecting another plugin resets detail scroll to the top, and returning from a scrolled contributed tab restores 0.
-  fireEvent.click(screen.getByRole('button', { name: 'dsh-plugin-01' }))
+  fireEvent.click(screen.getByRole('button', { name: 'genhai-plugin-01' }))
   expect((document.querySelector('[data-plugin-body]') as HTMLDivElement).scrollTop).toBe(0)
   expect(b.navigation.getSnapshot().detailScrollTop).toBe(0)
   fireEvent.click(screen.getByRole('tab', { name: 'Discover' }))

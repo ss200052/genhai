@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { type ChatRef, createThreadChat, PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { peerOf, threadOf } from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { h } from '@deepseek-ai/satori-element'
-import { markdown } from '@deepseek-ai/cordis-plugin-im-markdown'
+import { type ChatRef, createThreadChat, PlatformError } from '@ss200052/cordis-plugin-im-core'
+import { peerOf, threadOf } from '@ss200052/cordis-plugin-im-adapter-telegram'
+import { h } from '@ss200052/satori-element'
+import { markdown } from '@ss200052/cordis-plugin-im-markdown'
 import { tl } from '@mtcute/core'
 import { direct, group, image, mountTelegram } from './fixtures/fake.ts'
 

@@ -1,13 +1,13 @@
 /** Connectors workspace section with custom MCP servers detail, import action, and confirmation overlay, over `connectors` Remote. */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-plugin-manager/types'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-connectors/remote'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { Context as ClientContext } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-locale/client'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type {} from '@ss200052/genhai-api-remotes/client'
+import type {} from '@ss200052/genhai-plugin-manager/types'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
+import type {} from '@ss200052/genhai-client-ui-connectors/remote'
+import type { TypertRemoteContribution } from '@ss200052/genhai-typert-protocol'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import { ConnectorsController } from './connectors-store.ts'
 import { createConnectorsSectionSource } from './connectors-section-source.ts'
 import { ConnectorDetail, SERVER_ENTRY_PREFIX } from './ConnectorDetail.tsx'
@@ -47,7 +47,7 @@ export async function mountConnectors(ctx: ClientContext, contribution: TypertRe
     ]
     return () => { for (const dispose of disposers) dispose() }
   }, 'connectors: host invalidations')
-  const face = controller.face(process.env.DSH_CLIENT_VERSION)
+  const face = controller.face(process.env.GENHAI_CLIENT_VERSION)
   const t = ctx.locale.bind(NS)
   const sectionSource = createConnectorsSectionSource(ctx, t, controller)
 

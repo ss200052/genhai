@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-terminal",
-  "description": "Persistent PTY session seam for the DeepSeek Harness — owner-scoped ids, backend registry, interactive sends, reads, signals, and awaited cleanup",
+  "name": "@ss200052/genhai-terminal",
+  "description": "Persistent PTY session seam for the genhai — owner-scoped ids, backend registry, interactive sends, reads, signals, and awaited cleanup",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/terminal/terminal"
   },
   "type": "module",
@@ -32,20 +32,20 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@ss200052/genhai-brand": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-session-data-persisted": "workspace:*"
   }
 }

@@ -1,17 +1,17 @@
 /** Remote-owned QR authentication and an independent shortcut to Token login. */
 import { isIPv4 } from 'node:net'
-import { FiberState, Service, type Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
-import type {} from '@deepseek-ai/dsh-web-app'
-import type {} from '@deepseek-ai/dsh-credentials'
-import type { PeerScope } from '@deepseek-ai/dsh-client-connection'
-import { BROWSER_DEVICE_HINTS } from '@deepseek-ai/dsh-device-hub/identity'
-import type { LogoutMode } from '@deepseek-ai/dsh-device-hub/types'
-import type { WebEntryUrl } from '@deepseek-ai/dsh-host-webserver'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { FiberState, Service, type Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-client-connection'
+import type {} from '@ss200052/genhai-host-webserver'
+import type {} from '@ss200052/genhai-web-app'
+import type {} from '@ss200052/genhai-credentials'
+import type { PeerScope } from '@ss200052/genhai-client-connection'
+import { BROWSER_DEVICE_HINTS } from '@ss200052/genhai-device-hub/identity'
+import type { LogoutMode } from '@ss200052/genhai-device-hub/types'
+import type { WebEntryUrl } from '@ss200052/genhai-host-webserver'
+import { HarnessError } from '@ss200052/genhai-error'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
 import { LoginTickets } from './login-tickets.ts'
 import { handleLogin, isQrLogin } from './host-route.ts'
 import { RemoteBrowserAuth } from './remote-auth.ts'
@@ -25,7 +25,7 @@ import type { PairingDecision, PairingDecisionResult, PairingRequestId, PairingR
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** QR invitations, private login links, and owner-approved browser pairing. */
     remoteConnection: RemoteConnection
@@ -128,7 +128,7 @@ export default class RemoteConnection extends TypertRemoteService {
       })
       yield ctx.on('webserver/request', async (request, response, next) => {
         /* v8 ignore next -- node:http always supplies the incoming request URL. */
-        const url = new URL(request.url ?? '/', 'http://dsh.invalid')
+        const url = new URL(request.url ?? '/', 'http://genhai.invalid')
         if (request.method !== 'POST' || url.pathname !== '/' || !isQrLogin(url) || this.isStopped()) {
           await next()
           return

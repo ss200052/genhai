@@ -1,9 +1,9 @@
 /** Anonymous pairing routes admitted by the WebServer's source policy. */
 
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import { normalizeBindAddress } from '@deepseek-ai/dsh-host-webserver'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-connection'
+import { normalizeBindAddress } from '@ss200052/genhai-host-webserver'
 import { z } from 'zod'
 import type { PairingRequestId } from './pairing-types.ts'
 import type { PairingRequests } from './pairing-requests.ts'

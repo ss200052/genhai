@@ -3,18 +3,18 @@
  * They perform no lifecycle routing of their own —
  * residency, cold resume, and interrupt authorization belong to the subagent
  * service — and they live apart from the provider-bound
- * `@deepseek-ai/dsh-tool-subagent` instances so multiple delegation tools share
+ * `@ss200052/genhai-tool-subagent` instances so multiple delegation tools share
  * one control API.
- * @module @deepseek-ai/dsh-tool-subagent-control
+ * @module @ss200052/genhai-tool-subagent-control
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { ROOT_AGENT_NAME } from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-agent-team'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { defineTool, ToolContextUnavailableError } from '@ss200052/genhai-tools'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import { ROOT_AGENT_NAME } from '@ss200052/genhai-subagent'
+import type {} from '@ss200052/genhai-system-prompt'
+import type {} from '@ss200052/genhai-agent-team'
 import { registerListAgents } from './list-agents.ts'
 import { registerWaitAgent } from './wait-agent.ts'
 

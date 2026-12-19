@@ -3,11 +3,11 @@
  * until sound, and a moving waveform while the reply is read. A second click stops the reading.
  */
 import { useCallback } from 'react'
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ReadAloudStatus } from '@deepseek-ai/dsh-read-aloud/types'
-import type {} from '@deepseek-ai/dsh-read-aloud/remote'
+import type { MessageId } from '@ss200052/genhai-api-remotes/client'
+import type {} from '@ss200052/genhai-client-ui-chat/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type { ReadAloudStatus } from '@ss200052/genhai-read-aloud/types'
+import type {} from '@ss200052/genhai-read-aloud/remote'
 import type { NS } from './locales.ts'
 import { ReadControl } from './ReadControl.tsx'
 import type { ReaderState } from './reader.ts'

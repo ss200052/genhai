@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
-import { RemoteError, stubConfigForm, type StubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
+import type { SettingsPathOpView } from '@ss200052/genhai-api-remotes/client'
+import { RemoteError, stubConfigForm, type StubConfigForm } from '@ss200052/genhai-client-test-runtime'
 import {
   WebSearchCardController,
   type WebApiSettings, type WebLegacySettings, type WebProviderSelection,
@@ -57,7 +57,7 @@ function remoteApi(configured: boolean | Record<string, boolean>) {
   return { ctx: ctxWith({ credentials: { describe, set }, web: { listProviders } }), describe, set, listProviders }
 }
 
-/** The shipped composition's selection: the DeepSeek Search API and local HTTP fetch. */
+/** The shipped composition's selection: the ss200052 Search API and local HTTP fetch. */
 const SHIPPED_SELECTION = { searchProvider: 'deepseek-search-api', fetchProvider: 'http' }
 
 /** Legacy Messages search with local HTTP fetch, the selection that shows the key control. */
@@ -105,7 +105,7 @@ function serve(
   b.legacy.publish({ status: 'ready', writable: true, value: legacy, base: legacy, user: {} })
 }
 
-/** Both DeepSeek API providers selected. */
+/** Both ss200052 API providers selected. */
 const API_SELECTION = { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' }
 
 /** The shipped providers plus the plugin providers `exa` (Search) and `jina` (Fetch). */
@@ -592,7 +592,7 @@ describe('WebSearchCardController sections', () => {
 })
 
 describe('WebSearchCardController billing', () => {
-  it('shows each billing only while its DeepSeek API is selected, reading an unset billing as automatic', async () => {
+  it('shows each billing only while its ss200052 API is selected, reading an unset billing as automatic', async () => {
     const b = bench()
     try {
       serve(b)

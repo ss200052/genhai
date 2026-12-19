@@ -1,5 +1,5 @@
 /**
- * Import of a complete DeepSeek chat export in a staged file into a
+ * Import of a complete ss200052 chat export in a staged file into a
  * caller-chosen Workspace, one conversation at a time.
  *
  * `chat_session_index.json` selects the conversations to import. One pass
@@ -10,12 +10,12 @@
 
 import { stat } from 'node:fs/promises'
 import { extname } from 'node:path'
-import type { AttachmentStore, ImageAttachmentRef, ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData, SessionDataService } from '@deepseek-ai/dsh-session-data'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
+import type { AttachmentStore, ImageAttachmentRef, ImageMediaType } from '@ss200052/genhai-attachment'
+import { brandString } from '@ss200052/genhai-brand'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
+import type { SessionHeader, SessionId } from '@ss200052/genhai-session'
+import type { SessionData, SessionDataService } from '@ss200052/genhai-session-data'
+import { validateSessionLog } from '@ss200052/genhai-session-store'
 import { convertConversation, ExportConversationError, selectBranch } from './conversation.ts'
 import type { ConvertConversationOptions, ConvertedConversation } from './conversation.ts'
 import {

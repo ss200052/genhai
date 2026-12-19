@@ -1,7 +1,7 @@
 // Attribute button presses and wheel input from WM_INPUT to an observed top-level window.
 using System.Runtime.InteropServices;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 [Flags]
 internal enum RawMouseButtons : ushort

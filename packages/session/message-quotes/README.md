@@ -3,13 +3,13 @@ description: "Quotation controls and Markdown blockquote presentation."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-message-quotes
+# @ss200052/genhai-message-quotes
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`dsh-message-quotes` registers quotation controls and transcript rendering on the Client. Messages retain ordinary Markdown text without quote metadata or content indexes.
+`genhai-message-quotes` registers quotation controls and transcript rendering on the Client. Messages retain ordinary Markdown text without quote metadata or content indexes.
 
 ## Table of Contents
 

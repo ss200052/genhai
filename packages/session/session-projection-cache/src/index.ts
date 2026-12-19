@@ -2,22 +2,22 @@
  * Caches durable Session checkpoints for faster replay. Validate identity before reuse and discard
  * incompatible rows. A failed write costs additional replay without changing the recovered state.
  * @see [What the cache guarantees](../README.md#what-the-cache-guarantees)
- * @module @deepseek-ai/dsh-session-projection-cache
+ * @module @ss200052/genhai-session-projection-cache
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { snapshotJsonValue } from '@deepseek-ai/dsh-util-values'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { snapshotJsonValue } from '@ss200052/genhai-util-values'
+import { SessionLogOffset } from '@ss200052/genhai-session'
 import type {
   Session,
   SessionEvent,
   SessionHeader,
   SessionId,
   SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { ReadonlySessionData, SessionStoredStateRows } from '@deepseek-ai/dsh-session-data'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
+} from '@ss200052/genhai-session'
+import type { ReadonlySessionData, SessionStoredStateRows } from '@ss200052/genhai-session-data'
+import type { KvTable } from '@ss200052/genhai-storage-domain'
 import { projectionCacheDomainSpec } from './spec.ts'
 import type { CheckpointIdentity, CheckpointRecord } from './spec.ts'
 
@@ -50,7 +50,7 @@ export type CheckpointRows = SessionStoredStateRows
 export { checkpointIdentity, checkpointRecord, projectionCacheDomainSpec } from './spec.ts'
 export type { CheckpointIdentity, CheckpointRecord } from './spec.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     sessionProjectionCache: SessionProjectionCache
   }

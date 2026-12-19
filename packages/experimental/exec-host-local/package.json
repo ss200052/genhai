@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-exec-host-local",
+  "name": "@ss200052/genhai-exec-host-local",
   "description": "Local execution host provider using a managed Node process",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/experimental/exec-host-local"
   },
   "type": "module",
@@ -32,25 +32,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-exec-host": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-ripgrep": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-util-ripgrep": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-exec-host": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*",
+    "@ss200052/genhai-sandbox-local": "workspace:*",
+    "@ss200052/genhai-sandbox-policy": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-subprocess-local": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*"
   }
 }

@@ -1,16 +1,16 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import type { ActionCardFields } from '@deepseek-ai/dsh-action-cards'
-import type { BundleInfo, ChangeResult, ListBundlesOptions, PluginInstallFailureKind } from '@deepseek-ai/dsh-plugin-manager/types'
-import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG } from '@deepseek-ai/dsh-official-bundles'
+import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import type { ActionCardFields } from '@ss200052/genhai-action-cards'
+import type { BundleInfo, ChangeResult, ListBundlesOptions, PluginInstallFailureKind } from '@ss200052/genhai-plugin-manager/types'
+import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG } from '@ss200052/genhai-official-bundles'
 import { CONNECTORS_TAB_BUNDLE } from '../src/connectors.ts'
 import * as PluginRecommendations from '../src/index.ts'
 import { ACTION, bundle, cardId, fixture } from './fixture.ts'
 
-const FEISHU = '@deepseek-ai/dsh-feishu'
-const NOTION = '@deepseek-ai/dsh-notion'
-const LINEAR = '@deepseek-ai/dsh-linear'
+const FEISHU = '@ss200052/genhai-feishu'
+const NOTION = '@ss200052/genhai-notion'
+const LINEAR = '@ss200052/genhai-linear'
 const BUILDS = ['@larksuite/cli@1.0.97']
 const version = getDshRuntimeVersion()
 const install = { saveExact: true, expected: { name: FEISHU, version } }
@@ -58,9 +58,9 @@ describe('official connector cards', () => {
     const packages: string[] = []
     for (const entry of await readdir(root, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue
-      const manifest = JSON.parse(await readFile(new URL(`${entry.name}/package.json`, root), 'utf8')) as { name: string; dsh?: { bundle?: object } }
+      const manifest = JSON.parse(await readFile(new URL(`${entry.name}/package.json`, root), 'utf8')) as { name: string; genhai?: { bundle?: object } }
       // The account and skill helpers beside the connectors declare no bundle.
-      if (manifest.dsh?.bundle !== undefined) packages.push(manifest.name)
+      if (manifest.genhai?.bundle !== undefined) packages.push(manifest.name)
     }
     expect(OFFICIAL_CONNECTOR_CATALOG.map(entry => entry.packageName).toSorted()).toEqual(packages.toSorted())
   })
@@ -87,7 +87,7 @@ describe('official connector cards', () => {
     const catalog = JSON.parse(skill!.content.split('## Official plugins\n\n')[1]!) as { name: string }[]
     const connectors = new Set(OFFICIAL_CONNECTOR_CATALOG.map(entry => entry.packageName))
     expect(catalog.map(entry => entry.name).filter(name => !connectors.has(name))).toEqual([bundle.name])
-    const card = f.propose('card-hidden', { title: 'Execution host', brief: 'Run tool calls elsewhere.', details: { name: '@deepseek-ai/dsh-client-ui-exec-host' } })
+    const card = f.propose('card-hidden', { title: 'Execution host', brief: 'Run tool calls elsewhere.', details: { name: '@ss200052/genhai-client-ui-exec-host' } })
     expect(await f.ctx.pluginRecommendations.describe(f.agent, card)).toEqual({ status: 'refused', reason: 'unavailable' })
   })
 
@@ -131,7 +131,7 @@ describe('official connector cards', () => {
     }
   })
 
-  it('installs a connector the profile does not hold at the DSH version and records it enabled', async () => {
+  it('installs a connector the profile does not hold at the GENHAI version and records it enabled', async () => {
     const f = await connectorCard()
     expect(await f.act('enable')).toEqual(decision('enabled'))
     expect(await f.act('enable')).toEqual(decision('enabled'))

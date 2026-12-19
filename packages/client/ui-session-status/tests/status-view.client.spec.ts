@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 /** Natural reminders of the Session the visible, focused main view retains. */
-import { Context } from '@deepseek-ai/cordis'
-import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionPendingInteraction } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Context } from '@ss200052/cordis'
+import type { SessionListState } from '@ss200052/genhai-api-session-controller/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { SessionPendingInteraction } from '@ss200052/genhai-client-ui-session/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { SessionReadSnapshot } from '../src/client/model.ts'
 import { UiSessionStatus } from '../src/client/status.ts'

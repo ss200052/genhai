@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-app-boot",
+  "name": "@ss200052/genhai-app-boot",
   "description": "Shared boot glue for the app bins: .env loading, fail-loud Loader guards, snapshot-aware config resolution, and the Loader boot sequence",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/boot/app-boot"
   },
   "type": "module",
@@ -35,35 +35,35 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-atomic-write": "workspace:*",
-    "@deepseek-ai/dsh-official-bundles": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
+    "@ss200052/genhai-atomic-write": "workspace:*",
+    "@ss200052/genhai-official-bundles": "workspace:*",
+    "@ss200052/genhai-package-manifest": "workspace:*",
     "@eslint-community/regexpp": "^4.12.2",
     "yaml": "^2.8.1",
     "ajv": "^8.20.0",
     "node-addon-require-builtin": "^0.1.10",
     "resolve.exports": "^2.0.3",
     "semver": "^7.8.5",
-    "@deepseek-ai/dsh-native-command": "workspace:*"
+    "@ss200052/genhai-native-command": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis-plugin-group": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis-plugin-group": "workspace:~",
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-launch-environment": "workspace:*",
+    "@ss200052/genhai-home-paths": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/cordis-plugin-group": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
+    "@ss200052/cordis-plugin-group": "workspace:~",
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/cordis-plugin-timer": "workspace:~",
+    "@ss200052/genhai-launch-environment": "workspace:*",
+    "@ss200052/genhai-home-paths": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
     "@types/semver": "^7.8.0",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   }
 }

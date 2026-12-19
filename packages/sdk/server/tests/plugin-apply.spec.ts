@@ -8,16 +8,16 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { PassThrough, Writable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SubagentRuntime, { NO_START_CAPABILITIES } from '@deepseek-ai/dsh-subagent'
+import { Context, FiberState } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import { LlmAdapter } from '@ss200052/genhai-llm'
+import type { GenerateOptions, StreamChunk } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SubagentRuntime, { NO_START_CAPABILITIES } from '@ss200052/genhai-subagent'
 import * as jsonrpc from '../src/index.ts'
 
 /**
@@ -183,9 +183,9 @@ async function mockCompletionServer(): Promise<{ url: string; requests: unknown[
   return { url: `http://127.0.0.1:${address.port}`, requests }
 }
 
-describe('dsh-sdk-jsonrpc-server plugin apply', () => {
+describe('genhai-sdk-jsonrpc-server plugin apply', () => {
   it('serves initialize over the injected stdio pair', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-init-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-init-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const harness = await mountPlugin(storageDir)
     try {
@@ -195,7 +195,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
       expect(response).toEqual({
         jsonrpc: '2.0',
         id: 'init-1',
-        result: { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: '0.0.1' } },
+        result: { serverInfo: { name: 'genhai-sdk-runtime', version: '0.0.1' } },
       })
       expect(harness.exits()).toEqual([])
     } finally {
@@ -205,7 +205,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('waits for Loader-owned adapter registration before initialize', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-readiness-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-readiness-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     let markStarted!: () => void
     let release!: () => void
@@ -248,7 +248,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
       const response = await harness.waitForFrame(frame => frame.id === 'init-delayed', 'initialize response after Loader settlement')
       expect(response).toMatchObject({
         id: 'init-delayed',
-        result: { serverInfo: { name: 'deepseek-harness-sdk-runtime' } },
+        result: { serverInfo: { name: 'genhai-sdk-runtime' } },
       })
       expect(harness.ctx.llm.listProviders()).toContainEqual({ id: 'delayed-private', name: 'delayed-private' })
     } finally {
@@ -260,7 +260,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('holds initialize within startupWaitMs until MCP manager servers leave their first connection attempt', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-mcp-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-mcp-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const settled = Promise.withResolvers<string[]>()
     const signals: AbortSignal[] = []
@@ -280,7 +280,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
       expect(signals[0]!.aborted).toBe(false)
       settled.resolve([])
       await expect(harness.waitForFrame(frame => frame.id === 'init-mcp', 'initialize response after MCP startup'))
-        .resolves.toMatchObject({ result: { serverInfo: { name: 'deepseek-harness-sdk-runtime' } } })
+        .resolves.toMatchObject({ result: { serverInfo: { name: 'genhai-sdk-runtime' } } })
       expect(harness.ctx.logger.buffer.filter(message => message.type === 'warn')).toEqual([])
     } finally {
       settled.resolve([])
@@ -290,7 +290,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('answers initialize after startupWaitMs and names the MCP servers still connecting', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-mcp-timeout-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-mcp-timeout-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const harness = await mountPlugin(storageDir, {
       startupWaitMs: 20,
@@ -305,7 +305,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
     try {
       harness.send({ jsonrpc: '2.0', id: 'init-budget', method: 'initialize', params: { cwd: storageDir, provider: 'deepseek-official', model: 'apply-model' } })
       await expect(harness.waitForFrame(frame => frame.id === 'init-budget', 'initialize response after the MCP budget'))
-        .resolves.toMatchObject({ result: { serverInfo: { name: 'deepseek-harness-sdk-runtime' } } })
+        .resolves.toMatchObject({ result: { serverInfo: { name: 'genhai-sdk-runtime' } } })
       expect(harness.ctx.logger.buffer.filter(message => message.type === 'warn').map(message => String(message.args[0])))
         .toEqual(['sdk-jsonrpc-server: initialize continues after 20 ms while MCP servers are still connecting: slow'])
     } finally {
@@ -315,7 +315,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('skips the startup wait with the default zero startupWaitMs', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-mcp-off-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-mcp-off-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const whenSettled = vi.fn((): Promise<string[]> => new Promise(() => {}))
     const harness = await mountPlugin(storageDir, {
@@ -332,7 +332,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('drives a session/prompt turn end-to-end and forwards session notifications as output frames', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-prompt-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-prompt-'))
     const llmServer = await mockCompletionServer()
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     vi.stubEnv('DEEPSEEK_BASE_URL', llmServer.url)
@@ -374,7 +374,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('reports the signal that preceded runtime shutdown to a pending session/wait', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-signal-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-signal-'))
     const llmServer = await mockCompletionServer()
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     vi.stubEnv('DEEPSEEK_BASE_URL', llmServer.url)
@@ -436,7 +436,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('answers shutdown before exiting 0 exactly once, even against a racing second shutdown', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-shutdown-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-shutdown-'))
     const harness = await mountPlugin(storageDir, { writeDelayMs: 10 })
     try {
       // One chunk makes the two deferred exit callbacks race.
@@ -479,7 +479,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('still disposes and exits once when the flush callback fails', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-flush-failure-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-flush-failure-'))
     const harness = await mountPlugin(storageDir, { failFlush: true })
     try {
       harness.send({ jsonrpc: '2.0', id: 'sd-fail', method: 'shutdown' })
@@ -501,7 +501,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('stops serving on a bare fiber dispose (HMR-style unload) without calling exit', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-dispose-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-dispose-'))
     const harness = await mountPlugin(storageDir)
     try {
       // Prove the handler-rejection path is live before disposal.
@@ -509,7 +509,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
       const error = await harness.waitForFrame(frame => frame.id === 'probe-1', 'error response for unknown method')
       expect(error.error).toMatchObject({
         code: -32603,
-        message: 'unknown DeepSeek Harness SDK runtime method: nope/unknown',
+        message: 'unknown genhai SDK runtime method: nope/unknown',
       })
 
       await harness.fiber.dispose()
@@ -527,7 +527,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
   })
 
   it('keeps serving with its handshake while the working-directory service is absent, mounted, and unloaded', async () => {
-    const storageDir = await mkdtemp(join(tmpdir(), 'dsh-jsonrpc-apply-directory-'))
+    const storageDir = await mkdtemp(join(tmpdir(), 'genhai-jsonrpc-apply-directory-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const harness = await mountPlugin(storageDir, { workingDirectory: false })
     try {
@@ -541,7 +541,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
           + 'retry after it reloads, or add the working-directory plugin to the profile',
       }
       const initialized = await request('init', 'initialize', { cwd: storageDir, provider: 'deepseek-official', model: 'apply-model' })
-      expect(initialized.result).toEqual({ serverInfo: { name: 'deepseek-harness-sdk-runtime', version: '0.0.1' } })
+      expect(initialized.result).toEqual({ serverInfo: { name: 'genhai-sdk-runtime', version: '0.0.1' } })
       expect((await request('absent', 'session/working-directory/get', { sessionId: 'directory' })).error).toEqual(unavailable)
 
       const provider = await harness.ctx.plugin(FixtureWorkingDirectory)

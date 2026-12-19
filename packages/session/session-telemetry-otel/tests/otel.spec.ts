@@ -1,5 +1,5 @@
-import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import OTel, { type ExecutionEnvironmentSnapshot } from '@deepseek-ai/dsh-otel'
+import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import OTel, { type ExecutionEnvironmentSnapshot } from '@ss200052/genhai-otel'
 /**
  * OTel backend unit tier: wire assertions against a scripted `node:http`
  * mock collector through the SDK's REAL pipeline (BatchLogRecordProcessor →
@@ -14,22 +14,22 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import { Context } from '@deepseek-ai/cordis'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import { createAssistantMessage, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import { getOrCreateAnonymousUserId } from '@ss200052/genhai-anonymous-user-id'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { recordFeedback } from '@ss200052/genhai-command-feedback'
+import { createAssistantMessage, type ReasoningEffortId } from '@ss200052/genhai-llm'
 import {
   buildForkSeed, buildSessionHeader, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import MessageFeedbackService from '@deepseek-ai/dsh-message-feedback'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+} from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import MessageFeedbackService from '@ss200052/genhai-message-feedback'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as JsonlPersistence from '@ss200052/genhai-session-persistence-jsonl'
 import OpenTelemetrySessionBackend, { Config, DEFAULT_TELEMETRY_MODE, SessionTelemetryMode } from '../src/index.ts'
 import { SessionLogBatcher } from '../src/batch.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 interface Capture {
   headers: import('node:http').IncomingHttpHeaders
@@ -56,17 +56,17 @@ interface OtlpLogsRequest {
 const servers: Server[] = []
 
 // The backend resolves the harness home's anonymous user id at construction;
-// pin DSH_HOME to a temp dir so the suite never touches the ambient ~/.dsh.
+// pin GENHAI_HOME to a temp dir so the suite never touches the ambient ~/.genhai.
 let tempHome: string
 let previousDshHome: string | undefined
 beforeAll(() => {
-  tempHome = mkdtempSync(join(tmpdir(), 'dsh-otel-home-'))
-  previousDshHome = process.env.DSH_HOME
-  process.env.DSH_HOME = tempHome
+  tempHome = mkdtempSync(join(tmpdir(), 'genhai-otel-home-'))
+  previousDshHome = process.env.GENHAI_HOME
+  process.env.GENHAI_HOME = tempHome
 })
 afterAll(() => {
-  if (previousDshHome === undefined) delete process.env.DSH_HOME
-  else process.env.DSH_HOME = previousDshHome
+  if (previousDshHome === undefined) delete process.env.GENHAI_HOME
+  else process.env.GENHAI_HOME = previousDshHome
   rmSync(tempHome, { recursive: true, force: true })
 })
 
@@ -204,13 +204,13 @@ describe('OpenTelemetrySessionBackend wire', () => {
     expect(authorization).toBe('Bearer test-token')
 
     const resource = first.body.resourceLogs[0]!.resource.attributes
-    expect(resource).toContainEqual({ key: 'service.name', value: { stringValue: 'deepseek-harness' } })
+    expect(resource).toContainEqual({ key: 'service.name', value: { stringValue: 'genhai' } })
     expect(resource).toContainEqual({ key: 'user.id', value: { stringValue: getOrCreateAnonymousUserId() } })
 
     const records = allRecords(captures)
     expect(records).toHaveLength(1)
     const { scope, record } = records[0]!
-    expect(scope).toBe('@deepseek-ai/dsh-session-telemetry-otel')
+    expect(scope).toBe('@ss200052/genhai-session-telemetry-otel')
     expect(record).toMatchObject({ eventName: 'session-log', severityNumber: 17, severityText: 'ERROR' })
     const submitted = session.snapshotEvents()
     expect(deliveryAttribute(record, 'session.format_version')).toEqual({ intValue: SESSION_FORMAT_VERSION })
@@ -568,7 +568,7 @@ describe('OpenTelemetrySessionBackend route and feedback', () => {
 
   it.each(['deepseek-official', 'mock', undefined])('uploads live ratings, notes and withdrawal for %s without further interaction', async (provider) => {
     const { url, captures } = await mockCollector()
-    const root = mkdtempSync(join(tmpdir(), 'dsh-otel-live-'))
+    const root = mkdtempSync(join(tmpdir(), 'genhai-otel-live-'))
     const ctx = new Context()
     ctx.plugin(OTel)
     try {
@@ -1010,7 +1010,7 @@ describe('OpenTelemetrySessionBackend config fails loud', () => {
   })
 })
 
-describe('dsh-session-telemetry-otel real-load-path guard', () => {
+describe('genhai-session-telemetry-otel real-load-path guard', () => {
   it('keeps the Service class with inject/Config through unwrapExports', async () => {
     const module = await import('../src/index.ts')
     const loader = Object.create(Loader.prototype) as Loader

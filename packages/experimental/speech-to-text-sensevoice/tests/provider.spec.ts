@@ -1,7 +1,7 @@
 /** Provider activation remains lazy and rejects relative deployment paths. */
-import { Context } from '@deepseek-ai/cordis'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SpeechToText from '@deepseek-ai/dsh-experimental-speech-to-text'
+import { Context } from '@ss200052/cordis'
+import LocalSubprocess from '@ss200052/genhai-subprocess-local'
+import SpeechToText from '@ss200052/genhai-experimental-speech-to-text'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Provider from '../src/index.ts'
 import { SenseVoiceWorker } from '../src/recognizer.ts'

@@ -12,8 +12,8 @@ import type {
   RequestView,
   ToolCallBlock,
   ToolResultNode,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+} from '@ss200052/genhai-client-ui-conversation/client'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@ss200052/genhai-attachment'
 import type {
   TrajectoryCellProps,
   TrajectorySourceBlock,

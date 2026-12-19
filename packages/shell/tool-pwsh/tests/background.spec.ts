@@ -1,28 +1,28 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session/types'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED } from '@deepseek-ai/dsh-tools'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import * as ToolTasks from '@deepseek-ai/dsh-tool-jobs'
-import { SandboxPreparationError } from '@deepseek-ai/dsh-sandbox'
-import { ShellExecutor } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@deepseek-ai/dsh-shell'
+import { Context } from '@ss200052/cordis'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import { type SessionId } from '@ss200052/genhai-session'
+import { createUnpublishedSession, MemorySessionDataService, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session/types'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { TOOL_ABORTED } from '@ss200052/genhai-tools'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@ss200052/genhai-agent-loop-testkit'
+import LocalJobRegistry from '@ss200052/genhai-jobs-local'
+import * as ToolTasks from '@ss200052/genhai-tool-jobs'
+import { SandboxPreparationError } from '@ss200052/genhai-sandbox'
+import { ShellExecutor } from '@ss200052/genhai-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@ss200052/genhai-shell'
 import { renderPwshPromoted } from '../src/render.ts'
-import * as ToolPwsh from '@deepseek-ai/dsh-tool-pwsh'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
+import * as ToolPwsh from '@ss200052/genhai-tool-pwsh'
+import * as BashEnvPlugin from '@ss200052/genhai-shell-env'
 import { processSources, ringDelta } from '../src/background.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const testToolSignal = new AbortController().signal
 
@@ -72,7 +72,7 @@ class FakePwsh extends ShellExecutor {
       onExpiry: request.onExpiry ?? 'kill',
       stdoutMaxBytes: request.stdoutMaxBytes ?? 64_000,
       ...request.signal ? { signal: request.signal } : {},
-      ...request.dshEnv !== undefined ? { dshEnv: request.dshEnv } : {},
+      ...request.genhaiEnv !== undefined ? { genhaiEnv: request.genhaiEnv } : {},
       sandboxPolicy: request.sandboxPolicy,
     }
   }
@@ -509,7 +509,7 @@ describe('foreground commands as jobs (pwsh)', () => {
   })
 
   it('runs under the deadline kill when no job controller serves the owner', async () => {
-    // The same composition minus dsh-tool-jobs: the registry exists, so the
+    // The same composition minus genhai-tool-jobs: the registry exists, so the
     // job-backed variant is registered, but admission refuses at the start
     // and the call runs under the executor's deadline instead.
     const ctx = new Context()

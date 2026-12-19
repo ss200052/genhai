@@ -3,14 +3,14 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, it } from 'vitest'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
+import AgentRegistry from '@ss200052/genhai-agent'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import WorkingDirectoryService from '@ss200052/genhai-working-directory'
 import { omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 import WorktreeService from '../src/index.ts'
 import { UnusedSandbox } from './harness.ts'
@@ -21,7 +21,7 @@ afterEach(async () => {
 })
 
 it('keeps its own instance off the generated Settings pages', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-worktree-settings-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-worktree-settings-'))
   cleanups.push(() => rm(root, { recursive: true, force: true }))
   await omitsGeneratedPage(async (ctx) => {
     await ctx.plugin(PersistedSessionDataService)

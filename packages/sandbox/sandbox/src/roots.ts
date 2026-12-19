@@ -2,13 +2,13 @@
  * Derives workspace, extra and platform temp roots for Seatbelt and filesystem checks. Linux runners
  * express grants separately through mounts and launcher flags.
  * @see [Modes and enforcement](../README.md#modes-and-enforcement)
- * @module dsh-sandbox/roots
+ * @module genhai-sandbox/roots
  */
 
 import { realpathSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { relative } from 'node:path'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@ss200052/genhai-error'
 import type { SandboxExecutionPolicy } from './index.ts'
 
 /** A workspace root or explicit directory grant cannot be enforced without changing the caller's selected path. */

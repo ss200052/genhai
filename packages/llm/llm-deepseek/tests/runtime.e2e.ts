@@ -1,21 +1,21 @@
-import * as Protocol from '@deepseek-ai/dsh-llm-deepseek'
+import * as Protocol from '@ss200052/genhai-llm-deepseek'
 import { readFileSync } from 'node:fs'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime, { createToolResultMessage, createUserMessage, type ToolCallId, type ReasoningEffortId, createMessage, createSystemMessage } from '@deepseek-ai/dsh-llm'
-import type { Message, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import AttachmentStore from '@deepseek-ai/dsh-attachment'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment/types'
-import LocalAttachments from '@deepseek-ai/dsh-attachment-local'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry from '@ss200052/genhai-agent'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LlmRuntime, { createToolResultMessage, createUserMessage, type ToolCallId, type ReasoningEffortId, createMessage, createSystemMessage } from '@ss200052/genhai-llm'
+import type { Message, ToolSchema } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import AttachmentStore from '@ss200052/genhai-attachment'
+import type { AttachmentId, ImageVariantId } from '@ss200052/genhai-attachment/types'
+import LocalAttachments from '@ss200052/genhai-attachment-local'
 import type {
   ImageAttachmentLimits,
   ImageAttachmentRef,
@@ -23,17 +23,17 @@ import type {
   RequestImageAttachment,
   SaveImageAttachment,
   StoredImageAttachment,
-} from '@deepseek-ai/dsh-attachment'
-import { LocalCredentialProvider } from '@deepseek-ai/dsh-credentials-local'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import * as PluginPackageInventoryDeepSeek from '@deepseek-ai/dsh-plugin-package-inventory-deepseek'
-import * as SessionLogDeepSeek from '@deepseek-ai/dsh-session-log-deepseek'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import type { Options as Config } from '@deepseek-ai/dsh-llm-deepseek'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@ss200052/genhai-attachment'
+import { LocalCredentialProvider } from '@ss200052/genhai-credentials-local'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import DeepSeekLlmApiExtensionRegistry from '@ss200052/genhai-deepseek-llm-api-extensions'
+import * as PluginPackageInventoryss200052 from '@ss200052/genhai-plugin-package-inventory-deepseek'
+import * as SessionLogss200052 from '@ss200052/genhai-session-log-deepseek'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import type { Options as Config } from '@ss200052/genhai-llm-deepseek'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 import type { WireRequest } from '../src/wire-types.ts'
 import { assemble, type AssembledResult } from './assemble.ts'
 
@@ -108,8 +108,8 @@ class E2eAttachmentStore extends AttachmentStore {
 }
 
 beforeEach(async () => {
-  identityHome = await mkdtemp(join(tmpdir(), 'dsh-e2e-user-id-'))
-  vi.stubEnv('DSH_HOME', identityHome)
+  identityHome = await mkdtemp(join(tmpdir(), 'genhai-e2e-user-id-'))
+  vi.stubEnv('GENHAI_HOME', identityHome)
 })
 
 async function harness(model: string, config: Partial<Config> = {}) {
@@ -118,7 +118,7 @@ async function harness(model: string, config: Partial<Config> = {}) {
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(E2eAttachmentStore)
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek, {
+  await ctx.plugin(Llmss200052, {
     baseURL: Protocol.PUBLIC_BASE_URL,
     ...model === VISION ? { models: [{ id: VISION, inputModalities: ['text', 'image'] }] } : {},
     ...config,
@@ -164,7 +164,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(LocalAttachments)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL, maxTokens: 4096 })
+    await ctx.plugin(Llmss200052, { baseURL: Protocol.PUBLIC_BASE_URL, maxTokens: 4096 })
     const model = 'deepseek-flash'
     await expect(ctx.llm.resolveModelInfo('deepseek-official', model)).resolves.toMatchObject({
       inputModalities: ['text', 'image'], systemPromptUpdate: 'in-history',
@@ -224,7 +224,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       })
       expect(
         result.finish.kind,
-        `DeepSeek vision result: ${JSON.stringify(result.finish)}`,
+        `ss200052 vision result: ${JSON.stringify(result.finish)}`,
       ).toBe('stop')
       expect(textOf(result).trim().length).toBeGreaterThan(0)
       expect(uploadedFile).toMatch(/^file-api-/u)
@@ -243,10 +243,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(SessionStore)
     await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
-    await ctx.plugin(SessionLogDeepSeek, { enabled: true })
-    await ctx.plugin(PluginPackageInventoryDeepSeek)
+    await ctx.plugin(SessionLogss200052, { enabled: true })
+    await ctx.plugin(PluginPackageInventoryss200052)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL, thinking: 'disabled' })
+    await ctx.plugin(Llmss200052, { baseURL: Protocol.PUBLIC_BASE_URL, thinking: 'disabled' })
     const parent = await createLiveSession(ctx, { id: brandString<SessionId>('real-subagent-header-parent') })
     const session = await createLiveSession(ctx, {
       id: brandString<SessionId>('real-extension-fields'),
@@ -262,13 +262,13 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     })
     expect(result.finish.kind).toBe('stop')
     expect(textOf(result).toLowerCase()).toContain('pong')
-    expect(SessionLogDeepSeek.acceptedThrough(session)).toBe(0)
+    expect(SessionLogss200052.acceptedThrough(session)).toBe(0)
   })
 
   it('serves a real request with the key held only by a credentials-local document', async () => {
     const key = process.env.DEEPSEEK_API_KEY
     if (key === undefined) throw new Error('e2e ran without DEEPSEEK_API_KEY')
-    const dir = await mkdtemp(join(tmpdir(), 'dsh-e2e-credentials-'))
+    const dir = await mkdtemp(join(tmpdir(), 'genhai-e2e-credentials-'))
     try {
       // JSON.stringify quotes the value: YAML is a JSON superset, so a real
       // key survives whatever characters it happens to carry.
@@ -281,7 +281,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(LocalCredentialProvider, { path: join(dir, '.credentials.yaml'), watch: false })
       await ctx.plugin(DeepSeekAuth)
-      await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL })
+      await ctx.plugin(Llmss200052, { baseURL: Protocol.PUBLIC_BASE_URL })
 
       const result = await assemble(ctx, {
         model: FLASH,
@@ -336,7 +336,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       })
       expect(
         first.finish.kind,
-        `DeepSeek Flash tool-call turn finished as ${JSON.stringify(first.finish)}`,
+        `ss200052 Flash tool-call turn finished as ${JSON.stringify(first.finish)}`,
       ).toBe('tool-calls')
       const call = first.message.content.find(block => block.type === 'tool-call')
       expect(call).toBeDefined()
@@ -365,7 +365,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       })
       expect(
         second.finish.kind,
-        `DeepSeek Flash tool-result turn finished as ${JSON.stringify(second.finish)}`,
+        `ss200052 Flash tool-result turn finished as ${JSON.stringify(second.finish)}`,
       ).toBe('stop')
       expect(textOf(second).toLowerCase()).toMatch(/sunny|22/)
     },

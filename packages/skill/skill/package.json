@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-skill",
-  "description": "Agent skill provider registry for the DeepSeek Harness",
+  "name": "@ss200052/genhai-skill",
+  "description": "Agent skill provider registry for the genhai",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/skill/skill"
   },
   "type": "module",
@@ -32,19 +32,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-scope": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-scope": "workspace:*"
   }
 }

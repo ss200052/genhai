@@ -1,15 +1,15 @@
 /** Compiled worker for Client history folding, live Assistant text, and tool preparation. */
 
 import { performance } from 'node:perf_hooks'
-import { Context } from '@deepseek-ai/cordis'
-import { AssistantStreamAccumulator } from '@deepseek-ai/dsh-llm/assistant-stream'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { LlmAttemptId, ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import type { ChatNode, ChatSnapshot } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ConversationNode, ToolCallBlock } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SessionEventLikeEntry } from '@deepseek-ai/dsh-api-session-controller/client'
+import { Context } from '@ss200052/cordis'
+import { AssistantStreamAccumulator } from '@ss200052/genhai-llm/assistant-stream'
+import { brandString } from '@ss200052/genhai-brand'
+import type { LlmAttemptId, ToolCallId } from '@ss200052/genhai-llm/types'
+import type { StreamChunk } from '@ss200052/genhai-llm'
+import type { SessionEvent } from '@ss200052/genhai-session/types'
+import type { ChatNode, ChatSnapshot } from '@ss200052/genhai-client-ui-chat/client'
+import type { ConversationNode, ToolCallBlock } from '@ss200052/genhai-client-ui-conversation/client'
+import type { SessionEventLikeEntry } from '@ss200052/genhai-api-session-controller/client'
 // These Client-only fold modules have no plain-Node package export and are compiled into this worker.
 import { ConversationNodeAssembler } from '../../packages/client/ui-conversation/src/client/conversation/assembler.ts'
 import { ConversationEventRegistry } from '../../packages/client/ui-conversation/src/client/conversation/event-registry.ts'
@@ -453,12 +453,12 @@ function streamingText(assembler: ConversationNodeAssembler, blockType: Streamin
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@deepseek-ai/dsh-brand': import.meta.resolve('@deepseek-ai/dsh-brand'),
-  '@deepseek-ai/dsh-client-store': import.meta.resolve('@deepseek-ai/dsh-client-store'),
-  '@deepseek-ai/dsh-llm/assistant-stream': import.meta.resolve('@deepseek-ai/dsh-llm/assistant-stream'),
-  '@deepseek-ai/dsh-session/types': import.meta.resolve('@deepseek-ai/dsh-session/types'),
-  '@deepseek-ai/dsh-token-meter/client': import.meta.resolve('@deepseek-ai/dsh-token-meter/client'),
-  '@deepseek-ai/dsh-util-values': import.meta.resolve('@deepseek-ai/dsh-util-values'),
+  '@ss200052/genhai-brand': import.meta.resolve('@ss200052/genhai-brand'),
+  '@ss200052/genhai-client-store': import.meta.resolve('@ss200052/genhai-client-store'),
+  '@ss200052/genhai-llm/assistant-stream': import.meta.resolve('@ss200052/genhai-llm/assistant-stream'),
+  '@ss200052/genhai-session/types': import.meta.resolve('@ss200052/genhai-session/types'),
+  '@ss200052/genhai-token-meter/client': import.meta.resolve('@ss200052/genhai-token-meter/client'),
+  '@ss200052/genhai-util-values': import.meta.resolve('@ss200052/genhai-util-values'),
 })
 const scope = new Context()
 try {

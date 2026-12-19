@@ -1,6 +1,6 @@
 /** Group bodies render their declared preferences without duplicating card chrome. */
-import type { PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SettingsGeneralGroupItemSlot } from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { PropsRenderSlots, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type { SettingsGeneralGroupItemSlot } from '@ss200052/genhai-client-ui-settings/client'
 
 type GroupProps<K extends 'settings.general.item' | SettingsGeneralGroupItemSlot> = PropsRuntime<'settings.general.group'> & PropsRenderSlots<K>
 

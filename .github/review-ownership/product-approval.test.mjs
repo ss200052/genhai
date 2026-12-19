@@ -21,7 +21,7 @@ const exec = promisify(execFile)
 const policyPaths = JSON.parse(await readFile(new URL('approval-policy.json', import.meta.url), 'utf8')).productApprovalPaths
 
 async function createTempGitRepo(t) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-product-approval-test-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-product-approval-test-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const git = async (...args) => {
     const { stdout } = await exec('git', ['-C', root, ...args], {
@@ -419,7 +419,7 @@ test('productApprovalScope fetches via isolated bare repo, deepens when needed, 
   }
   const masterTip = await git('rev-parse', 'HEAD')
 
-  const remoteRoot = await mkdtemp(join(tmpdir(), 'dsh-product-approval-remote-'))
+  const remoteRoot = await mkdtemp(join(tmpdir(), 'genhai-product-approval-remote-'))
   t.after(() => rm(remoteRoot, { recursive: true, force: true }))
   const bareRemote = join(remoteRoot, 'owner', 'repo.git')
   await mkdir(dirname(bareRemote), { recursive: true })

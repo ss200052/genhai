@@ -1,6 +1,6 @@
 /** Failures of execution host runs. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@ss200052/genhai-llm'
 import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED, EXEC_HOST_PROTOCOL_UNSUPPORTED } from './protocol.ts'
 import { SANDBOX_DENIED, SANDBOX_UNAVAILABLE } from './sandbox.ts'
 import type { ExecHostRemoteFailure } from './types.ts'

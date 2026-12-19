@@ -1,28 +1,28 @@
 import { access, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, prepareStoredSession, unsupportedInbox, unsupportedModel, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import type { ConfinedArgv, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { buildSessionHeader, type SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type { Session } from '@deepseek-ai/dsh-session'
-import * as SessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionProjectionCache from '@deepseek-ai/dsh-session-projection-cache'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import type { SessionEventSearchPage, SessionSearchHit, SessionSearchPage } from '@deepseek-ai/dsh-session-query'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import WorkspaceRegistry from '@deepseek-ai/dsh-workspace'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import { createLiveSession, prepareStoredSession, unsupportedInbox, unsupportedModel, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import type { ConfinedArgv, SandboxMode } from '@ss200052/genhai-sandbox'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import { buildSessionHeader, type SessionId, SessionLogOffset } from '@ss200052/genhai-session'
+import SessionStore, { appendPluginRecord } from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import type { Session } from '@ss200052/genhai-session'
+import * as SessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SessionProjectionCache from '@ss200052/genhai-session-projection-cache'
+import SessionQueryEngine from '@ss200052/genhai-session-query'
+import type { SessionEventSearchPage, SessionSearchHit, SessionSearchPage } from '@ss200052/genhai-session-query'
+import Storage from '@ss200052/genhai-storage'
+import { DomainFacility } from '@ss200052/genhai-storage-domain'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import WorkingDirectoryService from '@ss200052/genhai-working-directory'
+import WorkspaceRegistry from '@ss200052/genhai-workspace'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import type {} from '../src/archive.ts'
 import WorktreeService, { CREATED_RECORD, worktreeProjection } from '../src/index.ts'
@@ -32,7 +32,7 @@ import * as removal from '../src/removal.ts'
 import { git, repository, UnusedSandbox } from './harness.ts'
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 /** Archive tests only use the query service's listing and observation APIs. */
 class ArchiveQueries extends SessionQueryEngine {
@@ -76,7 +76,7 @@ async function fixture(options: {
   /** Point the deployment's default directory inside the checkout the fixture creates. */
   defaultInWorktree?: boolean
 } = {}) {
-  const temporary = await realpath(await mkdtemp(join(tmpdir(), 'dsh-worktree-archive-')))
+  const temporary = await realpath(await mkdtemp(join(tmpdir(), 'genhai-worktree-archive-')))
   cleanups.push(() => rm(temporary, { recursive: true, force: true }))
   const root = await repository(temporary)
   const ctx = new Context()

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-text-to-speech-deepseek",
-  "description": "DeepSeek speech synthesis through the /v1/tools/tts API, authenticated by the DeepSeek account or API key",
+  "name": "@ss200052/genhai-text-to-speech-deepseek",
+  "description": "ss200052 speech synthesis through the /v1/tools/tts API, authenticated by the ss200052 account or API key",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/experimental/text-to-speech-deepseek"
   },
   "type": "module",
@@ -32,22 +32,22 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
+    "@ss200052/genhai-timeout": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-deepseek-auth": "workspace:*",
+    "@ss200052/genhai-text-to-speech": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-deepseek-auth": "workspace:*",
+    "@ss200052/genhai-text-to-speech": "workspace:*",
+    "@ss200052/genhai-deepseek-account": "workspace:*"
   }
 }

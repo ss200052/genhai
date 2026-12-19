@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-file-reference-local",
+  "name": "@ss200052/genhai-file-reference-local",
   "description": "ctx.fileReferences provider with bounded fuzzy indexes over the local filesystem or the selected execution host",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/context/file-reference-local"
   },
   "type": "module",
@@ -32,33 +32,33 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-file-reference": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-working-directory": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-exec-host": "workspace:*"
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-file-reference": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-tool-registry-native": "workspace:*",
+    "@ss200052/genhai-tool-testkit": "workspace:*",
+    "@ss200052/genhai-tools": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-working-directory": "workspace:*",
+    "@ss200052/genhai-fs-local": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*",
+    "@ss200052/genhai-session-data-persisted": "workspace:*",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-exec-host": "workspace:*"
   }
 }

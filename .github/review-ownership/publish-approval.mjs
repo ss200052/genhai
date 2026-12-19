@@ -77,7 +77,7 @@ export function parseReviewResult(source) {
  * installation token, Product Approver team reads use the members-read App installation token,
  * status-comment mutations use the approval App's installation token, and review writes use the
  * machine-user PAT.
- * @param {{event: unknown, policySource: string, productApprovalTeamSource?: string, readApi: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, teamApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, commentApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, reviewApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, reviewResult?: {schemaVersion: 1, complete: boolean, markdown: string} | null, getOwnership?: typeof productionOwnership, getMergedCount?: typeof countMergedAuthorPulls, getProductApproval?: typeof productApprovalScope, write?: (line: string) => void}} options Runtime inputs; readApi owns every repository read, teamApi owns organization team-member reads when DSH_PRODUCT_APPROVAL_TEAM is set, commentApi owns creating, updating, and deleting the status comment, reviewApi is optional until an approval submit or dismissal, reviewResult is the advisory review coverage status, and each write client fails only when the phase that needs it starts.
+ * @param {{event: unknown, policySource: string, productApprovalTeamSource?: string, readApi: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, teamApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, commentApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, reviewApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, reviewResult?: {schemaVersion: 1, complete: boolean, markdown: string} | null, getOwnership?: typeof productionOwnership, getMergedCount?: typeof countMergedAuthorPulls, getProductApproval?: typeof productApprovalScope, write?: (line: string) => void}} options Runtime inputs; readApi owns every repository read, teamApi owns organization team-member reads when GENHAI_PRODUCT_APPROVAL_TEAM is set, commentApi owns creating, updating, and deleting the status comment, reviewApi is optional until an approval submit or dismissal, reviewResult is the advisory review coverage status, and each write client fails only when the phase that needs it starts.
  * @returns {Promise<Awaited<ReturnType<typeof evaluateApproval>>>} Evaluated approval decision.
  */
 export async function runApprovalCheck({ event, policySource, productApprovalTeamSource, readApi, teamApi, commentApi, reviewApi, reviewResult = null, getOwnership = productionOwnership, getMergedCount = countMergedAuthorPulls, getProductApproval = productApprovalScope, write = line => process.stdout.write(`${line}\n`) }) {
@@ -341,7 +341,7 @@ function writeProductApprovalLog(write, productApproval, draft) {
   if (draft) {
     write('Product approval: not evaluated (draft).')
   } else if (productApproval === null) {
-    write('Product approval: disabled (DSH_PRODUCT_APPROVAL_TEAM is not set).')
+    write('Product approval: disabled (GENHAI_PRODUCT_APPROVAL_TEAM is not set).')
   } else if (productApproval.approvers.length > 0) {
     write(`Product approval (${productApproval.team}): satisfied by ${productApproval.approvers.map(login => `@${login}`).join(', ')}.`)
   } else if (!productApproval.required) {
@@ -387,15 +387,15 @@ function remainingPoints(points, required) {
 // request the configured scope does not select even if that filter stops applying.
 function requireReviewScope(scope, pullNumber) {
   if (scope === undefined || scope === '') {
-    throw new Error('DSH_APPROVAL_REVIEW_SCOPE is not set; refusing to publish a machine review')
+    throw new Error('GENHAI_APPROVAL_REVIEW_SCOPE is not set; refusing to publish a machine review')
   }
   if (scope === 'all') return
   const number = Number(scope)
   if (!CANONICAL_PULL_NUMBER.test(scope) || !Number.isSafeInteger(number)) {
-    throw new Error(`DSH_APPROVAL_REVIEW_SCOPE must be 'all' or a canonical pull-request number, not ${JSON.stringify(scope)}`)
+    throw new Error(`GENHAI_APPROVAL_REVIEW_SCOPE must be 'all' or a canonical pull-request number, not ${JSON.stringify(scope)}`)
   }
   if (number !== pullNumber) {
-    throw new Error(`DSH_APPROVAL_REVIEW_SCOPE selects pull request #${number}, not #${pullNumber}`)
+    throw new Error(`GENHAI_APPROVAL_REVIEW_SCOPE selects pull request #${number}, not #${pullNumber}`)
   }
 }
 
@@ -421,7 +421,7 @@ async function main() {
   const commentToken = process.env.COMMENT_TOKEN
   const reviewApi = reviewToken ? createGitHubApi({ token: reviewToken, apiUrl }) : undefined
   // Both outputs come from the same pinned installation-token mint. Do not construct a client for a foreign App.
-  const commentApi = commentToken && process.env.COMMENT_APP_SLUG === 'dsh-weighted-approval'
+  const commentApi = commentToken && process.env.COMMENT_APP_SLUG === 'genhai-weighted-approval'
     ? createGitHubApi({ token: commentToken, apiUrl }) : undefined
   purgeWriteCredentials()
   event = await resolveApprovalEvent({ event, readApi })
@@ -429,14 +429,14 @@ async function main() {
     process.stdout.write('Skipped an issue, closed pull request, or superseded pull-request head.\n')
     return
   }
-  requireReviewScope(process.env.DSH_APPROVAL_REVIEW_SCOPE, pullRequestFromEvent(event).number)
+  requireReviewScope(process.env.GENHAI_APPROVAL_REVIEW_SCOPE, pullRequestFromEvent(event).number)
   const reviewResult = process.env.REVIEW_RESULT_HEAD_SHA === pullRequestFromEvent(event).headSha
     ? parseReviewResult(process.env.REVIEW_RESULT_JSON)
     : null
   await runApprovalCheck({
     event,
     policySource,
-    productApprovalTeamSource: process.env.DSH_PRODUCT_APPROVAL_TEAM,
+    productApprovalTeamSource: process.env.GENHAI_PRODUCT_APPROVAL_TEAM,
     readApi,
     teamApi,
     commentApi,

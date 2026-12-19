@@ -1,7 +1,7 @@
 /** Reports the current browser's display details for one authenticated presence stream. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-device-info/client'
-import type { BrowserDeviceInfo } from '@deepseek-ai/dsh-client-ui-device-info/types'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-ui-device-info/client'
+import type { BrowserDeviceInfo } from '@ss200052/genhai-client-ui-device-info/types'
 import type { BrowserDetailsReport } from '../types.ts'
 
 function displayDetails(info: BrowserDeviceInfo): BrowserDetailsReport | undefined {

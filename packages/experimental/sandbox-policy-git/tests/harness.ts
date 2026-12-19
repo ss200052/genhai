@@ -4,19 +4,19 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedInbox, unsupportedModel, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedInbox, unsupportedModel, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import type { FileSystem } from '@ss200052/genhai-fs'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import { type SessionId, SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import WorkingDirectoryService from '@ss200052/genhai-working-directory'
 
 const execute = promisify(execFile)
 
@@ -46,7 +46,7 @@ export async function cleanup(): Promise<void> {
  * @param parent - directory to create it in; the real sandbox suites pass one outside the temporary areas.
  */
 export async function scratch(parent = tmpdir()): Promise<{ base: string; repo: string }> {
-  const base = await realpath(await mkdtemp(join(parent, 'dsh-sandbox-policy-git-')))
+  const base = await realpath(await mkdtemp(join(parent, 'genhai-sandbox-policy-git-')))
   cleanups.push(() => rm(base, { recursive: true, force: true }))
   return { base, repo: await repository(base, 'repo') }
 }

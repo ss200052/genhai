@@ -1,7 +1,7 @@
 /**
  * Default Agent driver over queued turns and step-boundary input. Every request
  * is derived from the session log.
- * @module dsh-agent-loop/agent
+ * @module genhai-agent-loop/agent
  */
 
 import type {
@@ -16,27 +16,27 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestErrorAction,
-} from '@deepseek-ai/dsh-agent'
-import { AgentModel, agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-agent'
+import { AgentModel, agentEvents, assembleContextFor } from '@ss200052/genhai-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@ss200052/genhai-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals } from '@deepseek-ai/dsh-session-store'
-import { renderContextSections } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { ToolBatchExecutionError } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Context } from '@deepseek-ai/cordis'
+} from '@ss200052/genhai-llm'
+import { assertNever, deepFreeze } from '@ss200052/genhai-util-values'
+import type { Scope } from '@ss200052/genhai-scope'
+import { createScope } from '@ss200052/genhai-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@ss200052/genhai-session'
+import { ToolCallRecovery } from '@ss200052/genhai-session'
+import { canonicalHeader, headerEquals } from '@ss200052/genhai-session-store'
+import { renderContextSections } from '@ss200052/genhai-system-prompt'
+import type { PromptAssembly } from '@ss200052/genhai-system-prompt'
+import { ToolBatchExecutionError } from '@ss200052/genhai-tools'
+import { ToolStep } from '@ss200052/genhai-tools/pipeline'
+import type { Context } from '@ss200052/cordis'
 import { ReactLoopInbox, type InboxProjectionState } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'
 import { AssistantStreamAttempt } from './assistant-stream.ts'

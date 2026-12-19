@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-fs-exec-host",
-  "description": "Filesystem operations of a registered execution host for DeepSeek Harness — the ctx.fs rules applied where the file lives",
+  "name": "@ss200052/genhai-fs-exec-host",
+  "description": "Filesystem operations of a registered execution host for genhai — the ctx.fs rules applied where the file lives",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/fs/fs-exec-host"
   },
   "type": "module",
@@ -30,19 +30,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/genhai-fs": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-file-operations": "workspace:*",
+    "@ss200052/genhai-util-file-operations": "workspace:*",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-fs-patch": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-exec-host": "workspace:*",
+    "@ss200052/genhai-fs": "workspace:*",
+    "@ss200052/genhai-fs-local": "workspace:*",
+    "@ss200052/genhai-fs-patch": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*"
   }
 }

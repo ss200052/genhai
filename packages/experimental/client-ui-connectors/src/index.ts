@@ -7,19 +7,19 @@
 import { createHash, createHmac, randomBytes } from 'node:crypto'
 import { homedir } from 'node:os'
 import { isDeepStrictEqual } from 'node:util'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-app-boot'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import { credentialKey, type CredentialKey, type CredentialProvider, type CredentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-launch-environment'
-import type {} from '@deepseek-ai/dsh-mcp-account'
-import type McpServerManager from '@deepseek-ai/dsh-mcp-manager'
-import { Config as ServerRowConfig } from '@deepseek-ai/dsh-mcp-manager/server'
-import type { ChangeResult, PluginEntryId, PluginManager } from '@deepseek-ai/dsh-plugin-manager'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import { FiberState, type Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-app-boot'
+import { brandString } from '@ss200052/genhai-brand'
+import type ConfigEditor from '@ss200052/genhai-config-editor'
+import { credentialKey, type CredentialKey, type CredentialProvider, type CredentialRef } from '@ss200052/genhai-credentials'
+import type {} from '@ss200052/genhai-launch-environment'
+import type {} from '@ss200052/genhai-mcp-account'
+import type McpServerManager from '@ss200052/genhai-mcp-manager'
+import { Config as ServerRowConfig } from '@ss200052/genhai-mcp-manager/server'
+import type { ChangeResult, PluginEntryId, PluginManager } from '@ss200052/genhai-plugin-manager'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import { assertNever, type JsonValue } from '@ss200052/genhai-util-values'
 import { directoriesAmong, readSources, type ImportCandidate } from './import/index.ts'
 import { serverCopy } from './server-copy.ts'
 import { credentialRef, draftFromEntry, entryFromDraft, entryRefs, holdsExpression, ownedRefs, validateDraft } from './server-form.ts'
@@ -30,7 +30,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** The Connectors tab's custom MCP servers; present while the Connectors bundle is enabled. */
     connectors: Connectors
@@ -38,7 +38,7 @@ declare module '@deepseek-ai/cordis' {
 }
 
 /** The module name of the MCP manager's server row plugin. */
-const SERVER_ROW = '@deepseek-ai/dsh-mcp-manager/server'
+const SERVER_ROW = '@ss200052/genhai-mcp-manager/server'
 
 type Row = ReturnType<ConfigEditor['configuration']>[number]
 type RowConfig = Readonly<Record<string, JsonValue>>
@@ -639,7 +639,7 @@ function decide(
 function switchRefusal(result: ChangeResult): string | undefined {
   switch (result.application) {
     case 'applied': return undefined
-    case 'restart-required': return 'the switch is saved and takes effect after DSH restarts'
+    case 'restart-required': return 'the switch is saved and takes effect after GENHAI restarts'
     case 'overridden': return 'a home patch or command-line overlay decides whether this server is on'
     case 'failed':
     case 'cancelled': return result.error?.diagnostic ?? result.error?.code ?? 'the plugin manager did not apply the switch'

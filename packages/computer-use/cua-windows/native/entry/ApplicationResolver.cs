@@ -1,7 +1,7 @@
 // Optional Shell identity observations for consent. The private Windows 8+ interface may be unavailable.
 using System.Runtime.InteropServices;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal static class ApplicationResolver
 {

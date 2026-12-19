@@ -60,7 +60,7 @@ Events `10 .. 13` are the continuation.
 | Session Controller | `packages/api/session-controller` | `forkSession(sessionId, plan)` | Observe the source, resolve the cut, compose the Agent preset, publish the child, attach the Workspace, map failures to `RemoteError` | Feature names, feature state |
 | Feature callers | `session.fork`, `sidechat.fork` | `plan(source)` | Source eligibility, cut choice, child header fields, durable resets | The source's event array, `persistedEventCount`, storage |
 
-`CreateAgentOptions.parentSource` stays: the fork subagent in [`dsh-subagent`](../../../../packages/subagent/subagent/src/manager.ts) passes `seed` and `parentSource` to `agents.create` with a cut bounded by its caller. That caller is outside this Note.
+`CreateAgentOptions.parentSource` stays: the fork subagent in [`genhai-subagent`](../../../../packages/subagent/subagent/src/manager.ts) passes `seed` and `parentSource` to `agents.create` with a cut bounded by its caller. That caller is outside this Note.
 
 #### SessionPersistence
 
@@ -186,9 +186,9 @@ Steps 2 and 3 are independent of each other.
 
 ## Alternatives considered
 
-**Persistence builds the `forked` closers, or stores the cut and lets a higher layer append them.** Rejected. The closers and their model-facing wording belong to `@deepseek-ai/dsh-session`. Appending them in a second write leaves a stored child with an open turn, which a write open would close as `interrupted`.
+**Persistence builds the `forked` closers, or stores the cut and lets a higher layer append them.** Rejected. The closers and their model-facing wording belong to `@ss200052/genhai-session`. Appending them in a second write leaves a stored child with an open turn, which a write open would close as `interrupted`.
 
-**A separate `@deepseek-ai/dsh-session-fork` package for cut resolution.** Rejected for now. Its only caller would be `forkSession`. The cut rules read `agent/inbox/spliced`, which `@deepseek-ai/dsh-agent` declares, so the package would depend on the Agent package it was meant to stay independent of. A package becomes worthwhile when a second caller needs the same rules without the Session Controller; the fork subagent is the candidate, and its bounded cut is not one of the four.
+**A separate `@ss200052/genhai-session-fork` package for cut resolution.** Rejected for now. Its only caller would be `forkSession`. The cut rules read `agent/inbox/spliced`, which `@ss200052/genhai-agent` declares, so the package would depend on the Agent package it was meant to stay independent of. A package becomes worthwhile when a second caller needs the same rules without the Session Controller; the fork subagent is the candidate, and its bounded cut is not one of the four.
 
 **Drop the whole enclosing turn when `message-before` names a steering message.** Rejected. A steering message that starts step `k > 1` is admitted after steps `1 .. k - 1` and their tool results are complete in the log. Cutting at step `k - 1`'s `step/end` keeps that work and closes the turn as `forked`.
 

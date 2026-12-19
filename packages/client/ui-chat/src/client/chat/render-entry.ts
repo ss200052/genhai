@@ -1,6 +1,6 @@
 /** Stable React identities for the two grouping reference kinds. */
-import type { RenderEntry } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { RenderEntry } from '@ss200052/genhai-client-ui-conversation/client'
+import { assertNever } from '@ss200052/genhai-util-values'
 
 /**
  * Identify a rendering position independently of presentation mode.

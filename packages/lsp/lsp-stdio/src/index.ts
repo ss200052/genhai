@@ -2,26 +2,26 @@
  * Shares one lazily started language server per provider and canonical workspace. File reads and process
  * launches must target the same host. Disposal unregisters providers and stops their servers.
  * @see [What a query does](../README.md#what-a-query-does)
- * @module @deepseek-ai/dsh-lsp-stdio
+ * @module @ss200052/genhai-lsp-stdio
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { LspError, type LspProviderId } from '@deepseek-ai/dsh-lsp'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { LspError, type LspProviderId } from '@ss200052/genhai-lsp'
+import { HarnessError } from '@ss200052/genhai-error'
 import type {
   LspProvider,
   LspProviderQuery,
   LspQueryResult,
-} from '@deepseek-ai/dsh-lsp'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+} from '@ss200052/genhai-lsp'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
 import { abortable, abortError } from './abort.ts'
 import { canonicalizeWorkspace, readHostSource } from './host.ts'
 import type { HostWorkspace } from './host.ts'
 import { LspInstance } from './instance.ts'
 import type { ConnectionSpawner } from './connection.ts'
 import type { InstanceSpec } from './instance.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 /** Cordis plugin name for loader diagnostics. */
 export const name = 'lsp-stdio'

@@ -1,7 +1,7 @@
 /** Repository-facing Host package entry over the mirrored implementation tree. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import { apply as applyHost, type HostPluginConfig } from './host/plugin.ts'
 import { resolveInspectorOptions } from './host/bridge/controller.ts'
 import type { CordisRuntimeTreeReader } from './shared/cordis/reader.ts'
@@ -52,7 +52,7 @@ export interface InspectorService {
   readonly stalls: StallProfileReader
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Publish Host-realm observations and query the shared Inspector state. */
     inspector: InspectorService

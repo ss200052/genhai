@@ -1,7 +1,7 @@
 // The portable tests compile the production executor loop with controlled clock, delay and action endpoints.
-using DeepSeek.Cua.Protocol;
+using ss200052.Cua.Protocol;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal sealed class ClientState { }
 internal sealed class RequestContext { }

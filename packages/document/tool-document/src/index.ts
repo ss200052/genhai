@@ -5,25 +5,25 @@
  * one source byte before the service runs, so a cached result never answers a call that cannot read the source.
  * Converted files stay in the Office kit's private output store; the model copies them into the workspace with the
  * shell, so these tools write no workspace file.
- * @module @deepseek-ai/dsh-tool-document
+ * @module @ss200052/genhai-tool-document
  */
 
 import { basename } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { AttachmentError, type ImageAttachmentRef, type ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import { FsError, type FsInfo, type FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-llm'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-skill'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { OfficeSourceKey } from '@deepseek-ai/dsh-office-kit/types'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent } from '@ss200052/genhai-agent'
+import { AttachmentError, type ImageAttachmentRef, type ImageMediaType } from '@ss200052/genhai-attachment'
+import { FsError, type FsInfo, type FsTarget } from '@ss200052/genhai-fs'
+import type {} from '@ss200052/genhai-llm'
+import { SubagentError } from '@ss200052/genhai-subagent'
+import type {} from '@ss200052/genhai-skill'
+import { brandString } from '@ss200052/genhai-brand'
+import type { OfficeSourceKey } from '@ss200052/genhai-office-kit/types'
 import { OfficeKitError, type OfficeDocumentExtension, type OfficeImageInputExtension, type OfficeKit,
-  type OfficeKitSource, type DocumentRenderer, type OfficeWorkbookExtension } from '@deepseek-ai/dsh-office-kit'
-import { defineTool, ToolContextUnavailableError, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type {} from '@deepseek-ai/dsh-working-directory'
+  type OfficeKitSource, type DocumentRenderer, type OfficeWorkbookExtension } from '@ss200052/genhai-office-kit'
+import { defineTool, ToolContextUnavailableError, type ToolExecution } from '@ss200052/genhai-tools'
+import { AgentToolRegistry } from '@ss200052/genhai-tools/pipeline'
+import type {} from '@ss200052/genhai-working-directory'
 import { checkParameterNames, checkRenderArguments, checkConversionArguments, extensionOf, inputFamily, OUTPUT_FORMATS,
   RECALCULATION_FORMATS,
   type OfficeRenderArgs, type OfficeConvertArgs, type OfficeRecalculateArgs, type OfficeFamily, type OfficeOperationName,

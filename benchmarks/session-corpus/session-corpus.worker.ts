@@ -4,28 +4,28 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import type SessionController from '@deepseek-ai/dsh-api-session-controller'
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { Session, validateSessionLog } from '@deepseek-ai/dsh-session-store'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@deepseek-ai/dsh-session-projection-cache'
-import type { CheckpointRecord } from '@deepseek-ai/dsh-session-projection-cache'
-import SqliteSessionQueryEngine from '@deepseek-ai/dsh-session-query-sqlite'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+import { Context } from '@ss200052/cordis'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@ss200052/genhai-agent-preset-registry'
+import RemoteAccessService from '@ss200052/genhai-api-remote-access'
+import type SessionController from '@ss200052/genhai-api-session-controller'
+import { currentSessionMessageProjections } from '@ss200052/genhai-session-format-catalog/message-projections'
+import { SessionLogOffset } from '@ss200052/genhai-session'
+import { Session, validateSessionLog } from '@ss200052/genhai-session-store'
+import type { SessionId } from '@ss200052/genhai-session'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@ss200052/genhai-session-projection-cache'
+import type { CheckpointRecord } from '@ss200052/genhai-session-projection-cache'
+import SqliteSessionQueryEngine from '@ss200052/genhai-session-query-sqlite'
+import * as SessionStatsPlugin from '@ss200052/genhai-session-stats'
+import SessionTitleService from '@ss200052/genhai-session-title'
+import * as SessionTurnOutlinePlugin from '@ss200052/genhai-session-turn-outline'
+import Storage from '@ss200052/genhai-storage'
+import * as StorageDomain from '@ss200052/genhai-storage-domain'
+import type { KvTable } from '@ss200052/genhai-storage-domain'
+import * as StorageJson from '@ss200052/genhai-storage-json'
+import TokenMeter from '@ss200052/genhai-token-meter'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { ANCHOR_COUNT } from './corpus-shape.ts'
@@ -365,10 +365,10 @@ async function measureFork(root: string, ranks: readonly number[]): Promise<Fork
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-api-session-controller',
-  '@deepseek-ai/dsh-session-persistence-jsonl',
-  '@deepseek-ai/dsh-session-query-sqlite',
-  '@deepseek-ai/dsh-session-projection-cache',
+  '@ss200052/genhai-api-session-controller',
+  '@ss200052/genhai-session-persistence-jsonl',
+  '@ss200052/genhai-session-query-sqlite',
+  '@ss200052/genhai-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: session-corpus.worker.js <root> <anchors anchors...|seed name count|list count|search|fork ranks...>'

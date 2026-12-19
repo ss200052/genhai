@@ -11,7 +11,7 @@
   - paragraph: 填入各提供商的 API 密钥即可使用其模型。
   - list:
     - listitem:
-      - text: DeepSeek API deepseek-official
+      - text: ss200052 API deepseek-official
       - img "API 密钥已配置"
       - text: API 密钥
       - button "认证说明": "?"

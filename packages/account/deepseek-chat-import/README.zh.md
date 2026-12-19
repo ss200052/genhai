@@ -1,15 +1,15 @@
 ---
-description: "DeepSeek 官网会话导入：在通用设置中从已登录的 DeepSeek 账号导入，或上传 deepseek_data ZIP，把最近的会话存为所选工作区中的会话。"
+description: "ss200052 官网会话导入：在通用设置中从已登录的 ss200052 账号导入，或上传 deepseek_data ZIP，把最近的会话存为所选工作区中的会话。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-deepseek-chat-import
+# @ss200052/genhai-deepseek-chat-import
 
 [English](README.md) | 中文
 
 ## 概述
 
-把 DeepSeek 官网（chat.deepseek.com）导出的会话带进 DSH 并继续对话。“设置 → 通用设置”的“数据管理”分组中有“导入 DeepSeek 会话”一行，它打开的对话框从已登录的 DeepSeek 账号取得会话，或上传 `deepseek_data-*.zip` 文件；Host 把最近的会话存为你所选工作区中的会话。导入的会话保留原始标题和时间，显示原有的提问及其附带文件、思考、联网搜索卡片、阅读链接和回答。
+把 ss200052 官网（chat.deepseek.com）导出的会话带进 GENHAI 并继续对话。“设置 → 通用设置”的“数据管理”分组中有“导入 ss200052 会话”一行，它打开的对话框从已登录的 ss200052 账号取得会话，或上传 `deepseek_data-*.zip` 文件；Host 把最近的会话存为你所选工作区中的会话。导入的会话保留原始标题和时间，显示原有的提问及其附带文件、思考、联网搜索卡片、阅读链接和回答。
 
 ## 目录
 
@@ -28,35 +28,35 @@ kind: "package-reference"
 
 ```yaml
 - id: deepseek-chat-import
-  name: '@deepseek-ai/dsh-deepseek-chat-import'
+  name: '@ss200052/genhai-deepseek-chat-import'
 ```
 
 Host 半包注入 `typert`、`connection`、`agents`、`sessionData`、`sessionPersistence` 和 `workspaceRegistry`，因此只有挂载了存储后端和 Agent factory 时才会运行导入，并在挂载了 `attachments` 与 `deepseekAccount` 时读取它们。浏览器半包注入 `remote`、`slots`、`locale` 和 `sessions`，挂载了 `accountUi`、`accountSignIn` 与 `remote.account` 时读取它们，注册一个 order 为 92 的 `settings.general.group.data.item` 行，位于[“数据管理”分组](../../client/ui-settings-general/README.zh.md#the-general-section)中 Session Log 上传行之后。只有 owner 能导入：两条导入路由只接受 owner Peer，`limits()` 拒绝其他所有 principal，该行也只对能调用 `deepseekChatImport/limits` 的 Peer 渲染。
 
 ### 导入会话导出
 
-1. 在 DeepSeek 官网导出全部会话，下载 `deepseek_data-*.zip` 文件。
-2. 打开“设置 → 通用设置”，在“数据管理”下点击“导入 DeepSeek 会话”一行的“导入”。
-3. 对话框有下文所述的两种来源时，先选择“上传 ZIP 文件”。把 ZIP 文件拖到虚线区域，或点击该区域选择文件；区域随后纵向显示文件图标、文件名、大小和描边的“重新选择”按钮。再次拖入时，该区域保持原高度并显示同一套 ZIP 拖放提示；拖走恢复原文件，松手则替换文件。文件名不以 `.zip` 结尾、浏览器也未报告为 ZIP 压缩包的文件会被直接拒绝，不上传。在“导入到”中保留预选的当前会话所在工作区，或选择其他工作区，或选择“添加工作区…”添加一个目录。其下方的一行提示说明导入是一次性的：之后在 DeepSeek 官网的对话不会同步过来。
+1. 在 ss200052 官网导出全部会话，下载 `deepseek_data-*.zip` 文件。
+2. 打开“设置 → 通用设置”，在“数据管理”下点击“导入 ss200052 会话”一行的“导入”。
+3. 对话框有下文所述的两种来源时，先选择“上传 ZIP 文件”。把 ZIP 文件拖到虚线区域，或点击该区域选择文件；区域随后纵向显示文件图标、文件名、大小和描边的“重新选择”按钮。再次拖入时，该区域保持原高度并显示同一套 ZIP 拖放提示；拖走恢复原文件，松手则替换文件。文件名不以 `.zip` 结尾、浏览器也未报告为 ZIP 压缩包的文件会被直接拒绝，不上传。在“导入到”中保留预选的当前会话所在工作区，或选择其他工作区，或选择“添加工作区…”添加一个目录。其下方的一行提示说明导入是一次性的：之后在 ss200052 官网的对话不会同步过来。
 4. 点击“导入”。对话框随后显示该文件、一行状态文字和进度条，只保留“取消”一个操作。在服务页面上，进度条显示上传百分比；如果页面通过自己的传输通道携带压缩包，则没有字节进度，进度条直接从 Host 读取压缩包开始。两种情况下随后都显示写入会话时的“正在导入 n/K”。进度条按阶段中可度量的部分填充；没有可度量的部分时改为滑动，包括第一个会话写入之前的导入阶段。关闭对话框会取消请求。
 5. 对话框报告导入了多少个会话、导入到哪个工作区。这一行下方用较小的字依次列出：多少个会话无法导入（错误色），多少个较早的会话超出上限。无论导入以何种方式结束，会话列表都会刷新，失败或取消之前已写入的会话随之出现。
 
-### 从 DeepSeek 账号导入
+### 从 ss200052 账号导入
 
-Host 挂载了 DeepSeek 账号服务、页面也有账号界面时，对话框多出第二个来源“从账号导入”，打开后默认选中它，无论是否已登录账号。两者缺一时，对话框只有上传一种来源。
+Host 挂载了 ss200052 账号服务、页面也有账号界面时，对话框多出第二个来源“从账号导入”，打开后默认选中它，无论是否已登录账号。两者缺一时，对话框只有上传一种来源。
 
-1. 按上文打开对话框，“从账号导入”已被选中。卡片显示已登录账号的头像、名称和掩码后的联系方式，对话框打开期间保存的账号发生变化时会重新读取；没有登录时显示“登录”，点击后打开 DeepSeek 登录对话框。
-2. 选择工作区，点击“导入”。Host 请求 DeepSeek 导出该账号的会话，等待导出完成，下载导出文件，再按上传压缩包的方式导入。对话框依次显示各阶段：请求导出、等待 DeepSeek、下载百分比，然后是“正在导入 n/K”。
-3. 在 DeepSeek 写导出期间关闭对话框，只停止本 Host 上的等待。再次点击“导入”会接着等待同一次导出，或在它完成后直接下载。
-4. 距上一次导出不久时，DeepSeek 可能拒绝重新导出。这时导入使用上一次的导出，结果中多一行说明该导出的生成时间，之后的新会话不在其中。
+1. 按上文打开对话框，“从账号导入”已被选中。卡片显示已登录账号的头像、名称和掩码后的联系方式，对话框打开期间保存的账号发生变化时会重新读取；没有登录时显示“登录”，点击后打开 ss200052 登录对话框。
+2. 选择工作区，点击“导入”。Host 请求 ss200052 导出该账号的会话，等待导出完成，下载导出文件，再按上传压缩包的方式导入。对话框依次显示各阶段：请求导出、等待 ss200052、下载百分比，然后是“正在导入 n/K”。
+3. 在 ss200052 写导出期间关闭对话框，只停止本 Host 上的等待。再次点击“导入”会接着等待同一次导出，或在它完成后直接下载。
+4. 距上一次导出不久时，ss200052 可能拒绝重新导出。这时导入使用上一次的导出，结果中多一行说明该导出的生成时间，之后的新会话不在其中。
 
 ### 配置
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `maxSessions` | `1000` | 一次导入最多写入的会话数，按导出索引中最近更新的顺序取会话。 |
-| `maxUploadBytes` | `5368709120`（5 GiB） | 一次上传或账号下载可携带的最大导出压缩包。DeepSeek 导出 API 写出的压缩包不超过 5 GB，默认值可以接收它写出的每一份导出。 |
-| `stagingDirectory` | 系统临时目录下的 `dsh-deepseek-chat-import` | 导入期间暂存压缩包的目录，需要容纳一份 `maxUploadBytes` 大小的压缩包。暂存文件没有文件名，导入结束或 Host 进程退出时其空间被释放。系统临时目录可能由内存支撑，所以随产品发布的 Web 与 Desktop 组合把它设为 `$DSH_HOME/cache/deepseek-chat-import`。补丁给这一行设置 `config` 时会替换整份配置，要保留该目录就需要重新写出这个字段。 |
+| `maxUploadBytes` | `5368709120`（5 GiB） | 一次上传或账号下载可携带的最大导出压缩包。ss200052 导出 API 写出的压缩包不超过 5 GB，默认值可以接收它写出的每一份导出。 |
+| `stagingDirectory` | 系统临时目录下的 `genhai-deepseek-chat-import` | 导入期间暂存压缩包的目录，需要容纳一份 `maxUploadBytes` 大小的压缩包。暂存文件没有文件名，导入结束或 Host 进程退出时其空间被释放。系统临时目录可能由内存支撑，所以随产品发布的 Web 与 Desktop 组合把它设为 `$GENHAI_HOME/cache/deepseek-chat-import`。补丁给这一行设置 `config` 时会替换整份配置，要保留该目录就需要重新写出这个字段。 |
 | `maxEntryBytes` | `268435456`（256 MiB） | 压缩包中单个条目声明的最大解压后大小；更大的条目永远不会被解压。 |
 | `maxTitleBytes` | `80` | 导入标题的最大 UTF-8 字节数；应与组合中 session-title 的 `maxTitleBytes` 保持一致。 |
 | `exportPollIntervalMs` | `3000` | 账号导入：两次读取服务端导出任务之间的等待时间。 |
@@ -67,7 +67,7 @@ Host 挂载了 DeepSeek 账号服务、页面也有账号界面时，对话框�
 - 每个官网会话生成一个会话。导入的链以 `current_message_id` 指定的消息结尾；该字段缺失、为 `null` 或指向不存在的消息时，以 id 最大的消息结尾。其他分支丢弃。
 - 会话由 `chat_session_index.json` 选出：按其中的 `updated_at`（相同则按 `inserted_at`，再按 id）取最新的 `maxSessions` 个，按压缩包顺序逐个导入。其中某个会话失败时，由索引中下一个更旧的会话补位。
 - 标题沿用原标题，折叠空白并截断到 `maxTitleBytes`，固定为用户标题，导入后不触发标题生成。规范化后为空的标题不写入。事件时间沿用导出时间且单调不减；思考的 `elapsed_secs` 计入后续 step 的时间。
-- 没有文本、已保存图片和文件的用户消息保留一个空文本块：这一行照常显示，但 DeepSeek 请求序列化会像对待其它空用户消息一样把它丢掉，该轮提问因此不在模型上下文里（首轮没有文本时，请求会直接从 assistant 消息开始）。
+- 没有文本、已保存图片和文件的用户消息保留一个空文本块：这一行照常显示，但 ss200052 请求序列化会像对待其它空用户消息一样把它丢掉，该轮提问因此不在模型上下文里（首轮没有文本时，请求会直接从 assistant 消息开始）。
 - 导出包含图片文件（png、jpg、jpeg、webp 或 gif）且附件服务保存成功时，用户消息中的图片成为图片附件。其余图片与所有非图片文件成为合成的文件卡片，显示文件类型图标、名称和导出中的大小；卡片不能打开、没有字节，也不指向任何已保存对象，因此模型按句柄里的路径去读什么也读不到。Host 日志记录每张图片未保存的原因。
 - 联网搜索写成 `web_search` 调用，打开的网页写成 `web_fetch` 调用，显示为标准搜索与抓取卡片。导出记录为失败的搜索写成错误结果。仍在进行中的搜索、没有地址的打开网页和以图搜图都略去，官网的回复里也不显示它们。
 - `READ_LINK` 记录按链接页面逐行写成 Markdown 链接 `[title](url)`；缺少标题时以 URL 作为链接文本，缺少 URL 时只写标题。`PARTIAL_FILE_READ`、`TOOL_FIND`、`TIP` 和 `CONTENT_RISK` 记录不导入，官网同样不把它们显示为回答正文。
@@ -90,9 +90,9 @@ Host 挂载了 DeepSeek 账号服务、页面也有账号界面时，对话框�
 | `no-conversations` | `chat_session_index.json` 没有列出任何会话。 |
 | `workspace-not-found` | 所选工作区已不存在。导入过程中出现时，导入停止，已写入的会话保留。 |
 | `busy` | 该 Host 上已有另一个导入正在进行。 |
-| `signed-out` | 账号导入：没有登录 DeepSeek 账号，登录在导入期间失效，或 Host 没有账号服务。 |
-| `no-chat-account` | 账号导入：已登录的账号从未使用过 DeepSeek 聊天。 |
-| `account-request-failed` | 账号导入：对 DeepSeek 账号 API 的请求失败。 |
+| `signed-out` | 账号导入：没有登录 ss200052 账号，登录在导入期间失效，或 Host 没有账号服务。 |
+| `no-chat-account` | 账号导入：已登录的账号从未使用过 ss200052 聊天。 |
+| `account-request-failed` | 账号导入：对 ss200052 账号 API 的请求失败。 |
 | `export-failed` | 账号导入：服务端未能写出导出，导入再次请求后仍然如此。 |
 | `export-timeout` | 账号导入：服务端没有在 `exportWaitTimeoutMs` 内完成导出。导出仍会继续，之后的导入会接着等待它。 |
 | `download-failed` | 账号导入：已完成的导出无法下载。 |
@@ -125,7 +125,7 @@ Host 挂载了 DeepSeek 账号服务、页面也有账号界面时，对话框�
 
 ### 上传
 
-浏览器先调用 `limits()`，大于 `maxUploadBytes` 的文件不发送。服务页面用 `XMLHttpRequest`（以获得上传进度）把文件 POST 到相对文档基址解析的 `api/deepseek-chat-import/archive?workspaceId=…`。Host 跑在页面之外执行上下文中的页面（例如静态 Cloudflare Pages 预览）改为提供 `__DSH_TRANSPORT__.fetch`：压缩包经该载体传输，不报告字节进度，因此对话框直接进入读取与导入阶段。Host 在 `ctx.connection.fetch` 上把该路径注册为精确路由，只有 owner Peer 能访问。路由要求 `application/octet-stream`，占用服务的单一导入槽位，解析工作区，把流式请求体暂存到 `stagingDirectory`，直到读完或超过上限。应答为 `application/x-ndjson`：写入会话期间是 `{ type: 'progress', done, total }` 行，最后是一行 `{ type: 'outcome', outcome }`，其中 `outcome` 为 `{ ok: true, value }` 或 `{ ok: false, error: { reason, message } }`；浏览器在完整的行到达时读取；遇到第一行不是合法协议值时立即结算为无效应答，并取消余下的流，后续 outcome 无法覆盖它。关闭对话框、连接断开或卸载插件都会中止导入，卸载只有在导入停止写入后才完成。
+浏览器先调用 `limits()`，大于 `maxUploadBytes` 的文件不发送。服务页面用 `XMLHttpRequest`（以获得上传进度）把文件 POST 到相对文档基址解析的 `api/deepseek-chat-import/archive?workspaceId=…`。Host 跑在页面之外执行上下文中的页面（例如静态 Cloudflare Pages 预览）改为提供 `__GENHAI_TRANSPORT__.fetch`：压缩包经该载体传输，不报告字节进度，因此对话框直接进入读取与导入阶段。Host 在 `ctx.connection.fetch` 上把该路径注册为精确路由，只有 owner Peer 能访问。路由要求 `application/octet-stream`，占用服务的单一导入槽位，解析工作区，把流式请求体暂存到 `stagingDirectory`，直到读完或超过上限。应答为 `application/x-ndjson`：写入会话期间是 `{ type: 'progress', done, total }` 行，最后是一行 `{ type: 'outcome', outcome }`，其中 `outcome` 为 `{ ok: true, value }` 或 `{ ok: false, error: { reason, message } }`；浏览器在完整的行到达时读取；遇到第一行不是合法协议值时立即结算为无效应答，并取消余下的流，后续 outcome 无法覆盖它。关闭对话框、连接断开或卸载插件都会中止导入，卸载只有在导入停止写入后才完成。
 
 ### 账号导入
 
@@ -175,7 +175,7 @@ Host 挂载了 DeepSeek 账号服务、页面也有账号界面时，对话框�
 
 - **压缩包暂存在磁盘上**——整个压缩包写入 `stagingDirectory` 中一个没有文件名的文件，再从那里读取，因此导入需要与压缩包大小相当的空闲磁盘空间（最多 `maxUploadBytes`），空间不足时以 `staging-failed` 失败。Host 内存中同一时间只有一个条目（受 `maxEntryBytes` 约束），另加一个转换后的会话和已保存图片的引用；同一 Host 一次只运行一个导入。索引未选中的条目不会被读取。删除已打开文件的文件名是 POSIX 系统的标准行为，已在 macOS 上运行过；Windows 上没有运行过。
 - **目录缺陷会拒绝整个压缩包**——yauzl 在打开压缩包时校验每一条目录记录。stored 条目的两个大小不一致，或条目名是绝对路径、含有 `..` 段时，整个导入以 `unreadable-archive` 失败，而不是只跳过该条目。
-- **通道形态下没有上传百分比**——页面经 `__DSH_TRANSPORT__.fetch` 携带压缩包时不报告字节进度，对话框只显示读取与导入阶段。
+- **通道形态下没有上传百分比**——页面经 `__GENHAI_TRANSPORT__.fetch` 携带压缩包时不报告字节进度，对话框只显示读取与导入阶段。
 - **只支持一种导出结构**——导入器针对 2026-11-12 结构：`current_message_id`、`stage_id`、工具状态、链接与查找字段以及新的记录类型。该结构新增的字段按可选读取，因此更旧的 v3 压缩包仍能导入，但它不是支持目标。
 - **不支持目录和 Host 路径**——不能导入解压后的导出目录或 Host 路径；来源只有上传的 ZIP 和账号导出。
 - **等待随对话框结束**——Host 只在对话框的请求保持打开时跟随导出。关闭对话框即结束等待，下一次导入重新询问服务端，服务端以进行中或已完成的导出作答。

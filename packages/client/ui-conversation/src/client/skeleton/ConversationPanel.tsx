@@ -1,5 +1,5 @@
 /** Root-scoped main occupant; Session binding belongs to its Conversation child. */
-import type { PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsRenderSlots, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
 import type {} from '../contract/slots.ts'
 
 /**

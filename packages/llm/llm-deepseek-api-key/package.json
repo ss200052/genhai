@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-llm-deepseek-api-key",
-  "description": "DeepSeek api-key provider authentication and discovery",
+  "name": "@ss200052/genhai-llm-deepseek-api-key",
+  "description": "ss200052 api-key provider authentication and discovery",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/llm/llm-deepseek-api-key"
   },
   "type": "module",
@@ -32,29 +32,29 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-llm-deepseek": "workspace:*",
+    "@ss200052/genhai-launch-environment": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-deepseek-auth": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-llm-deepseek": "workspace:*",
+    "@ss200052/genhai-launch-environment": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-deepseek-auth": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/cordis-plugin-loader": {
+    "@ss200052/cordis-plugin-loader": {
       "optional": true
     }
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@ss200052/schemastery": "workspace:~"
   }
 }

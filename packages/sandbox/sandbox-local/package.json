@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-sandbox-local",
-  "description": "Local process-sandbox backends for the DeepSeek Harness sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed",
+  "name": "@ss200052/genhai-sandbox-local",
+  "description": "Local process-sandbox backends for the genhai sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/sandbox/sandbox-local"
   },
   "type": "module",
@@ -32,23 +32,23 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-sandbox-windows-acl": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/node-addon-system": "workspace:~",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-util-bwrap": "workspace:*"
+    "@ss200052/genhai-sandbox-windows-acl": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/node-addon-system": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
+    "@ss200052/genhai-util-bwrap": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-sandbox": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*"
   }
 }

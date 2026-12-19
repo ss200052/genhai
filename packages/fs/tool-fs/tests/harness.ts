@@ -1,13 +1,13 @@
-import { Context } from '@deepseek-ai/cordis'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import { Context } from '@ss200052/cordis'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
+import type { Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import * as FsPolicy from '@ss200052/genhai-fs-observation-policy'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session
@@ -19,7 +19,7 @@ export async function fsHarness(fsCwd: string, persona = ''): Promise<Context> {
   await mountAgentLoopTestDependencies(ctx, { systemPrompt: { personaPrefix: persona } })
   await ctx.plugin(AgentLoop, {})
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek)
+  await ctx.plugin(Llmss200052)
   await ctx.plugin(LocalFileSystem, { cwd: fsCwd })
   await ctx.plugin(WorkingDirectory, { defaultDirectory: fsCwd })
   await ctx.plugin(FsPolicy)

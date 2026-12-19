@@ -4,8 +4,8 @@ import { chmod, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises'
 import { createConnection, type Socket } from 'node:net'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessTerminalHandle } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@ss200052/cordis'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessTerminalHandle } from '@ss200052/genhai-subprocess'
 import { describe, expect, it, vi } from 'vitest'
 import { RemoteProcesses } from '../src/helper-processes.ts'
 import type { SshProcessId, SshStreamEndpoint } from '../src/schemas.ts'
@@ -23,7 +23,7 @@ const ordinaryRequest = { argv: ['target'], cwd: '/tmp', graceMs: 20, stdio: { s
 const terminalRequest = { argv: ['target'], cwd: '/tmp', graceMs: 20, terminal: { terminalType: 'dumb', rows: 24, cols: 80 } }
 
 async function harness() {
-  const root = await mkdtemp('/tmp/dsh-ssh-owner-')
+  const root = await mkdtemp('/tmp/genhai-ssh-owner-')
   const ctx = new Context()
   const resolve = vi.fn(async () => ({ targetKey: root, displayPath: root }))
   const spawn = vi.fn<(spec: unknown) => SubprocessHandle>()

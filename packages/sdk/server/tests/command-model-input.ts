@@ -1,4 +1,4 @@
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
+import type { GenerateOptions } from '@ss200052/genhai-llm'
 import { expect } from 'vitest'
 
 /**

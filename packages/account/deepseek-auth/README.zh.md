@@ -1,15 +1,15 @@
 ---
-description: "面向调用 DeepSeek API 的插件的 DeepSeek 请求鉴权：一个服务在 API 密钥与账号登录之间选择，把凭据绑定到它所属的部署，并释放请求头。"
+description: "面向调用 ss200052 API 的插件的 ss200052 请求鉴权：一个服务在 API 密钥与账号登录之间选择，把凭据绑定到它所属的部署，并释放请求头。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-deepseek-auth
+# @ss200052/genhai-deepseek-auth
 
 [English](README.md) | 中文
 
 ## 概述
 
-`dsh-deepseek-auth` 通过 `ctx.deepseekAuth` 为发往 DeepSeek API 的请求鉴权。消费方给出其 API 接受的凭据种类（API 密钥、账号登录，或两者）以及其设置选择的计费方式。服务排定种类的顺序，把每一种绑定到其凭据所属的部署，并释放第一个持有凭据的种类的请求头。DeepSeek 模型路由、Search 与 Fetch API、Messages 搜索以及实验性的语音识别 Provider 都使用它。它不存储任何东西：密钥来自凭据存储或启动环境，登录凭据来自账号服务。
+`genhai-deepseek-auth` 通过 `ctx.deepseekAuth` 为发往 ss200052 API 的请求鉴权。消费方给出其 API 接受的凭据种类（API 密钥、账号登录，或两者）以及其设置选择的计费方式。服务排定种类的顺序，把每一种绑定到其凭据所属的部署，并释放第一个持有凭据的种类的请求头。ss200052 模型路由、Search 与 Fetch API、Messages 搜索以及实验性的语音识别 Provider 都使用它。它不存储任何东西：密钥来自凭据存储或启动环境，登录凭据来自账号服务。
 
 ## 目录
 
@@ -25,17 +25,17 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-调用 DeepSeek API 的插件向本服务索取一次请求的凭据。请求由插件自己发送，失败的措辞也由插件自己决定。
+调用 ss200052 API 的插件向本服务索取一次请求的凭据。请求由插件自己发送，失败的措辞也由插件自己决定。
 
 ### 何时使用
 
-Host 插件发往 DeepSeek 部署的每一个请求都使用它。凡是挂载了 DeepSeek 模型路由或 DeepSeek Web 提供方的组合都要挂载它，这些插件依赖它。它不需要配置。凭据服务和账号服务已挂载时它会读取它们，两者都没有时也能工作。
+Host 插件发往 ss200052 部署的每一个请求都使用它。凡是挂载了 ss200052 模型路由或 ss200052 Web 提供方的组合都要挂载它，这些插件依赖它。它不需要配置。凭据服务和账号服务已挂载时它会读取它们，两者都没有时也能工作。
 
 ### 为请求鉴权
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-deepseek-auth'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-deepseek-auth'
 
 declare const ctx: Context
 declare const route: string | undefined // provider route of the conversation's latest model request
@@ -48,7 +48,7 @@ const authorization = await ctx.deepseekAuth.authorize({
   route,
   destination: { path: '/v1/tools/search' },
 }, signal)
-if (authorization === undefined) throw new Error('no DeepSeek credential is configured')
+if (authorization === undefined) throw new Error('no ss200052 credential is configured')
 await fetch(authorization.endpoint, {
   method: 'POST', redirect: 'error', headers: authorization.headers, signal,
 })
@@ -68,7 +68,7 @@ await fetch(authorization.endpoint, {
 
 `destination` 是拼接到所选种类部署 origin 之后的路径，或一个绝对 `url`。只有当绝对 URL 位于某种类部署的 origin 之下且不内嵌凭据时，该种类才为它服务，因此密钥不会被发往其他 origin。
 
-授权结果包含 `kind`、`endpoint` 和可直接发送的 `headers`。API 密钥默认通过 `Authorization: Bearer` 发送；`apiKeyHeaders` 可指定使用 `x-api-key` 或同时使用两种请求头。对于使用 DSH 账号 token 的请求，鉴权服务原样返回账号服务提供的 `headers` 和可选的 `credentialHeaders`。计算凭据指纹时使用 `credentialHeaders ?? headers`，不计入客户端元数据。账号授权的请求收到 HTTP 401 后，调用 `reject()` 使凭据失效。退出登录触发 `revoked` 信号中止时，结束请求并报告请求失败，而不是调用方取消。
+授权结果包含 `kind`、`endpoint` 和可直接发送的 `headers`。API 密钥默认通过 `Authorization: Bearer` 发送；`apiKeyHeaders` 可指定使用 `x-api-key` 或同时使用两种请求头。对于使用 GENHAI 账号 token 的请求，鉴权服务原样返回账号服务提供的 `headers` 和可选的 `credentialHeaders`。计算凭据指纹时使用 `credentialHeaders ?? headers`，不计入客户端元数据。账号授权的请求收到 HTTP 401 后，调用 `reject()` 使凭据失效。退出登录触发 `revoked` 信号中止时，结束请求并报告请求失败，而不是调用方取消。
 
 `candidates(request)` 以相同顺序返回相同的种类，但不读取凭据。每个候选用 `configured()` 回答就绪检查，用 `resolve(signal)` 给出凭据，并给出 `endpoint`，API 密钥还给出供诊断使用的 `reference`。`routeKind(route)` 给出已挂载的模型路由插件在该路由 id 下登记的种类，其他路由一律为 `undefined`。
 
@@ -82,9 +82,9 @@ await fetch(authorization.endpoint, {
 模型路由插件在 `ctx.effect()` 内登记它注册的提供方路由和自己的设置：
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-deepseek-auth'
+import type { Context } from '@ss200052/cordis'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type {} from '@ss200052/genhai-deepseek-auth'
 
 declare const ctx: Context
 declare const settings: () => { baseURL: string; apiKeyEnv: string }
@@ -97,7 +97,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'deepseek-official', () => 
 
 服务对每个请求调用这个函数，所以设置的改动在下一个请求生效。连接存在期间，`auto` 计费按所登记的种类排定该路由上会话的顺序。请求可以在 `connections` 里携带某一种类自己的连接，它取代已登记的或默认的连接：模型路由传入它为一次模型请求捕获的那一代配置，拥有自己端点和密钥的消费方传入这两项。
 
-密钥在凭据服务已挂载时经由它读取，否则经由启动环境读取，规则由 [`dsh-credentials`](../../credentials/credentials/README.zh.md) 为引用定义。
+密钥在凭据服务已挂载时经由它读取，否则经由启动环境读取，规则由 [`genhai-credentials`](../../credentials/credentials/README.zh.md) 为引用定义。
 
 ### 可能出错的地方
 
@@ -119,7 +119,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'deepseek-official', () => 
 
 ### 设计理念
 
-- **消费方声明其 API 接受什么，服务负责选择。** DeepSeek 逐个为它的 API 增加账号鉴权。消费方的 `accepts` 列表是记录某个 API 接受什么的唯一位置，所以 API 新增一种凭据时，扩充这个列表就是全部改动。
+- **消费方声明其 API 接受什么，服务负责选择。** ss200052 逐个为它的 API 增加账号鉴权。消费方的 `accepts` 列表是记录某个 API 接受什么的唯一位置，所以 API 新增一种凭据时，扩充这个列表就是全部改动。
 - **凭据绑定到它的部署。** 每个种类同一时间只有一个部署，凭据只释放给该部署 origin 之下的目标。
 - **模型路由也是消费方。** 路由插件登记自己的设置，并和其他消费方一样索取授权，因此传输层和模型服务不带任何凭据接口。
 - **服务不依赖任何消费方。** 它读取凭据存储和账号服务，自身不写任何模型路由的名字：每个路由插件在登记时传入自己的路由 id，`auto` 计费把会话的路由与已登记的 id 比较。
@@ -143,7 +143,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'deepseek-official', () => 
 ## 进一步探索
 
 - [账号包映射](../README.zh.md)——账号服务与本服务。
-- [DeepSeek 账号子系统](../../../docs/subsystems/account.zh.md)——账号登录以及本服务释放的请求凭据。
+- [ss200052 账号子系统](../../../docs/subsystems/account.zh.md)——账号登录以及本服务释放的请求凭据。
 - [凭据引用 seam](../../credentials/credentials/README.zh.md)——密钥引用如何读取与检查。
 
 -----
@@ -164,7 +164,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'deepseek-official', () => 
 这些限制说明本包在何时不适用或需要特别注意。它们是当前的包约束，不是任务积压。
 
 - **每个种类一个部署**——第二条带有自己密钥和端点的 `deepseek-official` 式路由无法登记；需要另一把密钥的消费方在请求里传入自己的连接。
-- **路由只在其插件已登记时才算 DeepSeek 路由**——记录在 `deepseek-account` 或 `deepseek-official` 上的会话，在对应插件未挂载时按其他路由的顺序处理（先 API 密钥，后账号登录）；经由其他提供方插件访问的 DeepSeek 模型也是如此。
+- **路由只在其插件已登记时才算 ss200052 路由**——记录在 `deepseek-account` 或 `deepseek-official` 上的会话，在对应插件未挂载时按其他路由的顺序处理（先 API 密钥，后账号登录）；经由其他提供方插件访问的 ss200052 模型也是如此。
 - **不校验凭据**——`configured()` 只报告是否存在，所以错误的密钥在目标拒绝它之前都算已配置。
 
 <a id="dev-note"></a>

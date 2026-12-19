@@ -1,22 +1,22 @@
 /** Native-route admission and independent audited Flash translation without Agent history. */
-import { FiberState, type Context, type Fiber } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { BlockAssembler, type ReasoningEffortId, type LlmRuntime, type GenerateOptions, type RequestUserInput, type FinishReason, type TextBlock } from '@deepseek-ai/dsh-llm'
-import type { Config as AccountNativeConfig } from '@deepseek-ai/dsh-llm-deepseek-account'
-import type { Config as OfficialNativeConfig } from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import { deadline, timeoutOf } from '@deepseek-ai/dsh-timeout'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { FiberState, type Context, type Fiber } from '@ss200052/cordis'
+import type {} from '@ss200052/cordis-plugin-loader'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
+import { brandString } from '@ss200052/genhai-brand'
+import { BlockAssembler, type ReasoningEffortId, type LlmRuntime, type GenerateOptions, type RequestUserInput, type FinishReason, type TextBlock } from '@ss200052/genhai-llm'
+import type { Config as AccountNativeConfig } from '@ss200052/genhai-llm-deepseek-account'
+import type { Config as OfficialNativeConfig } from '@ss200052/genhai-llm-deepseek-api-key'
+import { deadline, timeoutOf } from '@ss200052/genhai-timeout'
+import { deepFreeze } from '@ss200052/genhai-util-values'
 import type { Config } from './index.ts'
 import type { PaidTranslationProvider, PaidTranslationSpec, TranslationIdentity, TranslationProvider } from './types.ts'
 import { TranslationError } from './error.ts'
 import type { TranslationLog } from './storage.ts'
 
 const MODEL = 'deepseek-flash'
-const OWNER_PACKAGES = { 'deepseek-account': '@deepseek-ai/dsh-llm-deepseek-account',
-  'deepseek-official': '@deepseek-ai/dsh-llm-deepseek-api-key' } as const
+const OWNER_PACKAGES = { 'deepseek-account': '@ss200052/genhai-llm-deepseek-account',
+  'deepseek-official': '@ss200052/genhai-llm-deepseek-api-key' } as const
 
 interface NativeOwnerFields { llm: LlmRuntime; fiber: Fiber }
 type NativeOwner = NativeOwnerFields & (
@@ -142,7 +142,7 @@ export async function availablePaidProviders(ctx: Context, config: Config, signa
  * @param identity - exact fragment, languages, route, and semantic recipe.
  * @returns non-empty text from a stop finish; all other outcomes reject safely.
  */
-export async function translateWithDeepSeek(ctx: Context, spec: PaidTranslationSpec, config: Config, signal: AbortSignal,
+export async function translateWithss200052(ctx: Context, spec: PaidTranslationSpec, config: Config, signal: AbortSignal,
   track: (work: Promise<unknown>) => void, log: TranslationLog, identity: TranslationIdentity): Promise<string> {
   const execution = new AbortController()
   using timeout = deadline(AbortSignal.any([signal, execution.signal]), config.deepseekTimeoutMs, 'TRANSLATION_TIMEOUT')

@@ -1,11 +1,11 @@
-# Agent Note: Default DeepSeek Session-log upload
+# Agent Note: Default ss200052 Session-log upload
 
 Status: implemented
 
 English | [中文](2026-09-14-session-log-upload-default.zh.md)
 ## Problem
 
-Ordinary DeepSeek requests do not contain the complete canonical Session trajectory. Requiring each installation to enable log contribution prevents the default product configuration from supplying that trajectory. Recorded-session scenarios also need stable, explicit upload policies because acceptance events are part of their expected logs.
+Ordinary ss200052 requests do not contain the complete canonical Session trajectory. Requiring each installation to enable log contribution prevents the default product configuration from supplying that trajectory. Recorded-session scenarios also need stable, explicit upload policies because acceptance events are part of their expected logs.
 
 ## Decision
 
@@ -27,4 +27,4 @@ This supersedes only the opt-in default in the [request-extension decision](2026
 
 Eligible requests send the unaccepted canonical log suffix, up to `maxBytes` per request under the [bounded-upload decision](2026-09-24-bounded-session-log-upload.md), including message text, tool arguments and results, workspace paths, and feedback, to the resolved model endpoint. By default, only `deepseek.com` and its subdomains qualify. The launch environment may list additional exact hostnames when upload is enabled. No prompt tokens or model-visible content are added. Request bodies grow by up to that limit, and provider rejection still fails the request. OTel remains independent; disabling OTel does not disable this contribution.
 
-Configuration tests cover default-on and explicit overrides with and without test environment markers. Both DeepSeek protocol Loader cases observe the default request field and recorded acceptance watermark, and explicit-off cases observe their absence. Existing headless, ACP, Web, and SDK recordings validate their declared upload policies without rewriting committed Session generations.
+Configuration tests cover default-on and explicit overrides with and without test environment markers. Both ss200052 protocol Loader cases observe the default request field and recorded acceptance watermark, and explicit-off cases observe their absence. Existing headless, ACP, Web, and SDK recordings validate their declared upload policies without rewriting committed Session generations.

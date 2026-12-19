@@ -2,12 +2,12 @@
  * Host check-and-archive for a side conversation closed before any post-fork
  * turn, user message, logged command, compaction, or user inbox prompt.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@ss200052/cordis'
+import { SessionLogOffset } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionId, UserMessage } from '@ss200052/genhai-session'
+import { SessionQueryError, type SessionObservation } from '@ss200052/genhai-session-query'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-workspace'
 import type { SidechatArchiveUnusedValue } from './types.ts'
 
 function isUserPrompt(message: UserMessage): boolean {
@@ -27,7 +27,7 @@ export function isSideUsageEvent(event: SessionEvent): boolean {
       return true
     case 'agent/inbox/spliced':
       return event.data.inserted.some(isUserPrompt)
-    // Merge-extensible SessionEventMap: `compaction/*` events live in optional `@deepseek-ai/dsh-compaction`.
+    // Merge-extensible SessionEventMap: `compaction/*` events live in optional `@ss200052/genhai-compaction`.
     default:
       return event.type.startsWith('compaction/')
   }

@@ -3,24 +3,24 @@
  * Provider lifecycle controls tool registration and context-sensitive schema
  * wording. Every delegation starts a managed activation and returns its child
  * id; the subagent runtime owns result delivery and resource cleanup.
- * @module @deepseek-ai/dsh-tool-subagent
+ * @module @ss200052/genhai-tool-subagent
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { AgentOptions } from '@deepseek-ai/dsh-agent'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm/types'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import { defineTool, ToolContextUnavailableError } from '@ss200052/genhai-tools'
+import type { ToolDefinition } from '@ss200052/genhai-tools'
+import type { AgentOptions } from '@ss200052/genhai-agent'
+import type { ReasoningEffortId } from '@ss200052/genhai-llm/types'
+import type { ContentBlock } from '@ss200052/genhai-llm'
 import {
   assertSubagentMaxDepth,
   delegationDepthOf,
   parentAgentOptionsForDelegation,
   SubagentError,
-} from '@deepseek-ai/dsh-subagent'
-import type { SubagentProvider } from '@deepseek-ai/dsh-subagent'
+} from '@ss200052/genhai-subagent'
+import type { SubagentProvider } from '@ss200052/genhai-subagent'
 import {
   delegationModelRequest,
   hasConfiguredLlmSelection,

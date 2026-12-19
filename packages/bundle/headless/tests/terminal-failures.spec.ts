@@ -1,18 +1,18 @@
 /** Headless exit status after parent summaries fail outside a durable terminal. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentDefaultModelConfig from '@deepseek-ai/dsh-agent-default-model'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import AgentDefaultModelConfig from '@ss200052/genhai-agent-default-model'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { createUserMessage, LlmAdapter } from '@ss200052/genhai-llm'
+import type { GenerateOptions, StreamChunk } from '@ss200052/genhai-llm'
+import type { SessionId, SessionEvent } from '@ss200052/genhai-session'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { apply } from '../src/index.ts'
 import { internals } from '../src/runner-internals.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const originalInternals = { ...internals }
 let ctx: Context | undefined
@@ -107,7 +107,7 @@ describe('headless terminal failures', () => {
     const result = await test.run(json)
     expect(failures).toHaveLength(1)
     expect(result.code).toBe(1)
-    expect(result.err).toBe(`dsh: summary ${failedEvent} unavailable\n`)
+    expect(result.err).toBe(`genhai: summary ${failedEvent} unavailable\n`)
     if (json) {
       const events = result.out.trim().split('\n').map(line => JSON.parse(line) as { type: string; message?: string })
       expect(events.at(-1)).toEqual({ type: 'error', message: `summary ${failedEvent} unavailable` })
@@ -137,7 +137,7 @@ describe('headless terminal failures', () => {
     // result is lost to the hook failure and the last answer is the final one.
     await expect(test.run()).resolves.toEqual(recover
       ? { code: 0, out: 'recovered\n', err: '' }
-      : { code: 1, out: 'waiting\n', err: 'dsh: UNKNOWN: summary hook failed\n' })
+      : { code: 1, out: 'waiting\n', err: 'genhai: UNKNOWN: summary hook failed\n' })
     const [agent] = test.ctx.agents.list()
     const admitted = (agent?.session.snapshotEvents() ?? [])
       .flatMap(event => event.type === 'user/message' && event.data.source.kind === 'user' ? [event.data.content] : [])

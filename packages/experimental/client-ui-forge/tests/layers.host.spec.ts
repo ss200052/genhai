@@ -25,11 +25,11 @@ describe('attributesOf', () => {
     '/root.gen.ts linguist-generated',
     'gen/*.ts text linguist-generated',
     'other.txt text',
-    'api/*.yaml dsh-review-layer=interface',
-    'api/legacy.yaml -dsh-review-layer',
-    'api/odd.yaml dsh-review-layer=docs',
-    'api/reset.yaml !dsh-review-layer',
-    '*.snap.ts dsh-review-layer=test linguist-generated',
+    'api/*.yaml genhai-review-layer=interface',
+    'api/legacy.yaml -genhai-review-layer',
+    'api/odd.yaml genhai-review-layer=docs',
+    'api/reset.yaml !genhai-review-layer',
+    '*.snap.ts genhai-review-layer=test linguist-generated',
   ].join('\r\n'))
 
   it('applies lines in order, with unset and unspecified values overriding an earlier set', () => {
@@ -68,10 +68,10 @@ describe('attributesOf', () => {
       'docs/config-catalog.md', 'docs/config-catalog.zh.md', 'docs/cordis-api/context.md', 'docs/cordis-api/context.zh.md',
       'docs/subsystems/core.md', 'packages/extensions/cordis-host-runner/src/api-catalog.ts', 'packages/core/session/src/known-event-types.ts',
     ]
-    const { stdout } = await run('git', ['check-attr', 'dsh-review-layer', 'linguist-generated', '--', ...paths])
+    const { stdout } = await run('git', ['check-attr', 'genhai-review-layer', 'linguist-generated', '--', ...paths])
     const expected = paths.map((path) => {
       const value = (name: string): string | undefined => new RegExp(`^${path.replaceAll('.', '\\.')}: ${name}: (.*)$`, 'm').exec(stdout)?.[1]
-      const layer = value('dsh-review-layer')
+      const layer = value('genhai-review-layer')
       return { layer: layer === 'unspecified' ? undefined : layer, generated: value('linguist-generated') === 'true' }
     })
     const read = attributesOf(await readFile(new URL('../../../../.gitattributes', import.meta.url), 'utf8'))
@@ -114,9 +114,9 @@ describe('FileLayers', () => {
       'src/a.spec.ts', 'tests/fixtures/cordis.yml', 'apps/cordis.yml', 'docs/schema.json', 'tests/keep.ts', 'src/api.ts', 'src/gen.ts',
     ], [
       'docs/schema.json linguist-generated',
-      'tests/keep.ts dsh-review-layer=implementation',
-      'src/api.ts dsh-review-layer=interface',
-      'src/gen.ts linguist-generated dsh-review-layer=implementation',
+      'tests/keep.ts genhai-review-layer=implementation',
+      'src/api.ts genhai-review-layer=interface',
+      'src/gen.ts linguist-generated genhai-review-layer=implementation',
     ].join('\n'))).toEqual([
       'src/a.spec.ts interface', 'tests/fixtures/cordis.yml test', 'apps/cordis.yml interface', 'docs/schema.json test',
       'tests/keep.ts implementation', 'src/api.ts interface', 'src/gen.ts implementation',

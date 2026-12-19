@@ -1,14 +1,14 @@
 /** Application decisions are checked at dispatch and revocation cancels owned work. */
 import { setImmediate } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import Subprocess from '@deepseek-ai/dsh-subprocess-local'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import UserQuestions, { type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
+import { Context } from '@ss200052/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import NodeRuntime from '@ss200052/genhai-ptc-runtime-node'
+import Sandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import SubagentRuntime from '@ss200052/genhai-subagent'
+import Subprocess from '@ss200052/genhai-subprocess-local'
+import type { SessionId } from '@ss200052/genhai-session'
+import UserQuestions, { type AskUserQuestionAnswer } from '@ss200052/genhai-user-questions'
 import { bindSubagentActivation } from '../../../subagent/subagent/tests/manager-internals.ts'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { ApplicationAuthorizationResult, installCuaAccess } from '../src/access.ts'
@@ -18,7 +18,7 @@ import type { CuaApplicationGrant } from '../src/access-types.ts'
 import type { CuaAppHandle } from '../src/types.ts'
 import { NativeClient, NativeError } from '../src/native-client.ts'
 import { permissionFixture } from './permission-fixture.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const native = vi.hoisted(() => ({ instances: [] as Array<{
   disposed: boolean
@@ -545,7 +545,7 @@ it('omits the Windows helper PID while retaining its diagnostic name and path', 
   const f = await setup()
   await f.ctx.cuaAccess.systemStatus()
   const status = { platform: 'windows', sessionLocked: null, captureAvailable: true, elevated: false }
-  const helper = { name: 'dsh-cua-windows', path: 'C:/fixture/dsh-cua-windows.exe' }
+  const helper = { name: 'genhai-cua-windows', path: 'C:/fixture/genhai-cua-windows.exe' }
   native.instances.at(-1)!.request.mockResolvedValueOnce({ ...status, helper: { ...helper, pid: 4 } })
   expect(await f.ctx.cuaAccess.systemStatus()).toEqual({ ...status, helper })
 })

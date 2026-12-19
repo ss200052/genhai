@@ -5,10 +5,10 @@
  * @see [Lazy-CJS model](../../README.md#lazy-cjs-model)
  */
 
-import type {} from '@deepseek-ai/cordis'
-import type { ClientModuleMetaFactory, DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
-import type { ScriptRealm, ScriptRealmRegistryHost } from '@deepseek-ai/dsh-client-script-realm/client'
-export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@deepseek-ai/dsh-package-manifest'
+import type {} from '@ss200052/cordis'
+import type { ClientModuleMetaFactory, GenhaiClientModuleManifest } from '@ss200052/genhai-package-manifest'
+import type { ScriptRealm, ScriptRealmRegistryHost } from '@ss200052/genhai-client-script-realm/client'
+export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@ss200052/genhai-package-manifest'
 import type { ClientEntries } from './entries.ts'
 import type { ClientModuleSystem } from './system.ts'
 import type { BootManifest, ClientIsolationFlags } from '../protocol.ts'
@@ -22,7 +22,7 @@ export type {
   WebBootEntry, WebBootGraph, WebBootRelease,
 } from '../protocol.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** The client module system the web shell builds at boot (provided by the `./client` wrapper plugin). */
     modules: ClientModuleLoader
@@ -30,14 +30,14 @@ declare module '@deepseek-ai/cordis' {
 }
 
 /** Registration face of one shared browser artifact manifest. */
-export type ClientBundleRegistration = DshClientModuleManifest
+export type ClientBundleRegistration = GenhaiClientModuleManifest
 
 /** Inputs passed by the web entry when it creates the client module system. */
 export interface ClientModuleCreateOptions {
   /** Raw Host-injected boot graph; the modules bundle owns validation and projection. */
   boot: unknown
   /** Initially delivered manifests; registration does not evaluate their JavaScript or metadata. */
-  staticModules: readonly DshClientModuleManifest[]
+  staticModules: readonly GenhaiClientModuleManifest[]
   /** Execution hook for the module system’s Main Realm; defaults to the page script transport. */
   loadBundle?: (url: string) => Promise<void>
   /** Package-asset reference hook behind {@link ClientBundleRequire.asset}. Defaults to returning the reference. */
@@ -65,9 +65,9 @@ export interface ClientModuleLoaderTarget {
 }
 
 /** Window API of the web boot protocol: the host-injected graph and registration facade. */
-export interface DshWindow {
+export interface GenhaiWindow {
   /** Host-composed entry graph, injected before the shell bundle runs; wire-boundary raw until {@link parseBootManifest}. */
-  __DSH_BOOT__?: unknown
+  __GENHAI_BOOT__?: unknown
   /** HTML-installed facade: a pending registration queue, then the live module-system target. */
   __ModuleLoader__?: ClientModuleLoaderTarget
 }
@@ -172,7 +172,7 @@ export interface ClientModuleSystemOptions {
   /** Boot graph validated by {@link parseBootManifest}, owned by the resulting module system. */
   manifest: BootManifest
   /** Initially delivered manifests; registration does not evaluate their JavaScript or metadata. */
-  staticModules: readonly DshClientModuleManifest[]
+  staticModules: readonly GenhaiClientModuleManifest[]
   /** Stable HTML-installed registration facade to switch from queue to live mode. */
   registrationTarget: ClientModuleLoaderTarget
   /** Already-materialized modules bundle consumed while creating the system. */

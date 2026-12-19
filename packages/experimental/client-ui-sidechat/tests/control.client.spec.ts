@@ -1,14 +1,14 @@
 /** `/side` forks through `sidechat` with the localized `titlePrefix`, opens the child beside the active Session, and runs row actions. */
-import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { OpenState } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { InputState } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SidebarRightPlacement, SidebarRightTarget, TabId } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@ss200052/cordis'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { RemoteError } from '@ss200052/genhai-client-test-runtime'
+import type { OpenState } from '@ss200052/genhai-api-session-controller/client'
+import type { InputState } from '@ss200052/genhai-client-ui-conversation/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { SidebarRightPlacement, SidebarRightTarget, TabId } from '@ss200052/genhai-client-ui-sidebar-right/client'
+import type { RemoteFailure, RemoteResult } from '@ss200052/genhai-typert-protocol'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import * as primitives from '@deepseek-ai/dsh-client-ui-primitives/client'
+import * as primitives from '@ss200052/genhai-client-ui-primitives/client'
 import { SidechatControl } from '../src/client/control.ts'
 import { sidechatAddress } from '../src/client/resource.ts'
 import type { SidechatMenuTarget } from '../src/client/section.tsx'
@@ -567,7 +567,7 @@ describe('SidechatControl row actions', () => {
     // Simulate workspace archive arriving inside `archiveSession` before its Promise settles (and across other tabs).
     h.openTabs.set([
       { sessionId: MAIN, tabId: 'tab-running', kind: 'sidechat', contentId: sidechatAddress(CHILD) },
-      { sessionId: MAIN, tabId: 'tab-file', kind: 'file', contentId: 'dsh-resource://file/session/main/a.ts' },
+      { sessionId: MAIN, tabId: 'tab-file', kind: 'file', contentId: 'genhai-resource://file/session/main/a.ts' },
     ])
     h.archiveSession.mockImplementationOnce(async () => {
       h.workspaceList.set({ archivedSessionIds: [CHILD] })
@@ -755,7 +755,7 @@ describe('SidechatControl row actions', () => {
       h.openTabs.set(h.openTabs.getSnapshot().filter(entry => !(entry.sessionId === ownerSessionId && entry.tabId === tabId)))
     }
 
-    h.control.closeTab(MAIN, { id: 'tab-file' as TabId, contentId: 'dsh-resource://file/session/main/a.ts' })
+    h.control.closeTab(MAIN, { id: 'tab-file' as TabId, contentId: 'genhai-resource://file/session/main/a.ts' })
     h.openTabs.set([{ sessionId: MAIN, tabId: 'tab-source', kind: 'sidechat', contentId: sidechatAddress(SOURCE) }])
     closeAndRemove(MAIN, 'tab-source', sidechatAddress(SOURCE))
 

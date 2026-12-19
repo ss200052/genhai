@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-shortcuts",
+  "name": "@ss200052/genhai-client-shortcuts",
   "description": "Application keyboard command registry and physical-key routing",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/client/shortcuts"
   },
   "type": "module",
@@ -30,10 +30,10 @@
     },
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "genhai": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale"
+        "@ss200052/genhai-client-locale"
       ],
       "platform": "web"
     }
@@ -44,16 +44,16 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-config": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-client-locale": "workspace:*",
+    "@ss200052/genhai-client-store": "workspace:*",
+    "@ss200052/genhai-client-ui-primitives": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-client-test-runtime": "workspace:*",
+    "@ss200052/genhai-client-config": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -66,8 +66,8 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@ss200052/genhai-util-crypto": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/schemastery": "workspace:~"
   }
 }

@@ -1,22 +1,22 @@
 /** Root registry plugins follow the Loader-owned preset revision lifetime. */
-import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeModelToolFixture } from '@ss200052/genhai-tool-testkit'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentPreset from '@deepseek-ai/dsh-agent-preset'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import * as PtcPlugin from '@deepseek-ai/dsh-tool-registry-ptc'
-import * as NativePlugin from '@deepseek-ai/dsh-tool-registry-native'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import Include from '@ss200052/cordis-plugin-include'
+import AgentPreset from '@ss200052/genhai-agent-preset'
+import FsLocal from '@ss200052/genhai-fs-local'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult } from '@ss200052/genhai-ptc-runtime'
+import * as PtcPlugin from '@ss200052/genhai-tool-registry-ptc'
+import * as NativePlugin from '@ss200052/genhai-tool-registry-native'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
 import { expect, it, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
+import { defineTool } from '@ss200052/genhai-tools'
 import { agentOn, declare, harness } from './harness.ts'
 
 /** Native root with one entry of its own, `root_label`, which answers with the root's label. */
@@ -191,7 +191,7 @@ class ProgramFixture extends PtcRuntime {
 }
 
 it.each([true, false])('loads cordis.yml root registry presets with runtime availability %s', async (hasRuntime) => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-root-registry-packages-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-root-registry-packages-'))
   const ctx = await harness()
   onTestFinished(async () => {
     try { await ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) }

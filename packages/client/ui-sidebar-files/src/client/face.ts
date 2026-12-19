@@ -3,19 +3,19 @@
  * search and invalidates its result. Preserve separate scroll positions for the tree and search results.
  * @see [Search](../../README.md#search)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ClientRemote, RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SidebarRightTabNavigation } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { relativeDirectoryUnder, sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type { Context } from '@ss200052/cordis'
+import type { ClientRemote, RemoteResult } from '@ss200052/genhai-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import type { PaneId, TabId } from '@ss200052/genhai-client-ui-dockkit/client'
+import type { SidebarRightTabNavigation } from '@ss200052/genhai-client-ui-sidebar-right/client'
+import type { HostObservable } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { relativeDirectoryUnder, sessionFileAddress } from '@ss200052/genhai-util-workspace-path'
 import {
   childPath, locateFile, relativeFileOf, type DirLevel, type FilesSearchResult, type FilesStoreInstance,
 } from './store.ts'
-import type { WorkspaceFileWatchFrame } from '@deepseek-ai/dsh-api-workspace-files/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { WorkspaceFileWatchFrame } from '@ss200052/genhai-api-workspace-files/types'
+import { RemoteError, remoteErrorOf } from '@ss200052/genhai-typert-protocol'
 import { DirectoryNode } from './directory-node.ts'
 import { FILL_BELOW, FULLSCREEN_QUERY } from './navigator-layout.ts'
 import type { WorkspaceSearchPreferenceBook } from './search-preferences.ts'

@@ -2,14 +2,14 @@
  * Runs isolated ACP replays concurrently but serializes recording and refresh writes. Pin each distinct
  * header and system-prompt composition with one scenario. Identical sidecars can be shared across classes.
  * @see [Pinning request headers and system prompts](../README.md#pinning-request-headers-and-system-prompts)
- * @module @deepseek-ai/dsh-session-snapshot/suite
+ * @module @ss200052/genhai-session-snapshot/suite
  */
 
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { isSurfaceEligibleType } from '@deepseek-ai/dsh-session/types'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { isSurfaceEligibleType } from '@ss200052/genhai-session/types'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
 import { describe, expect, it } from 'vitest'
 import { type AgentUnderTest, type HarvestedLog, type InputScript, runScenario } from './harness.ts'
 import {
@@ -258,7 +258,7 @@ export interface SnapshotSuiteOptions {
    * `recorded` scenarios' fixtures and refreshes the Vitest expected outputs under
    * `--update`), or `refresh` (keyless replay that rewrites stdout expected outputs and
    * comparable session fixtures from the replay run). The caller derives this
-   * from `$DSH_SNAPSHOT` — env reading stays outside this library.
+   * from `$GENHAI_SNAPSHOT` — env reading stays outside this library.
    */
   mode: 'replay' | 'record' | 'refresh'
   /**

@@ -1,0 +1,70 @@
+{
+  "name": "@ss200052/genhai-subagent-genhai-sdk",
+  "description": "Out-of-process SDK subagent backend: drives a child genhai runtime subprocess over stdio JSON-RPC through the TypeScript SDK client",
+  "version": "0.3.0-rc.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ss200052/genhai.git",
+    "directory": "packages/subagent/subagent-genhai-sdk"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-sdk-client": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-subagent": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*"
+  },
+  "dependencies": {
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-loader": "workspace:~",
+    "@ss200052/genhai-agent": "workspace:*",
+    "@ss200052/genhai-agent-instructions": "workspace:*",
+    "@ss200052/genhai-app-boot": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/genhai-llm-deepseek": "workspace:*",
+    "@ss200052/genhai-llm-deepseek-api-key": "workspace:*",
+    "@ss200052/genhai-loader-smoke": "workspace:*",
+    "@ss200052/genhai-sdk-client": "workspace:*",
+    "@ss200052/genhai-sdk-protocol": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-checkpoint-policy": "workspace:*",
+    "@ss200052/genhai-session-persistence-jsonl": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-skill-filesystem": "workspace:*",
+    "@ss200052/genhai-subagent": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-tool-subagent": "workspace:*",
+    "@ss200052/genhai-session-data-persisted": "workspace:*"
+  }
+}

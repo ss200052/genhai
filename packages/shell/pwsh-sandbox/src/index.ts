@@ -2,12 +2,12 @@
  * Wraps local PowerShell commands with sandbox enforcement. Only positive evidence of runner failure
  * warrants SANDBOX_UNAVAILABLE or runnerFailed. The tool owns escalation.
  * @see [Failures and recovery](../README.md#failures-and-recovery)
- * @module @deepseek-ai/dsh-pwsh-sandbox
+ * @module @ss200052/genhai-pwsh-sandbox
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import { SandboxUnavailableError } from '@deepseek-ai/dsh-sandbox'
+import { Context } from '@ss200052/cordis'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@ss200052/genhai-shell'
+import { SandboxUnavailableError } from '@ss200052/genhai-sandbox'
 import type {
   ConfinedArgv,
   ConfinedSandboxMode,
@@ -16,16 +16,16 @@ import type {
   SandboxExecutionPolicy,
   SandboxMode,
   SandboxPolicy,
-} from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { PwshLocalExecutor } from '@deepseek-ai/dsh-pwsh-local'
-import type { Config as LocalConfig } from '@deepseek-ai/dsh-pwsh-local'
+} from '@ss200052/genhai-sandbox'
+import type {} from '@ss200052/genhai-sandbox-policy'
+import { PwshLocalExecutor } from '@ss200052/genhai-pwsh-local'
+import type { Config as LocalConfig } from '@ss200052/genhai-pwsh-local'
 import { classifyDenial, classifyRunnerFailure, isRunnerSpawnFailure, matchesSignature } from './helpers.ts'
 
 /**
  * Plugin config: the local executor's knobs, verbatim. The sandbox policy —
  * the default mode and fallback `workspace-write` root — is NOT here: it lives
- * on `ctx.sandboxPolicy` (`@deepseek-ai/dsh-sandbox-policy`), which resolves
+ * on `ctx.sandboxPolicy` (`@ss200052/genhai-sandbox-policy`), which resolves
  * each calling session's mode and cwd for every enforcing capability. The
  * runner choice is likewise the `ctx.sandbox` provider's config, not this
  * executor's.

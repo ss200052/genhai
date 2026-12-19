@@ -1,26 +1,26 @@
 /**
- * Host plugin importing a DeepSeek chat export (chat.deepseek.com
- * `deepseek_data-*.zip`) as stored DSH Sessions in a chosen Workspace. The
+ * Host plugin importing a ss200052 chat export (chat.deepseek.com
+ * `deepseek_data-*.zip`) as stored GENHAI Sessions in a chosen Workspace. The
  * browser uploads the archive, or the Host obtains it from the signed-in
- * DeepSeek account. The archive is staged in an unnamed file of the staging
+ * ss200052 account. The archive is staged in an unnamed file of the staging
  * directory while it is imported.
- * @module @deepseek-ai/dsh-deepseek-chat-import
+ * @module @ss200052/genhai-deepseek-chat-import
  */
 
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
-import { principalOf, Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import type {} from '@deepseek-ai/dsh-session-data'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-workspace'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import type { Context } from '@ss200052/cordis'
+import Schema from '@ss200052/schemastery'
+import { principalOf, Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-attachment'
+import type {} from '@ss200052/genhai-client-connection'
+import type {} from '@ss200052/genhai-deepseek-account'
+import type {} from '@ss200052/genhai-session-data'
+import type {} from '@ss200052/genhai-session-persistence'
+import type {} from '@ss200052/genhai-workspace'
+import type { WorkspaceId } from '@ss200052/genhai-workspace/types'
 import { importDeepseekChatExport } from './importer.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from './protocol.ts'
 import { createAccountRoute, createUploadRoute } from './upload.ts'
@@ -61,9 +61,9 @@ export interface Config {
   exportWaitTimeoutMs: number
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
-    /** Import routes and Remote limits of the DeepSeek chat export importer. */
+    /** Import routes and Remote limits of the ss200052 chat export importer. */
     deepseekChatImport: DeepseekChatImportService
   }
 }
@@ -74,11 +74,11 @@ export default class DeepseekChatImportService extends TypertRemoteService {
   static Config: Schema<Config> = Schema.object({
     maxSessions: Schema.natural().min(1).default(1000)
       .description('Most Sessions one import writes, choosing the conversations the export index lists as most recently updated.'),
-    // The DeepSeek export API writes archives of at most 5 GB, so the default accepts every export it can produce.
+    // The ss200052 export API writes archives of at most 5 GB, so the default accepts every export it can produce.
     maxUploadBytes: Schema.natural().min(1).default(5 * 1024 * 1024 * 1024)
       .description('Largest export archive, in bytes, one upload or account download may carry.'),
     // The system temporary directory can be memory-backed, so the shipped composition names a directory on disk.
-    stagingDirectory: Schema.string().default(join(tmpdir(), 'dsh-deepseek-chat-import'))
+    stagingDirectory: Schema.string().default(join(tmpdir(), 'genhai-deepseek-chat-import'))
       .description('Directory an archive is staged in while it is imported; it needs free space for one archive of maxUploadBytes. '
         + 'The staged file has no name, and its bytes are freed when the import ends or the Host process exits.'),
     maxEntryBytes: Schema.natural().min(1).default(256 * 1024 * 1024)
@@ -149,14 +149,14 @@ export default class DeepseekChatImportService extends TypertRemoteService {
    * may import, so every other principal is refused.
    * @param signal - Client cancellation or Remote withdrawal.
    * @returns the largest accepted archive size, the most Sessions one import writes, and whether the Host can import
-   * from the DeepSeek account.
+   * from the ss200052 account.
    * @throws {RemoteError} `deepseekChatImport/owner-only` for a caller that is not the owner.
    */
   @Remote
   limits(signal: AbortSignal): DeepseekChatImportLimits {
     signal.throwIfAborted()
     if (principalOf(this.ctx.invocation) !== undefined) {
-      throw new RemoteError('deepseekChatImport/owner-only', 'only the owner may import DeepSeek chat exports', {})
+      throw new RemoteError('deepseekChatImport/owner-only', 'only the owner may import ss200052 chat exports', {})
     }
     return {
       maxUploadBytes: this.config.maxUploadBytes,

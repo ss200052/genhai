@@ -11,12 +11,12 @@ import { compileProductApprovalGlobs, productApprovalScope } from './product-app
 const API_VERSION = '2026-03-10'
 const MAX_PULL_REQUEST_RECORDS = 3_000
 const PAGE_SIZE = 100
-export const PUBLISHER_LOGIN = 'deepseek-ai-harness'
+export const PUBLISHER_LOGIN = 'ss200052-harness'
 export const PUBLISHER_USER_ID = 359_032_549
 /** Dedicated comment App account, excluded from scoring and delegation. */
 export const APPROVAL_BOT_USER_ID = 345_756_341
 /** Login used to reject delegation to the App when a command has no recipient ID. */
-export const APPROVAL_BOT_LOGIN = 'dsh-weighted-approval[bot]'
+export const APPROVAL_BOT_LOGIN = 'genhai-weighted-approval[bot]'
 const WRITABLE_PERMISSIONS = new Set(['admin', 'write'])
 const REVIEW_STATES = new Set(['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED', 'DISMISSED', 'PENDING'])
 const TEAM_SLUG = /^[A-Za-z0-9](?:[A-Za-z0-9_-]*[A-Za-z0-9])?$/u
@@ -56,18 +56,18 @@ export function parseApprovalPolicy(source) {
 }
 
 /**
- * Parse the `DSH_PRODUCT_APPROVAL_TEAM` repository variable naming the Product Approvers team slug.
+ * Parse the `GENHAI_PRODUCT_APPROVAL_TEAM` repository variable naming the Product Approvers team slug.
  * An unset or blank value returns null (Product Approval gate disabled); any non-blank value is validated strictly.
  * @param {string | undefined} source Raw repository variable value.
  * @returns {string | null} Validated GitHub team slug, or null when unset/blank.
  */
 export function parseProductApprovalTeam(source) {
   if (source === undefined) return null
-  if (typeof source !== 'string') throw new Error('DSH_PRODUCT_APPROVAL_TEAM must be a string')
+  if (typeof source !== 'string') throw new Error('GENHAI_PRODUCT_APPROVAL_TEAM must be a string')
   const trimmed = source.trim()
   if (trimmed === '') return null
   if (!TEAM_SLUG.test(trimmed)) {
-    throw new Error(`DSH_PRODUCT_APPROVAL_TEAM must be a valid GitHub team slug, not ${JSON.stringify(source)}`)
+    throw new Error(`GENHAI_PRODUCT_APPROVAL_TEAM must be a valid GitHub team slug, not ${JSON.stringify(source)}`)
   }
   return trimmed
 }
@@ -149,7 +149,7 @@ export function createGitHubApi({ token, apiUrl = 'https://api.github.com', fetc
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'User-Agent': 'deepseek-harness-weighted-approval',
+        'User-Agent': 'genhai-weighted-approval',
         'X-GitHub-Api-Version': API_VERSION,
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -322,7 +322,7 @@ async function resolveReviewState(pull, readApi, reviews, commands) {
 /**
  * Evaluate approval points and diff-aware Product Approval from current reviews and repository permissions.
  * @param {{event: unknown, policySource: string, productApprovalTeamSource?: string, readApi: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, teamApi?: (path: string, options?: {method?: string, body?: unknown}) => Promise<unknown>, getOwnership?: typeof productionOwnership, getMergedCount?: typeof countMergedAuthorPulls, getProductApproval?: typeof productApprovalScope}} options Runtime inputs; readApi performs every repository read with the read-only installation token, and teamApi reads organization team members with Organization Members (read).
- * @returns {Promise<{pull: {repository: string, number: number, headSha: string}, state: 'pending' | 'success', points: number, authorCredit: {mergedCount: number | null, points: number} | null, requiredPoints: number, approvals: Array<{login: string, points: number, delegatedTo?: string, ownership?: {ownedLines: number, totalLines: number}}>, delegations: Array<{login: string, delegatedTo: string, commentId: number, reviewIds: number[], approved: boolean}>, blockers: string[], ignoredReviewers: string[], productApproval: {team: string, required: boolean | null, satisfied: boolean, approvers: string[], files: string[]} | null}>} Approval decision; approval login owns the points, delegatedTo supplies its decision, delegations contains eligible active commands and their superseded decision review IDs, null author credit means credit was not evaluated, null mergedCount means fixed author points, and null productApproval means draft evaluation or unset DSH_PRODUCT_APPROVAL_TEAM skipped the Product Approval gate.
+ * @returns {Promise<{pull: {repository: string, number: number, headSha: string}, state: 'pending' | 'success', points: number, authorCredit: {mergedCount: number | null, points: number} | null, requiredPoints: number, approvals: Array<{login: string, points: number, delegatedTo?: string, ownership?: {ownedLines: number, totalLines: number}}>, delegations: Array<{login: string, delegatedTo: string, commentId: number, reviewIds: number[], approved: boolean}>, blockers: string[], ignoredReviewers: string[], productApproval: {team: string, required: boolean | null, satisfied: boolean, approvers: string[], files: string[]} | null}>} Approval decision; approval login owns the points, delegatedTo supplies its decision, delegations contains eligible active commands and their superseded decision review IDs, null author credit means credit was not evaluated, null mergedCount means fixed author points, and null productApproval means draft evaluation or unset GENHAI_PRODUCT_APPROVAL_TEAM skipped the Product Approval gate.
  */
 export async function evaluateApproval({
   event,

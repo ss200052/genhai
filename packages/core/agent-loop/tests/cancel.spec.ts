@@ -4,25 +4,25 @@
  * later wake after the active turn reaches quiescence. The suite
  * covers every landing window plus signal reset, `whenIdle()` quiescence, and
  * the cause each cancelled turn records.
- * @module dsh-agent-loop/tests/cancel
+ * @module genhai-agent-loop/tests/cancel
  */
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createUserMessage, expandAssistantStream } from '@deepseek-ai/dsh-llm'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import { brandString } from '@ss200052/genhai-brand'
+import { type ToolCallId, createUserMessage, expandAssistantStream } from '@ss200052/genhai-llm'
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import { type SessionId, TurnEndReason } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { createDetachedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import AgentRegistry, { type Agent, type AgentCancelCause } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@ss200052/cordis'
+import LlmRuntime from '@ss200052/genhai-llm'
+import { type SessionId, TurnEndReason } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@ss200052/genhai-tools'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import { createDetachedSession } from '@ss200052/genhai-agent-loop-testkit'
+import AgentRegistry, { type Agent, type AgentCancelCause } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import { MockAdapter, textResponse, toolCallResponse } from './mock-adapter.ts'
 
 function driverDone(agent: Agent): Promise<void> {
@@ -734,7 +734,7 @@ describe('Agent.cancel()', () => {
     const ctx = await harness(adapter)
     const agent = await ctx.agentLoop.create(brandString<SessionId>('recovery-cancel'), { provider: 'mock', model: 'mock' })
     // Cancellation lands while agent/request-error is in flight — the window
-    // dsh-llm-retry opens when its backoff waits after appending llm/retry.
+    // genhai-llm-retry opens when its backoff waits after appending llm/retry.
     ctx.on('agent/request-error', async ({ agent: subject }) => {
       if (subject === agent) subject.cancel({ kind: 'user' })
     })

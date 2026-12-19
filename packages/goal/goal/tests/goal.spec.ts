@@ -1,29 +1,29 @@
-import { Service } from '@deepseek-ai/cordis'
+import { Service } from '@ss200052/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { buildForkSeed, type SessionId, SessionLogOffset, type UserMessage } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry, { agentEvents } from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import { createUserMessage, HarnessError } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+import { buildForkSeed, type SessionId, SessionLogOffset, type UserMessage } from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import SessionStore, { type Session } from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { brandString } from '@ss200052/genhai-brand'
+import type { GoalId } from '@ss200052/genhai-goal/types'
 import GoalService, {
   GoalError,
   decodeGoalChange,
   foldGoal,
-} from '@deepseek-ai/dsh-goal'
-import type { GoalChangeMeta, GoalRef, GoalSnapshotChangeMeta } from '@deepseek-ai/dsh-goal'
+} from '@ss200052/genhai-goal'
+import type { GoalChangeMeta, GoalRef, GoalSnapshotChangeMeta } from '@ss200052/genhai-goal'
 import {
   checkpointRowsOf, createDetachedSession, createLiveSession, createUnpublishedSession, MemorySessionDataService,
   unsupportedModel, createInboxStub,
   registerTestAgent,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
+} from '@ss200052/genhai-agent-loop-testkit'
+import { remoteMethods } from '@ss200052/genhai-typert-protocol'
 
 /** A fresh Memory-backed provider owned by the calling test. */
 async function memoryFixtureContext(): Promise<Context> {
@@ -33,7 +33,7 @@ async function memoryFixtureContext(): Promise<Context> {
   return fixtureCtx
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'ordinary-user-message': { kind: 'ordinary-user-message' } & ContextFormed
@@ -96,7 +96,7 @@ function stubAgentForSession(session: SessionInterface, suppliedCtx?: Context): 
 /** Build a registry-compatible agent around a fresh session. */
 async function stubAgent(
   rawId: string,
-  seed?: readonly import('@deepseek-ai/dsh-session').SessionEvent[],
+  seed?: readonly import('@ss200052/genhai-session').SessionEvent[],
   ctx?: Context,
 ): Promise<StubAgent> {
   const id = brandString<SessionId>(rawId)

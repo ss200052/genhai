@@ -1,12 +1,12 @@
 /** Shared projection of the live LLM registry into the browser model catalog. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-settings'
-import type { Context } from '@deepseek-ai/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ReasoningEffortId } from '@ss200052/genhai-llm'
+import type {} from '@ss200052/genhai-agent-default-model'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type {} from '@ss200052/genhai-settings'
+import type { Context } from '@ss200052/cordis'
 import type {
   ModelCatalog,
   ModelReasoning,
@@ -97,7 +97,7 @@ async function hasProviderApiKey(ctx: Context): Promise<boolean> {
   return false
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Host model catalog and default-selection commands. */
     modelController: ModelController

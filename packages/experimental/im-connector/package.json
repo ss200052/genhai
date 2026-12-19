@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-im-connector",
+  "name": "@ss200052/genhai-im-connector",
   "description": "IM bots created at run time: platform registration, bot records and secrets, adapter lifecycle and admission rules",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/experimental/im-connector"
   },
   "type": "module",
@@ -32,24 +32,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/genhai-authorization": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-im": "workspace:*",
+    "@ss200052/genhai-storage-domain": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/genhai-authorization": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-im": "workspace:*",
+    "@ss200052/genhai-storage-domain": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   }
 }

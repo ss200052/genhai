@@ -1,23 +1,23 @@
 /** Remote contribution and slot registrations of the forge panel. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type {} from '@deepseek-ai/dsh-experimental-client-ui-forge/remote'
-import type { ForgeReviewThread } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult, TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@ss200052/cordis'
+import type { RemoteHostFacts } from '@ss200052/genhai-api-remotes/client'
+import type {} from '@ss200052/genhai-api-session-controller/client'
+import type {} from '@ss200052/genhai-client-locale/client'
+import type {} from '@ss200052/genhai-client-ui-conversation/client'
+import type {} from '@ss200052/genhai-client-ui-layout/client'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
+import type { QuoteSummary } from '@ss200052/genhai-client-ui-primitives/client'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type {} from '@ss200052/genhai-client-ui-session-panel/client'
+import type {} from '@ss200052/genhai-client-ui-settings/client'
+import type {} from '@ss200052/genhai-client-ui-sidebar-right/client'
+import type { HostObservable } from '@ss200052/genhai-client-ui-slots/client'
+import type {} from '@ss200052/genhai-client-ui-workspace/client'
+import type {} from '@ss200052/genhai-experimental-client-ui-forge/remote'
+import type { ForgeReviewThread } from '@ss200052/genhai-experimental-forge/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { RemoteResult, TypertRemoteContribution } from '@ss200052/genhai-typert-protocol'
 import type {
   ForgeChangeRequestListState, ForgeChangeRequestStatesFrame, ForgeExtensionState, ForgePanelState, ForgeProviderHostsFrame,
 } from '../types.ts'
@@ -70,7 +70,7 @@ export const inject = [
 ]
 
 /** The Forge bundle, whose page on the Plugins page lists the rows below. */
-export const FORGE_BUNDLE = '@deepseek-ai/dsh-experimental-forge-bundle'
+export const FORGE_BUNDLE = '@ss200052/genhai-experimental-forge-bundle'
 
 /** The worktree row of the Forge bundle, whose Plugins page carries the archive cleanup switch. */
 export const WORKTREE_ROW_KEY = `${FORGE_BUNDLE}#worktree`
@@ -440,7 +440,7 @@ function registerUi(ctx: Context): void {
       reviewQueue: ({ id, signal }) => {
         let queue = store.reviews.get(signal)
         if (queue === undefined) {
-          const records = new ReviewQueue(`dsh.forge-review.tab.v1.${JSON.stringify([sessionId, id])}`)
+          const records = new ReviewQueue(`genhai.forge-review.tab.v1.${JSON.stringify([sessionId, id])}`)
           queue = records
           store.reviews.set(signal, records)
           const clear = (): void => { if (!records.close()) notices.report('review.saveFailed') }

@@ -7,9 +7,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
-import type { CredentialInfo, LlmNativeAuth, SettingsNamespaceView, SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { CredentialInfo, LlmNativeAuth, SettingsNamespaceView, SettingsPathOpView } from '@ss200052/genhai-api-remotes/client'
+import type { JsonValue } from '@ss200052/genhai-util-values'
+import { Tooltip } from '@ss200052/genhai-client-ui-primitives/client'
 import {
   DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels,
 } from './DeepSeekModelsEditor.tsx'
@@ -548,7 +548,7 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
           && (
             <>
               {/* Both families edit the same rows through the same contract; only
-                  the extras differ — DeepSeek's inherited capacities, pi-ai's
+                  the extras differ — ss200052's inherited capacities, pi-ai's
                   endpoint interrogation. */}
               {family === 'deepseek'
                 ? (

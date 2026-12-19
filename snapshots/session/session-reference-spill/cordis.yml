@@ -1,12 +1,12 @@
 - id: spill-local
-  name: '@deepseek-ai/dsh-spill-local'
+  name: '@ss200052/genhai-spill-local'
   config:
-    root: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT ?? './.spill'
+    root: !!js process.env.GENHAI_SNAPSHOT_SPILL_ROOT ?? './.spill'
     cleanupPeriodDays: 0
 
 - insert:
     - id: session-reference
-      name: '@deepseek-ai/dsh-session-reference'
+      name: '@ss200052/genhai-session-reference'
       config:
         maxReferenceBytes: 360
     - id: reference-source-fixture
@@ -16,5 +16,5 @@
     - id: snapshot-spill-locators
       name: ../../../scripts/snapshot-spill-locators.ts
       config:
-        root: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT
-        locatorRoot: !!js process.env.DSH_SNAPSHOT_SPILL_LOCATOR_ROOT
+        root: !!js process.env.GENHAI_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.GENHAI_SNAPSHOT_SPILL_LOCATOR_ROOT

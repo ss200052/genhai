@@ -1,29 +1,29 @@
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, Inbox } from '@deepseek-ai/dsh-agent'
-import { AttachmentError } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { createUserMessage, type MessageId } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import TypertRegistry from '@ss200052/genhai-typert-registry'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent, Inbox } from '@ss200052/genhai-agent'
+import { AttachmentError } from '@ss200052/genhai-attachment'
+import type { AttachmentId } from '@ss200052/genhai-attachment/types'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import { createUserMessage, type MessageId } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
 import {
   type SessionId, SessionLogOffset,
-} from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@deepseek-ai/dsh-subagent'
-import { subagentIdentityProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/projection.ts'
+} from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import type { UserMessage } from '@ss200052/genhai-session'
+import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@ss200052/genhai-subagent'
+import { subagentIdentityProjectionDefinition } from '@ss200052/genhai-subagent/src/projection.ts'
 import { describe, expect, it, vi } from 'vitest'
 import { ApiSessionAgentController } from '../src/agent.ts'
 import { SessionCommandController } from '../src/commands.ts'
-import { MemorySessionDataService, unsupportedModel, createInboxStub, createLiveSession, createUnpublishedSession, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService, unsupportedModel, createInboxStub, createLiveSession, createUnpublishedSession, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
 import { installSessionReadTestServices } from './test-remote.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

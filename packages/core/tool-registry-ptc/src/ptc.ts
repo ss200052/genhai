@@ -9,36 +9,36 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { isDeepStrictEqual } from 'node:util'
 import type { PtcDispatchLog } from './runtime-types.ts'
-import { symbols, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { createUserMessage, HarnessError, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import { symbols, type Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import { extractTextContent } from '@ss200052/genhai-llm/message'
+import { createUserMessage, HarnessError, resolveImageAttachmentAccess } from '@ss200052/genhai-llm'
+import { errorMessage } from '@ss200052/genhai-error'
 
-import type { ContentBlock, MessageId, ToolCallId, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { PtcImage, PtcInspectableValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcJsonValue, PtcOutput } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import { approveEscalation, ESCALATION_TARGETS, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { deepFreeze, snapshotJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { ContentBlock, MessageId, ToolCallId, ToolSchema } from '@ss200052/genhai-llm'
+import { PtcImage, PtcInspectableValue } from '@ss200052/genhai-ptc-runtime'
+import type { PtcJsonValue, PtcOutput } from '@ss200052/genhai-ptc-runtime'
+import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@ss200052/genhai-ptc-runtime'
+import { approveEscalation, ESCALATION_TARGETS, validateEscalationArgs } from '@ss200052/genhai-sandbox'
+import type { SandboxExecutionPolicy } from '@ss200052/genhai-sandbox'
+import type {} from '@ss200052/genhai-user-approval'
+import type {} from '@ss200052/genhai-working-directory'
+import type {} from '@ss200052/genhai-sandbox-policy'
+import { deepFreeze, snapshotJsonValue, type JsonValue } from '@ss200052/genhai-util-values'
 import {
   defineTool, parameterSchemaSpecToJsonSchema, projectToolSchema, RUN_CODE_NAME, TOOL_ABORTED, ToolArgsError,
   ToolContextUnavailableError,
-} from '@deepseek-ai/dsh-tools'
-import type { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
+} from '@ss200052/genhai-tools'
+import type { ToolExecutionPipeline } from '@ss200052/genhai-tools/pipeline'
+import { scopeTarget } from '@ss200052/genhai-scope'
 import { WorkspaceRootChanged, type PtcCalls } from './ptc-calls.ts'
 import { CodeRunFailedError, ToolCallLimitExceededError } from './errors.ts'
 import { substituteProgramImages } from './program-images.ts'
 import type { Config } from './config.ts'
 import type {
   ToolDefinition, ToolHostMode, ToolExecution, ToolExecutionFailure, ToolExecutionResult, ToolRunContext,
-} from '@deepseek-ai/dsh-tools'
+} from '@ss200052/genhai-tools'
 import type {} from './types.ts'
 
 /** The model-facing name of the PTC mode tool. */
@@ -80,7 +80,7 @@ const TYPESCRIPT_FUNCTION_FLAVOR = runCodeFlavor('TypeScript', TYPESCRIPT_OUTPUT
 export function requirePtcRuntime(ctx: Context): PtcRuntime {
   const runtime = ctx.get('ptcRuntime')
   if (runtime === undefined) {
-    throw new ToolContextUnavailableError('dsh-tools: mode "ptc" requires a PTC runtime — load a ctx.ptcRuntime implementation (e.g. @deepseek-ai/dsh-ptc-runtime-node) or load @deepseek-ai/dsh-tool-registry-native')
+    throw new ToolContextUnavailableError('genhai-tools: mode "ptc" requires a PTC runtime — load a ctx.ptcRuntime implementation (e.g. @ss200052/genhai-ptc-runtime-node) or load @ss200052/genhai-tool-registry-native')
   }
   return requireRuntimeLanguage(runtime)
 }
@@ -93,7 +93,7 @@ export function requirePtcRuntime(ctx: Context): PtcRuntime {
  */
 export function requireRuntimeLanguage(runtime: PtcRuntime): PtcRuntime {
   if (runtime.language !== 'typescript') {
-    throw new ToolContextUnavailableError(`dsh-tools: unsupported PTC runtime language ${JSON.stringify(runtime.language)}; use a TypeScript provider (language: "typescript")`)
+    throw new ToolContextUnavailableError(`genhai-tools: unsupported PTC runtime language ${JSON.stringify(runtime.language)}; use a TypeScript provider (language: "typescript")`)
   }
   return runtime
 }
@@ -197,7 +197,7 @@ function renderRunOutput(
 async function resolveWorkingDirectory(ctx: Context, exec: ToolRunContext): Promise<string | undefined> {
   if (exec.agent === undefined) return undefined
   const directories = ctx.get('workingDirectory')
-  if (directories === undefined) throw new ToolContextUnavailableError('dsh-tools: run_code with an Agent requires workingDirectory')
+  if (directories === undefined) throw new ToolContextUnavailableError('genhai-tools: run_code with an Agent requires workingDirectory')
   return directories.ensure(exec.agent, exec.signal)
 }
 
@@ -269,7 +269,7 @@ export interface ProgramEntrySpec {
 /** Resolve standing authority for a runtime that enforces file policy. */
 function resolveSandboxPolicy(ctx: Context, exec: ToolRunContext): SandboxExecutionPolicy {
   const policy = ctx.get('sandboxPolicy')
-  if (policy === undefined) throw new ToolContextUnavailableError('dsh-tools: confined PTC runtime requires sandboxPolicy')
+  if (policy === undefined) throw new ToolContextUnavailableError('genhai-tools: confined PTC runtime requires sandboxPolicy')
   return policy.resolve(exec.agent === undefined ? {} : { session: exec.agent.session })
 }
 

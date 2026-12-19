@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-app",
-  "description": "The dsh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base",
+  "name": "@ss200052/genhai-sdk-app",
+  "description": "The genhai SDK profile bundle: stdio JSON-RPC serving and process lifecycle over genhai-base",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/bundle/sdk-app"
   },
   "type": "module",
@@ -33,45 +33,45 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
+  "genhai": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-creation-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-office-kit": "workspace:*",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-progress-updates": "workspace:*",
-    "@deepseek-ai/dsh-sdk-jsonrpc-server": "workspace:*",
-    "@deepseek-ai/dsh-tool-document": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-action-cards": "workspace:*",
+    "@ss200052/genhai-agent-preset": "workspace:*",
+    "@ss200052/genhai-cmdline": "workspace:*",
+    "@ss200052/genhai-creation-recommendations": "workspace:*",
+    "@ss200052/genhai-office-kit": "workspace:*",
+    "@ss200052/genhai-plugin-recommendations": "workspace:*",
+    "@ss200052/genhai-progress-updates": "workspace:*",
+    "@ss200052/genhai-sdk-jsonrpc-server": "workspace:*",
+    "@ss200052/genhai-tool-document": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "commander": "^15.0.0",
-    "@deepseek-ai/dsh-skill-office": "workspace:*",
-    "@deepseek-ai/dsh-tool-workspace-dependencies": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-time-context": "workspace:*",
-    "@deepseek-ai/dsh-tool-schedule": "workspace:*",
-    "@deepseek-ai/dsh-tool-ask-user": "workspace:*",
-    "@deepseek-ai/dsh-tool-present": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-file-reference-local": "workspace:*",
-    "@deepseek-ai/dsh-deliverable-file-references": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-tool-cordis": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*"
+    "@ss200052/genhai-skill-office": "workspace:*",
+    "@ss200052/genhai-tool-workspace-dependencies": "workspace:*",
+    "@ss200052/genhai-client-connection": "workspace:*",
+    "@ss200052/genhai-client-file-upload": "workspace:*",
+    "@ss200052/genhai-workspace": "workspace:*",
+    "@ss200052/genhai-schedule": "workspace:*",
+    "@ss200052/genhai-time-context": "workspace:*",
+    "@ss200052/genhai-tool-schedule": "workspace:*",
+    "@ss200052/genhai-tool-ask-user": "workspace:*",
+    "@ss200052/genhai-tool-present": "workspace:*",
+    "@ss200052/genhai-file-reference": "workspace:*",
+    "@ss200052/genhai-file-reference-local": "workspace:*",
+    "@ss200052/genhai-deliverable-file-references": "workspace:*",
+    "@ss200052/genhai-cordis-host-runner": "workspace:*",
+    "@ss200052/genhai-tool-cordis": "workspace:*",
+    "@ss200052/genhai-mcp-manager": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis": "workspace:~"
   }
 }

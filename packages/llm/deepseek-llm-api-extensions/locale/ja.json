@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DeepSeek API 拡張",
-    "description": "他のプラグインが DeepSeek モデルのリクエストに拡張フィールドを追加できます。"
+    "title": "ss200052 API 拡張",
+    "description": "他のプラグインが ss200052 モデルのリクエストに拡張フィールドを追加できます。"
   }
 }

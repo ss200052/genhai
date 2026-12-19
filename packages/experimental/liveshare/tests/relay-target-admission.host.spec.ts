@@ -3,31 +3,31 @@
  * registers for each Session a reader names, the Gateway refusing a reader Peer before the controller
  * runs, and the pre-step re-check of queued reader input, including input recovered from a durable Inbox.
  */
-import { Context } from '@deepseek-ai/cordis'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import { type SessionId, SessionSeq } from '@ss200052/genhai-session'
+import type { Agent, PreStepDecision } from '@ss200052/genhai-agent'
+import { createUserMessage } from '@ss200052/genhai-llm'
 import {
   MemorySessionDataService, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import TypertGateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import type { SessionRequestId } from '@deepseek-ai/dsh-api-session-controller'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
+} from '@ss200052/genhai-agent-loop-testkit'
+import TypertGateway from '@ss200052/genhai-api-gateway'
+import RemoteAccessService from '@ss200052/genhai-api-remote-access'
+import type { SessionRequestId } from '@ss200052/genhai-api-session-controller'
+import { Peer } from '@ss200052/genhai-client-connection'
 import * as JsonlSessionPersistence from '../../../session/session-persistence-jsonl/src/index.ts'
-import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry'
+import { TypertRegistry } from '@ss200052/genhai-typert-registry'
 import { createSessionTestController } from '../../../api/session-controller/tests/test-remote.ts'
 import { randomUUID } from 'node:crypto'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { TunnelRegistrationToken, TunnelWorkerEvent } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { TunnelRegistrationToken, TunnelWorkerEvent } from '@ss200052/genhai-experimental-liveshare-protocol'
+import { identityKeyOf } from '@ss200052/genhai-experimental-liveshare-protocol'
 import { ForkRegistry } from '../src/host/fork-registry.ts'
 import { apply } from '../src/host/share-host.ts'
 import { shareViewerPrincipal } from '../src/host/viewer-principal.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const worker = vi.hoisted(() => ({ event: undefined as ((event: TunnelWorkerEvent) => void) | undefined }))
 vi.mock('../src/host/tunnel-worker.ts', () => ({ TunnelWorker: class {

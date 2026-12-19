@@ -1,38 +1,38 @@
-# DeepSeek 官方 LLM API 协议扩展
+# ss200052 官方 LLM API 协议扩展
 
 [English](deepseek-llm-api-wire-extensions.md) | 中文
 
-本参考定义 [`@deepseek-ai/dsh-llm-deepseek`](../packages/llm/llm-deepseek/README.zh.md) 在 `deepseek-official` 和 `deepseek-account` 的 Messages 请求中发送的全部 DeepSeek Harness 专用 HTTP 标头与附加 JSON 字段。它不重新定义上游 DeepSeek API 自有字段。提供方无关的 LLM 接口与 `llm-pi-ai` 不实现这些扩展。
+本参考定义 [`@ss200052/genhai-llm-deepseek`](../packages/llm/llm-deepseek/README.zh.md) 在 `deepseek-official` 和 `deepseek-account` 的 Messages 请求中发送的全部 genhai 专用 HTTP 标头与附加 JSON 字段。它不重新定义上游 ss200052 API 自有字段。提供方无关的 LLM 接口与 `llm-pi-ai` 不实现这些扩展。
 
-适配器将符合条件的字段和标头发送至已解析的 `baseURL`。默认仅 `deepseek.com` 及其子域名可接收 `dsh_session_log`。启动环境变量 `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` 可添加符合条件的主机名，各项以分号分隔并精确匹配。扩展位于 `messages`、系统提示词和工具 schema 之外，因此不会增加模型输入 token，也不会改变模型可见前缀。
+适配器将符合条件的字段和标头发送至已解析的 `baseURL`。默认仅 `deepseek.com` 及其子域名可接收 `genhai_session_log`。启动环境变量 `GENHAI_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` 可添加符合条件的主机名，各项以分号分隔并精确匹配。扩展位于 `messages`、系统提示词和工具 schema 之外，因此不会增加模型输入 token，也不会改变模型可见前缀。
 
 ## 协议命名空间与版本
 
 | 位置 | 命名方式 | 示例 |
 |---|---|---|
-| HTTP 字段名 | 使用小写 kebab-case。用户、会话、压缩标头与插件注册的标头统一使用 `x-deepseek-harness-` 前缀。HTTP 匹配字段名时不区分大小写。 | `user-agent`, `x-deepseek-harness-session-id`, `x-deepseek-harness-session-type` |
-| DeepSeek 请求正文扩展字段 | 使用保留 `dsh_` 前缀的 snake case | `dsh_plugin_packages`, `dsh_session_log` |
-| DSH 持有的嵌套 JSON 成员 | Camel case | `afterSeq`, `throughSeq`, `sessionId` |
+| HTTP 字段名 | 使用小写 kebab-case。用户、会话、压缩标头与插件注册的标头统一使用 `x-genhai-` 前缀。HTTP 匹配字段名时不区分大小写。 | `user-agent`, `x-genhai-session-id`, `x-genhai-session-type` |
+| ss200052 请求正文扩展字段 | 使用保留 `genhai_` 前缀的 snake case | `genhai_plugin_packages`, `genhai_session_log` |
+| GENHAI 持有的嵌套 JSON 成员 | Camel case | `afterSeq`, `throughSeq`, `sessionId` |
 | 带标签的值 | 使用 kebab-case 字符串；持久事件采用 `domain/action` | `session-log-deepseek/delivery-accepted` |
 
 每个正文扩展独立持有自身的 `version`。版本仅适用于包含该字段的对象；不同字段的版本之间不存在兼容或排序关系。JSON 成员顺序不属于协议。
 
-[`DeepSeekLlmApiExtensionRegistry`](../packages/llm/deepseek-llm-api-extensions/README.zh.md) 为每个顶层扩展名保留一个提供方。空名称、两端带空白的名称、重复注册以及与 DeepSeek 基础请求冲突的名称都会在 HTTP 分派前失败。插件标头以 `x-deepseek-harness-` 开头，后接以连字符分隔的小写 ASCII 字母与数字。格式错误、重复注册或使用该前缀下适配器保留的 `user-id`、`session-id`、`compact` 名称时，注册会失败。标头值必须含有可见 ASCII 字符，空格和制表符只允许出现在这些字符之间。取值不符合要求时，本次请求会省略该标头。
+[`DeepSeekLlmApiExtensionRegistry`](../packages/llm/deepseek-llm-api-extensions/README.zh.md) 为每个顶层扩展名保留一个提供方。空名称、两端带空白的名称、重复注册以及与 ss200052 基础请求冲突的名称都会在 HTTP 分派前失败。插件标头以 `x-genhai-` 开头，后接以连字符分隔的小写 ASCII 字母与数字。格式错误、重复注册或使用该前缀下适配器保留的 `user-id`、`session-id`、`compact` 名称时，注册会失败。标头值必须含有可见 ASCII 字符，空格和制表符只允许出现在这些字符之间。取值不符合要求时，本次请求会省略该标头。
 
 ## 请求标头
 
 | 标头 | 出现条件 | 值 |
 |---|---|---|
-| `user-agent` | 每个提供方 HTTP 请求，包括 Files API 操作 | 采用 `product/version (+url)` 形式的应用身份，其后追加命名所启动 profile 的 `dsh-profile/<profile>`，`tchar` 以外的字节及 `%` 做百分号编码（例如 `dsh-profile/desktop`、`dsh-profile/web`、`dsh-profile/sdk`）；默认产品为 `deepseek-harness` |
-| `x-deepseek-harness-user-id` | 每个已授权的模型请求 | 已解析 Harness home 的稳定匿名 UUID |
-| `x-deepseek-harness-session-id` | 携带会话 id 的模型请求 | 确切的请求 `sessionId` 字符串 |
-| `x-deepseek-harness-compact` | 用途为 `compaction` 的模型请求 | 字面字符串 `1` |
-| `x-deepseek-harness-session-type` | 发起请求的会话具有 `origin: subagent` | 字面字符串 `subagent` |
-| `x-deepseek-harness-subagent-parent-session-id` | subagent 记录了直接创建者的 id，且 HTTP 标头能原样传输该值 | 直接创建者的会话 id，嵌套 subagent 也使用其直接创建者 |
+| `user-agent` | 每个提供方 HTTP 请求，包括 Files API 操作 | 采用 `product/version (+url)` 形式的应用身份，其后追加命名所启动 profile 的 `genhai-profile/<profile>`，`tchar` 以外的字节及 `%` 做百分号编码（例如 `genhai-profile/desktop`、`genhai-profile/web`、`genhai-profile/sdk`）；默认产品为 `genhai` |
+| `x-genhai-user-id` | 每个已授权的模型请求 | 已解析 Harness home 的稳定匿名 UUID |
+| `x-genhai-session-id` | 携带会话 id 的模型请求 | 确切的请求 `sessionId` 字符串 |
+| `x-genhai-compact` | 用途为 `compaction` 的模型请求 | 字面字符串 `1` |
+| `x-genhai-session-type` | 发起请求的会话具有 `origin: subagent` | 字面字符串 `subagent` |
+| `x-genhai-subagent-parent-session-id` | subagent 记录了直接创建者的 id，且 HTTP 标头能原样传输该值 | 直接创建者的会话 id，嵌套 subagent 也使用其直接创建者 |
 
-接收网关需要读取 `x-deepseek-harness-session-type` 来识别 subagent。如有 `x-deepseek-harness-subagent-parent-session-id`，网关还可将请求关联到直接创建者。[`@deepseek-ai/dsh-session-log-deepseek`](../packages/session/session-log-deepseek/README.zh.md#subagent-headers) 根据存活会话保存的元数据注册这两个标头。其 `enabled` 设置只控制日志上传。subagent 的压缩请求可以同时携带 subagent 标头和 Messages 压缩标记。
+接收网关需要读取 `x-genhai-session-type` 来识别 subagent。如有 `x-genhai-subagent-parent-session-id`，网关还可将请求关联到直接创建者。[`@ss200052/genhai-session-log-deepseek`](../packages/session/session-log-deepseek/README.zh.md#subagent-headers) 根据存活会话保存的元数据注册这两个标头。其 `enabled` 设置只控制日志上传。subagent 的压缩请求可以同时携带 subagent 标头和 Messages 压缩标记。
 
-凭据失败发生在解析匿名用户 id 之前，因此未授权请求既不会发送这些标头，也不会创建身份文件。没有会话的直接请求会省略 `x-deepseek-harness-session-id`。会话标题请求和 Auto 审查请求没有额外的用途标头；请求携带 `sessionId` 时，仍然适用普通的会话 id 规则。
+凭据失败发生在解析匿名用户 id 之前，因此未授权请求既不会发送这些标头，也不会创建身份文件。没有会话的直接请求会省略 `x-genhai-session-id`。会话标题请求和 Auto 审查请求没有额外的用途标头；请求携带 `sessionId` 时，仍然适用普通的会话 id 规则。
 
 ## 正文扩展事务
 
@@ -42,17 +42,17 @@
 
 已配置端点返回 HTTP 2xx 后，适配器会在读取 SSE 正文之前运行已准备的 `accept()` 事务。传输失败和非 2xx 响应不会接受任何贡献。接受失败会记录告警，但不会使模型请求失败；贡献方会在之后的请求中重发未被接受的状态。接受仅记录端点级 HTTP 成功，不表示 SSE 流已完整结束，也不表示端点已持久化扩展。
 
-## `dsh_plugin_packages`
+## `genhai_plugin_packages`
 
-[`@deepseek-ai/dsh-plugin-package-inventory-deepseek`](../packages/llm/plugin-package-inventory-deepseek/README.zh.md) 贡献完整存活的 Loader-backed 插件包清单。该字段默认启用。
+[`@ss200052/genhai-plugin-package-inventory-deepseek`](../packages/llm/plugin-package-inventory-deepseek/README.zh.md) 贡献完整存活的 Loader-backed 插件包清单。该字段默认启用。
 
 ```json
 {
-  "dsh_plugin_packages": {
+  "genhai_plugin_packages": {
     "version": 1,
     "packages": [
       {
-        "name": "@deepseek-ai/dsh-example",
+        "name": "@ss200052/genhai-example",
         "version": "0.1.1-rc.2"
       }
     ]
@@ -62,7 +62,7 @@
 
 | 成员 | 类型 | 含义 |
 |---|---|---|
-| `version` | `1` | `dsh_plugin_packages` 的 schema 版本 |
+| `version` | `1` | `genhai_plugin_packages` 的 schema 版本 |
 | `packages` | 数组 | 本次请求的完整存活集合 |
 | `packages[].name` | 字符串 | 来自所属 manifest（元数据清单）的确切非空 npm 包名 |
 | `packages[].version` | 可选字符串 | 来自同一 manifest 的确切非空白包版本；不可用时省略 |
@@ -73,15 +73,15 @@
 
 该清单不包含已禁用、pending、failed、unloading、disposed 和结构性 Loader 配置项。普通依赖、没有具名所属包的松散模块、以编程方式挂载的子 fiber，以及内存动态插件也不在其中，因为它们没有权威的 Loader 包来源信息。
 
-清单已启用但没有符合条件的配置项时，系统发送 `packages: []`；禁用贡献插件时，系统省略整个 `dsh_plugin_packages` 字段。包身份属于提供方元数据，绝不进入模型输入。
+清单已启用但没有符合条件的配置项时，系统发送 `packages: []`；禁用贡献插件时，系统省略整个 `genhai_plugin_packages` 字段。包身份属于提供方元数据，绝不进入模型输入。
 
-## `dsh_session_log`
+## `genhai_session_log`
 
-[`@deepseek-ai/dsh-session-log-deepseek`](../packages/session/session-log-deepseek/README.zh.md) 贡献权威会话日志的一段连续后缀。该字段默认启用。它适用于携带存活会话且至少存在一个事件的请求；直接请求、陈旧会话 id、空日志或命中已注册上传排除条件的请求会省略该字段，第一条待发事件本身超过 `maxBytes` 或无法序列化的请求也会省略该字段；组合可用 `enabled: false` 禁用它。下方示例使用逻辑 Session 格式 2 仅为说明协议字段，并不标识[当前写入格式](session-format-status.zh.md)。
+[`@ss200052/genhai-session-log-deepseek`](../packages/session/session-log-deepseek/README.zh.md) 贡献权威会话日志的一段连续后缀。该字段默认启用。它适用于携带存活会话且至少存在一个事件的请求；直接请求、陈旧会话 id、空日志或命中已注册上传排除条件的请求会省略该字段，第一条待发事件本身超过 `maxBytes` 或无法序列化的请求也会省略该字段；组合可用 `enabled: false` 禁用它。下方示例使用逻辑 Session 格式 2 仅为说明协议字段，并不标识[当前写入格式](session-format-status.zh.md)。
 
 ```json
 {
-  "dsh_session_log": {
+  "genhai_session_log": {
     "version": 1,
     "sessionFormatVersion": 2,
     "session": {
@@ -121,7 +121,7 @@
 
 | 成员 | 类型 | 含义 |
 |---|---|---|
-| `version` | `1` | `dsh_session_log` 的 schema 版本 |
+| `version` | `1` | `genhai_session_log` 的 schema 版本 |
 | `sessionFormatVersion` | 非负整数 | 该后缀所表示的 Session 格式 generation |
 | `session` | 对象 | 当前 Session header 的不可变协议投影 |
 | `environment` | 对象 | 发送方安装的宿主事实，以及可选的 shell 与沙箱事实 |
@@ -150,11 +150,11 @@
 | `sandboxRunner` | 可选 | 选中的限制运行器：`bwrap`、`landlock`、`seatbelt` 或 `windows-acl` |
 | `sandboxEnforcement` | 可选 | 选中运行器的强制执行完整度：`full` 或 `partial` |
 
-这些可选成员扩展版本 1 的 `dsh_session_log` schema；顶层 `version` 仍为 `1`。增加宿主环境成员不改变嵌入的逻辑 Session 格式。
+这些可选成员扩展版本 1 的 `genhai_session_log` schema；顶层 `version` 仍为 `1`。增加宿主环境成员不改变嵌入的逻辑 Session 格式。
 
 ### Session 协议 header
 
-`session` 成员将逻辑 Session 元数据投影为原始 JSON 基元。seeded Session 以 `seedLength` 发送确切的 `Session.inheritedEventCount`；未 seeded 的 Session 省略该字段。逻辑 `isSeeded` 标志不出现在此协议中。外层 `dsh_session_log.version` 选择本扩展 schema，`session.version` 则选择逻辑 Session 格式。即使嵌入的逻辑格式同时变化，只要 Session header 投影变化，扩展 schema 也必须升版。
+`session` 成员将逻辑 Session 元数据投影为原始 JSON 基元。seeded Session 以 `seedLength` 发送确切的 `Session.inheritedEventCount`；未 seeded 的 Session 省略该字段。逻辑 `isSeeded` 标志不出现在此协议中。外层 `genhai_session_log.version` 选择本扩展 schema，`session.version` 则选择逻辑 Session 格式。即使嵌入的逻辑格式同时变化，只要 Session header 投影变化，扩展 schema 也必须升版。
 
 | 成员 | 出现条件 | 含义 |
 |---|---|---|
@@ -197,6 +197,6 @@
 
 ## 暴露内容与接收方要求
 
-请求标头会暴露 Harness 应用版本、一个匿名 Harness-home 身份，并在信息可用时携带发起请求的会话及其直接创建者的身份。`dsh_plugin_packages` 会暴露存活 npm 包的名称与版本。除非组合禁用该字段，`dsh_session_log` 可能暴露会话工作目录、系统提示词快照、用户与 Assistant 内容、嵌入式 Assistant stream、失败 attempt 输出、工具参数与结果、压缩摘要、反馈和插件持有的事件；其 `environment` 成员还会暴露宿主操作系统与架构事实、shell 执行器的实现与版本，以及该 Session 的沙箱模式、选中运行器和强制执行完整度。适配器 API key 不是会话事件，因此不会进入该字段。当端点不符合条件时，请求会省略日志，日志的接受水位保持不变。
+请求标头会暴露 Harness 应用版本、一个匿名 Harness-home 身份，并在信息可用时携带发起请求的会话及其直接创建者的身份。`genhai_plugin_packages` 会暴露存活 npm 包的名称与版本。除非组合禁用该字段，`genhai_session_log` 可能暴露会话工作目录、系统提示词快照、用户与 Assistant 内容、嵌入式 Assistant stream、失败 attempt 输出、工具参数与结果、压缩摘要、反馈和插件持有的事件；其 `environment` 成员还会暴露宿主操作系统与架构事实、shell 执行器的实现与版本，以及该 Session 的沙箱模式、选中运行器和强制执行完整度。适配器 API key 不是会话事件，因此不会进入该字段。当端点不符合条件时，请求会省略日志，日志的接受水位保持不变。
 
 接收方按名称定位扩展字段，按各字段自己的 `version` 分派，保留不同的包版本，忽略 JSON 成员顺序，并忽略已知 schema 中无法识别的成员。会话日志接收方必须先校验连续序号范围，再解释事件类型。遇到不带 `ignorable: true` 的未知权威事件时，接收方无法进行无损重建。即使缺少注册表或某项贡献，基础请求仍然可用；字段缺失表示该项贡献不适用于本次请求。会话日志积压补传期间，`throughSeq` 落后于会话的最新事件，因此 2xx 并不表示接收方已持有当前完整日志。

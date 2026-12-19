@@ -1,5 +1,5 @@
 // Distinct insert positions can have the same UIA event and different observed trees.
-using DeepSeek.Cua.Windows;
+using ss200052.Cua.Windows;
 using System.Text;
 
 internal static class NotificationChecks

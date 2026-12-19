@@ -10,10 +10,10 @@ import clsx from 'clsx'
 import {
   Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconEllipsisOutlineRegular, MarkdownText,
   Menu, Tag, Tooltip, type MarkdownLabels,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ForgeReviewComment, ForgeReviewThread, ForgeReviewWrite, ForgeThreadId } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
+import type { ForgeReviewComment, ForgeReviewThread, ForgeReviewWrite, ForgeThreadId } from '@ss200052/genhai-experimental-forge/types'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
 import { formatAgo } from './format.ts'
 import { ForgeGlyph } from './glyphs.tsx'
 import { anchorRange, hunkExcerpt, type ThreadPlace } from './review-threads.ts'

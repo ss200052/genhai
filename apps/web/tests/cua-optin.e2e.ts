@@ -4,18 +4,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
-import { readProfileManifest } from '@deepseek-ai/dsh-app-boot'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-ptc-runtime'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
+import { readProfileManifest } from '@ss200052/genhai-app-boot'
+import type { SessionId } from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-ptc-runtime'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import { parseEntryYaml } from '@ss200052/cordis-plugin-include'
 import { expect, it } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { stepToolNames } from '@deepseek-ai/dsh-tool-testkit'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
+import { brandString } from '@ss200052/genhai-brand'
+import type { Agent } from '@ss200052/genhai-agent'
+import { stepToolNames } from '@ss200052/genhai-tool-testkit'
+import { ToolStep } from '@ss200052/genhai-tools/pipeline'
 
 /** Tools an Agent's next step can call, directly or from programs. */
 async function reachable(scaffold: WebScaffold, agent: Agent): Promise<string[]> {
@@ -40,7 +40,7 @@ it.skipIf(process.platform !== 'darwin').each([
     // Explicit one-shot profiles retain their execution mode across bundle activation.
     const defaults = join(directory, 'ptc-defaults')
     await mkdir(defaults)
-    await writeFile(join(defaults, 'package.json'), JSON.stringify({ name: 'cua-ptc-defaults', version: '1.0.0', dsh: { bundle: { patch: 'cordis.patch.yml' } } }))
+    await writeFile(join(defaults, 'package.json'), JSON.stringify({ name: 'cua-ptc-defaults', version: '1.0.0', genhai: { bundle: { patch: 'cordis.patch.yml' } } }))
     await writeFile(join(defaults, 'cordis.patch.yml'), script
       ? '- id: ptc-runtime\n  config:\n    executionMode: vm-script\n    scriptPersistence: false\n'
       : '- id: ptc-runtime\n  config:\n    executionMode: per-call\n')

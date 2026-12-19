@@ -5,23 +5,23 @@ import { basename, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { HarnessError, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { HarnessError, ToolCallId } from '@ss200052/genhai-llm'
+import type { SandboxExecutionPolicy } from '@ss200052/genhai-sandbox'
+import LocalSandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import ToolRuntime, { defineTool } from '@ss200052/genhai-tools'
 import { daemonHome } from '../src/daemon.ts'
 import { ExecHostHandle } from '../src/handle.ts'
-import { daemonLaunchArgv } from '@deepseek-ai/dsh-exec-host-local/src/launch.ts'
+import { daemonLaunchArgv } from '@ss200052/genhai-exec-host-local/src/launch.ts'
 import ExecHostRegistry, {
   type Config, type ExecHostConfirmation, type ExecHostDefineOptions, type ExecHostErrorCode, type ExecHostFunction,
   type ExecHostHandlers, type ExecHostOpenContext, type ExecHostRunner, type ExecHostValue,
@@ -107,25 +107,25 @@ const readTracked = {
 const serve = [...daemonLaunchArgv(node, daemonEntry), 'serve', '--stdio']
 
 async function boot(command: readonly string[], config: Partial<Config> & { execHost?: string } = {}, cwd?: string): Promise<Context> {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-exec-host-')))
   const { execHost = 'local', ...limits } = config
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-exec-host', ExecHostRegistry],
+    ['@ss200052/genhai-session-data-persisted', PersistedSessionDataService],
+    ['@ss200052/genhai-session-projection', SessionProjectionRegistry],
+    ['@ss200052/genhai-system-prompt', SystemPrompt],
+    ['@ss200052/genhai-tools', ToolRuntime],
+    ['@ss200052/genhai-tool-registry-native', NativeToolRegistry],
+    ['@ss200052/genhai-subprocess-local', LocalSubprocessRuntime],
+    ['@ss200052/genhai-sandbox-local', LocalSandbox],
+    ['@ss200052/genhai-sandbox-policy', SandboxPolicyService],
+    ['@ss200052/genhai-exec-host', ExecHostRegistry],
     ['test-read-tracked', readTracked],
     ['test-stdio-transport', StdioTransport],
   ])
   const lines = [...modules.keys()].flatMap(name => [
     `- name: 'cordis:${name}'`,
-    ...name === '@deepseek-ai/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-    ...name === '@deepseek-ai/dsh-exec-host' ? ['  config:', `    ${JSON.stringify(limits)}`] : [],
+    ...name === '@ss200052/genhai-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+    ...name === '@ss200052/genhai-exec-host' ? ['  config:', `    ${JSON.stringify(limits)}`] : [],
     ...name === 'test-stdio-transport' ? ['  config:', `    ${JSON.stringify({ execHost: 'local', command, cwd: cwd ?? root })}`] : [],
   ])
   const configPath = join(root, 'cordis.yml')
@@ -516,7 +516,7 @@ describe('execution host through real Loader composition', () => {
   })
 
   it('fails unresolvable launch commands and retries them on the next run', async () => {
-    const ctx = await boot(['/nonexistent/dsh-remote-daemon'])
+    const ctx = await boot(['/nonexistent/genhai-remote-daemon'])
     const run = () => runOnce(ctx.execHosts, target(ctx), () => null, null, { signal: new AbortController().signal, result: z.null() })
     await expect(run()).rejects.toThrow('is not an executable file')
     await expect(run()).rejects.toThrow('is not an executable file')
@@ -608,7 +608,7 @@ describe('execution host through real Loader composition', () => {
   })
 
   it('reports a launch the subprocess provider cannot start', async () => {
-    const ctx = await boot(serve, {}, '/nonexistent/dsh-exec-host')
+    const ctx = await boot(serve, {}, '/nonexistent/genhai-exec-host')
     await expect(runOnce(ctx.execHosts, target(ctx), () => null, null, { signal: new AbortController().signal, result: z.null() }))
       .rejects.toThrow('daemon failed')
   })
@@ -1190,12 +1190,12 @@ describe('execution host through real Loader composition', () => {
   it('preserves the name, message and code of errors from the function and from host handlers', async () => {
     const ctx = await boot(serve)
     const signal = new AbortController().signal
-    const missing = runOnce(ctx.execHosts, target(ctx), async (path: string, env) => await env.fs.readFile(path), '/nonexistent/dsh-exec-host', {
+    const missing = runOnce(ctx.execHosts, target(ctx), async (path: string, env) => await env.fs.readFile(path), '/nonexistent/genhai-exec-host', {
       signal, result: z.unknown(),
     })
     await expect(missing).rejects.toMatchObject({
       name: 'ExecHostError', code: 'EXEC_HOST_RUN_FAILED', message: expect.stringContaining('ENOENT') as string,
-      remote: { name: 'Error', code: 'ENOENT', message: expect.stringContaining('/nonexistent/dsh-exec-host') as string },
+      remote: { name: 'Error', code: 'ENOENT', message: expect.stringContaining('/nonexistent/genhai-exec-host') as string },
     })
     await expect(runOnce(ctx.execHosts, target(ctx), async (_args: null, env) => {
       try {

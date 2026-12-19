@@ -1,5 +1,5 @@
 using System.IO;
-using DeepSeek.Cua.Animations;
+using ss200052.Cua.Animations;
 
 internal static class ShaderCacheChecks
 {

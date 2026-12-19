@@ -1,13 +1,13 @@
 /** Source-profile tool-dispatch evidence from the real Agent and Node module cache. */
 
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-cmdline'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/cordis-plugin-loader'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-cmdline'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { SessionId, SessionEvent } from '@ss200052/genhai-session'
+import { brandString } from '@ss200052/genhai-brand'
 
 /** Observations from one isolated Agent's run through the shipped headless profile. */
 export interface SourceToolEvidence {
@@ -56,7 +56,7 @@ export function apply(ctx: Context, config: { cwd: string }): void {
         errors,
         events,
       }
-      process.stdout.write(`DSH_SOURCE_TOOL_RESULT ${JSON.stringify(evidence)}\n`)
+      process.stdout.write(`GENHAI_SOURCE_TOOL_RESULT ${JSON.stringify(evidence)}\n`)
     } finally {
       await handle.dispose()
     }

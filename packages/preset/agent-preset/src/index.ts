@@ -1,9 +1,9 @@
 /** A declarative preset row in an ordinary Cordis composition. */
-import { Context, Service } from '@deepseek-ai/cordis'
-import { EntryGroup } from '@deepseek-ai/cordis-plugin-loader'
-import z from '@deepseek-ai/schemastery'
-import type { PresetDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
+import { Context, Service } from '@ss200052/cordis'
+import { EntryGroup } from '@ss200052/cordis-plugin-loader'
+import z from '@ss200052/schemastery'
+import type { PresetDefinition } from '@ss200052/genhai-agent-preset-registry'
+import type {} from '@ss200052/genhai-agent-preset-registry'
 
 /** Definition submitted to the preset registry. */
 export type Config = PresetDefinition

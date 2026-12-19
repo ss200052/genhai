@@ -6,21 +6,21 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, MemorySessionDataService, registerScopedAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineTool, type ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { HarnessError, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import { createLiveSession, MemorySessionDataService, registerScopedAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import type { SessionId } from '@ss200052/genhai-session'
+import SessionStore, { appendPluginRecord, pluginRecordOf } from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { defineTool, type ToolHostTarget } from '@ss200052/genhai-tools'
+import { HarnessError, ToolCallId } from '@ss200052/genhai-llm'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import * as NativeRoot from '@ss200052/genhai-tool-registry-native'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import * as ExecHostPolicy from '../src/index.ts'
 import type { AllowedHost, AllowedHostsRecord } from '../src/index.ts'
 import { registerInProcessExecHost } from './fixtures/in-process-exec-host.ts'
@@ -39,7 +39,7 @@ afterEach(async () => {
 })
 
 async function boot(config: Partial<ExecHostPolicy.Config> = {}): Promise<Context> {
-  directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-policy-')))
+  directory = await realpath(await mkdtemp(join(tmpdir(), 'genhai-exec-host-policy-')))
   const ctx = new Context()
   context = ctx
   // Sessions are entered in a store, so their appended events are published as an Agent loop's are.

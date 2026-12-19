@@ -4,8 +4,8 @@
  * @see [Shell and standard props](../../../README.md#shell-and-standard-props)
  */
 
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { ComposerBlock, ComposerBlocks } from '../contract/composer-blocks.ts'
 
 /** The per-session composer-block registry (one instance per plugin fiber). */

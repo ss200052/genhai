@@ -1,0 +1,68 @@
+# SDK-profile patch for a deterministic parent model that selects a route for
+# a separate SDK child runtime. Both runtimes persist their request headers.
+
+- id: llm-deepseek
+  name: '@ss200052/genhai-llm-deepseek-api-key'
+  disabled: true
+
+- id: tool-subagent
+  name: '@ss200052/genhai-tool-subagent'
+  disabled: true
+
+- id: sdk-jsonrpc-server
+  name: '@ss200052/genhai-sdk-jsonrpc-server'
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@ss200052/genhai-session-persistence-jsonl'
+  config:
+    root: !!js genhaiHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: mock-llm
+      name: '../../../packages/subagent/subagent-genhai-sdk/tests/fixtures/loader/mock-delegating-llm.ts'
+      disabled: !!js process.env.GENHAI_SNAPSHOT !== 'record'
+
+    - id: subagent-genhai-sdk
+      name: '@ss200052/genhai-subagent-genhai-sdk'
+      config:
+        profile: sdk
+        patches: !!js JSON.parse(process.env.GENHAI_TEST_CHILD_PATCHES ?? '[]')
+        genhaiHome: !!js process.env.GENHAI_TEST_CHILD_HOME
+        provider: mock
+        model: mock-routed
+        env:
+          GENHAI_TELEMETRY_DISABLED: '1'
+
+    - id: subagent-model-selection-settings
+      name: '@ss200052/genhai-tool-subagent/model-selection-settings'
+      config:
+        enabled: true
+        allowedModels:
+          - provider: mock
+            model: mock-routed
+
+    - id: tool-subagent-genhai-sdk
+      name: '../../../packages/subagent/subagent-genhai-sdk/tests/fixtures/loader/scoped-tool-subagent.ts'
+      config:
+        provider: genhai-sdk
+        toolName: subagent
+        agentOptions:
+          maxTokens: 777
+        maxDepth: 'provider-managed'
+
+    - id: sdk-jsonrpc-server-dynamic-live
+      name: '@ss200052/genhai-sdk-jsonrpc-server'
+      inject: [sdkAppStartup, loader]
+      disabled: !!js process.env.GENHAI_SNAPSHOT !== 'record'
+      config:
+        maxTokensAsSuccess: true
+
+- id: session-log-deepseek
+  config:
+    enabled: false
+
+- insert:
+    - id: await-external-subagents
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

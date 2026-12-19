@@ -2,20 +2,20 @@
  * Combines the providers dictionary with individual pi-ai routes in composition order. The last
  * declaration wins. Requests read live settings. Route and retry policy changes renew registration.
  * @see [Configure provider routes](../README.md#configure-provider-routes)
- * @module @deepseek-ai/dsh-llm-pi-ai
+ * @module @ss200052/genhai-llm-pi-ai
  */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@ss200052/genhai-settings'
 
-import type {} from '@deepseek-ai/cordis-plugin-loader'
+import type {} from '@ss200052/cordis-plugin-loader'
 
-import type { Context } from '@deepseek-ai/cordis'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { normalizeApiKey } from '@deepseek-ai/dsh-credentials'
-import type { ApiKeyRejection } from '@deepseek-ai/dsh-credentials'
-import { INVALID_CREDENTIAL_CODE, LlmError, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import type { AdapterRegistrationHandle, DirectoryRegistrationHandle, LlmConfigurableProvider } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-fs'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
+import { normalizeApiKey } from '@ss200052/genhai-credentials'
+import type { ApiKeyRejection } from '@ss200052/genhai-credentials'
+import { INVALID_CREDENTIAL_CODE, LlmError, resolveImageAttachmentAccess } from '@ss200052/genhai-llm'
+import type { AdapterRegistrationHandle, DirectoryRegistrationHandle, LlmConfigurableProvider } from '@ss200052/genhai-llm'
+import type {} from '@ss200052/genhai-fs'
+import { deepEqualJson } from '@ss200052/genhai-util-values'
 import { PiAiAdapter } from './adapter.ts'
 import { authContextFrom, credentialStoreFrom } from './auth.ts'
 import { catalogProvider, catalogProviderIds } from './catalog.ts'
@@ -51,7 +51,7 @@ export { supportedProtocols } from './provider.ts'
 export const name = 'llm-pi-ai'
 export const inject = ['llm']
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * Prepare headers for one pi-ai inference call, excluding model discovery.

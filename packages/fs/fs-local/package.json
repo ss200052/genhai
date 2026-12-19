@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-fs-local",
-  "description": "Local-filesystem implementation of the DeepSeek Harness filesystem seam (ctx.fs)",
+  "name": "@ss200052/genhai-fs-local",
+  "description": "Local-filesystem implementation of the genhai filesystem seam (ctx.fs)",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/fs/fs-local"
   },
   "type": "module",
@@ -32,20 +32,20 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/genhai-fs": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   },
   "dependencies": {
     "chokidar": "5.0.0",
     "koffi": "3.1.1",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-fs-patch": "workspace:*",
-    "@deepseek-ai/dsh-util-file-operations": "workspace:*"
+    "@ss200052/schemastery": "workspace:~",
+    "@ss200052/genhai-fs-patch": "workspace:*",
+    "@ss200052/genhai-util-file-operations": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-fs": "workspace:*",
+    "@ss200052/genhai-llm": "workspace:*",
+    "@ss200052/cordis": "workspace:~"
   }
 }

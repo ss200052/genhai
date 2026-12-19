@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-data-persisted",
+  "name": "@ss200052/genhai-session-data-persisted",
   "description": "Persisted SessionData service (ctx.sessionData): in-memory Session logs stored through the mounted session persistence backend",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/session/session-data-persisted"
   },
   "type": "module",
@@ -32,24 +32,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-data": "workspace:*",
+    "@ss200052/genhai-session-persistence": "workspace:*",
+    "@ss200052/genhai-session-projection-cache": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-data": "workspace:*",
+    "@ss200052/genhai-session-persistence": "workspace:*",
+    "@ss200052/genhai-session-persistence-jsonl": "workspace:*",
+    "@ss200052/genhai-session-projection-cache": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*",
     "zod": "4.6.6"
   }
 }

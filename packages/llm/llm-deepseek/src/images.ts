@@ -1,9 +1,9 @@
 /** Deterministic Messages image preparation for Files references and bounded inline fallback. */
 
-import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { contentHasImage, LlmError, offloadedImageText, projectOffloadedImages } from '@deepseek-ai/dsh-llm'
-import { requestImageBudgetFailure, uniqueRequestImageRefs } from '@deepseek-ai/dsh-llm/message'
-import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@deepseek-ai/dsh-llm'
+import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@ss200052/genhai-attachment'
+import { contentHasImage, LlmError, offloadedImageText, projectOffloadedImages } from '@ss200052/genhai-llm'
+import { requestImageBudgetFailure, uniqueRequestImageRefs } from '@ss200052/genhai-llm/message'
+import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@ss200052/genhai-llm'
 import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import { resolveRequestImageTarget } from './request-pricing.ts'
 import type { DeepSeekFileId } from './file-id.ts'
@@ -22,7 +22,7 @@ function assertImagesFit(
     maxImages: connection.maxImagesPerRequest,
     byteQuantum: representation === 'raw' ? connection.imageOffloadByteQuantum : connection.inlineImageOffloadByteQuantum,
     countQuantum: connection.imageOffloadCountQuantum,
-  }, `DeepSeek Messages ${representation} request images exceed the route budget`)
+  }, `ss200052 Messages ${representation} request images exceed the route budget`)
   if (failure !== undefined) throw LlmError.fromFailure(failure)
 }
 
@@ -51,10 +51,10 @@ export async function prepareImages(
   if (refs.length === 0) return { messages, versions }
   const model = connection.models.find(entry => entry.id === modelId)
   if (model?.inputModalities?.includes('image') !== true || attachments === undefined) {
-    throw new LlmError('DeepSeek Messages image input requires a vision model and attachment service', 'UNSUPPORTED_CONTENT')
+    throw new LlmError('ss200052 Messages image input requires a vision model and attachment service', 'UNSUPPORTED_CONTENT')
   }
   if (messages.some(message => message.role !== 'user' && message.role !== 'tool' && contentHasImage(message.content))) {
-    throw new LlmError('DeepSeek Messages supports images only in user messages and tool results', 'UNSUPPORTED_CONTENT')
+    throw new LlmError('ss200052 Messages supports images only in user messages and tool results', 'UNSUPPORTED_CONTENT')
   }
   for (const ref of refs) {
     versions.set(ref.attachmentId, await attachments.readImageRequest(ref, resolveRequestImageTarget(model, ref), signal))

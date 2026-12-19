@@ -1,12 +1,12 @@
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import { describe, expect, it, vi } from 'vitest'
 import type {
   SettingsNamespaceView, SettingsPathOpView,
-} from '@deepseek-ai/dsh-api-remotes/client'
-import { RemoteError, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
+} from '@ss200052/genhai-api-remotes/client'
+import { RemoteError, TestRemote } from '@ss200052/genhai-client-test-runtime'
+import type { JsonValue } from '@ss200052/genhai-util-values'
+import type { ConfigForm } from '@ss200052/genhai-client-ui-settings/client'
 import { SettingsSchemaService } from '../src/client/schema.ts'
 import { ConfigFormController, ConfigForms } from '../src/client/config-form.ts'
 import { SettingsDescribeMirror } from '../src/client/settings-mirror.ts'

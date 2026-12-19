@@ -1,29 +1,29 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import ExecHostRegistry, { type ExecHostTransport } from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import { Context } from '@deepseek-ai/cordis'
+import ExecHostRegistry, { type ExecHostTransport } from '@ss200052/genhai-exec-host'
+import { serveConnection } from '@ss200052/genhai-exec-host/src/daemon.ts'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
+import { Context } from '@ss200052/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { FILE_REFERENCE_PROMPT } from '@deepseek-ai/dsh-file-reference'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import SystemPrompt, { renderPrompt } from '@ss200052/genhai-system-prompt'
+import ToolRegistry from '@ss200052/genhai-tools'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import { FILE_REFERENCE_PROMPT } from '@ss200052/genhai-file-reference'
 import LocalFileReferenceService from '../src/index.ts'
 import { WorkspaceFileSearch, readLocalWorkspace } from '../src/search.ts'
 import type { WorkspaceReadRequest } from '../src/list-workspace-entries.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import { createLiveSession, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
 
 const roots: string[] = []
 
@@ -51,7 +51,7 @@ async function stubAgent(
   id = 'file-reference-agent',
   includeCwd = true,
 ): Promise<{ agent: Agent; dispose: () => Promise<void> }> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-file-reference-service-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-file-reference-service-'))
   roots.push(root)
   await writeFile(join(root, 'README.md'), 'readme')
   const session = await createLiveSession(ctx, { id: brandString<SessionId>(id), meta: includeCwd ? { cwd: root } : {} })
@@ -120,7 +120,7 @@ describe('LocalFileReferenceService', () => {
     const ctx = await harness()
     try {
       const { agent } = await stubAgent(ctx)
-      const nextRoot = await mkdtemp(join(tmpdir(), 'dsh-file-reference-next-'))
+      const nextRoot = await mkdtemp(join(tmpdir(), 'genhai-file-reference-next-'))
       roots.push(nextRoot)
       await writeFile(join(nextRoot, 'NEXT.md'), 'next')
       await ctx.plugin(LocalFileReferenceService)
@@ -266,7 +266,7 @@ async function mountExecHosts(
 
 /** A checkout an execution host serves, holding one top-level file, one nested file, and hidden and excluded entries. */
 async function checkout(label: string): Promise<string> {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-file-reference-exec-host-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-file-reference-exec-host-')))
   roots.push(root)
   await mkdir(join(root, 'src'))
   await mkdir(join(root, '.cache'))
@@ -653,7 +653,7 @@ describe('LocalFileReferenceService on an execution host', () => {
     const statRelease = Promise.withResolvers<undefined>()
     try {
       const { agent } = await stubAgent(ctx)
-      const nextRoot = await mkdtemp(join(tmpdir(), 'dsh-file-reference-concurrent-local-'))
+      const nextRoot = await mkdtemp(join(tmpdir(), 'genhai-file-reference-concurrent-local-'))
       roots.push(nextRoot)
       await writeFile(join(nextRoot, 'MOVED.md'), 'moved')
       await ctx.plugin(LocalFileReferenceService)

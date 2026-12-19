@@ -1,8 +1,8 @@
 /** The execution hosts the Host lists, followed through the generated `execHostOption` Remote's stream. */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { RemoteStream } from '@deepseek-ai/dsh-api-gateway/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { Context as ClientContext } from '@ss200052/cordis'
+import type { RemoteStream } from '@ss200052/genhai-api-gateway/client'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import { HarnessError } from '@ss200052/genhai-error'
 import type { ExecHostOptionHost } from '../types.ts'
 
 /** Whether the Host's list of execution hosts is known. */

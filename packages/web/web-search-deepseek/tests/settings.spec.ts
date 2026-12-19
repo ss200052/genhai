@@ -1,11 +1,11 @@
 /** The `web-search-deepseek` settings section layered over the composition entry. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as deepseekPlugin from '@deepseek-ai/dsh-web-search-deepseek'
+import WebRuntime from '@ss200052/genhai-web'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import * as deepseekPlugin from '@ss200052/genhai-web-search-deepseek'
 
 function jsonResponse(body: unknown): Response {
   return new Response(JSON.stringify(body), {
@@ -72,8 +72,8 @@ describe('web-search-deepseek settings section', () => {
     expect(listed).toMatchObject({ id: 'deepseek-official' })
     expect(listed).not.toHaveProperty('title')
     expect(listed?.description).toMatchObject({
-      en: 'No per-search charge, but every search uses extra model tokens. Requires a DeepSeek account or API key.',
-      zh: '搜索不按次收费，每次搜索都会额外消耗模型 token。需要 DeepSeek 账号或 API Key。',
+      en: 'No per-search charge, but every search uses extra model tokens. Requires a ss200052 account or API key.',
+      zh: '搜索不按次收费，每次搜索都会额外消耗模型 token。需要 ss200052 账号或 API Key。',
     })
     await bench.ctx.fiber.dispose()
   })

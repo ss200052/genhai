@@ -3,22 +3,22 @@
  * steal Enter from another source. Retain the Session for catalog reads and await its initial history.
  * @see [Kinds and decorations](../../README.md#kinds-and-decorations)
  */
-import { Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
+import { Service } from '@ss200052/cordis'
+import type { Context } from '@ss200052/cordis'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (`commands/change` rides the allowlist) into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { CommandResult } from '@deepseek-ai/dsh-commands/types'
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ISessions, SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import type {} from '@ss200052/genhai-api-remotes/client'
+import type { CommandResult } from '@ss200052/genhai-commands/types'
+import type { Context as ClientContext } from '@ss200052/cordis'
+import type { ISessions, SessionBinding } from '@ss200052/genhai-api-session-controller/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { WeakMapWithValues } from '@ss200052/genhai-util-values'
+import type { TranslateNS } from '@ss200052/genhai-client-locale/client'
+import { TextSearchIndex } from '@ss200052/genhai-util-text-search'
 import type {
   CandidateRequest, ClientSessionContext, CommandClaim, PickOutcome, InputTriggerCandidate, InputTriggerPick,
   SubmitAttachment, SubmitEnvelope, SubmitOutcome,
-} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+} from '@ss200052/genhai-client-ui-input-trigger/client'
 import type { CommandContribution, CommandDecoration, CommandUiContract } from './contract.ts'
 import type { CommandDescriptor } from './directory.ts'
 import { CommandDirectory } from './directory.ts'
@@ -27,14 +27,14 @@ import { builtinRowFace, sectionRows } from './presentation.ts'
 import { claimToken } from './resolution.ts'
 import type { TokenSegment } from './popup.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@ss200052/genhai-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A command-catalog fetch waiting for initial history and its RPC result. */
     commandCatalog: unknown
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * This browser client completed one admitted Host command execution.

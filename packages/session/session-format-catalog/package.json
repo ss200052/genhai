@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-format-catalog",
+  "name": "@ss200052/genhai-session-format-catalog",
   "description": "Build-static first-party Session format codec and migration catalog",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/session/session-format-catalog"
   },
   "type": "module",
@@ -35,23 +35,23 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session-format": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v0-to-v1": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v1-to-v2": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v2-to-v3": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v3-to-v4": "workspace:*",
-    "@deepseek-ai/dsh-compaction-image-offload": "workspace:*"
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-session-format": "workspace:*",
+    "@ss200052/genhai-session-format-v0-to-v1": "workspace:*",
+    "@ss200052/genhai-session-format-v1-to-v2": "workspace:*",
+    "@ss200052/genhai-session-format-v2-to-v3": "workspace:*",
+    "@ss200052/genhai-session-format-v3-to-v4": "workspace:*",
+    "@ss200052/genhai-compaction-image-offload": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*"
   }
 }

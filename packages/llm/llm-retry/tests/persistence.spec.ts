@@ -2,13 +2,13 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RetryId } from '@deepseek-ai/dsh-llm-retry/types'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@ss200052/cordis'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import { brandString } from '@ss200052/genhai-brand'
+import type { RetryId } from '@ss200052/genhai-llm-retry/types'
+import { createLiveSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
 import type {} from '../src/index.ts'
 
 const dirs: string[] = []
@@ -21,7 +21,7 @@ async function backend(): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
   await ctx.plugin(MemorySessionDataService)
-  const root = await mkdtemp(join(tmpdir(), 'dsh-llm-retry-jsonl-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-llm-retry-jsonl-'))
   dirs.push(root)
   await ctx.plugin(JsonlSessionPersistence, { root })
   return ctx

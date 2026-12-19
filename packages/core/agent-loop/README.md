@@ -3,13 +3,13 @@ description: "The default agent driver for users and maintainers choosing, confi
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-agent-loop
+# @ss200052/genhai-agent-loop
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-`dsh-agent-loop` creates fresh agents or resumes persisted sessions through `ctx.agents`, then drives each turn through model requests, streamed responses, tool execution, and durable session history. Mount it for standard agent compositions. The Agent's selected root tool registry owns dispatch, concurrency, cancellation, and tool logging. Cancellation preserves streamed text already delivered to the user. Choose a custom `Agent` implementation only when the standard "call model, run tools, repeat" lifecycle is insufficient.
+`genhai-agent-loop` creates fresh agents or resumes persisted sessions through `ctx.agents`, then drives each turn through model requests, streamed responses, tool execution, and durable session history. Mount it for standard agent compositions. The Agent's selected root tool registry owns dispatch, concurrency, cancellation, and tool logging. Cancellation preserves streamed text already delivered to the user. Choose a custom `Agent` implementation only when the standard "call model, run tools, repeat" lifecycle is insufficient.
 
 ## Table of Contents
 
@@ -25,9 +25,9 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount `dsh-agent-loop` in any composition that should run agents. It registers the creation factory behind `ctx.agents`; both [`dsh-base`](../../bundle/base/README.md) and [`dsh-sdk-minimal`](../../bundle/sdk-minimal/README.md) mount it as an explicit row. The loop also requires a `ctx.sessionData` provider; both bundles mount `dsh-session-data-persisted` for it.
+Mount `genhai-agent-loop` in any composition that should run agents. It registers the creation factory behind `ctx.agents`; both [`genhai-base`](../../bundle/base/README.md) and [`genhai-sdk-minimal`](../../bundle/sdk-minimal/README.md) mount it as an explicit row. The loop also requires a `ctx.sessionData` provider; both bundles mount `genhai-session-data-persisted` for it.
 
-`maxParallelToolCalls` is a volatile positive-integer Config field with default `10`; `1` selects serial execution. The loop passes its current value to each batch's `execute()` call, taking precedence over the root registry's own limit. Live edits apply to the next batch. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-agent-loop) lists every accepted field.
+`maxParallelToolCalls` is a volatile positive-integer Config field with default `10`; `1` selects serial execution. The loop passes its current value to each batch's `execute()` call, taking precedence over the root registry's own limit. Live edits apply to the next batch. The generated [configuration catalog](../../../docs/config-catalog.md#ss200052genhai-agent-loop) lists every accepted field.
 
 The loop ignores the legacy `agents` setting. Omitting it or supplying an empty array or a falsy value (such as `null`, `false`, `0`, or `""`) is silent. Other values produce one warning per plugin load. Use `ctx.agents` to create and resume Agents.
 

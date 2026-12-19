@@ -1,44 +1,44 @@
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { ToolExecutionPipeline } from '@ss200052/genhai-tools/pipeline'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { afterAll, afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus, Inbox } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService from '@deepseek-ai/dsh-goal'
-import type { GoalRef } from '@deepseek-ai/dsh-goal'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import { Context, FiberState } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry, { agentEvents } from '@ss200052/genhai-agent'
+import type { Agent, AgentStatus, Inbox } from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import type { GoalId } from '@ss200052/genhai-goal/types'
+import GoalService from '@ss200052/genhai-goal'
+import type { GoalRef } from '@ss200052/genhai-goal'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { MessageSource } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
 import {
   buildSessionHeader,
   SESSION_FORMAT_VERSION,
   type SessionEvent,
   type SessionId,
   SessionLogOffset,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import * as toolGoal from '@deepseek-ai/dsh-tool-goal'
-import { goalToolTurnProjectionDefinition } from '@deepseek-ai/dsh-tool-goal/src/projection.ts'
+} from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import SessionStore, { type Session } from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import type { ToolExecutionResult } from '@ss200052/genhai-tools'
+import * as toolGoal from '@ss200052/genhai-tool-goal'
+import { goalToolTurnProjectionDefinition } from '@ss200052/genhai-tool-goal/src/projection.ts'
 import {
   checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession,
   unsupportedModel, createInboxStub,
   registerTestAgent,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@ss200052/genhai-agent-loop-testkit'
+import type { CheckpointRows } from '@ss200052/genhai-agent-loop-testkit'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

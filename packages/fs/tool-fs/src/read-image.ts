@@ -2,22 +2,22 @@
  * Check that the calling route can inspect images before reading files. Refuse unknown capability.
  * Signatures identify extensionless input but the attachment decoder makes the final format decision.
  * @see [Image read result](../README.md#image-read-result)
- * @module @deepseek-ai/dsh-tool-fs/src/read-image
+ * @module @ss200052/genhai-tool-fs/src/read-image
  */
 
 import { basename, extname } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { AttachmentError, type AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentStore, ImageAttachmentRef, ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-fs'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { AttachmentError, type AttachmentId } from '@ss200052/genhai-attachment'
+import type { AttachmentStore, ImageAttachmentRef, ImageMediaType } from '@ss200052/genhai-attachment'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@ss200052/genhai-tools'
+import type { GenericCallView, ToolExecution } from '@ss200052/genhai-tools'
+import type {} from '@ss200052/genhai-fs'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { ImageInputError } from './image-error.ts'
 import { resolveRegularReadTarget } from './read-target.ts'
 import type { CallFileSelection } from './exec-host.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 /** Extensions `read_image` accepts; magic-byte validation at the attachment service stays authoritative. */
 const IMAGE_EXTENSIONS: Readonly<Record<string, ImageMediaType>> = {

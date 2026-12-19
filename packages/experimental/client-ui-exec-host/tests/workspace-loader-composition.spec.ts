@@ -10,35 +10,35 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createDetachedSession, registerScopedAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import * as LocalExecHost from '@deepseek-ai/dsh-exec-host-local'
-import * as ExecHostPolicy from '@deepseek-ai/dsh-exec-host-policy'
-import * as SshConfigExecHost from '@deepseek-ai/dsh-exec-host-ssh-config'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import Include, { parseEntryYaml, type PatchOptions } from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import { createDetachedSession, registerScopedAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import * as LocalExecHost from '@ss200052/genhai-exec-host-local'
+import * as ExecHostPolicy from '@ss200052/genhai-exec-host-policy'
+import * as SshConfigExecHost from '@ss200052/genhai-exec-host-ssh-config'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import { ToolCallId } from '@ss200052/genhai-llm'
+import LocalSandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import type { SessionId } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LocalSubprocess from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
+import * as NativeRoot from '@ss200052/genhai-tool-registry-native'
+import ToolRuntime from '@ss200052/genhai-tools'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import ExecHostOptionService from '../src/index.ts'
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url))
-const manifest = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as { dsh: { bundle: { patch: string } } }
-const patches = parseEntryYaml(readFileSync(join(packageRoot, manifest.dsh.bundle.patch), 'utf8')) as PatchOptions[]
-const daemon = fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-exec-host/src/daemon-entry.ts'))
+const manifest = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as { genhai: { bundle: { patch: string } } }
+const patches = parseEntryYaml(readFileSync(join(packageRoot, manifest.genhai.bundle.patch), 'utf8')) as PatchOptions[]
+const daemon = fileURLToPath(import.meta.resolve('@ss200052/genhai-exec-host/src/daemon-entry.ts'))
 
 let context: Context | undefined
 let root: string | undefined
@@ -57,7 +57,7 @@ afterEach(async () => {
  * @returns the root context, the Sessions' default local directory, the host's directory, and the store.
  */
 async function boot(): Promise<{ ctx: Context; local: string; remote: string; store: string }> {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-workspace-loader-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-exec-host-workspace-loader-')))
   const local = join(root, 'local')
   const remote = join(root, 'remote')
   for (const [directory, label] of [[local, 'local'], [remote, 'remote']] as const) {
@@ -100,10 +100,10 @@ async function boot(): Promise<{ ctx: Context; local: string; remote: string; st
     tools: ToolRuntime, agent: AgentRegistry, 'tool-registry-native': NativeRoot, 'fs-local': LocalFileSystem,
     'working-directory': WorkingDirectory, subprocess: LocalSubprocess, sandbox: LocalSandbox, 'sandbox-policy': SandboxPolicy,
     'tool-fs': ToolFs, 'exec-host-local': LocalExecHost,
-    '@deepseek-ai/dsh-exec-host': ExecHostRegistry,
-    '@deepseek-ai/dsh-exec-host-ssh-config': SshConfigExecHost,
-    '@deepseek-ai/dsh-exec-host-policy': ExecHostPolicy,
-    '@deepseek-ai/dsh-client-ui-exec-host': ExecHostOptionService,
+    '@ss200052/genhai-exec-host': ExecHostRegistry,
+    '@ss200052/genhai-exec-host-ssh-config': SshConfigExecHost,
+    '@ss200052/genhai-exec-host-policy': ExecHostPolicy,
+    '@ss200052/genhai-client-ui-exec-host': ExecHostOptionService,
   })
   await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(file).href, patches: [...layer, ...operator] } })
   await ctx.loader.await()

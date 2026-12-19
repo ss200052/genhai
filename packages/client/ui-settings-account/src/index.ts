@@ -1,7 +1,7 @@
 /** Host configuration for the account settings client. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-host-webserver'
-import type {} from '@deepseek-ai/dsh-settings'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-host-webserver'
+import type {} from '@ss200052/genhai-settings'
 import { type ContactConfig, CONTACT_CONFIG_GLOBAL } from './contact-config.ts'
 import { Config } from './config.ts'
 

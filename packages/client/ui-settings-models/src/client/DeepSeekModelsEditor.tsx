@@ -1,5 +1,5 @@
 /**
- * Curated editor for the direct DeepSeek adapter's advisory model catalog.
+ * Curated editor for the direct ss200052 adapter's advisory model catalog.
  * The settings layer replaces `models` as one array, so the parent supplies
  * the effective inherited rows until the first edit materializes a user
  * override; reset removes that override instead of copying defaults into it.
@@ -7,7 +7,7 @@
 
 import { useCallback } from 'react'
 import type { ReactNode } from 'react'
-import { AnimatedRows, IconPlusOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { AnimatedRows, IconPlusOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
 import { FoldSection } from './FoldSection.tsx'
 import type { en } from './locales.ts'
 import { ModelRow } from './ModelRow.tsx'
@@ -254,7 +254,7 @@ function CatalogRow({
 }
 
 /**
- * Render the direct DeepSeek adapter's model catalog: id and display name on
+ * Render the direct ss200052 adapter's model catalog: id and display name on
  * each row, capacities and input types behind the row's own disclosure.
  * @param props - effective rows plus the array-level override actions.
  * @returns the catalog editor.

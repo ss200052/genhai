@@ -2,8 +2,8 @@
 
 import type {
   ChangeRequestRef, ForgeLineComment, ForgeReviewId, ForgeReviewWrite, ForgeReviewWriteResult,
-} from '@deepseek-ai/dsh-experimental-forge'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@ss200052/genhai-experimental-forge'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { z } from 'zod'
 import type { GraphqlReader } from './commits.ts'
 import type { GhRunner } from './gh.ts'

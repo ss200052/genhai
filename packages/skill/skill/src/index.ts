@@ -3,22 +3,22 @@
  *
  * This package owns the Service Definition role of the skill capability seam.
  * Concrete
- * providers such as `@deepseek-ai/dsh-skill-filesystem` decide where skills come
+ * providers such as `@ss200052/genhai-skill-filesystem` decide where skills come
  * from; this service only merges provider catalogs, resolves the winning skill
  * for a name, and exposes the winning summaries and definitions to consumers.
  *
- * @module @deepseek-ai/dsh-skill
+ * @module @ss200052/genhai-skill
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-llm'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import { Context, Service } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-llm'
+import { errorMessage } from '@ss200052/genhai-error'
 import { SkillError } from './error.ts'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { NamedEntries, ScopedLayers, scopeChainOf, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer } from '@deepseek-ai/dsh-scope'
-import z from '@deepseek-ai/schemastery'
-import type Schema from '@deepseek-ai/schemastery'
+import { assertNever } from '@ss200052/genhai-util-values'
+import { NamedEntries, ScopedLayers, scopeChainOf, scopeOf } from '@ss200052/genhai-scope'
+import type { ScopeKey, ScopeLayer } from '@ss200052/genhai-scope'
+import z from '@ss200052/schemastery'
+import type Schema from '@ss200052/schemastery'
 
 export { SkillError, type SkillErrorCode } from './error.ts'
 
@@ -41,7 +41,7 @@ export function isSkillName(name: string): boolean {
 }
 
 /** Origin bucket for a skill contribution. The value is prompt-visible metadata, not precedence by itself. */
-export type SkillSource = 'project-dsh' | 'project-agents' | 'runtime' | 'user-dsh' | 'user-agents' | 'custom' | 'bundled' | (string & {})
+export type SkillSource = 'project-genhai' | 'project-agents' | 'runtime' | 'user-genhai' | 'user-agents' | 'custom' | 'bundled' | (string & {})
 
 /**
  * Optional provider-specific base used by loaded skill bodies to resolve relative resources. A directory's `host` names
@@ -170,7 +170,7 @@ export interface SkillInvocationSource {
   readonly form: 'instructions'
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     /** A user-explicit skill invocation injected by the host. */
     'skill-invocation': SkillInvocationSource
@@ -308,7 +308,7 @@ export interface Config {
   readonly collectCacheMaxEntries?: number
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     skills: SkillRegistry
   }

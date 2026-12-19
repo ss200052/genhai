@@ -1,9 +1,9 @@
 /** Rename and stop-and-archive dialogs owned by the side conversation plugin. */
 import { useCallback, useState } from 'react'
-import type { SessionActivity } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionActivity } from '@ss200052/genhai-api-workspace-controller/client'
+import { Button, Modal } from '@ss200052/genhai-client-ui-primitives/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { SidechatArchiveConfirm, SidechatRenameTarget } from './control.ts'
 import type { NS } from './locales.ts'
 import css from './views.module.css'

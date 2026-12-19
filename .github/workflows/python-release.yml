@@ -1,13 +1,13 @@
 name: Release (Python)
 
 # A dispatch with publish=false builds and validates the complete release
-# without registry credentials. Publication requires the matching dsh-v* tag,
+# without registry credentials. Publication requires the matching genhai-v* tag,
 # the configured publisher repository, and the public PyPI release switch.
 on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the validated wheels to public PyPI from the matching dsh-v* tag.
+        description: Publish the validated wheels to public PyPI from the matching genhai-v* tag.
         required: true
         type: boolean
         default: false
@@ -23,7 +23,7 @@ concurrency:
 
 env:
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  GENHAI_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.GENHAI_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 jobs:
   build:
@@ -131,8 +131,8 @@ jobs:
               echo "::error::Set PUBLIC_PYPI_RELEASE_ENABLED=true before public publication."
               exit 1
             }
-            [ "$REF_TYPE" = tag ] && [ "$REF_NAME" = "dsh-v$REPOSITORY_VERSION" ] || {
-              echo "::error::Publication must run from tag dsh-v$REPOSITORY_VERSION."
+            [ "$REF_TYPE" = tag ] && [ "$REF_NAME" = "genhai-v$REPOSITORY_VERSION" ] || {
+              echo "::error::Publication must run from tag genhai-v$REPOSITORY_VERSION."
               exit 1
             }
           fi

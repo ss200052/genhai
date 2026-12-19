@@ -3,17 +3,17 @@
  * before delegating to LocalFileSystem. This narrows the ancestor symlink race but cannot isolate
  * untrusted code. Reads pass through in every mode.
  * @see [Threat model](../README.md#threat-model)
- * @module @deepseek-ai/dsh-fs-sandbox
+ * @module @ss200052/genhai-fs-sandbox
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import type { Config as LocalConfig } from '@deepseek-ai/dsh-fs-local'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { FsDeleteOutcome, FsMoveOutcome, FsEditOutcome, FsEditRequest, FsTarget, FsVersion, FsWriteIntent, FsWriteBytesOutcome, FsWriteOutcome } from '@deepseek-ai/dsh-fs'
-import { writableRoots } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import { Context } from '@ss200052/cordis'
+import { LocalFileSystem } from '@ss200052/genhai-fs-local'
+import type { Config as LocalConfig } from '@ss200052/genhai-fs-local'
+import { FsError } from '@ss200052/genhai-fs'
+import type { FsDeleteOutcome, FsMoveOutcome, FsEditOutcome, FsEditRequest, FsTarget, FsVersion, FsWriteIntent, FsWriteBytesOutcome, FsWriteOutcome } from '@ss200052/genhai-fs'
+import { writableRoots } from '@ss200052/genhai-sandbox'
+import type { SandboxExecutionPolicy, SandboxMode } from '@ss200052/genhai-sandbox'
+import type {} from '@ss200052/genhai-sandbox-policy'
 import { isPathUnder } from './containment.ts'
 
 /**
@@ -26,9 +26,9 @@ export type Config = LocalConfig
 
 /**
  * Sandbox-enforcing filesystem backend. Registers as `ctx.fs` (loading it
- * INSTEAD OF `dsh-fs-local`, together with a `ctx.sandboxPolicy`, is the whole
+ * INSTEAD OF `genhai-fs-local`, together with a `ctx.sandboxPolicy`, is the whole
  * swap — the model-facing tools are untouched). Its configured default mode is
- * the capability fact exposed by {@link sandboxMode}; `dsh-tool-fs` resolves
+ * the capability fact exposed by {@link sandboxMode}; `genhai-tool-fs` resolves
  * each session's mode and cwd into a policy for every mutation, while an
  * approved escalation may stamp a strictly wider mode for one call.
  */

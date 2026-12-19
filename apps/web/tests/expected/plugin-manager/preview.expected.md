@@ -1,19 +1,19 @@
-- heading "DSH 徽章技能" [level=3]
+- heading "GENHAI 徽章技能" [level=3]
 - text: v{{version}} 实验性
-- paragraph: 让 Agent 为文档、PR 等产出添加「powered by dsh」徽章。
+- paragraph: 让 Agent 为文档、PR 等产出添加「powered by genhai」徽章。
 - status
-- switch "启用 DSH 徽章技能": 启用插件
-- img "DSH 徽章技能功能预览"
-- tablist "DSH 徽章技能":
+- switch "启用 GENHAI 徽章技能": 启用插件
+- img "GENHAI 徽章技能功能预览"
+- tablist "GENHAI 徽章技能":
   - tab "设置" [selected]
 - tabpanel "设置":
   - heading "包含的组件" [level=4]
   - text: 共 1 个
   - list:
     - listitem:
-      - text: DSH 提供官方 powered-by-DSH 徽章技能。
+      - text: GENHAI 提供官方 powered-by-GENHAI 徽章技能。
       - code: skill-badge
-      - code: "@deepseek-ai/dsh-skill-badge"
+      - code: "@ss200052/genhai-skill-badge"
       - text: 已关闭
 - complementary:
   - heading "版本信息" [level=4]
@@ -23,4 +23,4 @@
   - definition: 内置
   - term: 包名
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-badge-skill-bundle"
+    - code: "@ss200052/genhai-experimental-badge-skill-bundle"

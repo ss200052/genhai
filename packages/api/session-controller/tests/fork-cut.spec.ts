@@ -4,11 +4,11 @@
  * satisfies it.
  */
 // Type-only: the `runtime-context` member of MessageSourceMap.
-import type {} from '@deepseek-ai/dsh-agent-loop'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type MessageId, type MessageSource } from '@deepseek-ai/dsh-llm'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionId, SurfaceOp } from '@deepseek-ai/dsh-session'
+import type {} from '@ss200052/genhai-agent-loop'
+import { brandString } from '@ss200052/genhai-brand'
+import { createUserMessage, type MessageId, type MessageSource } from '@ss200052/genhai-llm'
+import { SessionSeq } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionId, SurfaceOp } from '@ss200052/genhai-session'
 import { describe, expect, it } from 'vitest'
 import { forkUnavailableMessage, resolveForkBoundary, type ForkCut } from '../src/fork-cut.ts'
 

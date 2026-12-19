@@ -5,9 +5,9 @@
  * Remote namespace.
  */
 import { totalmem } from 'node:os'
-import { type Context } from '@deepseek-ai/cordis'
-import type { SharedTextureClaim } from '@deepseek-ai/dsh-shared-texture'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { type Context } from '@ss200052/cordis'
+import type { SharedTextureClaim } from '@ss200052/genhai-shared-texture'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
 import { Config, windowBudget } from './config.ts'
 import { loadFrameForwardingBindings } from './host/native.ts'
 import { FrameForwarder } from './host/forwarder.ts'

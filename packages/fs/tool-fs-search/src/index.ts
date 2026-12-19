@@ -3,13 +3,13 @@
  * searches use ctx.execHosts. Relative results are readable only when the search directory and read root
  * refer to the same workspace.
  * @see [Execution hosts](../README.md#execution-hosts)
- * @module @deepseek-ai/dsh-tool-fs-search
+ * @module @ss200052/genhai-tool-fs-search
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import type {} from '@ss200052/genhai-working-directory'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
 import { GLOB_MAX_RESULTS, applyGlobTool } from './glob.ts'
 import { GREP_MAX_LINE_BYTES, GREP_MAX_MATCHES, applyGrepTool } from './grep.ts'
 import { RAW_OUTPUT_MAX_BYTES, SEARCH_GRACE_MS, SEARCH_META_MAX_BYTES, SEARCH_STDERR_MAX_BYTES, SEARCH_TIMEOUT_MS } from './search-core.ts'
@@ -73,7 +73,7 @@ export interface Config {
   stderrMaxBytes?: number
   /**
    * Cooperative tool-call timeout budget (ms) on both tools, enforced by
-   * `@deepseek-ai/dsh-tool-call-timeout-policy` through `exec.signal`.
+   * `@ss200052/genhai-tool-call-timeout-policy` through `exec.signal`.
    */
   timeoutMs?: number
 }

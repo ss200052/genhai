@@ -1,13 +1,13 @@
 /** Prompt assembly must not omit plan guidance during activation. */
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import PlanModeController from '@deepseek-ai/dsh-plan-mode'
-import { type SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import PlanModeController from '@ss200052/genhai-plan-mode'
+import { type SessionId } from '@ss200052/genhai-session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 describe('plan-mode activation', () => {
   it.each([false, true])('rejects premature requests with restored active=%s, then includes the complete plan contribution', async (active) => {

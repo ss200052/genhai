@@ -1,5 +1,5 @@
-import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import type { Dict } from '@deepseek-ai/cosmokit'
+import type { EntryOptions } from '@ss200052/cordis-plugin-loader'
+import type { Dict } from '@ss200052/cosmokit'
 import { applyChanges, detach, flatten, type Journal, place } from './journal.ts'
 
 export interface PatchOptions {

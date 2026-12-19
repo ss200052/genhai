@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-settings",
+  "name": "@ss200052/genhai-client-ui-settings",
   "description": "Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/client/ui-settings"
   },
   "type": "module",
@@ -26,10 +26,10 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "genhai": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes"
+        "@ss200052/genhai-api-remotes"
       ],
       "platform": "web"
     }
@@ -40,17 +40,17 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-api-remotes": "workspace:*",
+    "@ss200052/genhai-client-store": "workspace:*",
+    "@ss200052/genhai-client-test-runtime": "workspace:*",
+    "@ss200052/genhai-client-ui-slots": "workspace:*",
+    "@ss200052/genhai-settings": "workspace:*",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@ss200052/genhai-util-values": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -62,6 +62,6 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@ss200052/schemastery": "workspace:~"
   }
 }

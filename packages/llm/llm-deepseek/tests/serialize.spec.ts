@@ -1,10 +1,10 @@
 /** Request conversion and durable replay validation. */
 import { describe, expect, it, vi } from 'vitest'
-import { createDeveloperMessage, createUserMessage, createAssistantMessage, createMessage, createSystemMessage, createToolResultMessage, type ReasoningEffortId, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, GenerateOptions, ImageBlock, Message, RequestMessage, RequestUserInput } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment/types'
-import type { ImageAttachmentRef, RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
+import { createDeveloperMessage, createUserMessage, createAssistantMessage, createMessage, createSystemMessage, createToolResultMessage, type ReasoningEffortId, type ToolCallId } from '@ss200052/genhai-llm'
+import type { ContentBlock, GenerateOptions, ImageBlock, Message, RequestMessage, RequestUserInput } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import type { AttachmentId, ImageVariantId } from '@ss200052/genhai-attachment/types'
+import type { ImageAttachmentRef, RequestImageAttachment } from '@ss200052/genhai-attachment'
 import { resolveAdapterOptions } from '../src/config.ts'
 import { modelInfo } from '../src/model-info.ts'
 import type { Options as Config } from '../src/config.ts'
@@ -197,7 +197,7 @@ describe('Messages request conversion', () => {
       for (const messages of [history, [...history, assistant([{ type: 'text', text: 'next answer' }])]]) {
         expect(() => nativeBody(messages)).toThrow(expect.objectContaining({
           code: 'UNSUPPORTED_CONTENT',
-          message: 'DeepSeek Messages cannot represent system update without a preceding user or tool-result turn',
+          message: 'ss200052 Messages cannot represent system update without a preceding user or tool-result turn',
         }))
       }
       expect(JSON.stringify(history)).toBe(saved)
@@ -427,7 +427,7 @@ describe('Messages request conversion', () => {
     const messages = [user(), restored, result()]
     const onDegrade = vi.fn()
     const request = serialize(options({ model }), connection, messages, new Map(), () => undefined, onDegrade)
-    expect(onDegrade).toHaveBeenCalledExactlyOnceWith('DeepSeek Messages replay: invalid signature')
+    expect(onDegrade).toHaveBeenCalledExactlyOnceWith('ss200052 Messages replay: invalid signature')
     await expect(JSON.stringify(request.messages, null, 2) + '\n').toMatchFileSnapshot('expected/degraded-replay.json')
     expect(JSON.stringify(restored)).toBe(saved)
   })

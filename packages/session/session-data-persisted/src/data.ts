@@ -1,14 +1,14 @@
 /**
  * Persisted Session data: every event stays in memory; writable data stores
  * them through its persistence write handle when it owns one.
- * @module @deepseek-ai/dsh-session-data-persisted/data
+ * @module @ss200052/genhai-session-data-persisted/data
  */
 
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, SessionId } from '@deepseek-ai/dsh-session'
-import { buildForkCreation, ReadonlyArraySessionData } from '@deepseek-ai/dsh-session-data'
-import type { SessionData, SessionDataService, SessionForkOptions } from '@deepseek-ai/dsh-session-data'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import { SessionLogOffset } from '@ss200052/genhai-session'
+import type { CheckSessionLogResult, SessionId } from '@ss200052/genhai-session'
+import { buildForkCreation, ReadonlyArraySessionData } from '@ss200052/genhai-session-data'
+import type { SessionData, SessionDataService, SessionForkOptions } from '@ss200052/genhai-session-data'
+import type { SessionHandle } from '@ss200052/genhai-session-persistence'
 
 /**
  * Persisted data holding all persisted-data behavior: the bound creating

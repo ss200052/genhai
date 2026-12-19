@@ -1,24 +1,24 @@
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 // The browser-facing child controls and their stable failure
 // codes. Session Controller owns catalog observation and transport.
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AttachmentStore, { AttachmentError } from '@deepseek-ai/dsh-attachment'
-import { LlmError, type MessageId, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import AttachmentStore, { AttachmentError } from '@ss200052/genhai-attachment'
+import { LlmError, type MessageId, type ReasoningEffortId } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
 import SubagentRuntime, {
   SubagentError,
   type SubagentErrorCode,
   type SubagentPromptRequestId,
-} from '@deepseek-ai/dsh-subagent'
+} from '@ss200052/genhai-subagent'
 import { subagentManager } from './manager-internals.ts'
-import type { PeerId, Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { PeerId, Principal, RemoteInvocation } from '@ss200052/genhai-typert-protocol'
+import { brandString } from '@ss200052/genhai-brand'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }

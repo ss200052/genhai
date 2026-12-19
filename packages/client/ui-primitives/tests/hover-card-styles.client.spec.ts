@@ -28,27 +28,27 @@ describe('HoverCard.module.css', () => {
     expect([compact.get('position-area'), compact.get('inset-block'), compact.get('inset-inline')]).toEqual([
       'inline-end span-block-end',
       '0 8px',
-      'var(--dsh-hover-card-gap, 8px) 8px',
+      'var(--genhai-hover-card-gap, 8px) 8px',
     ])
   })
 
   it('tries the start side, then a bottom-held card on either side, then below the anchor and above it, then the viewport\'s corner', () => {
     expect(declarations('.compact').get('position-try-fallbacks')).toBe(
-      'flip-inline, --dsh-hover-card-low, --dsh-hover-card-low flip-inline, --dsh-hover-card-below, --dsh-hover-card-above, --dsh-hover-card-held',
+      'flip-inline, --genhai-hover-card-low, --genhai-hover-card-low flip-inline, --genhai-hover-card-below, --genhai-hover-card-above, --genhai-hover-card-held',
     )
-    const low = declarations('@position-try --dsh-hover-card-low')
+    const low = declarations('@position-try --genhai-hover-card-low')
     expect([low.get('position-area'), low.get('align-self')]).toEqual(['inline-end span-all', 'end'])
   })
 
   it('keeps a card that fits on neither side off its anchor: 8px below or above it, from the anchor\'s start edge', () => {
-    const below = declarations('@position-try --dsh-hover-card-below')
+    const below = declarations('@position-try --genhai-hover-card-below')
     expect([below.get('position-area'), below.get('inset')]).toEqual(['block-end span-inline-end', '8px 8px 8px 0'])
-    const above = declarations('@position-try --dsh-hover-card-above')
+    const above = declarations('@position-try --genhai-hover-card-above')
     expect([above.get('position-area'), above.get('inset')]).toEqual(['block-start span-inline-end', '8px 8px 8px 0'])
   })
 
   it('holds a card too tall to go below or above its anchor at the viewport\'s bottom and end margins, as the last fallback', () => {
-    const held = declarations('@position-try --dsh-hover-card-held')
+    const held = declarations('@position-try --genhai-hover-card-held')
     expect([held.get('position-area'), held.get('justify-self'), held.get('align-self')]).toEqual(['span-all', 'end', 'end'])
   })
 
@@ -57,12 +57,12 @@ describe('HoverCard.module.css', () => {
     expect([start.get('position-area'), start.get('inset-block'), start.get('inset-inline')]).toEqual([
       'inline-start span-block-end',
       '0 8px',
-      '8px var(--dsh-hover-card-gap, 8px)',
+      '8px var(--genhai-hover-card-gap, 8px)',
     ])
     expect(start.get('position-try-fallbacks')).toBe(
-      '--dsh-hover-card-low-start, --dsh-hover-card-below, --dsh-hover-card-above, --dsh-hover-card-held',
+      '--genhai-hover-card-low-start, --genhai-hover-card-below, --genhai-hover-card-above, --genhai-hover-card-held',
     )
-    const lowStart = declarations('@position-try --dsh-hover-card-low-start')
+    const lowStart = declarations('@position-try --genhai-hover-card-low-start')
     expect([lowStart.get('position-area'), lowStart.get('align-self')]).toEqual(['inline-start span-all', 'end'])
   })
 

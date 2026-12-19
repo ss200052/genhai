@@ -21,13 +21,13 @@ $scopePath = Join-Path $roaming $PackageName.Split('/')[0]
 $userDataPath = Join-Path $roaming ($PackageName -replace '/', '\')
 $cachePath = Join-Path $local (($PackageName -replace '[/\\?<>:*|"]', '').ToLowerInvariant() + '-updater')
 $uninstaller = Join-Path $OutputDirectory 'uninstall-copy.exe'
-$environmentKey = "Software\DSHUninstallTests\$RegistryKey\CommandEnvironment"
-$ownerKey = "Software\DSHUninstallTests\$RegistryKey\CommandOwner"
-$protocolKey = "Software\Classes\dsh-test-$RegistryKey"
+$environmentKey = "Software\GENHAIUninstallTests\$RegistryKey\CommandEnvironment"
+$ownerKey = "Software\GENHAIUninstallTests\$RegistryKey\CommandOwner"
+$protocolKey = "Software\Classes\genhai-test-$RegistryKey"
 $process = $null
 $setup = $null
 $held = $null
-$originalHome = [Environment]::GetEnvironmentVariable('DSH_HOME', 'Process')
+$originalHome = [Environment]::GetEnvironmentVariable('GENHAI_HOME', 'Process')
 $strings = (Get-Content (Join-Path $PSScriptRoot "../installer/locales/$Language.json") -Encoding UTF8 -Raw | ConvertFrom-Json).strings
 function Wait-Text([string]$Text) {
     $timer = [Diagnostics.Stopwatch]::StartNew()
@@ -125,13 +125,13 @@ try {
             $launchUninstaller = Join-Path $installPath ('Uninstall ' + $ProductName + '.exe')
             $arguments = '/S /KEEP_APP_DATA'
         }
-        if ($mode -eq 'home-inside') { $env:DSH_HOME = Join-Path $userDataPath 'home' } else { Remove-Item Env:DSH_HOME -ErrorAction SilentlyContinue }
-        if ($mode -eq 'home-slash') { $env:DSH_HOME = $homePath.Replace('\', '/') }
+        if ($mode -eq 'home-inside') { $env:GENHAI_HOME = Join-Path $userDataPath 'home' } else { Remove-Item Env:GENHAI_HOME -ErrorAction SilentlyContinue }
+        if ($mode -eq 'home-slash') { $env:GENHAI_HOME = $homePath.Replace('\', '/') }
         if ($mode -eq 'home-tilde') {
             if (-not $homePath.StartsWith($env:USERPROFILE + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Tilde fixture must be inside USERPROFILE' }
-            $env:DSH_HOME = '~/' + $homePath.Substring($env:USERPROFILE.Length + 1).Replace('\', '/')
+            $env:GENHAI_HOME = '~/' + $homePath.Substring($env:USERPROFILE.Length + 1).Replace('\', '/')
         }
-        if ($mode -eq 'home-slash-inside') { $env:DSH_HOME = (Join-Path $userDataPath 'home').Replace('\', '/') }
+        if ($mode -eq 'home-slash-inside') { $env:GENHAI_HOME = (Join-Path $userDataPath 'home').Replace('\', '/') }
         if ($mode -in @('registration-error', 'save-report')) {
             $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($environmentKey, $true)
             try { $key.SetValue('Path', 42, [Microsoft.Win32.RegistryValueKind]::DWord) } finally { $key.Dispose() }
@@ -223,7 +223,7 @@ try {
         }
         Wait-Exit
         $retained = $missingLocation -or $mode -in @('upgrade', 'replaced', 'self-copy')
-        # A DSH_HOME inside the Electron directory protects that directory (and its scope) but not the other roots.
+        # A GENHAI_HOME inside the Electron directory protects that directory (and its scope) but not the other roots.
         $userDataRetained = $retained -or $mode -in @('home-inside', 'home-slash-inside')
         if ([IO.File]::ReadAllText((Join-Path $externalPath 'keep.txt')) -ne 'outside data root') { throw 'Cleanup followed a junction into a project' }
         if (-not (Test-Path (Join-Path $homePath 'session.txt'))) { throw "Harness home retention failed: $mode" }
@@ -258,7 +258,7 @@ try {
     $relocationData = Join-Path $userDataPath 'relocation-state.txt'
     [IO.File]::WriteAllText($relocationData, 'retained during relocation')
     $newPath = Join-Path $OutputDirectory 'Replacement App'
-    $env:DSH_HOME = $homePath.Replace('\', '/')
+    $env:GENHAI_HOME = $homePath.Replace('\', '/')
     $setup = Start-Process $Installer -ArgumentList ('/S /D=' + $newPath) -PassThru -WindowStyle Hidden
     Wait-InstallerProcess $setup
     $setup.Dispose(); $setup = $null
@@ -358,14 +358,14 @@ try {
     if ($setup) { Stop-InstallerProcess $setup; $setup.Dispose() }
     if ($process) { Stop-InstallerProcess $process; $process.Dispose() }
     if ($ProductName -ne ('Harness Installer Test ' + ([Guid]$RegistryKey).ToString('N').Substring(0, 8))) { throw 'Unexpected fixture identity' }
-    foreach ($key in @("Software\DSHUninstallTests\$RegistryKey", $protocolKey, "Software\$RegistryKey", "Software\Microsoft\Windows\CurrentVersion\Uninstall\$RegistryKey")) {
+    foreach ($key in @("Software\GENHAIUninstallTests\$RegistryKey", $protocolKey, "Software\$RegistryKey", "Software\Microsoft\Windows\CurrentVersion\Uninstall\$RegistryKey")) {
         [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($key, $false)
     }
     foreach ($folder in @('DesktopDirectory', 'Programs')) {
         $link = Join-Path ([Environment]::GetFolderPath($folder)) ($ProductName + '.lnk')
         if (Test-Path -LiteralPath $link) { Remove-Item -LiteralPath $link -Force }
     }
-    [Environment]::SetEnvironmentVariable('DSH_HOME', $originalHome, 'Process')
+    [Environment]::SetEnvironmentVariable('GENHAI_HOME', $originalHome, 'Process')
     # Only unique test identities below known application-data parents are removed.
     foreach ($pair in @(@($productDataPath, $roaming), @($scopePath, $roaming), @($cachePath, $local))) {
         $target = [IO.Path]::GetFullPath($pair[0])

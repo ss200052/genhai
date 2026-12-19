@@ -1,16 +1,16 @@
 /**
  * Default one-shot summarization and durable checkpoint framing.
  *
- * @module @deepseek-ai/dsh-compaction-basic/summarizer
+ * @module @ss200052/genhai-compaction-basic/summarizer
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { contentHasImage, BlockAssembler, LlmError } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { contentHasImage, BlockAssembler, LlmError } from '@ss200052/genhai-llm'
+import { deepFreeze } from '@ss200052/genhai-util-values'
 import type {
   ContentBlock, FinishReason, GenerateOptions, Message, RequestMessage, TokenUsage, ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@ss200052/genhai-llm'
+import type { Agent } from '@ss200052/genhai-agent'
 
 interface SummaryConfig {
   readonly summarizationProvider: string

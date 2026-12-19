@@ -1,8 +1,8 @@
 ---
 kind: upgrade-guide
-description: "为上传较慢的 DeepSeek 网关保留较长的图片上传时限。"
+description: "为上传较慢的 ss200052 网关保留较长的图片上传时限。"
 ---
-# DeepSeek 图片上传时限
+# ss200052 图片上传时限
 
 [English](guide.md) | 中文
 
@@ -12,4 +12,4 @@ description: "为上传较慢的 DeepSeek 网关保留较长的图片上传时�
 
 ## 迁移
 
-如果网关需要原先的时限，在当前配置的 `cordis.patch.yml` 中为 DeepSeek 提供方设置 `filesApiTimeoutMs: 60000`。已显式设置的值继续生效。运行 `dsh --profile <profile> --dump-config`，检查提供方条目中的值。
+如果网关需要原先的时限，在当前配置的 `cordis.patch.yml` 中为 ss200052 提供方设置 `filesApiTimeoutMs: 60000`。已显式设置的值继续生效。运行 `genhai --profile <profile> --dump-config`，检查提供方条目中的值。

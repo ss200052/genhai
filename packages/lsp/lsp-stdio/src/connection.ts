@@ -2,13 +2,13 @@
  * Correlates JSON-RPC requests for one language server. Answer configuration reads, refuse workspace edits
  * and close on framing or decoding errors. The owning instance terminates the subprocess.
  * @see [Protocol behavior](../README.md#protocol-behavior)
- * @module @deepseek-ai/dsh-lsp-stdio/connection
+ * @module @ss200052/genhai-lsp-stdio/connection
  */
 
 import type { Writable } from 'node:stream'
-import { LspError } from '@deepseek-ai/dsh-lsp'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SubprocessHandle, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
+import { LspError } from '@ss200052/genhai-lsp'
+import { HarnessError } from '@ss200052/genhai-error'
+import type { SubprocessHandle, SubprocessSpawnSpec } from '@ss200052/genhai-subprocess'
 import { encodeMessage, MessageDecoder } from './framing.ts'
 
 /** How to launch the server and answer its config requests. */
@@ -105,7 +105,7 @@ export class LspConnection {
       },
       graceMs: spec.killGraceMs,
       // The seam merges explicit config entries after its ambient scrub, so a
-      // configured credential or DSH_* fact reaches the child deliberately.
+      // configured credential or GENHAI_* fact reaches the child deliberately.
       env: spec.env,
     })
     /* v8 ignore start -- 'pipe' dispositions expose both streams by the seam contract; defensive. */

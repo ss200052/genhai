@@ -1,8 +1,8 @@
 /** New MCP server form; existing server editors stay mounted behind this overlay. */
 import { useCallback, type ReactNode } from 'react'
-import { Modal, Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Modal, Button } from '@ss200052/genhai-client-ui-primitives/client'
+import type { SnapshotStore } from '@ss200052/genhai-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
 import type { CustomServersFace } from './custom-servers-store.ts'
 import { ServerDetail } from './ServerDetail.tsx'
 import { emptyDraft, type ServerDraft } from '../server-form.ts'

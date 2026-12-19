@@ -2,12 +2,12 @@
  * Tracks historical tool declarations independently of loaded capabilities. Transitions mutate a private
  * copy with definitions pooled by index. Readers freeze the resulting snapshot.
  * @see [Append and derive](../README.md#append-and-derive)
- * @module @deepseek-ai/dsh-session-store/tool-history
+ * @module @ss200052/genhai-session-store/tool-history
  */
 
-import type { MessageId, ToolHistory, ToolSchema } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import type { MessageId, ToolHistory, ToolSchema } from '@ss200052/genhai-llm'
+import type { SessionEvent, SessionSeq } from '@ss200052/genhai-session'
+import type { SessionStateDefinition } from '@ss200052/genhai-session-data'
 
 /** Newest-first immutable chain of committed headers, each recording its tool list as pool indexes; one node per `request/header` event. */
 interface HeaderLink {

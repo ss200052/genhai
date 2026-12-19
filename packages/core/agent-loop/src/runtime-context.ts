@@ -1,15 +1,15 @@
 /**
  * Durable admission state for the dynamic runtime-context snapshot.
- * @module @deepseek-ai/dsh-agent-loop/runtime-context
+ * @module @ss200052/genhai-agent-loop/runtime-context
  */
 
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, ContextSnapshotSection } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionSeq, UserMessage } from '@deepseek-ai/dsh-session'
-import { isReplacementSurfaceEvent } from '@deepseek-ai/dsh-session'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
-import type { Context } from '@deepseek-ai/cordis'
-declare module '@deepseek-ai/dsh-llm' {
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { ContextFormed, ContextSnapshotSection } from '@ss200052/genhai-llm'
+import type { Session, SessionEvent, SessionSeq, UserMessage } from '@ss200052/genhai-session'
+import { isReplacementSurfaceEvent } from '@ss200052/genhai-session'
+import { deepEqualJson } from '@ss200052/genhai-util-values'
+import type { Context } from '@ss200052/cordis'
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'runtime-context': { kind: 'runtime-context' } & ContextFormed
   }

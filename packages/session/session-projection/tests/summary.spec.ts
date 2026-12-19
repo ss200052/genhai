@@ -7,19 +7,19 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { z } from 'zod'
-import { buildSessionHeader, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import type { SessionProjectionSummaryExcluded } from '@deepseek-ai/dsh-session-projection/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { buildSessionHeader, type SessionId, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { Session, SessionEvent } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@ss200052/genhai-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@ss200052/genhai-agent-loop-testkit'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import type { ProjectionDefinition } from '@ss200052/genhai-session-projection'
+import type { SessionProjectionSummaryExcluded } from '@ss200052/genhai-session-projection/types'
+import { brandString } from '@ss200052/genhai-brand'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@ss200052/genhai-session-projection/types' {
   interface SessionProjectionMap {
     'test/summary-kept': { text: string } | null
     'test/summary-excluded': SessionProjectionSummaryExcluded<number>

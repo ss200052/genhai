@@ -1,7 +1,7 @@
 /** Root-scoped controller for the right Sidebar's Session content. */
 import { useLayoutEffect } from 'react'
-import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
+import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionReference } from '@ss200052/genhai-api-session-controller/client'
 import type { SidebarSessionViewSnapshot } from '../session-views.ts'
 import type {} from '../contract/slots.ts'
 import { isAutoFullscreen } from './SidebarRight.tsx'

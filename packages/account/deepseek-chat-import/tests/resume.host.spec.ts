@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { strToU8, zipSync } from 'fflate'
 import { afterEach, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import { SessionId } from '@ss200052/genhai-session'
+import * as JsonlPersistence from '@ss200052/genhai-session-persistence-jsonl'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { importDeepseekChatExport } from '../src/importer.ts'
 import { archiveFile } from './helpers/staged.ts'
@@ -41,7 +41,7 @@ function text(content: readonly ContentBlock[]): string {
 }
 
 it('continues an imported conversation with its finished history and without excluded replies', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-deepseek-import-resume-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-deepseek-import-resume-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
   const conversation = {
     id: 'c1', title: 'Bus route', inserted_at: at(0),

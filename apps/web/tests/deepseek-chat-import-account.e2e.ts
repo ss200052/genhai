@@ -15,13 +15,13 @@ import { fileURLToPath } from 'node:url'
 import { strToU8, zipSync } from 'fflate'
 import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFailed } from 'vitest'
-import type { SessionListValue } from '@deepseek-ai/dsh-api-session-controller/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { SessionListValue } from '@ss200052/genhai-api-session-controller/types'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, openSettings, saveFailureShot } from './support.ts'
 
 const OVERLAY_TEMPLATE = fileURLToPath(new URL('./fixtures/deepseek-chat-import-account/cordis.patch.yml', import.meta.url))
-const TOKEN = 'dsh_account_import_test'
+const TOKEN = 'genhai_account_import_test'
 /** Authorization code the double hands to the Host callback. */
 const CODE = 'account-import-code'
 const ROUTE_TITLE = 'Bus to the city museum'
@@ -84,37 +84,37 @@ async function mockAccountServer() {
       res.writeHead(200, { 'content-type': 'application/zip', 'content-length': String(archive.byteLength) }).end(archive)
       return
     }
-    if (url.pathname === '/dsh/authorize') {
+    if (url.pathname === '/genhai/authorize') {
       const callback = new URL(signIn?.redirectUri ?? '/')
       callback.searchParams.set('code', CODE)
       callback.searchParams.set('state', signIn?.state ?? '')
       res.writeHead(302, { location: callback.href }).end()
       return
     }
-    if (url.pathname === '/dsh/authorized') {
+    if (url.pathname === '/genhai/authorized') {
       res.writeHead(200, { 'content-type': 'text/html' }).end('<title>Authorized</title>')
       return
     }
-    if (req.method === 'POST' && url.pathname.startsWith('/auth-api/v0/dsh/')) {
+    if (req.method === 'POST' && url.pathname.startsWith('/auth-api/v0/genhai/')) {
       let body = ''
       req.setEncoding('utf8')
       req.on('data', (chunk: string) => { body += chunk })
       req.on('end', () => {
         const payload = JSON.parse(body) as Record<string, unknown>
-        if (url.pathname === '/auth-api/v0/dsh/auth_init') {
+        if (url.pathname === '/auth-api/v0/genhai/auth_init') {
           signIn = { state: String(payload.state), redirectUri: String(payload.redirect_uri) }
-          reply(0, { authorize_url: `${origin}/dsh/authorize?authorize_id=web`, authorize_id: 'web', expires_in: 300 })
+          reply(0, { authorize_url: `${origin}/genhai/authorize?authorize_id=web`, authorize_id: 'web', expires_in: 300 })
           return
         }
-        if (url.pathname === '/auth-api/v0/dsh/auth_exchange' && payload.code === CODE) {
-          reply(0, { token: TOKEN, authorized_url: `${origin}/dsh/authorized` })
+        if (url.pathname === '/auth-api/v0/genhai/auth_exchange' && payload.code === CODE) {
+          reply(0, { token: TOKEN, authorized_url: `${origin}/genhai/authorized` })
           return
         }
         res.writeHead(404).end()
       })
       return
     }
-    if (req.headers['x-dsh-auth-token'] !== TOKEN) { res.writeHead(401).end(); return }
+    if (req.headers['x-genhai-auth-token'] !== TOKEN) { res.writeHead(401).end(); return }
     switch (url.pathname) {
       case '/auth-api/v0/users/current':
         reply(0, { id: 'import-user', email: 'a***@example.invalid', id_profile: { name: 'Ada', picture: null } })
@@ -150,7 +150,7 @@ async function mockAccountServer() {
 
 it('refreshes the Session list after account import and shows both titles after reload', async () => {
   const account = await mockAccountServer()
-  const root = await mkdtemp(join(tmpdir(), 'dsh-account-import-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-account-import-'))
   let scaffold: WebScaffold | undefined
   let browser: Browser | undefined
   try {
@@ -176,10 +176,10 @@ it('refreshes the Session list after account import and shows both titles after 
     await openSettings(page, 'en')
     const settings = page.getByRole('dialog', { name: 'Settings' })
     await settings.getByRole('button', { name: 'General', exact: true }).click()
-    await settings.getByText('Import DeepSeek chats', { exact: true }).waitFor({ timeout: 15_000 })
+    await settings.getByText('Import ss200052 chats', { exact: true }).waitFor({ timeout: 15_000 })
     await settings.getByRole('button', { name: 'Import', exact: true }).click()
 
-    const dialog = page.getByRole('dialog', { name: 'Import DeepSeek chats', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Import ss200052 chats', exact: true })
     // The Host has the account service and the page has the account UI, so the dialog offers the account and,
     // with a stored sign-in, opens on it.
     await expect.poll(() => dialog.getByRole('tab', { selected: true }).textContent(), { timeout: 15_000 }).toBe('From account')
@@ -237,7 +237,7 @@ it('refreshes the Session list after account import and shows both titles after 
     for (const request of exportRequests) {
       // The page's identity reaches the Harness API as the account service's client headers. The platform header
       // follows the operating system the scaffold runs on, so only its presence is asserted.
-      expect([request.headers['x-dsh-auth-token'], request.headers['x-client-locale']]).toEqual([TOKEN, 'en_US'])
+      expect([request.headers['x-genhai-auth-token'], request.headers['x-client-locale']]).toEqual([TOKEN, 'en_US'])
       expect(request.headers['x-client-platform']).toBeTypeOf('string')
     }
     const download = account.requests.filter(request => request.path === '/files/export.zip')
@@ -259,7 +259,7 @@ it('refreshes the Session list after account import and shows both titles after 
 
 it('stays in the import dialog while the account signs in from it', async () => {
   const account = await mockAccountServer()
-  const root = await mkdtemp(join(tmpdir(), 'dsh-account-import-sign-in-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-account-import-sign-in-'))
   let scaffold: WebScaffold | undefined
   let browser: Browser | undefined
   try {
@@ -279,11 +279,11 @@ it('stays in the import dialog while the account signs in from it', async () => 
     // Signed out, Settings has no Account section, so it opens on General; no section is chosen by hand.
     await openSettings(page, 'en')
     const settings = page.getByRole('dialog', { name: 'Settings' })
-    await settings.getByText('Import DeepSeek chats', { exact: true }).waitFor({ timeout: 15_000 })
+    await settings.getByText('Import ss200052 chats', { exact: true }).waitFor({ timeout: 15_000 })
     expect(await settings.getByRole('button', { name: 'Account', exact: true }).count()).toBe(0)
     await settings.getByRole('button', { name: 'Import', exact: true }).click()
 
-    const dialog = page.getByRole('dialog', { name: 'Import DeepSeek chats', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Import ss200052 chats', exact: true })
     await expect.poll(() => dialog.getByRole('tab', { selected: true }).textContent(), { timeout: 15_000 }).toBe('From account')
     expect(await dialog.getByRole('button', { name: 'Import', exact: true }).isDisabled()).toBe(true)
     // The double approves in the tab the page opens; the Account section then joins Settings ahead of General.

@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-voice-input-bundle",
-  "description": "Experimental voice input with DeepSeek cloud recognition through a DeepSeek account or API key, and optional local SenseVoice",
+  "name": "@ss200052/genhai-experimental-voice-input-bundle",
+  "description": "Experimental voice input with ss200052 cloud recognition through a ss200052 account or API key, and optional local SenseVoice",
   "version": "0.3.0-rc.4",
   "icon": "./icon.svg",
   "publishConfig": {
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/experimental/voice-input-bundle"
   },
   "type": "module",
@@ -37,21 +37,21 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-speech-to-text": "workspace:*",
-    "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice": "workspace:*",
-    "@deepseek-ai/dsh-speech-to-text-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-experimental-api-speech-to-text": "workspace:*",
-    "@deepseek-ai/dsh-experimental-client-ui-voice-input": "workspace:*"
+    "@ss200052/genhai-experimental-speech-to-text": "workspace:*",
+    "@ss200052/genhai-experimental-speech-to-text-sensevoice": "workspace:*",
+    "@ss200052/genhai-speech-to-text-deepseek": "workspace:*",
+    "@ss200052/genhai-experimental-api-speech-to-text": "workspace:*",
+    "@ss200052/genhai-experimental-client-ui-voice-input": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@ss200052/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-include": "workspace:~",
     "js-yaml": "^4.3.2"
   },
-  "dsh": {
+  "genhai": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

@@ -1,17 +1,17 @@
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { Context } from '@deepseek-ai/cordis'
+import { extractTextContent } from '@ss200052/genhai-llm/message'
+import type { Context } from '@ss200052/cordis'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconCloseOutlineRegular,
   FileTypeIcon, fileSizeText, IconEditOutlineRegular, InlineEditor, IconQueueOutlineRegular, IconSendOutlineRegular,
   IconTrashOutlineRegular, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { QueueAction } from '@deepseek-ai/dsh-api-session-controller/types'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { InboxState } from '@ss200052/genhai-agent/types'
+import type { QueueAction } from '@ss200052/genhai-api-session-controller/types'
+import type { MessageId } from '@ss200052/genhai-llm/types'
 import type { UserTextFacts } from '../index.ts'
 import { NS } from '../locales.ts'
 import css from './QueueDock.module.css'

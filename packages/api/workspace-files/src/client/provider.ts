@@ -4,11 +4,11 @@
  * recover on a later change or reconnect.
  * @see [Client file resources](../../README.md#client-file-resources)
  */
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type { ResourceProvider } from '@ss200052/genhai-client-resources/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
+import { parseFileAddress } from '@ss200052/genhai-util-workspace-path'
 import type { WorkspaceFileStat } from '../types.ts'
 import type { ChangeFeed } from './change-feed.ts'
 import type { WorkspaceFilesRemote } from './remote.ts'
@@ -118,7 +118,7 @@ function resolve(address: string): RemoteResult<HostFile> {
 function unsupportedAddress(address: string): RemoteError<'workspace-file/unsupported-address'> {
   return new RemoteError(
     'workspace-file/unsupported-address',
-    `${address} is not a dsh-resource://file/session/<sessionId>/<path> or dsh-resource://file/absolute/<path> address`,
+    `${address} is not a genhai-resource://file/session/<sessionId>/<path> or genhai-resource://file/absolute/<path> address`,
     { address },
   )
 }
@@ -131,7 +131,7 @@ function unsupportedAddress(address: string): RemoteError<'workspace-file/unsupp
 function unknownWorkspace(address: string): RemoteError<'workspace-file/unknown-workspace'> {
   return new RemoteError(
     'workspace-file/unknown-workspace',
-    `${address} requires a dsh-resource://file/session/<sessionId>/<path> address`,
+    `${address} requires a genhai-resource://file/session/<sessionId>/<path> address`,
     { address },
   )
 }

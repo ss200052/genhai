@@ -13,35 +13,35 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Plugin } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
-import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
-import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
-import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import ImService, { type ImMessageEvent } from '@deepseek-ai/dsh-im'
-import { ImChatKey, ImMessageKey, ImSourceId, type ImChat } from '@deepseek-ai/dsh-im/src/api.ts'
-import { Config as ImConfig } from '@deepseek-ai/dsh-im/src/config.ts'
-import { sourceDispatcherKey } from '@deepseek-ai/dsh-im/src/dispatcher.ts'
-import { sessionIdOf } from '@deepseek-ai/dsh-im/src/hosting.ts'
-import { imSessionsDomain } from '@deepseek-ai/dsh-im/src/sessions.ts'
-import { ImStore } from '@deepseek-ai/dsh-im/src/store.ts'
-import { Config as CommandsConfig } from '@deepseek-ai/dsh-im-session-commands'
-import * as SessionCommands from '@deepseek-ai/dsh-im-session-commands'
-import LlmRuntime, { LlmAdapter, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context, type Plugin } from '@ss200052/cordis'
+import Http from '@ss200052/cordis-plugin-http'
+import Include, { parseEntryYaml, type PatchOptions } from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { Satori, h } from '@ss200052/cordis-plugin-im-core'
+import * as Markdown from '@ss200052/cordis-plugin-im-markdown'
+import { FakeAdapter, createTextMode } from '@ss200052/cordis-plugin-im-core/src/testing.ts'
+import AgentRegistry from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import CommandRuntime from '@ss200052/genhai-commands'
+import ImService, { type ImMessageEvent } from '@ss200052/genhai-im'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImChat } from '@ss200052/genhai-im/src/api.ts'
+import { Config as ImConfig } from '@ss200052/genhai-im/src/config.ts'
+import { sourceDispatcherKey } from '@ss200052/genhai-im/src/dispatcher.ts'
+import { sessionIdOf } from '@ss200052/genhai-im/src/hosting.ts'
+import { imSessionsDomain } from '@ss200052/genhai-im/src/sessions.ts'
+import { ImStore } from '@ss200052/genhai-im/src/store.ts'
+import { Config as CommandsConfig } from '@ss200052/genhai-im-session-commands'
+import * as SessionCommands from '@ss200052/genhai-im-session-commands'
+import LlmRuntime, { LlmAdapter, type GenerateOptions, type StreamChunk } from '@ss200052/genhai-llm'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import Storage from '@ss200052/genhai-storage'
+import { DomainFacility } from '@ss200052/genhai-storage-domain'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import ToolRuntime from '@ss200052/genhai-tools'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 
 /**
@@ -119,15 +119,15 @@ const SCHEMAS: Record<string, Schema> = {
 describe('IM bundle rows', () => {
   it('declares the IM plane: core, markdown, host, commands, the connector and its platforms', () => {
     expect(rows().map(row => [row.id, row.name])).toEqual([
-      ['im-http', '@deepseek-ai/cordis-plugin-http'],
-      ['im-core', '@deepseek-ai/cordis-plugin-im-core'],
-      ['im-markdown', '@deepseek-ai/cordis-plugin-im-markdown'],
-      ['im', '@deepseek-ai/dsh-im'],
-      ['im-session-commands', '@deepseek-ai/dsh-im-session-commands'],
-      ['im-connector', '@deepseek-ai/dsh-im-connector'],
-      ['im-connector-ui', '@deepseek-ai/dsh-client-ui-im-connector'],
-      ['im-connector-lark', '@deepseek-ai/dsh-im-connector-lark'],
-      ['im-connector-qq', '@deepseek-ai/dsh-im-connector-qq'],
+      ['im-http', '@ss200052/cordis-plugin-http'],
+      ['im-core', '@ss200052/cordis-plugin-im-core'],
+      ['im-markdown', '@ss200052/cordis-plugin-im-markdown'],
+      ['im', '@ss200052/genhai-im'],
+      ['im-session-commands', '@ss200052/genhai-im-session-commands'],
+      ['im-connector', '@ss200052/genhai-im-connector'],
+      ['im-connector-ui', '@ss200052/genhai-client-ui-im-connector'],
+      ['im-connector-lark', '@ss200052/genhai-im-connector-lark'],
+      ['im-connector-qq', '@ss200052/genhai-im-connector-qq'],
     ])
   })
 
@@ -200,7 +200,7 @@ afterEach(async () => {
  * @returns the live context and what the boot observed.
  */
 async function boot(): Promise<Booted> {
-  root = await mkdtemp(join(tmpdir(), 'dsh-im-bundle-'))
+  root = await mkdtemp(join(tmpdir(), 'genhai-im-bundle-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, '[]\n')
   const applied: string[] = []
@@ -222,22 +222,22 @@ async function boot(): Promise<Booted> {
     apply: (ctx: Context) => { applied.push(name); apply(ctx) },
   })
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/cordis-plugin-http', {
+    ['@ss200052/cordis-plugin-http', {
       name: 'im-http',
       apply: (child: Context, cfg: Record<string, unknown>) => {
         applied.push('im-http')
         child.plugin(Http, cfg)
       },
     }],
-    ['@deepseek-ai/cordis-plugin-im-core', Satori],
-    ['@deepseek-ai/cordis-plugin-im-markdown', Markdown],
-    ['@deepseek-ai/dsh-im', fake('im', [], (child) => { child.provide('im', im) })],
-    ['@deepseek-ai/dsh-im-session-commands', fake('im-session-commands', ['im'])],
-    ['@deepseek-ai/dsh-im-connector', fake('im-connector', ['im', 'satori'], (child) => {
+    ['@ss200052/cordis-plugin-im-core', Satori],
+    ['@ss200052/cordis-plugin-im-markdown', Markdown],
+    ['@ss200052/genhai-im', fake('im', [], (child) => { child.provide('im', im) })],
+    ['@ss200052/genhai-im-session-commands', fake('im-session-commands', ['im'])],
+    ['@ss200052/genhai-im-connector', fake('im-connector', ['im', 'satori'], (child) => {
       child.provide('imConnector', connector)
     })],
-    ['@deepseek-ai/dsh-client-ui-im-connector', fake('im-connector-ui', ['imConnector', 'im'])],
-    ...['lark', 'qq'].map(id => [`@deepseek-ai/dsh-im-connector-${id}`, fake(`im-connector-${id}`, ['imConnector'], (child) => {
+    ['@ss200052/genhai-client-ui-im-connector', fake('im-connector-ui', ['imConnector', 'im'])],
+    ...['lark', 'qq'].map(id => [`@ss200052/genhai-im-connector-${id}`, fake(`im-connector-${id}`, ['imConnector'], (child) => {
       child.effect(() => connector.registerPlatform({ id }))
     })] as const),
   ])
@@ -302,7 +302,7 @@ describe('IM bundle Loader composition', () => {
       }
     }
 
-    root = await mkdtemp(join(tmpdir(), 'dsh-im-bundle-real-'))
+    root = await mkdtemp(join(tmpdir(), 'genhai-im-bundle-real-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, '[]\n')
     const pool = new MemoryMediaPool()
@@ -401,9 +401,9 @@ describe('IM bundle Loader composition', () => {
 
     const connectorRows: string[] = []
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/cordis-plugin-http', Http],
-      ['@deepseek-ai/cordis-plugin-im-core', Satori],
-      ['@deepseek-ai/cordis-plugin-im-markdown', Markdown],
+      ['@ss200052/cordis-plugin-http', Http],
+      ['@ss200052/cordis-plugin-im-core', Satori],
+      ['@ss200052/cordis-plugin-im-markdown', Markdown],
       ['fixture:fake-adapter', {
         name: 'im-feishu',
         inject: ['satori'],
@@ -430,11 +430,11 @@ describe('IM bundle Loader composition', () => {
           }))
         },
       }],
-      ['@deepseek-ai/dsh-im', ImService],
-      ['@deepseek-ai/dsh-im-session-commands', SessionCommands],
+      ['@ss200052/genhai-im', ImService],
+      ['@ss200052/genhai-im-session-commands', SessionCommands],
       // The connector rows run no bot here; the fixture row below stands in for a bot the connector would start.
       ...['im-connector', 'client-ui-im-connector', 'im-connector-lark', 'im-connector-qq'].map(id => [
-        `@deepseek-ai/dsh-${id}`, { name: id, apply: () => { connectorRows.push(id) } },
+        `@ss200052/genhai-${id}`, { name: id, apply: () => { connectorRows.push(id) } },
       ] as const),
     ])
     Object.defineProperty(ctx.loader, 'internal', {

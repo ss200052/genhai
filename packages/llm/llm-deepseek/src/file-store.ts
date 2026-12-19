@@ -1,9 +1,9 @@
-/** DeepSeek Files API upload reuse, invalidation, and quota recovery. @module dsh-llm-deepseek/file-store */
+/** ss200052 Files API upload reuse, invalidation, and quota recovery. @module genhai-llm-deepseek/file-store */
 
 import { setTimeout as delay } from 'node:timers/promises'
-import { timeoutOf, type TimeoutReason } from '@deepseek-ai/dsh-timeout'
-import type { RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { LlmError } from '@deepseek-ai/dsh-llm'
+import { timeoutOf, type TimeoutReason } from '@ss200052/genhai-timeout'
+import type { RequestImageAttachment } from '@ss200052/genhai-attachment'
+import { LlmError } from '@ss200052/genhai-llm'
 import { DeepSeekFilesClient, DeepSeekFilesError, isFilesQuotaError } from './files-api.ts'
 import type { DeepSeekFileId } from './file-id.ts'
 import { messagesApiRoot } from './messages-api.ts'
@@ -13,7 +13,7 @@ import type { DeepSeekUploadRecord } from './upload-index.ts'
 
 import { MAX_IMAGE_BYTES } from './defaults.ts'
 export { MAX_IMAGE_BYTES } from './defaults.ts'
-const OWNED_FILE_PREFIX = 'dsh-'
+const OWNED_FILE_PREFIX = 'genhai-'
 /** Per-image deadline whose expiry during upload starts Files backoff. */
 export const FILES_API_TIMEOUT = 'DEEPSEEK_FILES_API_TIMEOUT'
 
@@ -82,13 +82,13 @@ function abortReason(signal: AbortSignal): Error {
   const reason: unknown = signal.reason
   return reason instanceof Error
     ? reason
-    : new Error('DeepSeek file upload cancelled with a non-Error reason.', { cause: reason })
+    : new Error('ss200052 file upload cancelled with a non-Error reason.', { cause: reason })
 }
 
 function uploadFailure(error: unknown): Error {
   return error instanceof Error
     ? error
-    : new Error('DeepSeek file upload failed with a non-Error reason.', { cause: error })
+    : new Error('ss200052 file upload failed with a non-Error reason.', { cause: error })
 }
 
 function waitForUpload(operation: SharedUpload, signal: AbortSignal | undefined): Promise<DeepSeekFileReference> {
@@ -144,7 +144,7 @@ function filename(version: RequestImageAttachment): string {
   return `${OWNED_FILE_PREFIX}${attachment}-${variant}.${extension(version.mediaType)}`
 }
 
-/** User-scoped durable file-id reuse for the DeepSeek route. */
+/** User-scoped durable file-id reuse for the ss200052 route. */
 export class DeepSeekFileStore {
   private readonly index: DeepSeekUploadIndex
   private readonly now: () => number
@@ -190,7 +190,7 @@ export class DeepSeekFileStore {
   ): Promise<DeepSeekFileReference> {
     signal?.throwIfAborted()
     if (version.bytes > MAX_IMAGE_BYTES) {
-      throw new LlmError('DeepSeek image exceeds the 32 MiB per-image limit.', 'INVALID_REQUEST')
+      throw new LlmError('ss200052 image exceeds the 32 MiB per-image limit.', 'INVALID_REQUEST')
     }
     const scope = fileScope(connection)
     const marginMs = policy.refreshMarginSeconds * 1_000
@@ -210,7 +210,7 @@ export class DeepSeekFileStore {
     }
     if (request.skippedAfter) {
       throw LlmError.fromFailure({
-        message: 'DeepSeek Files API upload skipped after a timeout.', code: 'FILES_API_SKIPPED',
+        message: 'ss200052 Files API upload skipped after a timeout.', code: 'FILES_API_SKIPPED',
       }, { cause: request.skippedAfter })
     }
     const key = `${scope}\0${version.variantId}`
@@ -271,7 +271,7 @@ export class DeepSeekFileStore {
         signal,
       }).finally(() => { delete shared.onUploadTimeout })
       if (remote.bytes !== version.data.byteLength) {
-        throw new LlmError('DeepSeek Files API upload response does not match the submitted image.', 'INVALID_RESPONSE')
+        throw new LlmError('ss200052 Files API upload response does not match the submitted image.', 'INVALID_RESPONSE')
       }
       if (!signal.aborted) this.backoffs.delete(scope)
       return {

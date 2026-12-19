@@ -1,20 +1,20 @@
 # Keyless TypeScript SDK replay patch over the live profile patch.
 
 - id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  name: '@ss200052/genhai-llm-deepseek-api-key'
   disabled: true
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@ss200052/genhai-llm-replay'
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: ss200052
             models:
               - id: deepseek-v4-flash
 
 - id: session-log-deepseek
-  name: '@deepseek-ai/dsh-session-log-deepseek'
+  name: '@ss200052/genhai-session-log-deepseek'
   config:
     enabled: true

@@ -1,18 +1,18 @@
 /**
- * Public contract of `@deepseek-ai/dsh-im`: the platform-neutral IM host. Platform output is never produced by the
+ * Public contract of `@ss200052/genhai-im`: the platform-neutral IM host. Platform output is never produced by the
  * core — sessions publish through output renderers (`ctx.im.outputs`) or tools; inbound messages are routed by
  * plugins listening to the `im/message` waterfall.
  */
-import { brandString, type Branded } from '@deepseek-ai/dsh-brand'
+import { brandString, type Branded } from '@ss200052/genhai-brand'
 import type {
   Bot, ButtonEvent, ChatRef, CheckEvent, ContentDirectives, Element, Fragment, InboundMessage, MembersPage,
   MessageHandle, MessageStream, RenderReport, SelectEvent, SendOptions, SendResult, StreamOptions, StreamStrategy,
   UserRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ToolRestriction } from '@deepseek-ai/dsh-tools'
+} from '@ss200052/cordis-plugin-im-core'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { UserMessage } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import type { ToolRestriction } from '@ss200052/genhai-tools'
 
 // ---------------------------------------------------------------------------------------------------------------
 // Identities
@@ -243,7 +243,7 @@ export interface ImResolveChatRequest {
   readonly trigger?: ImMessage
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * An admitted inbound message; listeners call `next()` to pass it on and the default outcome ignores it.
@@ -515,7 +515,7 @@ export interface ImConfig {
     maxMemberPages: number
     /**
      * Session-relative directory `im_read_file` writes a downloaded file into (default
-     * `.dsh/im`); the path a chat file is staged at stays inside the working directory so
+     * `.genhai/im`); the path a chat file is staged at stays inside the working directory so
      * the model's own file tools and its subagents can read it.
      */
     fileDir: string

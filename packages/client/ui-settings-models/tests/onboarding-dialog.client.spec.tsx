@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-/** First-run DeepSeek prompt behavior over the shared Models join. */
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@ss200052/genhai-client-test-runtime'
+/** First-run ss200052 prompt behavior over the shared Models join. */
+import type { GlobalStandardProps } from '@ss200052/genhai-client-ui-slots/client'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import Schema from '@deepseek-ai/schemastery'
-import type { SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import Schema from '@ss200052/schemastery'
+import type { SettingsNamespaceView } from '@ss200052/genhai-api-remotes/client'
+import type { JsonValue } from '@ss200052/genhai-util-values'
+import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@ss200052/genhai-client-test-runtime'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import { DeepSeekOnboardingDialog } from '../src/client/DeepSeekOnboardingDialog.tsx'
 import type { DeepSeekOnboardingDialogProps } from '../src/client/DeepSeekOnboardingDialog.tsx'
-import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
+import { SettingsDescribeMirror } from '@ss200052/genhai-client-ui-settings/src/client/settings-mirror.ts'
 import { ModelsSettingsStore } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
 import { en } from '../src/client/locales.ts'
@@ -100,7 +100,7 @@ function harness(options: {
         return Promise.resolve(remoteOk(
           options.provider === false || options.providerActive === false
             ? []
-            : [{ id: 'deepseek-official', name: 'DeepSeek' }],
+            : [{ id: 'deepseek-official', name: 'ss200052' }],
         ))
       },
       listConfigurableProviders: () => Promise.resolve(remoteOk(
@@ -108,7 +108,7 @@ function harness(options: {
           ? []
           : [{
             provider: 'deepseek-official',
-            displayName: 'DeepSeek',
+            displayName: 'ss200052',
             settingsNs: options.providerSettingsNs ?? 'llm-deepseek',
             settingsPath: [],
           }],
@@ -247,7 +247,7 @@ describe('DeepSeekOnboardingDialog', () => {
     expect(h.mutate).not.toHaveBeenCalled()
   })
 
-  it('does not block the product when DeepSeek setup is unavailable', async () => {
+  it('does not block the product when ss200052 setup is unavailable', async () => {
     for (const h of [
       harness({ describeFailure: 'credentials service is absent' }),
       harness({ credential: { writable: false } }),

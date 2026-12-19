@@ -3,12 +3,12 @@
  * `ctx.subagents` that runs each child as a fresh child {@link Agent} on the same cordis
  * context (its own session, own system prompt, zero parent context). The cheapest transport,
  * reusing the agent factory's quiescent teardown.
- * @module @deepseek-ai/dsh-subagent-spawn-in-process
+ * @module @ss200052/genhai-subagent-spawn-in-process
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { SubagentCapabilities, SubagentProvider } from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { SubagentCapabilities, SubagentProvider } from '@ss200052/genhai-subagent'
 
 export const name = 'subagent-spawn-in-process'
 // `tools` is deliberately not injected: the child factory already provides it during setup,

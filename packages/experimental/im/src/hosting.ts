@@ -3,12 +3,12 @@
  * dispose them on reset, ephemeral idle, and shutdown.
  */
 import { createHash } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-tools'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import type { Context } from '@ss200052/cordis'
+import type { Agent, AgentHandle } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import type {} from '@ss200052/genhai-session-persistence'
+import type {} from '@ss200052/genhai-tools'
+import { SessionId } from '@ss200052/genhai-session'
 import type { ImSessionRecord } from './api.ts'
 import { ImError } from './error.ts'
 import { runKeyed } from './serial.ts'

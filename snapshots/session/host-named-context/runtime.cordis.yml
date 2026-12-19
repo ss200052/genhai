@@ -1,8 +1,8 @@
 - insert:
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@ss200052/genhai-exec-host'
     - id: exec-host-policy
-      name: '@deepseek-ai/dsh-exec-host-policy'
+      name: '@ss200052/genhai-exec-host-policy'
       config:
         style: switch
     - id: snapshot-allow-hosts

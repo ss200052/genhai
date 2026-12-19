@@ -8,10 +8,10 @@ import {
   type OwnerOf,
   type PropsRenderSlots,
   type SlotMap,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@ss200052/genhai-client-ui-slots/client'
 import type { Equal, Expect } from './assert.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotMap {
     'consumer.client': { kind: 'single'; scope: 'root'; owner: { readonly count: number } }
   }

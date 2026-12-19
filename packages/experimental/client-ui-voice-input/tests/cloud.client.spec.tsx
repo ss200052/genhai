@@ -2,13 +2,13 @@
 /** Cloud recognition guidance, location cues, classified failures, and the automatic preference. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { bindSnapshotSelector, makeTranslate, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SpeechCatalog, TranscriptionRequest } from '@deepseek-ai/dsh-experimental-api-speech-to-text/types'
-import type { SpeechFailureCode, SpeechPreparationState, SpeechProviderId, SpeechProviderView, Transcript } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { bindSnapshotSelector, makeTranslate, RemoteError } from '@ss200052/genhai-client-test-runtime'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { zh as commonZh } from '@ss200052/genhai-client-locale/src/locales/zh.ts'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { SpeechCatalog, TranscriptionRequest } from '@ss200052/genhai-experimental-api-speech-to-text/types'
+import type { SpeechFailureCode, SpeechPreparationState, SpeechProviderId, SpeechProviderView, Transcript } from '@ss200052/genhai-experimental-speech-to-text/types'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
 import { VoiceInput, type VoiceInputProps } from '../src/client/VoiceInput.tsx'
 import { VoicePreparation } from '../src/client/PreparationCard.tsx'
 import { VoiceSetupPrompt, type VoiceSetupPromptProps } from '../src/client/VoiceSetupPrompt.tsx'
@@ -28,7 +28,7 @@ function catalog(options: { cloud?: SpeechPreparationState; local?: SpeechPrepar
   const providers: SpeechProviderView[] = []
   if (options.local) providers.push({ id: LOCAL, name: 'SenseVoiceSmall (INT8)', location: 'host-local', languages: ['auto', 'zh', 'en', 'yue', 'ja', 'ko'], preparation: options.local,
     setupEstimate: { recommendedDiskBytes: 1e9, expectedMemoryBytes: 1e9, minimumMinutes: 1, maximumMinutes: 10 } })
-  if (options.cloud) providers.push({ id: CLOUD, name: 'DeepSeek', location: 'cloud', languages: ['auto'], preparation: options.cloud })
+  if (options.cloud) providers.push({ id: CLOUD, name: 'ss200052', location: 'cloud', languages: ['auto'], preparation: options.cloud })
   return { providers, maxAudioBytes: 1000, maxDurationSeconds: 120,
     selection: { mode: options.mode ?? 'auto', providerId: options.selected ?? CLOUD, language: options.language ?? 'zh' } }
 }
@@ -48,7 +48,7 @@ describe('guidance', () => {
 
   it('labels providers by processing location and offers every listed language in menu order', () => {
     const both = catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' } })
-    expect(both.providers.map(row => providerLabel(row, t))).toEqual(['SenseVoiceSmall (INT8) 本地识别', 'DeepSeek 云端识别'])
+    expect(both.providers.map(row => providerLabel(row, t))).toEqual(['SenseVoiceSmall (INT8) 本地识别', 'ss200052 云端识别'])
     expect(offeredLanguages(both, ['auto', 'zh', 'en', 'ja', 'es'])).toEqual(['auto', 'zh', 'en', 'ja', 'yue', 'ko'])
     expect(offeredLanguages(catalog({ local: { phase: 'ready' }, selected: LOCAL }), ['auto', 'es', 'zh'])).toEqual(['auto', 'zh', 'en', 'yue', 'ja', 'ko'])
     expect(offeredLanguages(null, ['auto'])).toEqual([])
@@ -233,7 +233,7 @@ describe('preferences', () => {
     const service = screen.getByLabelText<HTMLSelectElement>(zh.provider)
     expect(service.value).toBe('auto')
     expect(within(service).getAllByRole('option').map(option => option.textContent))
-      .toEqual([zh.providerAuto, 'SenseVoiceSmall (INT8) 本地识别', 'DeepSeek 云端识别'])
+      .toEqual([zh.providerAuto, 'SenseVoiceSmall (INT8) 本地识别', 'ss200052 云端识别'])
     expect(screen.getByText('当前使用：SenseVoiceSmall (INT8) 本地识别')).toBeTruthy()
     expect(screen.getByText(zh.cloudBilling)).toBeTruthy()
     const guide = screen.getByRole<HTMLAnchorElement>('link', { name: zh.cloudGuide })

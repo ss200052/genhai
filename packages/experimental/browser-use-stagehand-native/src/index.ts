@@ -1,24 +1,24 @@
 /**
  * Stagehand browser tools with one native browser runtime per live Session.
- * @module @deepseek-ai/dsh-experimental-browser-use-stagehand-native
+ * @module @ss200052/genhai-experimental-browser-use-stagehand-native
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { BrowserUseProviderName } from '@deepseek-ai/dsh-browser-use/types'
-import { SessionResources } from '@deepseek-ai/dsh-experimental-browser-use-runtime'
-import { createMcpToolDefinition } from '@deepseek-ai/dsh-mcp-client'
+import type { Context } from '@ss200052/cordis'
+import Schema from '@ss200052/schemastery'
+import { brandString } from '@ss200052/genhai-brand'
+import type { BrowserUseProviderName } from '@ss200052/genhai-browser-use/types'
+import { SessionResources } from '@ss200052/genhai-experimental-browser-use-runtime'
+import { createMcpToolDefinition } from '@ss200052/genhai-mcp-client'
 import { z } from 'zod'
 import { browserInputs, stagehandModelSchema } from './native.ts'
 import { StagehandDrainError } from './error.ts'
 import type { BrowserMethod, NativeBrowserRuntime, StagehandModelConfig } from './native.ts'
 import { openBrowserWorker } from './worker-client.ts'
 import { launchChromium } from './launch.ts'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-browser-use'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-browser-use'
+import type {} from '@ss200052/genhai-system-prompt'
+import { ToolArgsError, ToolContextUnavailableError } from '@ss200052/genhai-tools'
 
 export { StagehandDrainError, StagehandError, type StagehandErrorCode } from './error.ts'
 

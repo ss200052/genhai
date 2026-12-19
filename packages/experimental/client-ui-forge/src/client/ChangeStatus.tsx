@@ -5,9 +5,9 @@
  */
 
 import { useCallback, useId, useRef, useState, type ReactNode } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ChangeRequestSnapshot } from '@deepseek-ai/dsh-experimental-forge/types'
+import { Tooltip } from '@ss200052/genhai-client-ui-primitives/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
+import type { ChangeRequestSnapshot } from '@ss200052/genhai-experimental-forge/types'
 import { StatusMark } from './ChangeRequestCard.tsx'
 import type { NS } from './locales.ts'
 import { useMinuteClock } from './minute-clock.ts'

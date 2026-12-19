@@ -3,15 +3,15 @@
  * construction and scoped event wiring.
  * @see [Shell and standard props](../../../README.md#shell-and-standard-props)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { SessionEventLikeEntry, SessionEventSource, SessionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionSeq } from '@deepseek-ai/dsh-session/types'
+import type { Context } from '@ss200052/cordis'
+import type { InboxState } from '@ss200052/genhai-agent/types'
+import type { SessionEventLikeEntry, SessionEventSource, SessionSnapshot } from '@ss200052/genhai-api-session-controller/client'
+import type { SessionSeq } from '@ss200052/genhai-session/types'
 import {
   createSnapshotStore, type ObservableSnapshot, type SnapshotStore,
-} from '@deepseek-ai/dsh-client-store'
+} from '@ss200052/genhai-client-store'
 import type { LexicalEditor } from 'lexical'
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { QuoteSummary } from '@ss200052/genhai-client-ui-primitives/client'
 import type {
   CommandClaim, ConsumeTokenRequest, DraftAttachmentId, DraftInitializationOptions, DraftInitializationResult,
   InputActions, InputEffect, InputNotice, InputState, InputTriggerController, PickOutcome,

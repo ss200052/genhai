@@ -3,10 +3,10 @@
  * scopes the lists name, item hints and tones, pasted links, description Markdown, and the page's choices.
  */
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ChangeRequestSummary } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ChangeRequestSummary } from '@ss200052/genhai-experimental-forge/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { TextSearchIndex } from '@ss200052/genhai-util-text-search'
 import {
   descriptionMarkdown, mergeAuthors, mergeRepositories, pastedUrl, REVIEW_FILTERS, reviewAuthors, reviewFailures, reviewHint,
   reviewListsComplete, reviewRepositories, reviewSearchKeys, reviewSections, sameScope, scopeRepository, summaryChecks, summaryTone,

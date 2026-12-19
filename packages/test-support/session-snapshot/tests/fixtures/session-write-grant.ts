@@ -1,8 +1,8 @@
 /** Session-owned write-grant changes observed through the real request context. */
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-sandbox-policy'
 
 /** Snapshot fixture plugin name. */
 export const name = 'session-write-grant'

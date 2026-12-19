@@ -1,8 +1,8 @@
 /** Authenticated speech domain methods validate audio before selecting a recognizer. */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { afterEach, expect, it, vi } from 'vitest'
-import SpeechToText, { SpeechTranscriptionError } from '@deepseek-ai/dsh-experimental-speech-to-text'
-import type { SpeechInput, SpeechProviderId } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
+import SpeechToText, { SpeechTranscriptionError } from '@ss200052/genhai-experimental-speech-to-text'
+import type { SpeechInput, SpeechProviderId } from '@ss200052/genhai-experimental-speech-to-text/types'
 import SpeechController from '../src/index.ts'
 
 const roots: Context[] = []

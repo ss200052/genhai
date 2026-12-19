@@ -1,24 +1,24 @@
 /* oxlint-disable typescript/no-unsafe-assignment -- Vitest asymmetric matchers are typed as any. */
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
 import { afterEach, expect, it, vi } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime, { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as CheckpointPolicy from '@deepseek-ai/dsh-session-checkpoint-policy'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import LlmRuntime, { createUserMessage } from '@ss200052/genhai-llm'
+import { Session, type SessionId, type SessionEvent } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import * as CheckpointPolicy from '@ss200052/genhai-session-checkpoint-policy'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const fixtures: { ctx: Context; agent?: Agent; root: string }[] = []
 afterEach(async () => {
@@ -37,7 +37,7 @@ const input = (text: string) => createUserMessage({ content: [{ type: 'text' as 
 
 async function harness() {
   const ctx = new Context()
-  const root = await mkdtemp(join(tmpdir(), 'dsh-input-atomicity-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-input-atomicity-'))
   const fixture: { ctx: Context; agent?: Agent; root: string } = { ctx, root }
   fixtures.push(fixture)
   await ctx.plugin(LlmRuntime)

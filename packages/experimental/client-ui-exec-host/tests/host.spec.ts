@@ -8,23 +8,23 @@ import { mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } f
 import { tmpdir } from 'node:os'
 import { basename, dirname, parse, join, sep } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent, type SessionStartSource } from '@deepseek-ai/dsh-agent'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry, { type Agent, type SessionStartSource } from '@ss200052/genhai-agent'
 import {
   createUnpublishedSession, MemorySessionDataService, scopedAgent,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ExecHostHandle, ExecHostOpenProgressReporter } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { SessionLogOffset, type SessionHeaderMeta, type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ExecHostPolicyPlugin from '@deepseek-ai/dsh-exec-host-policy'
-import type { AllowedHost } from '@deepseek-ai/dsh-exec-host-policy'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+} from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ExecHostHandle, ExecHostOpenProgressReporter } from '@ss200052/genhai-exec-host'
+import { HarnessError } from '@ss200052/genhai-error'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import { SessionLogOffset, type SessionHeaderMeta, type SessionId } from '@ss200052/genhai-session'
+import type { Session } from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ExecHostPolicyPlugin from '@ss200052/genhai-exec-host-policy'
+import type { AllowedHost } from '@ss200052/genhai-exec-host-policy'
+import ToolRuntime from '@ss200052/genhai-tools'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import { ExecHostOptionService, type ExecHostOptionConnectProgress } from '../src/index.ts'
 import { inProcessRegistry, runFailure, type InProcessRegistry } from './fixtures/in-process-registry.ts'
 
@@ -38,7 +38,7 @@ afterEach(async () => {
 })
 
 /** A store directory for the cases that create no workspace; nothing writes it. */
-const NO_STORE = join(tmpdir(), 'dsh-client-ui-exec-host-no-store')
+const NO_STORE = join(tmpdir(), 'genhai-client-ui-exec-host-no-store')
 
 /**
  * Boot a context with the services one case needs and load this package's plugin.
@@ -138,7 +138,7 @@ async function bench(
     readonly execHostPolicy?: object
   } = {},
 ): Promise<{ remote: ExecHostOptionService; root: string; store: string }> {
-  directory ??= await realpath(await mkdtemp(join(tmpdir(), 'dsh-client-ui-exec-host-')))
+  directory ??= await realpath(await mkdtemp(join(tmpdir(), 'genhai-client-ui-exec-host-')))
   for (const name of ['alpha', 'beta']) await mkdir(join(directory, name), { recursive: true })
   await writeFile(join(directory, 'notes.txt'), 'readme\n')
   const store = join(directory, 'store')
@@ -602,7 +602,7 @@ describe('createWorkspace', () => {
   })
 
   it.skipIf(process.platform === 'win32')('returns the canonical spelling of a store that is reached through a symbolic link', async () => {
-    directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-client-ui-exec-host-')))
+    directory = await realpath(await mkdtemp(join(tmpdir(), 'genhai-client-ui-exec-host-')))
     await mkdir(join(directory, 'real-store'))
     await symlink(join(directory, 'real-store'), join(directory, 'store'))
     const { remote, root } = await bench()
@@ -779,7 +779,7 @@ describe('a new Session of a remote workspace', () => {
     project: string
     policy: ReturnType<Context['plugin']>
   }> {
-    directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-workspace-')))
+    directory = await realpath(await mkdtemp(join(tmpdir(), 'genhai-exec-host-workspace-')))
     await mkdir(join(directory, 'project'))
     if (linked) {
       await mkdir(join(directory, 'real-store'))

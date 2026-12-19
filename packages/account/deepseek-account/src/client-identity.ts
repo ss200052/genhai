@@ -1,4 +1,4 @@
-/** Client platform and version headers for DeepSeek account requests. */
+/** Client platform and version headers for ss200052 account requests. */
 
 /**
  * Identify a native Desktop client. Non-Desktop callers add their own default.

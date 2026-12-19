@@ -1,11 +1,11 @@
 {
-  "name": "@deepseek-ai/dsh-host-authentication-desktop",
+  "name": "@ss200052/genhai-host-authentication-desktop",
   "description": "Desktop private-channel authentication provider",
   "version": "0.3.0-rc.4",
   "publishConfig": { "access": "public" },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/host/authentication-desktop"
   },
   "type": "module",
@@ -27,12 +27,12 @@
   "files": ["locale/de.json", "locale/en.json", "locale/es.json", "locale/fr.json", "locale/ja.json", "locale/pt.json", "locale/ru.json", "locale/zh.json", "lib/index.js", "lib/types/**/*.d.ts", "lib/types/**/*.d.ts.map", "lib/**/*.js.map", "src"],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-client-connection": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-client-connection": "workspace:*",
+    "@ss200052/genhai-typert-protocol": "workspace:*"
   }
 }

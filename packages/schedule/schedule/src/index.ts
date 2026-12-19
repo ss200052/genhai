@@ -2,20 +2,20 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import z from '@deepseek-ai/schemastery'
-import { Context, Service } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import z from '@ss200052/schemastery'
+import { Context, Service } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
 import { SourceError } from './source-error.ts'
 import { rethrowAfterCleanup } from './cleanup-failure.ts'
 import type { AutomationCandidate } from './source-types.ts'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { RemoteError, TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import type { Domain } from '@deepseek-ai/dsh-storage-domain'
-import { delegationDepthOf } from '@deepseek-ai/dsh-subagent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { RemoteError, TypertRemoteService, Remote } from '@ss200052/genhai-typert-protocol'
+import type { Domain } from '@ss200052/genhai-storage-domain'
+import { delegationDepthOf } from '@ss200052/genhai-subagent'
+import { brandString } from '@ss200052/genhai-brand'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { SessionActivity } from '@ss200052/genhai-workspace'
+import type {} from '@ss200052/genhai-api-session-controller'
 import { ScheduleRuntime, type ScheduleRuntimeLimits } from './runtime.ts'
 import { scheduleDomain, scheduleTaskSchema, type ScheduleTask } from './storage.ts'
 import { deliveryHistoryPage } from './delivery-history.ts'
@@ -67,7 +67,7 @@ export {
 } from './domain.ts'
 
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * Restore a reminder's Session through its embedding's owning controller.

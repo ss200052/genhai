@@ -7,22 +7,22 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, type GenerateOptions } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionData from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { brandString } from '@ss200052/genhai-brand'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import LlmRuntime, { createUserMessage, type GenerateOptions } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import PersistedSessionData from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SessionStore from '@ss200052/genhai-session-store'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as NativeRoot from '@ss200052/genhai-tool-registry-native'
+import ToolRuntime from '@ss200052/genhai-tools'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import * as WorkingDirectoryContext from '../src/index.ts'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
@@ -37,7 +37,7 @@ afterEach(async () => {
 })
 
 async function boot(): Promise<{ ctx: Context; local: string; moved: string }> {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-working-directory-context-loader-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-working-directory-context-loader-')))
   const local = join(root, 'local')
   const moved = join(root, 'moved')
   await mkdir(local)

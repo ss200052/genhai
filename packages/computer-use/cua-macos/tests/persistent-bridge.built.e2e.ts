@@ -1,31 +1,31 @@
 /** Built bridge imports and retained objects from a project outside the Harness installation. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@ss200052/genhai-tool-testkit'
 import { existsSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import { LlmAdapter, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcImage } from '@deepseek-ai/dsh-ptc-runtime'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Subprocess from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import LocalAttachmentStore from '@ss200052/genhai-attachment-local'
+import ComputerUseRegistry from '@ss200052/genhai-computer-use'
+import FileSystem from '@ss200052/genhai-fs-local'
+import { LlmAdapter, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk } from '@ss200052/genhai-llm'
+import NodeRuntime from '@ss200052/genhai-ptc-runtime-node'
+import { PtcImage } from '@ss200052/genhai-ptc-runtime'
+import Sandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import type { SessionId } from '@ss200052/genhai-session'
+import Subprocess from '@ss200052/genhai-subprocess-local'
 import { expect, it } from 'vitest'
 import * as Cua from '../src/index.ts'
 import { installNativeFixture, startFixtureHost } from './native-fixture.ts'
-import { Request } from '@deepseek-ai/dsh-cua/protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Request } from '@ss200052/genhai-cua/protocol'
+import { brandString } from '@ss200052/genhai-brand'
 
 const bridge = fileURLToPath(new URL('../../cua/lib/bridge.js', import.meta.url))
-const bootstrap = join(dirname(fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-ptc-runtime-node/package.json'))), 'lib/persistent-process.js')
+const bootstrap = join(dirname(fileURLToPath(import.meta.resolve('@ss200052/genhai-ptc-runtime-node/package.json'))), 'lib/persistent-process.js')
 
 class VisualAdapter extends LlmAdapter {
   override resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {
@@ -37,7 +37,7 @@ class VisualAdapter extends LlmAdapter {
 // This lane runs after build; the fixture helper uses a POSIX shebang and never accesses the desktop.
 it.skipIf(process.platform === 'win32' || !existsSync(bridge) || !existsSync(bootstrap))(
   'imports the installation-owned bridge outside the repository and retains objects with current bindings', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'dsh-cua-external-project-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'genhai-cua-external-project-'))
     const ctx = new Context()
     let closeFixture: (() => Promise<void>) | undefined
     try {
@@ -46,7 +46,7 @@ it.skipIf(process.platform === 'win32' || !existsSync(bridge) || !existsSync(boo
       await mountAgentLoopTestDependencies(ctx)
       await ctx.plugin(FileSystem)
       await ctx.plugin(Subprocess)
-      await ctx.plugin(LocalAttachmentStore, { dshHome: join(cwd, 'home') })
+      await ctx.plugin(LocalAttachmentStore, { genhaiHome: join(cwd, 'home') })
       await ctx.plugin(ComputerUseRegistry)
       await ctx.plugin(Sandbox)
       await ctx.plugin(SandboxPolicy)
@@ -79,8 +79,8 @@ it.skipIf(process.platform === 'win32' || !existsSync(bridge) || !existsSync(boo
           return result.value
         } } }],
       }))
-      expect((await run('await import("@deepseek-ai/dsh-cua/bridge")', 'unresolved')).error?.message).toContain('Cannot find package')
-      const section = (await ctx.systemPrompt.assemble()).sections.find(value => value.name === 'computer-use:dsh-cua')
+      expect((await run('await import("@ss200052/genhai-cua/bridge")', 'unresolved')).error?.message).toContain('Cannot find package')
+      const section = (await ctx.systemPrompt.assemble()).sections.find(value => value.name === 'computer-use:genhai-cua')
       const initialization = section?.text.match(/Persistent PTC initialization:\n\n```ts\n([\s\S]*?)\n```/u)?.[1]
       expect(initialization).toContain('/lib/bridge.js')
       const first = await run(`${initialization}

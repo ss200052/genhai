@@ -5,16 +5,16 @@
  */
 import { createHash } from 'node:crypto'
 import { basename, extname } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { h, type Element, type MembersPage } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool, type ToolRunContext } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { FsError, type FileSystem, type FsInfo, type FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-sandbox'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@ss200052/cordis'
+import { h, type Element, type MembersPage } from '@ss200052/cordis-plugin-im-core'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import { defineTool, type ToolRunContext } from '@ss200052/genhai-tools'
+import type {} from '@ss200052/genhai-system-prompt'
+import { FsError, type FileSystem, type FsInfo, type FsTarget } from '@ss200052/genhai-fs'
+import type {} from '@ss200052/genhai-sandbox'
+import type { SandboxPolicyService } from '@ss200052/genhai-sandbox-policy'
+import type {} from '@ss200052/genhai-working-directory'
 import {
   splitKey, type ImApi, type ImChat, type ImChatAccessKind, type ImChatAccessPurpose, type ImChatKey,
   type ImConfig, type ImHistory, type ImMessage, type ImMessageKey, type ImOutputs, type ImSendResult,

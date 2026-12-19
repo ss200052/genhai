@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
+import type {} from '@ss200052/genhai-system-prompt'
+import { AgentToolRegistry } from '@ss200052/genhai-tools/pipeline'
 
 export const name = 'snapshot-in-history-series-start'
 export const inject = ['tools', 'systemPrompt']

@@ -8,9 +8,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>dsh-cua-animator</AssemblyName>
+    <AssemblyName>genhai-cua-animator</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <RootNamespace>DeepSeek.Cua.Animations</RootNamespace>
+    <RootNamespace>ss200052.Cua.Animations</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

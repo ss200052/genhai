@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import WebRuntime, {
   WebError,
   type WebFetchProvider,
@@ -7,7 +7,7 @@ import WebRuntime, {
   type WebSearchProvider,
   type WebSearchRequest,
   type WebSearchResult,
-} from '@deepseek-ai/dsh-web'
+} from '@ss200052/genhai-web'
 
 /** A scripted search provider for contract tests. */
 function makeSearchProvider(
@@ -198,9 +198,9 @@ describe('WebRuntime execution resolution', () => {
     await expect(b.web.search({ query: 'q' })).resolves.toMatchObject({ content: 'perplexity' })
   })
 
-  describe('with both DeepSeek search providers and none configured', () => {
+  describe('with both ss200052 search providers and none configured', () => {
     /** Mount the seam with Messages search and the Search API registered. */
-    async function mountDeepSeek(
+    async function mountss200052(
       usable: { messages?: boolean; api?: boolean } = {}, config: Parameters<typeof mountWeb>[0] = {},
     ): Promise<WebRuntime> {
       const { web } = await mountWeb(config)
@@ -210,26 +210,26 @@ describe('WebRuntime execution resolution', () => {
     }
 
     it.each(['deepseek-official', 'deepseek-account'])('runs Messages search for a model request on the %s route', async (llmProvider) => {
-      const web = await mountDeepSeek()
+      const web = await mountss200052()
       await expect(web.search({ query: 'q', llmProvider })).resolves.toMatchObject({ content: 'messages' })
     })
 
     it.each([['another route', 'openai'], ['a search that serves no model request', undefined]])(
       'runs the Search API for %s', async (_label, llmProvider) => {
-        const web = await mountDeepSeek()
+        const web = await mountss200052()
         await expect(web.search({ query: 'q', ...llmProvider === undefined ? {} : { llmProvider } })).resolves.toMatchObject({ content: 'api' })
       },
     )
 
     it('runs the one usable provider when the preferred one is unavailable', async () => {
-      await expect((await mountDeepSeek({ messages: unavailable })).search({ query: 'q', llmProvider: 'deepseek-official' }))
+      await expect((await mountss200052({ messages: unavailable })).search({ query: 'q', llmProvider: 'deepseek-official' }))
         .resolves.toMatchObject({ content: 'api' })
-      await expect((await mountDeepSeek({ api: unavailable })).search({ query: 'q', llmProvider: 'openai' }))
+      await expect((await mountss200052({ api: unavailable })).search({ query: 'q', llmProvider: 'openai' }))
         .resolves.toMatchObject({ content: 'messages' })
     })
 
     it('runs the configured provider on every route', async () => {
-      const web = await mountDeepSeek({}, { searchProvider: 'deepseek-search-api' })
+      const web = await mountss200052({}, { searchProvider: 'deepseek-search-api' })
       await expect(web.search({ query: 'q', llmProvider: 'deepseek-official' })).resolves.toMatchObject({ content: 'api' })
     })
 

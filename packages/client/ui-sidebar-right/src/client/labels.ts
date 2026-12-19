@@ -5,9 +5,9 @@
  * handed over from here. This is a projection of the dictionary, not a second
  * home for copy: the strings live in `locales.ts`.
  */
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { DockLabels } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
+import type { ShortcutCatalogEntry } from '@ss200052/genhai-client-shortcuts/client'
+import type { DockLabels } from '@ss200052/genhai-client-ui-dockkit/client'
+import type { TranslateNS } from '@ss200052/genhai-client-locale/client'
 
 /**
  * Project the dictionary into the kit's label contract.

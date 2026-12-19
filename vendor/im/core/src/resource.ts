@@ -8,8 +8,8 @@
  * comes from the cache: re-preparing a re-transformed (streamed / edited) message is free.
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { Binary } from '@deepseek-ai/cosmokit'
+import type { Context } from '@ss200052/cordis'
+import { Binary } from '@ss200052/cosmokit'
 import { createHash } from 'node:crypto'
 import type { Adapter } from './bot.ts'
 import { ResourceTimeoutError, ResourceTooLargeError } from './errors.ts'

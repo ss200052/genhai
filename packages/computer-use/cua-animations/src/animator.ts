@@ -1,11 +1,11 @@
 /** The animator process as this Host runs it: a child process that reads instructions on standard input. */
 import assert from 'node:assert/strict'
 import { dirname, resolve } from 'node:path'
-import type { AppCastOverlayData, AppCastTarget } from '@deepseek-ai/dsh-app-cast'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { CuaOperationInput } from '@deepseek-ai/dsh-cua'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SubprocessHandle, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { AppCastOverlayData, AppCastTarget } from '@ss200052/genhai-app-cast'
+import type { SessionId } from '@ss200052/genhai-session'
+import type { CuaOperationInput } from '@ss200052/genhai-cua'
+import { HarnessError } from '@ss200052/genhai-error'
+import type { SubprocessHandle, SubprocessRuntime } from '@ss200052/genhai-subprocess'
 import { z } from 'zod'
 import { PointerCue } from './cue.ts'
 
@@ -63,7 +63,7 @@ interface Running {
  * @returns The executable path. Inside a packaged Desktop it names the copy unpacked beside `app.asar`.
  */
 export function animatorExecutable(packageRoot: string, platform: NodeJS.Platform, arch: string): string {
-  return resolve(packageRoot, 'native/bin', `${platform}-${arch}`, platform === 'win32' ? 'dsh-cua-animator.exe' : 'dsh-cua-animator')
+  return resolve(packageRoot, 'native/bin', `${platform}-${arch}`, platform === 'win32' ? 'genhai-cua-animator.exe' : 'genhai-cua-animator')
     .replace(/([\\/])app\.asar(?=[\\/])/u, '$1app.asar.unpacked')
 }
 

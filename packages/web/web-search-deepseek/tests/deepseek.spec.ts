@@ -2,35 +2,35 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import LocalCredentialProvider from '@deepseek-ai/dsh-credentials-local'
-import { createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import * as AccountRoute from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import WebRuntime, { WebError, type WebSearchResult } from '@deepseek-ai/dsh-web'
+import { Context } from '@ss200052/cordis'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry from '@ss200052/genhai-agent'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import type { Agent } from '@ss200052/genhai-agent'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import LocalCredentialProvider from '@ss200052/genhai-credentials-local'
+import { createLaunchEnvironmentSnapshot, GENHAI_LAUNCH_ENVIRONMENT_KEY } from '@ss200052/genhai-launch-environment'
+import type { DeepSeekAccount } from '@ss200052/genhai-deepseek-account'
+import LlmRuntime from '@ss200052/genhai-llm'
+import * as AccountRoute from '@ss200052/genhai-llm-deepseek-account'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import WebRuntime, { WebError, type WebSearchResult } from '@ss200052/genhai-web'
 import {
   DeepSeekSearchProvider,
   DEEPSEEK_PROVIDER_ID,
-} from '@deepseek-ai/dsh-web-search-deepseek'
-import * as deepseekPlugin from '@deepseek-ai/dsh-web-search-deepseek'
+} from '@ss200052/genhai-web-search-deepseek'
+import * as deepseekPlugin from '@ss200052/genhai-web-search-deepseek'
 import { citationSnippets, mapAnthropicResponse } from '../src/provider.ts'
-import type { AnthropicResponse } from '@deepseek-ai/dsh-web-search-deepseek/src/types.ts'
+import type { AnthropicResponse } from '@ss200052/genhai-web-search-deepseek/src/types.ts'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 
 /** Construct the provider over a fixed options value; production passes a live thunk. */
-import type { DeepSeekSearchProviderOptions } from '@deepseek-ai/dsh-web-search-deepseek'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import type { DeepSeekSearchProviderOptions } from '@ss200052/genhai-web-search-deepseek'
+import { brandString } from '@ss200052/genhai-brand'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 
 /** Client identity headers an authorization carries under its credential headers. */
 const CLIENT_HEADERS = { 'x-client-platform': 'web' }
@@ -53,7 +53,7 @@ function accountCredential(
     const value = await token(endpoint)
     if (value === undefined || value.length === 0) return undefined
     return {
-      kind: 'account', headers: { ...CLIENT_HEADERS, 'x-dsh-auth-token': value },
+      kind: 'account', headers: { ...CLIENT_HEADERS, 'x-genhai-auth-token': value },
       ...reject === undefined ? {} : { reject: () => reject(value) },
       ...revoked === undefined ? {} : { revoked },
     }
@@ -271,7 +271,7 @@ describe('DeepSeekSearchProvider request mapping', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     try {
-      ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: value } }]))
+      ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: value } }]))
       await ctx.plugin(WebRuntime, { searchProvider: DEEPSEEK_PROVIDER_ID })
       await ctx.plugin(DeepSeekAuth)
       await ctx.plugin(deepseekPlugin)
@@ -340,7 +340,7 @@ describe('DeepSeekSearchProvider account authentication', () => {
     await searchProvider({ ...options, authorize: accountCredential(resolveAccountToken) }).search({ query: 'q' })
     const { url, headers } = first()
     expect(resolveAccountToken).toHaveBeenCalledWith(url)
-    expect(headers['x-dsh-auth-token']).toBe('account-token')
+    expect(headers['x-genhai-auth-token']).toBe('account-token')
     expect(headers['x-client-platform']).toBe('web')
     expect(headers).not.toHaveProperty('x-api-key')
     expect(headers).not.toHaveProperty('authorization')
@@ -351,7 +351,7 @@ describe('DeepSeekSearchProvider account authentication', () => {
     await searchProvider({ ...options, authorize: accountCredential(async () => token) }).search({ query: 'q' })
     const { headers } = first()
     expect(headers['x-api-key']).toBe('ds-key')
-    expect(headers).not.toHaveProperty('x-dsh-auth-token')
+    expect(headers).not.toHaveProperty('x-genhai-auth-token')
   })
 
   it('maps an account resolver rejection to WEB_PROVIDER_ERROR without dispatching', async () => {
@@ -362,12 +362,12 @@ describe('DeepSeekSearchProvider account authentication', () => {
     }).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek search credential resolution failed: Error: account storage failed',
+        message: 'ss200052 search credential resolution failed: Error: account storage failed',
       }))
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('replaces endpoint guidance with sign-in guidance when DeepSeek rejects the account token', async () => {
+  it('replaces endpoint guidance with sign-in guidance when ss200052 rejects the account token', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { message: 'invalid token' } }, { status: 401 })))
     const error = await rejectedWebError(searchProvider({
       ...options,
@@ -375,9 +375,9 @@ describe('DeepSeekSearchProvider account authentication', () => {
     }).search({ query: 'q' }))
     expect(error).toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'DeepSeek API error (HTTP 401): invalid token\n\n'
-        + 'DeepSeek rejected the account sign-in used for this web search. '
-        + 'Guide the user to sign in to DeepSeek again; the search endpoint does not need changing.',
+      message: 'ss200052 API error (HTTP 401): invalid token\n\n'
+        + 'ss200052 rejected the account sign-in used for this web search. '
+        + 'Guide the user to sign in to ss200052 again; the search endpoint does not need changing.',
     })
   })
 
@@ -388,9 +388,9 @@ describe('DeepSeekSearchProvider account authentication', () => {
       ...options, authorize: accountCredential(async () => 'sent-token', rejectAccountToken),
     }).search({ query: 'q' }))
     expect(error.code).toBe('WEB_PROVIDER_ERROR')
-    expect(error.message).toBe('DeepSeek API error (HTTP 401): invalid token\n\n'
-      + 'DeepSeek rejected the account sign-in used for this web search. '
-      + 'Guide the user to sign in to DeepSeek again; the search endpoint does not need changing.')
+    expect(error.message).toBe('ss200052 API error (HTTP 401): invalid token\n\n'
+      + 'ss200052 rejected the account sign-in used for this web search. '
+      + 'Guide the user to sign in to ss200052 again; the search endpoint does not need changing.')
     expect(rejectAccountToken).toHaveBeenCalledExactlyOnceWith('sent-token')
   })
 
@@ -420,7 +420,7 @@ describe('DeepSeekSearchProvider account authentication', () => {
     expect(rejectAccountToken).toHaveBeenCalledExactlyOnceWith('sent-token')
   })
 
-  const ACCOUNT_SIGNED_OUT = 'The DeepSeek account signed out before this web search finished. Guide the user to sign in to DeepSeek'
+  const ACCOUNT_SIGNED_OUT = 'The ss200052 account signed out before this web search finished. Guide the user to sign in to ss200052'
     + ' again; the search endpoint does not need changing.'
   /** A provider authenticating with an account credential whose sign-out signal is `revoked`. */
   const signedIn = (revoked: AbortSignal): DeepSeekSearchProvider =>
@@ -489,7 +489,7 @@ describe('DeepSeekSearchProvider account authentication', () => {
     }).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek search credential resolution failed: Error: account service threw',
+        message: 'ss200052 search credential resolution failed: Error: account service threw',
       }))
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -611,13 +611,13 @@ describe('DeepSeekSearchProvider error handling', () => {
     }).search({ query: 'q' }, controller.signal))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek search credential resolution failed: Error: credential backend failed',
+        message: 'ss200052 search credential resolution failed: Error: credential backend failed',
       }))
   })
 
   it('uses the default credential reference when no resolver is configured', async () => {
     await expect(searchProvider({ ...options, apiKey: '' }).search({ query: 'q' }))
-      .rejects.toThrow('DeepSeek search has no API key for "DEEPSEEK_API_KEY"')
+      .rejects.toThrow('ss200052 search has no API key for "DEEPSEEK_API_KEY"')
   })
 
   it('observes cancellation triggered synchronously by credential resolution', async () => {
@@ -641,31 +641,31 @@ describe('DeepSeekSearchProvider error handling', () => {
     await expect(searchProvider(options).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'DeepSeek API error (HTTP 429): rate limited\n\n'
+        message: 'ss200052 API error (HTTP 429): rate limited\n\n'
           + 'The web request used endpoint "https://api.deepseek.test/anthropic/v1/messages". '
           + 'Search endpoint configuration is separate from chat. If that endpoint is not intended, '
-          + 'guide the user to Plugins > Built-in plugin settings > Web search and fetch, select DeepSeek server-side search under Search, '
+          + 'guide the user to Plugins > Built-in plugin settings > Web search and fetch, select ss200052 server-side search under Search, '
           + 'and change and save its Base URL. If that settings page is unavailable, the user can set '
-          + 'web-search-deepseek.baseURL to a trusted DeepSeek endpoint. Only the user should choose or change the endpoint.',
+          + 'web-search-deepseek.baseURL to a trusted ss200052 endpoint. Only the user should choose or change the endpoint.',
       }))
   })
 
   it('handles a string-form error body', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'bad request' }, { status: 400 })))
     const error = await rejectedWebError(searchProvider(options).search({ query: 'q' }))
-    expect(error.message).toContain('DeepSeek API error (HTTP 400): bad request')
+    expect(error.message).toContain('ss200052 API error (HTTP 400): bad request')
   })
 
   it('keeps a status-line message when the error body is not JSON', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('upstream error', { status: 503 })))
     const error = await rejectedWebError(searchProvider(options).search({ query: 'q' }))
-    expect(error.message).toContain('DeepSeek API error (HTTP 503)')
+    expect(error.message).toContain('ss200052 API error (HTTP 503)')
   })
 
   it('keeps the status-line message when the JSON error body carries no detail', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({}, { status: 500 })))
     const error = await rejectedWebError(searchProvider(options).search({ query: 'q' }))
-    expect(error.message).toContain('DeepSeek API error (HTTP 500)')
+    expect(error.message).toContain('ss200052 API error (HTTP 500)')
   })
 
   it('maps an abort to WEB_ABORTED', async () => {
@@ -818,7 +818,7 @@ describe('web-search-deepseek plugin registration', () => {
   it('resolves the credential for each search so a stored or rotated key needs no restart', async () => {
     const previous = process.env.DEEPSEEK_API_KEY
     delete process.env.DEEPSEEK_API_KEY
-    const dir = await mkdtemp(join(tmpdir(), 'dsh-web-search-credentials-'))
+    const dir = await mkdtemp(join(tmpdir(), 'genhai-web-search-credentials-'))
     const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => jsonResponse(searchResponse()))
     vi.stubGlobal('fetch', fetchMock)
     const ctx = new Context()
@@ -913,7 +913,7 @@ describe('web-search-deepseek account route selection', () => {
   it('authenticates with the account token when the initiating Session uses the account route', async () => {
     const { headers, asked } = await searchAs('deepseek-account')
     expect(asked).toEqual(['https://api.deepseek.com/anthropic/v1/messages'])
-    expect(headers['x-dsh-auth-token']).toBe('account-token')
+    expect(headers['x-genhai-auth-token']).toBe('account-token')
     expect(headers).not.toHaveProperty('x-api-key')
   })
 
@@ -922,7 +922,7 @@ describe('web-search-deepseek account route selection', () => {
     const { headers, asked } = await searchAs('deepseek-account', 'https://other-deployment.test/anthropic')
     expect(asked).toEqual([])
     expect(headers['x-api-key']).toBe('ds-key')
-    expect(headers).not.toHaveProperty('x-dsh-auth-token')
+    expect(headers).not.toHaveProperty('x-genhai-auth-token')
   })
 
   it('keeps a sign-in that replaced the sent token before its late 401', async () => {
@@ -990,7 +990,7 @@ describe('web-search-deepseek account route selection', () => {
     const { headers, asked } = await searchAs(provider)
     expect(asked).toEqual([])
     expect(headers['x-api-key']).toBe('ds-key')
-    expect(headers).not.toHaveProperty('x-dsh-auth-token')
+    expect(headers).not.toHaveProperty('x-genhai-auth-token')
   })
 })
 
@@ -1029,7 +1029,7 @@ describe('web-search-deepseek search readiness', () => {
   }
 
   /**
-   * Mount the web seam with the DeepSeek provider selected for search, beside the DeepSeek authentication service and
+   * Mount the web seam with the ss200052 provider selected for search, beside the ss200052 authentication service and
    * the account model route that connects the account deployment.
    * @param setup - provider config, account double, and credential store.
    * @returns the composed context.
@@ -1055,7 +1055,7 @@ describe('web-search-deepseek search readiness', () => {
   })
 
   it('becomes ready once a search key is stored', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'dsh-web-search-ready-'))
+    const dir = await mkdtemp(join(tmpdir(), 'genhai-web-search-ready-'))
     try {
       const ctx = await compose({ credentialsDir: dir })
       expect(await ctx.web.searchReady('deepseek-official')).toBe(false)
@@ -1112,7 +1112,7 @@ describe('web-search-deepseek search readiness', () => {
   })
 
   it.each<[string, Record<string, unknown>, Record<string, string>, boolean]>([
-    ['the DeepSeek key', {}, { DEEPSEEK_API_KEY: 'env-key' }, true],
+    ['the ss200052 key', {}, { DEEPSEEK_API_KEY: 'env-key' }, true],
     ['a literal key', { apiKey: 'ds-key' }, {}, true],
     ['no key', {}, {}, false],
   ])('answers for a model request on another provider route with %s, as on any route', async (_label, config, env, expected) => {
@@ -1136,7 +1136,7 @@ describe('web-search-deepseek search readiness', () => {
   })
 
   it('is not ready when the credential store cannot be read', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'dsh-web-search-store-'))
+    const dir = await mkdtemp(join(tmpdir(), 'genhai-web-search-store-'))
     try {
       const ctx = await compose({ credentialsDir: dir })
       await ctx.credentials.set(credentialRef('DEEPSEEK_API_KEY'), 'stored-key')
@@ -1235,7 +1235,7 @@ describe('web-search-deepseek on any model route', () => {
   }
 
   it.each<[string, Record<string, unknown>, string]>([
-    ['the DeepSeek key', {}, 'env-key'],
+    ['the ss200052 key', {}, 'env-key'],
     ['a literal key', { apiKey: 'search-key' }, 'search-key'],
   ])('searches with %s for a conversation on another provider route', async (_label, config, key) => {
     const { fetchMock, result } = await searchOn('openai', config)

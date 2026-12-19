@@ -1,8 +1,8 @@
-import { Context } from '@deepseek-ai/cordis'
-import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import { Context } from '@ss200052/cordis'
+import { ConnectionAuthentication, HostConnectionService } from '@ss200052/genhai-client-connection'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
+import type { SessionHeader, SessionId } from '@ss200052/genhai-session'
+import type { SessionHandle } from '@ss200052/genhai-session-persistence'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import {

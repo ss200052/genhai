@@ -7,21 +7,21 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime, { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk, UserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import LlmRuntime, { LlmAdapter } from '@ss200052/genhai-llm'
+import type { GenerateOptions, StreamChunk, UserMessage } from '@ss200052/genhai-llm'
+import { SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import Storage from '@ss200052/genhai-storage'
+import { DomainFacility } from '@ss200052/genhai-storage-domain'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import ToolRuntime from '@ss200052/genhai-tools'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import type { ImConfig, ImDelivery, ImFormatOptions, ImMessage, ImSessionRecord } from '../../src/api.ts'
 import { Config } from '../../src/config.ts'
@@ -129,7 +129,7 @@ export async function cleanRoots(): Promise<void> {
  * @returns the host plus its observation points.
  */
 export async function boot(options: BootOptions = {}): Promise<SessionsHarness> {
-  const root = options.root ?? await mkdtemp(join(tmpdir(), 'dsh-im-sessions-'))
+  const root = options.root ?? await mkdtemp(join(tmpdir(), 'genhai-im-sessions-'))
   if (options.root === undefined) roots.push(root)
   const pool = options.pool ?? new MemoryMediaPool()
   const ctx = new Context()

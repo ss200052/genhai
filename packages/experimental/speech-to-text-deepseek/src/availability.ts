@@ -1,5 +1,5 @@
-/** Recording readiness derived from the configured DeepSeek credentials; nothing is downloaded or contacted. */
-import type { SpeechPreparation, SpeechPreparationState } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
+/** Recording readiness derived from the configured ss200052 credentials; nothing is downloaded or contacted. */
+import type { SpeechPreparation, SpeechPreparationState } from '@ss200052/genhai-experimental-speech-to-text/types'
 
 /**
  * Inspect whether recordings can be sent now.

@@ -1,19 +1,19 @@
-import { imageOffloadProjection } from '@deepseek-ai/dsh-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@ss200052/genhai-compaction-image-offload/projection'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { BasicCompactionEngine } from '@deepseek-ai/dsh-compaction-basic'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { isCompactCheckpointSource, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
+import { Context } from '@ss200052/cordis'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CommandId } from '@ss200052/genhai-commands/types'
+import { BasicCompactionEngine } from '@ss200052/genhai-compaction-basic'
+import type { CompactionId } from '@ss200052/genhai-compaction/types'
+import { isCompactCheckpointSource, ManualCompactionError } from '@ss200052/genhai-compaction'
+import type { CompactionResult } from '@ss200052/genhai-compaction'
 import {
   createAssistantMessage,
   createUserMessage,
   LlmAdapter,
-} from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-llm'
 import type {
   ContentBlock,
   LlmResolvedModelInfo,
@@ -21,22 +21,22 @@ import type {
   RequestMessage,
   StreamChunk,
   TokenUsage,
-} from '@deepseek-ai/dsh-llm'
-import { buildForkSeed, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@ss200052/genhai-llm'
+import { buildForkSeed, type SessionId, type SessionEvent } from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import SessionStore, { type Session } from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LlmRuntime from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+import TokenMeter from '@ss200052/genhai-token-meter'
+import type { Agent } from '@ss200052/genhai-agent'
 import type {
   SummarizationInput,
   SummaryResult,
-} from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
+} from '@ss200052/genhai-compaction-basic/src/summarizer.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'listener': { kind: 'listener' } & ContextFormed
     'rival': { kind: 'rival' } & ContextFormed

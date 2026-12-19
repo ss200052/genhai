@@ -1,17 +1,17 @@
 /**
- * Optional DeepSeek cloud recognizer. Each recording goes to `/v1/tools/asr`, authenticated through `ctx.deepseekAuth`
- * with the DeepSeek account sign-in first and the API key second. Activation sends no audio and contacts no service.
- * @module @deepseek-ai/dsh-speech-to-text-deepseek
+ * Optional ss200052 cloud recognizer. Each recording goes to `/v1/tools/asr`, authenticated through `ctx.deepseekAuth`
+ * with the ss200052 account sign-in first and the API key second. Activation sends no audio and contacts no service.
+ * @module @ss200052/genhai-speech-to-text-deepseek
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-credentials'
+import { DeepSeekAuthError } from '@ss200052/genhai-deepseek-auth'
 import type {
   DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved, DeepSeekAuthorization,
-} from '@deepseek-ai/dsh-deepseek-auth'
-import { SpeechTranscriptionError } from '@deepseek-ai/dsh-experimental-speech-to-text'
-import type { SpeechInput, SpeechPreparationState, Transcript } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@ss200052/genhai-deepseek-auth'
+import { SpeechTranscriptionError } from '@ss200052/genhai-experimental-speech-to-text'
+import type { SpeechInput, SpeechPreparationState, Transcript } from '@ss200052/genhai-experimental-speech-to-text/types'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { multipartBody, recordingSeconds } from './audio.ts'
 import { CloudReadiness } from './availability.ts'
 import { Config, resolveOptions, type ResolvedOptions } from './config.ts'
@@ -34,7 +34,7 @@ const LOG_TAG = '[speech-to-text-deepseek]'
 
 /**
  * Register the cloud recognizer and re-inspect its credentials whenever a credential or the account service changes.
- * @param ctx - Host registry owner with the speech and DeepSeek authentication services.
+ * @param ctx - Host registry owner with the speech and ss200052 authentication services.
  * @param config - validated deployment configuration.
  */
 export function apply(ctx: Context, config: Config): void {
@@ -46,7 +46,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.on('credentials/reference-updated', refresh)
   ctx.on('internal/service', (service: string) => { if (service === 'deepseekAccount') refresh() })
   ctx.effect(() => ctx.speechToText.register({
-    info: { id: options.providerId, name: 'DeepSeek', location: 'cloud', languages: ['auto'] },
+    info: { id: options.providerId, name: 'ss200052', location: 'cloud', languages: ['auto'] },
     preparation: readiness,
     transcribe: async (input, signal) => await transcribe(ctx, options, input, signal),
   }), 'speech-to-text-deepseek: provider')
@@ -71,7 +71,7 @@ async function inspect(ctx: Context): Promise<SpeechPreparationState> {
 
 function unresolvedMessage(candidate: DeepSeekAuthUnresolved): string {
   const error = candidate.error instanceof Error ? candidate.error.message : String(candidate.error)
-  return `The DeepSeek ${candidate.kind} ${candidate.unresolved} does not resolve: ${error}`
+  return `The ss200052 ${candidate.kind} ${candidate.unresolved} does not resolve: ${error}`
 }
 
 /** Release the first credential in {@link ORDER}; stops at a kind whose settings do not resolve. */
@@ -87,7 +87,7 @@ async function authorize(ctx: Context, signal: AbortSignal): Promise<DeepSeekAut
     }
     if (authorization !== undefined) return authorization
   }
-  throw new SpeechTranscriptionError('sign-in-required', 'Cloud recognition requires a DeepSeek account sign-in or a DeepSeek API key')
+  throw new SpeechTranscriptionError('sign-in-required', 'Cloud recognition requires a ss200052 account sign-in or a ss200052 API key')
 }
 
 async function transcribe(ctx: Context, options: ResolvedOptions, input: SpeechInput, signal: AbortSignal): Promise<Transcript> {
@@ -106,13 +106,13 @@ async function transcribe(ctx: Context, options: ResolvedOptions, input: SpeechI
     case 'credentials-rejected':
       console.error(LOG_TAG, `${path} rejected the ${authorization.kind} credential: ${outcome.diagnostic}`)
       if (authorization.kind === 'api-key') {
-        throw new SpeechTranscriptionError('api-key-invalid', `The DeepSeek API key was rejected (${outcome.diagnostic})`)
+        throw new SpeechTranscriptionError('api-key-invalid', `The ss200052 API key was rejected (${outcome.diagnostic})`)
       }
       // The account service contains its own storage failures, so the rejection below is always the reported failure.
       await authorization.reject?.()
-      throw new SpeechTranscriptionError('sign-in-required', `The DeepSeek account sign-in was rejected (${outcome.diagnostic})`)
+      throw new SpeechTranscriptionError('sign-in-required', `The ss200052 account sign-in was rejected (${outcome.diagnostic})`)
     case 'revoked':
-      throw new SpeechTranscriptionError('sign-in-required', 'The DeepSeek account signed out during recognition')
+      throw new SpeechTranscriptionError('sign-in-required', 'The ss200052 account signed out during recognition')
     case 'failed':
       console.error(LOG_TAG, `${path} failed (${outcome.code}): ${outcome.diagnostic}`)
       throw new SpeechTranscriptionError(outcome.code, `Cloud recognition failed: ${outcome.diagnostic}`)

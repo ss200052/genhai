@@ -1,8 +1,8 @@
-/** Input-type declarations shared by the DeepSeek and pi-ai catalog editors. */
+/** Input-type declarations shared by the ss200052 and pi-ai catalog editors. */
 
 import { useCallback } from 'react'
 import type { ReactNode } from 'react'
-import { Checkbox } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Checkbox } from '@ss200052/genhai-client-ui-primitives/client'
 import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import styles from './ModelsSection.module.css'
@@ -26,7 +26,7 @@ function InputTypeCheckbox({ modality, selected, disabled, model, field, t, onCh
     const nextSelected = (['text', 'image'] as const).filter(value =>
       value === modality ? checked : selected.includes(value))
     const next = { ...model, [field]: nextSelected }
-    // DeepSeek rejects image request limits on a text-only model.
+    // ss200052 rejects image request limits on a text-only model.
     if (field === 'inputModalities' && !nextSelected.includes('image')) {
       Reflect.deleteProperty(next, 'imagePixelBudget')
       Reflect.deleteProperty(next, 'imageTargetBytes')

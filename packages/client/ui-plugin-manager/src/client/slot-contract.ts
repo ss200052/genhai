@@ -5,9 +5,9 @@
  * @see [Configuration slots](../../README.md#configuration-slots)
  */
 
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { BundleInfo } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ConfigForm, ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { HostObservable } from '@ss200052/genhai-client-ui-slots/client'
+import type { BundleInfo } from '@ss200052/genhai-api-remotes/client'
+import type { ConfigForm, ConfigFormSnapshot } from '@ss200052/genhai-client-ui-settings/client'
 
 /** The view the page asks a configuration entry for. */
 export interface PluginConfigViewProps {
@@ -267,7 +267,7 @@ export interface PluginSectionDetailProps {
   readonly clearSelection: () => void
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotFactoryMap {
     /**
      * Reusable unified detail shell (hero identity, optional 16:9 feature preview, and optional facts block)

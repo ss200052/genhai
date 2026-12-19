@@ -1,19 +1,19 @@
 /** Mounted-only polling for the owner's pending pairing requests. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@ss200052/cordis'
+import type { ResourceProvider } from '@ss200052/genhai-client-resources/client'
+import { RemoteError, remoteErrorOf } from '@ss200052/genhai-typert-protocol'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
 import type { PairingRequestId, PairingRequestsValue } from '../types.ts'
-import type {} from '@deepseek-ai/dsh-client-remote-connection/remote'
+import type {} from '@ss200052/genhai-client-remote-connection/remote'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /** Pairing requests whose displayed codes require owner approval. */
     'device-pairing': PairingRequestsValue
   }
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The approval-list read failed before a response was received. */
     'pairing/read-failed': {}

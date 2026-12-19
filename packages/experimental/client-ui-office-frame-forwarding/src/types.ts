@@ -1,9 +1,9 @@
 /** Browser-safe values of the `officePreview` Remote namespace. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type { Branded } from '@ss200052/genhai-brand'
+import type { FrameRxId } from '@ss200052/genhai-frame-forwarding/types'
+import type {} from '@ss200052/genhai-typert-protocol'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The native document has been released and its identity cannot be reattached. */
     'office/document-expired': Record<string, never>

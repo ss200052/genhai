@@ -3,14 +3,14 @@
  * them: the projected `workingDirectory` and `workingDirectoryHost`. Pure reads
  * with type-only imports, so client plugins inline this module instead of
  * requesting a module-table row this package does not publish.
- * @module @deepseek-ai/dsh-api-session-controller/client/directories
+ * @module @ss200052/genhai-api-session-controller/client/directories
  */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { WorkingDirectoryHost } from '@ss200052/genhai-working-directory/types'
 import type { ISessions } from '../contract/sessions.ts'
 import type { SessionListState } from './service.ts'
 
-export type { WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory/types'
+export type { WorkingDirectoryHost } from '@ss200052/genhai-working-directory/types'
 
 /** A projected string value by key, from a values object whose keys the Client compilation does not declare. */
 function projectedString(values: object | undefined, key: string): string | undefined {

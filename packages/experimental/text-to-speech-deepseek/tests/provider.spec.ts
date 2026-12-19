@@ -1,10 +1,10 @@
 /** Registration, credential order and availability through `ctx.deepseekAuth`, failure classes, and disposal. */
-import { Context } from '@deepseek-ai/cordis'
-import { credentialKey, credentialRef } from '@deepseek-ai/dsh-credentials'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import TextToSpeech, { SpeechSynthesisError } from '@deepseek-ai/dsh-text-to-speech'
-import type { SynthesisAvailability, SynthesisProviderId } from '@deepseek-ai/dsh-text-to-speech/types'
+import { Context } from '@ss200052/cordis'
+import { credentialKey, credentialRef } from '@ss200052/genhai-credentials'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import type { DeepSeekAccount } from '@ss200052/genhai-deepseek-account'
+import TextToSpeech, { SpeechSynthesisError } from '@ss200052/genhai-text-to-speech'
+import type { SynthesisAvailability, SynthesisProviderId } from '@ss200052/genhai-text-to-speech/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import * as Provider from '../src/index.ts'
 import { audio, cut, failed, serviceDouble, silent, stalled } from './service-double.ts'
@@ -20,7 +20,7 @@ function account(signedIn: boolean) {
   const service = {
     resolveRequestCredential: async (url: string) => {
       if (!current) return undefined
-      const credentialHeaders = { 'x-dsh-auth-token': 'account-token' }
+      const credentialHeaders = { 'x-genhai-auth-token': 'account-token' }
       return { headers: { ...credentialHeaders, 'x-client-platform': 'web', 'x-client-version': '1.2.3' },
         credentialHeaders, revoked: revoked.signal,
         reject: async () => { rejected.push(url); current = false } }
@@ -96,14 +96,14 @@ it('sends the text and the named voice to /v1/tools/tts with the account sign-in
   const { tts, state, spoken } = await host(setup)
   await vi.waitFor(() => { expect(state()).toEqual({ phase: 'ready' }) })
   expect(tts.snapshot().providers[0]).toMatchObject({
-    name: 'DeepSeek', location: 'cloud', audio: { encoding: 'pcm-s16le', sampleRate: 24_000 }, maxCharacters: 5000,
+    name: 'ss200052', location: 'cloud', audio: { encoding: 'pcm-s16le', sampleRate: 24_000 }, maxCharacters: 5000,
     voices: ['stella', 'tide'], voice: 'stella',
   })
   expect(await spoken('朗读这一段', undefined, 'tide')).toEqual(pcm(1, 2, 3, 4))
   const [sent] = requests
   expect(sent!.path).toBe('/v1/tools/tts')
   expect(sent!.headers).toMatchObject({
-    'x-dsh-auth-token': 'account-token', 'x-client-platform': 'web', 'x-client-version': '1.2.3',
+    'x-genhai-auth-token': 'account-token', 'x-client-platform': 'web', 'x-client-version': '1.2.3',
   })
   expect(sent!.headers.authorization).toBeUndefined()
   expect(sent!.body).toEqual({ text: '朗读这一段', voice_id: 'tide', format: 'pcm', filter_markdown: false })
@@ -115,7 +115,7 @@ it('falls back to the API key without a signed-in account and speaks in its firs
   await vi.waitFor(() => { expect(state()).toEqual({ phase: 'ready' }) })
   expect(await spoken()).toEqual(pcm(9, 9))
   expect(requests[0]!.headers.authorization).toBe('Bearer sk-key')
-  expect(requests[0]!.headers['x-dsh-auth-token']).toBeUndefined()
+  expect(requests[0]!.headers['x-genhai-auth-token']).toBeUndefined()
   expect(requests[0]!.headers).not.toHaveProperty('x-client-platform')
   expect(requests[0]!.headers).not.toHaveProperty('x-client-version')
   expect(requests[0]!.body).toMatchObject({ voice_id: 'stella' })
@@ -146,14 +146,14 @@ it('stops at an account deployment whose settings do not resolve', async () => {
   const { ctx, state, spoken } = await host({ baseURL, account: account(true).service, stored: { [KEY]: 'sk-key' },
     accountConnection: () => { throw failure } })
   await vi.waitFor(() => {
-    expect(state()).toEqual({ phase: 'failed', message: 'The DeepSeek account connection does not resolve: bad account settings' })
+    expect(state()).toEqual({ phase: 'failed', message: 'The ss200052 account connection does not resolve: bad account settings' })
   })
   const unresolved = await rejection(spoken())
   expect([unresolved.code, unresolved.message])
-    .toEqual(['service-error', 'The DeepSeek account connection does not resolve: bad account settings'])
+    .toEqual(['service-error', 'The ss200052 account connection does not resolve: bad account settings'])
   failure = 'settings offline'
   ctx.emit('credentials/reference-updated', KEY)
-  const offline = 'The DeepSeek account connection does not resolve: settings offline'
+  const offline = 'The ss200052 account connection does not resolve: settings offline'
   await vi.waitFor(() => { expect(state()).toEqual({ phase: 'failed', message: offline }) })
   expect(requests).toHaveLength(0)
 })
@@ -174,18 +174,18 @@ it('reports an unusable API key and a credential store failure', async () => {
 
 it('invalidates a rejected account sign-in and reports a rejected API key', async () => {
   const errors = quietErrors()
-  const { baseURL, endpoint } = await serviceDouble(failed(401, 'Authentication Fails (invalid dsh token)'))
+  const { baseURL, endpoint } = await serviceDouble(failed(401, 'Authentication Fails (invalid genhai token)'))
   const user = account(true)
   const signedIn = await host({ baseURL, account: user.service })
   await vi.waitFor(() => { expect(signedIn.state()).toEqual({ phase: 'ready' }) })
   const expired = await rejection(signedIn.spoken())
-  expect([expired.code, expired.message]).toEqual(['sign-in-required', 'The DeepSeek account sign-in was rejected (HTTP 401)'])
+  expect([expired.code, expired.message]).toEqual(['sign-in-required', 'The ss200052 account sign-in was rejected (HTTP 401)'])
   expect(user.rejected).toEqual([endpoint])
   expect(errors).toHaveBeenCalledWith('[text-to-speech-deepseek]', '/v1/tools/tts rejected the account credential: HTTP 401')
   const keyed = await host({ baseURL, stored: { [KEY]: 'sk-wrong' } })
   await vi.waitFor(() => { expect(keyed.state()).toEqual({ phase: 'ready' }) })
   const wrongKey = await rejection(keyed.spoken())
-  expect([wrongKey.code, wrongKey.message]).toEqual(['api-key-invalid', 'The DeepSeek API key was rejected (HTTP 401)'])
+  expect([wrongKey.code, wrongKey.message]).toEqual(['api-key-invalid', 'The ss200052 API key was rejected (HTTP 401)'])
   expect(errors).toHaveBeenCalledWith('[text-to-speech-deepseek]', '/v1/tools/tts rejected the api-key credential: HTTP 401')
 })
 
@@ -253,7 +253,7 @@ it('ends the request when the caller cancels, when the consumer stops early, and
   await signedOut.next()
   const interrupted = rejection(signedOut.next())
   user.signOut()
-  expect(await interrupted).toMatchObject({ code: 'sign-in-required', message: 'The DeepSeek account signed out during synthesis' })
+  expect(await interrupted).toMatchObject({ code: 'sign-in-required', message: 'The ss200052 account signed out during synthesis' })
   user.signIn()
   const mute = await serviceDouble(silent)
   const before = await host({ baseURL: mute.baseURL, account: user.service })

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** The message control, the Session notice, and the bundle details with the voice preference as the user sees them. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ReadAloudStatus } from '@deepseek-ai/dsh-read-aloud/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { MessageId } from '@ss200052/genhai-api-remotes/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import type { ReadAloudStatus } from '@ss200052/genhai-read-aloud/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ReadAloudAction, type ReadAloudActionProps } from '../src/client/ReadAloudAction.tsx'
 import { ReadAloudNotice, type ReadAloudNoticeProps } from '../src/client/ReadAloudNotice.tsx'
@@ -145,14 +145,14 @@ it('states the billing and the supported languages and links the speech synthesi
 it('explains a hidden control and offers sign-in only while the account entry exists', () => {
   const signedOut = settings({ state: 'sign-in-required', synthesis: SYNTHESIS })
   expect(screen.getByRole('status').textContent).toContain(zh['settings.signInRequired'])
-  fireEvent.click(screen.getByRole('button', { name: '登录 DeepSeek' }))
+  fireEvent.click(screen.getByRole('button', { name: '登录 ss200052' }))
   expect(signedOut.signIn).toHaveBeenCalledOnce()
   // The voice can be chosen before a credential exists; hearing it cannot.
   expect(screen.getByRole<HTMLSelectElement>('combobox', { name: '音色' }).disabled).toBe(false)
   expect(screen.getByRole<HTMLButtonElement>('button', { name: '试听' }).disabled).toBe(true)
   cleanup()
   settings({ state: 'sign-in-required', synthesis: SYNTHESIS }, false)
-  expect(screen.queryByRole('button', { name: '登录 DeepSeek' })).toBeNull()
+  expect(screen.queryByRole('button', { name: '登录 ss200052' })).toBeNull()
   cleanup()
   settings({ state: 'unavailable' })
   expect(screen.getByRole('status').textContent).toBe(zh['settings.unavailable'])

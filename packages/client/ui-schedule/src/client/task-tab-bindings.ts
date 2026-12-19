@@ -4,8 +4,8 @@
  * without mutating storage. Prune only against a nonempty committed layout.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ScheduleId } from '@deepseek-ai/dsh-schedule/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { ScheduleId } from '@ss200052/genhai-schedule/client'
 
 /** The Sidebar fields that identify one task tab page across a reload. */
 export interface TaskTabPage {
@@ -32,7 +32,7 @@ interface StoredEntry extends TaskTabTarget {
 }
 
 /** Storage prefix; one key per Session holds that Session's entries. */
-const PREFIX = 'dsh.schedule.task-tab.v1.'
+const PREFIX = 'genhai.schedule.task-tab.v1.'
 
 /**
  * The committed tab ids of one Session, read when an entry is stored so a closed

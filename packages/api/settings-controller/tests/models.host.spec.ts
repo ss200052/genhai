@@ -1,11 +1,11 @@
 /** Model Remote catalog projection and account default-model initialization. */
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@ss200052/genhai-llm'
 import type {
   GenerateOptions, LlmModelInfo, LlmModelReasoningInfo, LlmProviderInfo, LlmResolvedModelInfo, StreamChunk,
-} from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-llm'
 import { ModelController } from '../src/models.ts'
 import { configurationFixture } from '../../../settings/settings/tests/configuration-fixture.ts'
 import type { ModelCatalogSelection } from '../src/types.ts'
@@ -88,9 +88,9 @@ async function bootConfigured(credentials: object) {
 describe('models catalog', () => {
   it('groups successful providers and isolates provider failures', async () => {
     const { ctx, models } = await boot()
-    ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('DeepSeek', [
-      { provider: 'deepseek-official', id: 'deepseek-chat', name: 'DeepSeek Chat' },
-      { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', description: 'Reasoning model' },
+    ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('ss200052', [
+      { provider: 'deepseek-official', id: 'deepseek-chat', name: 'ss200052 Chat' },
+      { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'ss200052 Reasoner', description: 'Reasoning model' },
     ], REASONING))
     ctx.llm.registerAdapter(['broken'], new CatalogAdapter('Broken Provider', new Error('catalog offline')))
     ctx.llm.registerAdapter(['metadata-broken'], new CatalogAdapter('Metadata Broken', [
@@ -107,10 +107,10 @@ describe('models catalog', () => {
         routableProviders: ['deepseek-official'],
         groups: [{
           id: 'deepseek-official',
-          name: 'DeepSeek',
+          name: 'ss200052',
           models: [
-            { id: 'deepseek-chat', name: 'DeepSeek Chat', reasoning: REASONING },
-            { id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', description: 'Reasoning model', reasoning: REASONING },
+            { id: 'deepseek-chat', name: 'ss200052 Chat', reasoning: REASONING },
+            { id: 'deepseek-reasoner', name: 'ss200052 Reasoner', description: 'Reasoning model', reasoning: REASONING },
           ],
         }],
         failures: [

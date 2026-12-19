@@ -3,10 +3,10 @@
  * Later subscribers retry inconclusive failures. Distinct paths have no shared concurrency limit.
  * @see [Sent file and folder mentions](../../README.md#sent-file-and-folder-mentions)
  */
-import type { UserTextNodeProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { WorkspaceFileStat } from '@deepseek-ai/dsh-api-remotes/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { UserTextNodeProps } from '@ss200052/genhai-client-ui-conversation/client'
+import type { WorkspaceFileStat } from '@ss200052/genhai-api-remotes/client'
+import type { HostObservable } from '@ss200052/genhai-client-ui-slots/client'
+import type { RemoteResult } from '@ss200052/genhai-typert-protocol'
 
 /** Session whose filesystem resolves a mention. */
 export type MentionSessionId = UserTextNodeProps<'file'>['sessionId']

@@ -2,7 +2,7 @@
  * Reuse the catalog provider unless the route changes protocol. Rebuilding from fields can lose
  * provider-specific implementations such as Bedrock's. Credentials arrive separately as request options.
  * @see [Resolve the model catalog](../README.md#resolve-the-model-catalog)
- * @module dsh-llm-pi-ai/provider
+ * @module genhai-llm-pi-ai/provider
  */
 
 import type { Api, ApiKeyAuth, Model, Provider, ProviderStreams } from '@earendil-works/pi-ai'

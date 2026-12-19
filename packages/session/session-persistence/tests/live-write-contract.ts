@@ -7,19 +7,19 @@
  * ordering. Each provider owns its storage runtime; this suite pins the
  * equivalent observable behavior the seam requires.
  *
- * @module @deepseek-ai/dsh-session-persistence/tests/live-write-contract
+ * @module @ss200052/genhai-session-persistence/tests/live-write-contract
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import type { Context } from '@ss200052/cordis'
+import type { Session, SessionId } from '@ss200052/genhai-session'
+import { appendPluginRecord, pluginRecordOf } from '@ss200052/genhai-session-store'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
+import type { SessionEvent } from '@ss200052/genhai-session'
 import type { SessionPersistence } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface PluginRecordMap {
     'plugin:persistence-test/state': { count: number }
   }

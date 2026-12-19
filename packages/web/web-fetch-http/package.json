@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-web-fetch-http",
-  "description": "Anonymous HTTP(S) fetch provider for the DeepSeek Harness web capability seam (ctx.web)",
+  "name": "@ss200052/genhai-web-fetch-http",
+  "description": "Anonymous HTTP(S) fetch provider for the genhai web capability seam (ctx.web)",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/web/web-fetch-http"
   },
   "type": "module",
@@ -32,18 +32,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-timeout": "workspace:*",
+    "@ss200052/genhai-web": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
     "undici": "8.12.4"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-timeout": "workspace:*",
+    "@ss200052/genhai-web": "workspace:*",
+    "@ss200052/genhai-http-proxy": "workspace:*"
   }
 }

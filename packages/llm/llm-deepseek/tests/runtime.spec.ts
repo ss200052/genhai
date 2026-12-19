@@ -1,13 +1,13 @@
-import * as Protocol from '@deepseek-ai/dsh-llm-deepseek'
+import * as Protocol from '@ss200052/genhai-llm-deepseek'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment/types'
-import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { AttachmentId, ImageVariantId } from '@ss200052/genhai-attachment/types'
+import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@ss200052/genhai-attachment'
+import { createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import LlmRuntime, { type ToolCallId, createUserMessage,
   CONTEXT_WINDOW_EXCEEDED_CODE,
   createToolResultMessage,
@@ -17,16 +17,16 @@ import LlmRuntime, { type ToolCallId, createUserMessage,
   QUOTA_EXCEEDED_CODE,
   type ReasoningEffortId,
   userAgent,
-} from '@deepseek-ai/dsh-llm'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { getOrCreateAnonymousUserId, type AnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import type { PreparedDeepSeekLlmApiExtensions } from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import { DeepSeekAdapter, resolveAdapterOptions } from '@deepseek-ai/dsh-llm-deepseek'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-llm'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
+import { getOrCreateAnonymousUserId, type AnonymousUserId } from '@ss200052/genhai-anonymous-user-id'
+import type { SessionId } from '@ss200052/genhai-session'
+import DeepSeekLlmApiExtensionRegistry from '@ss200052/genhai-deepseek-llm-api-extensions'
+import type { PreparedDeepSeekLlmApiExtensions } from '@ss200052/genhai-deepseek-llm-api-extensions'
+import * as Llmss200052 from '@ss200052/genhai-llm-deepseek-api-key'
+import { DeepSeekAdapter, resolveAdapterOptions } from '@ss200052/genhai-llm-deepseek'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import type { ContextFormed } from '@ss200052/genhai-llm'
 import { providerError } from '../src/transport.ts'
 import { resolveRequestImageTarget } from '../src/request-pricing.ts'
 import { assemble } from './assemble.ts'
@@ -34,7 +34,7 @@ import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 import type { Behavior } from './mock-server.ts'
 import { requestImageStore } from './helpers.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -44,8 +44,8 @@ const TEST_USER_ID = '00000000-0000-4000-8000-000000000001' as AnonymousUserId
 let testHome: string
 
 beforeEach(() => {
-  testHome = mkdtempSync(join(tmpdir(), 'dsh-llm-deepseek-'))
-  vi.stubEnv('DSH_HOME', testHome)
+  testHome = mkdtempSync(join(tmpdir(), 'genhai-llm-deepseek-'))
+  vi.stubEnv('GENHAI_HOME', testHome)
 })
 
 afterEach(async () => {
@@ -63,7 +63,7 @@ async function harness(baseURL: string, config: object = {}) {
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek, { baseURL, ...config })
+  await ctx.plugin(Llmss200052, { baseURL, ...config })
   return ctx
 }
 
@@ -74,7 +74,7 @@ function noExtensions(): Promise<PreparedDeepSeekLlmApiExtensions> {
 
 /** Direct adapter over the plugin's real resolve step, with a static key. */
 function adapterOf(
-  config: Partial<LlmDeepSeek.Options> & { apiKey?: string } = {},
+  config: Partial<Llmss200052.Options> & { apiKey?: string } = {},
   attachments?: AttachmentStore,
   files?: Protocol.DeepSeekFileStore,
 ): DeepSeekAdapter {
@@ -229,7 +229,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const accept = vi.fn()
     const prepareExtensions = vi.fn(async () => ({
-      fields: { dsh_test: { version: 1 } },
+      fields: { genhai_test: { version: 1 } },
       accept: async () => { accept() },
     }))
     const adapter = new DeepSeekAdapter({
@@ -240,7 +240,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
 
     await drain(adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [], sessionId: brandString<SessionId>('s') }))
-    expect(server.requests[0]).toMatchObject({ dsh_test: { version: 1 } })
+    expect(server.requests[0]).toMatchObject({ genhai_test: { version: 1 } })
     expect(prepareExtensions).toHaveBeenCalledWith(expect.objectContaining({ sessionId: 's' }))
     expect(accept).toHaveBeenCalledOnce()
   })
@@ -259,7 +259,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     await expect(drain(failed.stream({ provider: 'deepseek-official', model: 'm', messages: [] })))
       .rejects.toMatchObject({
         code: 'REQUEST_EXTENSION',
-        message: 'DeepSeek request extension preparation failed: metadata unavailable',
+        message: 'ss200052 request extension preparation failed: metadata unavailable',
       })
 
     const collision = new DeepSeekAdapter({
@@ -345,7 +345,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
       resolveUserId: () => TEST_USER_ID,
-      prepareExtensions: () => Promise.resolve({ fields: { dsh_test: 1 }, accept: async () => { accept() } }) as never,
+      prepareExtensions: () => Promise.resolve({ fields: { genhai_test: 1 }, accept: async () => { accept() } }) as never,
     })
     const request = { provider: 'deepseek-official', model: 'm', messages: [] }
 
@@ -364,7 +364,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
       resolveUserId: () => TEST_USER_ID,
       prepareExtensions: () => Promise.resolve({
-        fields: { dsh_test: 1 },
+        fields: { genhai_test: 1 },
         accept: () => Promise.reject(failure),
       }) as never,
     }
@@ -398,16 +398,16 @@ describe('DeepSeekAdapter against a mock server', () => {
       output_config: { effort: 'high' },
       stream: true,
     })
-    // App attribution and DeepSeek request identity are independent wire facts.
+    // App attribution and ss200052 request identity are independent wire facts.
     expect(server.headers[0]?.['user-agent']).toBe(userAgent())
     expect(server.headers[0]).not.toHaveProperty('x-client-platform')
     expect(server.headers[0]).not.toHaveProperty('x-client-version')
-    expect(server.headers[0]?.['x-deepseek-harness-user-id']).toBe(getOrCreateAnonymousUserId())
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-session-id')
+    expect(server.headers[0]?.['x-genhai-user-id']).toBe(getOrCreateAnonymousUserId())
+    expect(server.headers[0]).not.toHaveProperty('x-genhai-session-id')
     expect(server.headers[0]).not.toHaveProperty('http-referer')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-title')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-categories')
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-compact')
+    expect(server.headers[0]).not.toHaveProperty('x-genhai-compact')
   })
 
   it('uploads a durable image once and sends only its Files API id to the vision model', async () => {
@@ -447,7 +447,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(server.fileRequests).toEqual([{
       method: 'POST',
       path: '/v1/files',
-      filename: `dsh-${'a'.repeat(16)}-${'b'.repeat(8)}.png`,
+      filename: `genhai-${'a'.repeat(16)}-${'b'.repeat(8)}.png`,
       bytes: 3,
     }])
     expect(signalSeen[0]).toBeInstanceOf(AbortSignal)
@@ -800,7 +800,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       { messages: [{ content: [expect.objectContaining({ type: 'text' }), { type: 'image', source: { type: 'file', file_id: 'file-api-1' } }] }] },
       { messages: [{ content: [expect.objectContaining({ type: 'text' }), { type: 'image', source: { type: 'file', file_id: 'file-api-1' } }] }] },
     ])
-    expect(server.headers[1]?.['x-deepseek-harness-compact']).toBe('1')
+    expect(server.headers[1]?.['x-genhai-compact']).toBe('1')
   })
 
   it('explains a provider rejection of a normalized image and retains the raw response as cause', async () => {
@@ -1251,8 +1251,8 @@ describe('DeepSeekAdapter against a mock server', () => {
       sessionId: brandString<SessionId>('child-session'),
     })
 
-    expect(server.headers[0]?.['x-deepseek-harness-session-id']).toBe('child-session')
-    expect(server.headers[0]?.['x-deepseek-harness-user-id']).toBe(getOrCreateAnonymousUserId())
+    expect(server.headers[0]?.['x-genhai-session-id']).toBe('child-session')
+    expect(server.headers[0]?.['x-genhai-user-id']).toBe(getOrCreateAnonymousUserId())
   })
 
   it('marks the auxiliary compaction call on the wire', async () => {
@@ -1268,7 +1268,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       purpose: 'compaction',
     })
 
-    expect(server.headers[0]?.['x-deepseek-harness-compact']).toBe('1')
+    expect(server.headers[0]?.['x-genhai-compact']).toBe('1')
   })
 
   it('switches dynamically from the configured low default through off to max', async () => {
@@ -1431,7 +1431,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       messages: [],
     }))).rejects.toMatchObject({
       failure: { code: 'SERVER', status: 500 },
-      message: 'DeepSeek Messages request failed (500)',
+      message: 'ss200052 Messages request failed (500)',
     })
   })
 
@@ -1476,7 +1476,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
   })
 
-  it('parses a future Retry-After HTTP date and the DeepSeek request-id fallback', async () => {
+  it('parses a future Retry-After HTTP date and the ss200052 request-id fallback', async () => {
     const now = 1_800_000_000_000
     const dateNow = vi.spyOn(Date, 'now').mockReturnValue(now)
     try {
@@ -1550,7 +1550,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(result.finish.kind).toBe('error')
     if (result.finish.kind !== 'error') throw new Error('expected an error finish')
     expect(result.finish.failure.code).toBe('SERVER')
-    expect(result.finish.failure.message).toBe('DeepSeek Messages request failed (500)')
+    expect(result.finish.failure.message).toBe('ss200052 Messages request failed (500)')
   })
 
   it('includes the status for non-JSON error bodies', async () => {
@@ -1560,7 +1560,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(result.finish.kind).toBe('error')
     if (result.finish.kind !== 'error') throw new Error('expected an error finish')
     expect(result.finish.failure.code).toBe('SERVER')
-    expect(result.finish.failure.message).toBe('DeepSeek Messages request failed (502)')
+    expect(result.finish.failure.message).toBe('ss200052 Messages request failed (502)')
   })
 
   it('maps unusual statuses to HTTP_<status>', () => {
@@ -1575,7 +1575,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       kind: 'error',
       failure: {
         code: 'TRANSPORT',
-        message: 'DeepSeek Messages transport failed',
+        message: 'ss200052 Messages transport failed',
       },
     })
   })
@@ -1617,7 +1617,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(result.finish.kind).toBe('error')
     if (result.finish.kind !== 'error') throw new Error('expected an error finish')
     expect(result.finish.failure.code).toBe('TRANSPORT')
-    expect(result.finish.failure.message).toBe('DeepSeek Messages transport failed')
+    expect(result.finish.failure.message).toBe('ss200052 Messages transport failed')
   })
 
   it('aborts mid-stream via the request signal', async () => {
@@ -1674,7 +1674,7 @@ describe('DeepSeekAdapter against a mock server', () => {
         for await (const _chunk of adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [] })) { /* drain */ }
       }
       await expect(drain()).rejects.toMatchObject({
-        message: 'DeepSeek Messages transport failed',
+        message: 'ss200052 Messages transport failed',
         code: 'TRANSPORT',
         cause: 'offline',
       })
@@ -1774,7 +1774,7 @@ describe('plugin registration and config', () => {
       'mapFinishReason',
       'mapUsage',
       'translate',
-    ]) expect(LlmDeepSeek).not.toHaveProperty(helper)
+    ]) expect(Llmss200052).not.toHaveProperty(helper)
   })
 
   it('registers the deepseek provider and unregisters on dispose (HMR safety)', async () => {
@@ -1782,13 +1782,13 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    const fiber = await ctx.plugin(LlmDeepSeek, {
+    const fiber = await ctx.plugin(Llmss200052, {
       baseURL: server.url,
     })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'ss200052 API' }])
     expect(ctx.llm.listConfigurableProviders()).toEqual([{
       provider: 'deepseek-official',
-      displayName: 'DeepSeek API',
+      displayName: 'ss200052 API',
       settingsNs: 'llm-deepseek-api-key',
       settingsPath: [],
     }])
@@ -1801,7 +1801,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       retryPolicy: {
         mode: 'always',
@@ -1822,8 +1822,8 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
+    await ctx.plugin(Llmss200052, { baseURL: 'http://127.0.0.1:1' })
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'ss200052 API' }])
     await expect(ctx.llm.listModels('deepseek-official')).resolves.toEqual([
       { provider: 'deepseek-official', id: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', inputModalities: ['text', 'image'] },
       {
@@ -1859,7 +1859,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
+    await ctx.plugin(Llmss200052, { baseURL: 'http://127.0.0.1:1' })
     const info = await ctx.llm.resolveModelInfo('deepseek-official', 'deepseek-v4-pro')
     expect(info).toMatchObject({
       id: 'deepseek-v4-pro',
@@ -1874,7 +1874,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       reasoningEffort: effort,
     })
@@ -1896,7 +1896,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       thinking: 'disabled',
       reasoningEffort: 'off',
@@ -1920,7 +1920,7 @@ describe('plugin registration and config', () => {
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(DeepSeekAuth)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(Llmss200052, {
         baseURL: 'http://127.0.0.1:1',
         thinking: 'disabled',
         reasoningEffort,
@@ -1956,7 +1956,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    LlmDeepSeek.apply(ctx, LlmDeepSeek.Config({ baseURL: 'http://127.0.0.1:1' }))
+    Llmss200052.apply(ctx, Llmss200052.Config({ baseURL: 'http://127.0.0.1:1' }))
     await expect(ctx.llm.listModels('deepseek-official')).resolves.toEqual([
       { provider: 'deepseek-official', id: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', inputModalities: ['text', 'image'] },
       {
@@ -1975,7 +1975,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       models: [
         { id: 'private-fast', contextWindow: 32_000 },
@@ -2011,7 +2011,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       defaultContextWindow: 256_000,
       models: [
@@ -2032,7 +2032,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       models: [],
     })
@@ -2057,7 +2057,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await expect(Reflect.apply(ctx.plugin.bind(ctx), undefined, [LlmDeepSeek, {
+    await expect(Reflect.apply(ctx.plugin.bind(ctx), undefined, [Llmss200052, {
       baseURL: 'http://127.0.0.1:1', models: [...models],
     }])).rejects.toThrow(message)
     expect(ctx.llm.listProviders()).toEqual([])
@@ -2082,7 +2082,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       models: [legacyModel],
     })).rejects.toThrow(/imageDetail is no longer supported/)
@@ -2148,7 +2148,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     expect(() => {
-      LlmDeepSeek.apply(ctx, LlmDeepSeek.Config({
+      Llmss200052.apply(ctx, Llmss200052.Config({
         baseURL: 'http://127.0.0.1:1',
         models: [{ id: 'invalid-context', contextWindow: 0 }],
       }))
@@ -2165,7 +2165,7 @@ describe('plugin registration and config', () => {
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(DeepSeekAuth)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(Llmss200052, {
         baseURL: 'http://127.0.0.1:1',
         defaultContextWindow,
       })).rejects.toThrow(/defaultContextWindow/)
@@ -2182,7 +2182,7 @@ describe('plugin registration and config', () => {
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(DeepSeekAuth)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(Llmss200052, {
         baseURL: 'http://127.0.0.1:1',
         maxTokens,
       })).rejects.toThrow(/maxTokens/)
@@ -2242,7 +2242,7 @@ describe('plugin registration and config', () => {
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(DeepSeekAuth)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(Llmss200052, {
         baseURL: 'http://127.0.0.1:1',
         maxRequestFilesBytes,
       })).rejects.toThrow(/maxRequestFilesBytes/)
@@ -2259,7 +2259,7 @@ describe('plugin registration and config', () => {
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(DeepSeekAuth)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(Llmss200052, {
         baseURL: 'http://127.0.0.1:1',
         maxInlineRequestImageBytes,
       })).rejects.toThrow(/maxInlineRequestImageBytes/)
@@ -2273,8 +2273,8 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {})
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
+    await ctx.plugin(Llmss200052, {})
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'ss200052 API' }])
   })
 
   it('loads keyless with an empty catalog and fails requests actionably', async () => {
@@ -2282,8 +2282,8 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
+    await ctx.plugin(Llmss200052, { baseURL: 'http://127.0.0.1:1' })
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'ss200052 API' }])
     await expect(ctx.llm.listModels('deepseek-official')).resolves.toEqual([])
     const first = await assemble(ctx, { model: 'deepseek-flash', messages: [] })
     expect(first.finish).toMatchObject({ kind: 'error', failure: { code: 'MISSING_CREDENTIAL' } })
@@ -2305,7 +2305,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: server.url })
+    await ctx.plugin(Llmss200052, { baseURL: server.url })
     await assemble(ctx, { model: 'deepseek-v4-flash', messages: [] })
     expect(server.headers[0]?.['x-api-key']).toBe('ambient-key')
   })
@@ -2315,7 +2315,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
+    await ctx.plugin(Llmss200052, { baseURL: 'http://127.0.0.1:1' })
     const result = await assemble(ctx, { model: 'deepseek-v4-flash', messages: [] })
     expect(result.finish).toMatchObject({ kind: 'error', failure: { code: 'MISSING_CREDENTIAL' } })
   })
@@ -2336,7 +2336,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {})
+    await ctx.plugin(Llmss200052, {})
     await assemble(ctx,{ model: 'deepseek-v4-flash', messages: [] })
     expect(server.requests).toHaveLength(1)
   })
@@ -2344,7 +2344,7 @@ describe('plugin registration and config', () => {
 
   it('takes DEEPSEEK_BASE_URL from any environment layer, with explicit config still on top', () => {
     const trusted = createLaunchEnvironmentSnapshot([
-      { source: 'user-env', path: '/home/.dsh/.env', values: { DEEPSEEK_BASE_URL: 'https://user.example' } },
+      { source: 'user-env', path: '/home/.genhai/.env', values: { DEEPSEEK_BASE_URL: 'https://user.example' } },
     ])
     expect(resolveAdapterOptions({}, trusted).baseURL).toBe('https://user.example')
     // The product trusts the project it is launched in, so a checkout can
@@ -2367,8 +2367,8 @@ describe('plugin registration and config', () => {
     await ctx.plugin(LlmRuntime)
     // Registration succeeds; no call is made (would hit api.deepseek.com).
     await ctx.plugin(DeepSeekAuth)
-    await ctx.plugin(LlmDeepSeek, {})
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
+    await ctx.plugin(Llmss200052, {})
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'ss200052 API' }])
   })
 
   it('adapter is constructible directly for embedding over the shared resolver', async () => {
@@ -2402,11 +2402,11 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       streamIdleTimeoutMs: 0,
     })).rejects.toThrow(/streamIdleTimeoutMs/)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       streamIdleTimeoutMs: MAX_TIMER_DELAY_MS + 1,
     })).rejects.toThrow(/streamIdleTimeoutMs/)
@@ -2421,11 +2421,11 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(DeepSeekAuth)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       filesApiTimeoutMs: 0,
     })).rejects.toThrow(/filesApiTimeoutMs/)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       filesApiTimeoutMs: MAX_TIMER_DELAY_MS + 1,
     })).rejects.toThrow(/filesApiTimeoutMs/)
@@ -2438,7 +2438,7 @@ describe('plugin registration and config', () => {
     await ctx.plugin(LlmRuntime)
 
     await ctx.plugin(DeepSeekAuth)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(Llmss200052, {
       baseURL: 'http://127.0.0.1:1',
       retryPolicy: { mode: 'normal', maxRetries: -1 },
     })).rejects.toThrow(/retryPolicy/)

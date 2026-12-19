@@ -2,15 +2,15 @@
  * Vocabulary-contract tests for the sandbox seam: the fail-closed error's
  * structured identity is what tool results and consumers key on, so its
  * shape is pinned here, next to the vocabulary that owns it. Provider
- * behavior is each implementation's suite (`dsh-sandbox-local`); consumer
- * behavior is each consumer's (`dsh-bash-sandbox`).
+ * behavior is each implementation's suite (`genhai-sandbox-local`); consumer
+ * behavior is each consumer's (`genhai-bash-sandbox`).
  */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { SANDBOX_PREPARATION_ERROR_CODES, SANDBOX_UNAVAILABLE, SandboxPreparationError, SandboxProvider, SandboxUnavailableError } from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
+import { Context } from '@ss200052/cordis'
+import { HarnessError } from '@ss200052/genhai-error'
+import { SANDBOX_PREPARATION_ERROR_CODES, SANDBOX_UNAVAILABLE, SandboxPreparationError, SandboxProvider, SandboxUnavailableError } from '@ss200052/genhai-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@ss200052/genhai-sandbox'
 
 class BareProvider extends SandboxProvider {
   confine(_argv: readonly string[], _policy: SandboxPolicy): Promise<ConfinedArgv> {

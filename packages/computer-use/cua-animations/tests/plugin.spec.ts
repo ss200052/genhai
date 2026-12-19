@@ -1,15 +1,15 @@
 /** The plugin between Computer Use events and a scripted animator process, hand-mounted and through the Loader. */
 import { fileURLToPath } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import type { AppCastOverlaySource } from '@deepseek-ai/dsh-app-cast'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CuaOperationPrepareEvent, CuaOperationSubmitEvent } from '@deepseek-ai/dsh-cua'
-import type { CuaApplicationId } from '@deepseek-ai/dsh-cua/types'
-import { SessionSeq, type Session, type SessionId, type TurnEndReason } from '@deepseek-ai/dsh-session'
-import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import type { AppCastOverlaySource } from '@ss200052/genhai-app-cast'
+import type { Agent } from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CuaOperationPrepareEvent, CuaOperationSubmitEvent } from '@ss200052/genhai-cua'
+import type { CuaApplicationId } from '@ss200052/genhai-cua/types'
+import { SessionSeq, type Session, type SessionId, type TurnEndReason } from '@ss200052/genhai-session'
+import type { SubprocessRuntime } from '@ss200052/genhai-subprocess'
 import { afterEach, expect, test, vi } from 'vitest'
 import * as Animations from '../src/index.ts'
 import { animatorExecutable } from '../src/animator.ts'
@@ -19,7 +19,7 @@ import { processes } from './process.ts'
 const built = vi.hoisted(() => ({ animator: true }))
 vi.mock('node:fs', async (importOriginal) => {
   const fs = await importOriginal<typeof import('node:fs')>()
-  return { ...fs, existsSync: (path: string) => /dsh-cua-animator(?:\.exe)?$/u.test(path) ? built.animator : fs.existsSync(path) }
+  return { ...fs, existsSync: (path: string) => /genhai-cua-animator(?:\.exe)?$/u.test(path) ? built.animator : fs.existsSync(path) }
 })
 
 const cleanup: (() => void | Promise<void>)[] = []

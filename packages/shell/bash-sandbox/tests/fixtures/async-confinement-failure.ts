@@ -1,10 +1,10 @@
 /** Snapshot provider whose asynchronous refusal records every attempted underlying spawn. */
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { SandboxProvider, SandboxUnavailableError } from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import type { Context } from '@ss200052/cordis'
+import { SandboxProvider, SandboxUnavailableError } from '@ss200052/genhai-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@ss200052/genhai-sandbox'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
 
 export const name = 'snapshot-async-confinement-failure'
 

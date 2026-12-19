@@ -2,7 +2,7 @@
 /** The Add bot dialog as a user walks it: platform, basics and agent, scan or credentials, then the created bot's setup. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { makeTranslate, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate, RemoteError } from '@ss200052/genhai-client-test-runtime'
 import { AddBotDialog } from '../src/client/AddBotDialog.tsx'
 import { en } from '../src/client/locales.ts'
 import type { DispatchChoices, ProvisionRun } from '../src/client/model.ts'
@@ -34,7 +34,7 @@ function providersOf(providers: boolean | 'empty' | undefined): DispatchChoices[
   if (providers === false) return undefined
   if (providers === 'empty') return [{ id: 'none', name: 'None', models: [] }]
   return [
-    { id: 'deepseek', name: 'DeepSeek', models: [{ id: 'v4', name: 'V4' }] },
+    { id: 'deepseek', name: 'ss200052', models: [{ id: 'v4', name: 'V4' }] },
     { id: 'other', name: 'Other', models: [{ id: 'm', name: 'M' }] },
   ]
 }

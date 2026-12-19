@@ -1,11 +1,11 @@
 /** Read-only Host and Client runtime API discovery for plugin development. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
 // Declares `Context.cordisInspect`, the registry whose Host providers the runner registers.
-import type {} from '@deepseek-ai/dsh-cordis-host-runner'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import type {} from '@ss200052/genhai-cordis-host-runner'
+import type { JsonValue } from '@ss200052/genhai-util-values'
+import { defineTool, ToolContextUnavailableError } from '@ss200052/genhai-tools'
+import type { ToolExecution } from '@ss200052/genhai-tools'
 import { presentInspectCall } from './present.ts'
 
 export const name = 'tool-cordis'

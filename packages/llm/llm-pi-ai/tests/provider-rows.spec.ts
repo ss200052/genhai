@@ -1,11 +1,11 @@
 /** Provider rows add routes to the adapter row, which serves each route from the declaration placed last. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader, { Group, type Entry, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import LlmRuntime, { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
-import * as ProviderRow from '@deepseek-ai/dsh-llm-pi-ai/provider'
-import type { PiAiProviderRegistration } from '@deepseek-ai/dsh-llm-pi-ai'
+import { Context } from '@ss200052/cordis'
+import Loader, { Group, type Entry, type EntryOptions } from '@ss200052/cordis-plugin-loader'
+import LlmRuntime, { LlmAdapter } from '@ss200052/genhai-llm'
+import * as LlmPiAi from '@ss200052/genhai-llm-pi-ai'
+import * as ProviderRow from '@ss200052/genhai-llm-pi-ai/provider'
+import type { PiAiProviderRegistration } from '@ss200052/genhai-llm-pi-ai'
 import { PiAiProviderRegistry, type PiAiRowRoutes } from '../src/registry.ts'
 
 class StubAdapter extends LlmAdapter {

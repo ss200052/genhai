@@ -1,0 +1,65 @@
+# TypeScript SDK snapshot patch for automatic GENHAI SDK failure notices.
+
+- id: skill-filesystem
+  name: '@ss200052/genhai-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: llm-deepseek
+  name: '@ss200052/genhai-llm-deepseek-api-key'
+  config:
+    thinking: enabled
+    reasoningEffort: max
+
+- id: session-persistence-jsonl
+  name: '@ss200052/genhai-session-persistence-jsonl'
+  config:
+    root: !!js genhaiHomePath('sessions')
+    compression: !!js "process.env.GENHAI_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- id: session-log-deepseek
+  name: '@ss200052/genhai-session-log-deepseek'
+  config:
+    enabled: true
+
+- insert:
+    - id: subagent-genhai-sdk-diagnostic
+      name: '@ss200052/genhai-subagent-genhai-sdk'
+      config:
+        providerName: genhai-sdk-diagnostic
+        profile: sdk
+        patches:
+          - !!js process.env.GENHAI_TEST_CHILD_PATCH
+        genhaiHome: !!js genhaiHomePath('children/first')
+        provider: mock
+        model: mock-echo
+        env:
+          GENHAI_TELEMETRY_DISABLED: '1'
+          GENHAI_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-genhai-sdk-diagnostic
+      name: '@ss200052/genhai-tool-subagent'
+      config:
+        provider: genhai-sdk-diagnostic
+        toolName: subagent_genhai_sdk
+        maxDepth: provider-managed
+    - id: subagent-genhai-sdk-diagnostic-second
+      name: '@ss200052/genhai-subagent-genhai-sdk'
+      config:
+        providerName: genhai-sdk-diagnostic-second
+        profile: sdk
+        patches:
+          - !!js process.env.GENHAI_TEST_CHILD_PATCH
+        genhaiHome: !!js genhaiHomePath('children/second')
+        provider: mock
+        model: mock-echo
+        env:
+          GENHAI_TELEMETRY_DISABLED: '1'
+          GENHAI_TEST_CHILD_FAILURE: '1'
+    - id: tool-subagent-genhai-sdk-diagnostic-second
+      name: '@ss200052/genhai-tool-subagent'
+      config:
+        provider: genhai-sdk-diagnostic-second
+        toolName: subagent_genhai_sdk_second
+        maxDepth: provider-managed
+    - id: await-external-subagents
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'

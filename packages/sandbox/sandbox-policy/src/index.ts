@@ -2,21 +2,21 @@
  * Resolves one policy per operation for filesystem, shell and terminal enforcement. Publish that policy
  * through the logged request context so replay sees the same mode and roots. Backends own enforcement.
  * @see [Resolution precedence](../README.md#resolution-precedence)
- * @module @deepseek-ai/dsh-sandbox-policy
+ * @module @ss200052/genhai-sandbox-policy
  */
 
 import { isAbsolute } from 'node:path'
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@ss200052/cordis'
 import { z as zod } from 'zod'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import { SandboxInvalidRootError } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-agent'
+import { SandboxInvalidRootError } from '@ss200052/genhai-sandbox'
+import type { SandboxExecutionPolicy, SandboxMode } from '@ss200052/genhai-sandbox'
+import type { Session } from '@ss200052/genhai-session'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import type {} from '@ss200052/genhai-system-prompt'
+import type {} from '@ss200052/genhai-exec-host-policy'
+import type {} from '@ss200052/genhai-working-directory'
 
 export { SANDBOX_MODES, setSandboxMode } from './session-mode.ts'
 
@@ -46,16 +46,16 @@ function resolveAdditionalWritableRoots(roots: readonly string[] | undefined): r
 function renderPolicyContext(policy: SandboxExecutionPolicy): string {
   switch (policy.mode) {
     case 'read-only':
-      return 'Current DSH file policy: read-only. Any available operation enforced by the DSH file sandbox cannot modify files in the standing mode. Do not refuse a required modification from this policy alone: try an available tool normally and follow any denial and escalation guidance it returns.'
+      return 'Current GENHAI file policy: read-only. Any available operation enforced by the GENHAI file sandbox cannot modify files in the standing mode. Do not refuse a required modification from this policy alone: try an available tool normally and follow any denial and escalation guidance it returns.'
     case 'workspace-write': {
       const additional = policy.additionalWritableRoots
       const extra = additional === undefined
         ? ''
         : ` Additional writable directories: ${JSON.stringify(additional)}. On Windows, these additional grants apply to file tools only, not sandboxed processes.`
-      return `Current DSH file policy: workspace-write. Any available operation enforced by the DSH file sandbox may modify files under the session workspace: ${JSON.stringify(policy.workspaceRoot)}.${extra} Some platform temporary areas may also be writable.`
+      return `Current GENHAI file policy: workspace-write. Any available operation enforced by the GENHAI file sandbox may modify files under the session workspace: ${JSON.stringify(policy.workspaceRoot)}.${extra} Some platform temporary areas may also be writable.`
     }
     case 'danger-full-access':
-      return 'Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.'
+      return 'Current GENHAI file policy: danger-full-access. The GENHAI file sandbox does not restrict file modifications by available operations.'
     /* v8 ignore next 4 -- SandboxMode is a typed same-process closed union; this branch is only the static exhaustiveness guard. */
     default: {
       const mode: never = policy.mode
@@ -64,7 +64,7 @@ function renderPolicyContext(policy: SandboxExecutionPolicy): string {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     sandboxPolicy: SandboxPolicyService
   }

@@ -3,22 +3,22 @@
  * preparation, input/token/time bounds, cancellation, exact auxiliary request
  * logging, and stream assembly. Title wording, length targets, reasoning
  * selection, and output interpretation belong to each provider.
- * @module @deepseek-ai/dsh-session-title-llm
+ * @module @ss200052/genhai-session-title-llm
  */
 
-declare module '@deepseek-ai/dsh-llm/types' {
+declare module '@ss200052/genhai-llm/types' {
   interface LlmRequestPurposeMap {
     'session-title': true
   }
 }
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { createUserMessage, BlockAssembler } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { createUserMessage, BlockAssembler } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
-    'dsh-session-title-llm': { kind: 'dsh-session-title-llm' } & ContextFormed
+    'genhai-session-title-llm': { kind: 'genhai-session-title-llm' } & ContextFormed
   }
 }
 
@@ -29,15 +29,15 @@ import type {
   LlmResolvedModelInfo,
   Message,
   ReasoningEffortId,
-} from '@deepseek-ai/dsh-llm'
-import { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+} from '@ss200052/genhai-llm'
+import { deadline, MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
+import { assertNever, deepFreeze } from '@ss200052/genhai-util-values'
+import type { SessionSeq } from '@ss200052/genhai-session'
+import type { SessionTitleProviderId } from '@ss200052/genhai-session-title/types'
 import type {
   SessionTitleModelIdentity,
   SessionTitleProviderRequest,
-} from '@deepseek-ai/dsh-session-title'
+} from '@ss200052/genhai-session-title'
 
 /** Exact model-visible request recorded before one auxiliary title dispatch. */
 export interface SessionTitleLlmRequestEventData {
@@ -57,7 +57,7 @@ export interface SessionTitleLlmRequestEventData {
   readonly reasoningEffort?: ReasoningEffortId
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /** Log-only pre-dispatch record of one session-title model request. */
     'session/title-llm-request': SessionTitleLlmRequestEventData
@@ -251,7 +251,7 @@ export async function executeSessionTitleLlm(
   const route = resolveRoute(config, request)
   const messages: Message[] = [createUserMessage({
     content: [{ type: 'text', text: prepared.input }],
-    source: { kind: 'dsh-session-title-llm' },
+    source: { kind: 'genhai-session-title-llm' },
   })]
   using callDeadline = deadline(request.signal, config.timeoutMs, SESSION_TITLE_TIMEOUT_CODE)
   const maxTokens = config.maxOutputTokens

@@ -1,10 +1,10 @@
 /** JSON-safe inputs and results of the experimental read-aloud Remote namespace. */
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SynthesisFailureCode } from '@deepseek-ai/dsh-text-to-speech/types'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type { MessageId } from '@ss200052/genhai-llm/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { SynthesisFailureCode } from '@ss200052/genhai-text-to-speech/types'
+import type {} from '@ss200052/genhai-typert-protocol'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The Session holds no assistant message with the requested identity. */
     'readAloud/message-not-found': { readonly reason: string }
@@ -19,8 +19,8 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
 }
 
 /**
- * Whether a reading can start now, and the voices to choose from. `sign-in-required`: neither a DeepSeek account
- * sign-in nor a DeepSeek API key is available. `unavailable`: the configured provider is not registered or its
+ * Whether a reading can start now, and the voices to choose from. `sign-in-required`: neither a ss200052 account
+ * sign-in nor a ss200052 API key is available. `unavailable`: the configured provider is not registered or its
  * settings do not resolve.
  */
 export interface ReadAloudStatus {

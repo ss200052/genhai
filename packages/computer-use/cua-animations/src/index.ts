@@ -3,21 +3,21 @@
  * scroll and element operation before its input is posted. The drawing runs in the animator, a process that this
  * plugin starts from the executable its own native build leaves in the package.
  *
- * @module @deepseek-ai/dsh-cua-animations
+ * @module @ss200052/genhai-cua-animations
  */
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-cua'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subprocess'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import Schema from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-cua'
+import type { SessionId } from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-subprocess'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { Animator, animatorExecutable, type AnimatorMessage } from './animator.ts'
 
 /** Loader identity of the animation plugin. */
-export const name = 'dsh-cua-animations'
+export const name = 'genhai-cua-animations'
 /** The managed process owner that runs the animator. */
 export const inject = ['subprocess']
 
@@ -71,7 +71,7 @@ export function apply(ctx: Context, config: Config): void {
     }
     return animator.request(message)
   }
-  ctx.effect(() => () => animator.dispose(), 'dsh-cua-animations.animator')
+  ctx.effect(() => () => animator.dispose(), 'genhai-cua-animations.animator')
   ctx.on('cua/operation-prepare', ({ sessionId, windowId, input }) => {
     if (input === undefined) return
     switch (input.type) {
@@ -85,7 +85,7 @@ export function apply(ctx: Context, config: Config): void {
       case 'text':
         // The animator draws no keyboard input.
         return
-      /* v8 ignore next -- dsh-cua builds the input from its closed union. */
+      /* v8 ignore next -- genhai-cua builds the input from its closed union. */
       default: return assertNever(input)
     }
   })

@@ -4,14 +4,14 @@
  * the connection service authenticates requests before this handler. A request
  * without the current `v` version is redirected, uncached, to the versioned URL,
  * whose response is cacheable indefinitely.
- * @module @deepseek-ai/dsh-api-session-controller/media-references
+ * @module @ss200052/genhai-api-session-controller/media-references
  */
 
 import { isAbsolute } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-attachment'
-import { FsError, type FileSystem } from '@deepseek-ai/dsh-fs'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-connection'
+import type {} from '@ss200052/genhai-attachment'
+import { FsError, type FileSystem } from '@ss200052/genhai-fs'
 import mime from 'mime-types'
 
 const BASE_HEADERS = {

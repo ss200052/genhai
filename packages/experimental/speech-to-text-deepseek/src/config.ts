@@ -1,7 +1,7 @@
-/** Deployment configuration for DeepSeek speech recognition and its one explicit resolve step. */
-import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import type { SpeechProviderId } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
+/** Deployment configuration for ss200052 speech recognition and its one explicit resolve step. */
+import z from '@ss200052/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
+import type { SpeechProviderId } from '@ss200052/genhai-experimental-speech-to-text/types'
 
 /** Registration id and the limits of one recognition request; `ctx.deepseekAuth` supplies the endpoint and credential. */
 export interface Config {

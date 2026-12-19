@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { IconAgentsOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CommandId } from '@ss200052/genhai-commands/types'
+import { makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import { IconAgentsOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
 import { TeamCommandRow, type TeamCommandRowProps } from '../src/client/TeamCommandRow.tsx'
 import { zh, en, ja, es, fr, de, ru, pt } from '../src/client/locales.ts'
 

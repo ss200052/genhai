@@ -2,11 +2,11 @@
  * Validates the schema subset shared by tools, PTC and subagents. Reject unsupported keywords. Consumers
  * requiring an object root must also apply {@link assertObjectJsonSchema}.
  * @see [Register a tool](../README.md#register-a-tool)
- * @module dsh-tools/json-schema
+ * @module genhai-tools/json-schema
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { assertNever, isJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import { HarnessError } from '@ss200052/genhai-llm'
+import { assertNever, isJsonValue, type JsonValue } from '@ss200052/genhai-util-values'
 
 /** Scalar JSON values supported by `enum` and `const`. */
 export type JsonSchemaScalar = string | number | boolean | null

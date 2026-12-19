@@ -4,16 +4,16 @@
  * Each method owns one operation's business order; the Remote service exposes it without a second
  * implementation. Failures are thrown as `RemoteError` values with a `liveshareShares/` code, which
  * the Gateway carries to the Client unchanged.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/share-operations-impl
+ * @module @ss200052/genhai-experimental-liveshare/src/host/share-operations-impl
  */
 
 import { randomBytes } from 'node:crypto'
 import { isExpired } from './fork-policy.ts'
 import { base64Url } from './base64-url.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { isJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import type { Workspace } from '@deepseek-ai/dsh-workspace/types'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import { isJsonValue, type JsonValue } from '@ss200052/genhai-util-values'
+import type { ShareRpcActor } from '@ss200052/genhai-experimental-liveshare-protocol'
+import type { Workspace } from '@ss200052/genhai-workspace/types'
 import type {
   AddShareSessionsRequest,
   OwnerRelayState,
@@ -346,7 +346,7 @@ export function createOwnerShareOperations(deps: OwnerShareOperationDeps): Owner
   function assertOwnerStateFree(): void {
     if (!ownerStateHeld()) return
     throw new RemoteError('liveshareShares/owner-state-held',
-      'another running dsh instance owns the LiveShare share state; stop it or manage the shares there', {})
+      'another running genhai instance owns the LiveShare share state; stop it or manage the shares there', {})
   }
 
   function reconnectableShare(shareId: string): OwnerShare {

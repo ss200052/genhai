@@ -1,20 +1,20 @@
 /**
- * Opt-in user metadata in the DeepSeek chat application's reminder format.
+ * Opt-in user metadata in the ss200052 chat application's reminder format.
  * Each step that admits user input adds one durable, source-attributed line
  * with the date, weekday, platform, and language.
  *
- * @module @deepseek-ai/dsh-latest-reminder
+ * @module @ss200052/genhai-latest-reminder
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, UserMessage } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { PreStepDecision } from '@ss200052/genhai-agent'
+import { createUserMessage, HarnessError } from '@ss200052/genhai-llm'
+import type { ContextFormed, UserMessage } from '@ss200052/genhai-llm'
 import { REMINDER_LANGUAGES, reminderLanguage, renderReminder } from './reminder.ts'
 import type { ReminderLanguage } from './reminder.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     /**
      * One reminder line appended behind the user input it describes.

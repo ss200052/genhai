@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@deepseek-ai/dsh-llm'
-import type { ImageBlock } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@ss200052/genhai-llm'
+import type { ImageBlock } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
+import type { AttachmentId } from '@ss200052/genhai-attachment/types'
+import type { ImageAttachmentRef } from '@ss200052/genhai-attachment'
 import { deepSeekImageRequestPricing } from '../src/request-pricing.ts'
 import { resolveAdapterOptions } from '../src/index.ts'
 import type { Options as Config } from '../src/index.ts'
@@ -33,7 +33,7 @@ function connection(config: Omit<Config, 'models'> = {}): ReturnType<typeof reso
   return resolveAdapterOptions(Object.assign({ models: [VISION_MODEL] }, config))
 }
 
-describe('DeepSeek request-image pricing', () => {
+describe('ss200052 request-image pricing', () => {
   it('prices an uncatalogued model as its text-only substitution', () => {
     const image = ref('photo', 1920, 1080)
     const prices = deepSeekImageRequestPricing(connection(), 'unlisted').priceImages([block(image)])
@@ -137,7 +137,7 @@ describe('DeepSeek request-image pricing', () => {
   })
 })
 
-it('exposes the same image dimensions and byte budget used by DeepSeek request preparation', () => {
+it('exposes the same image dimensions and byte budget used by ss200052 request preparation', () => {
   const model = { ...VISION_MODEL, imagePixelBudget: 10_000, imageTargetBytes: 50_000 }
   const source = ref('screenshot', 1000, 1000, 60_000)
   const provider = adapter({ models: [model] })

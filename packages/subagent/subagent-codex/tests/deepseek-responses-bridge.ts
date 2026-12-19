@@ -9,7 +9,7 @@ import { completeResponsesEvents } from './responses-fixture.ts'
 const OFFICIAL_DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
 const MAX_REQUEST_BYTES = 1_048_576
 
-/** One running test-only Responses-to-DeepSeek bridge. */
+/** One running test-only Responses-to-ss200052 bridge. */
 export interface DeepSeekResponsesBridge {
   readonly baseUrl: string
   readonly completedRequests: number
@@ -23,7 +23,7 @@ function readRequest(request: IncomingMessage): Promise<string> {
     request.on('data', (chunk: string) => {
       body += chunk
       if (Buffer.byteLength(body) > MAX_REQUEST_BYTES) {
-        request.destroy(new Error('DeepSeek bridge request exceeded its byte limit'))
+        request.destroy(new Error('ss200052 bridge request exceeded its byte limit'))
       }
     })
     request.on('end', () => { resolve(body) })
@@ -53,7 +53,7 @@ function taskText(body: Record<string, unknown>): string {
   return typeof body.instructions === 'string' ? body.instructions : ''
 }
 
-async function completeWithDeepSeek(
+async function completeWithss200052(
   authorization: string,
   task: string,
 ): Promise<string> {
@@ -79,14 +79,14 @@ async function completeWithDeepSeek(
   })
   if (!response.ok) {
     void response.body?.cancel()
-    throw new Error(`DeepSeek bridge upstream returned HTTP ${response.status}`)
+    throw new Error(`ss200052 bridge upstream returned HTTP ${response.status}`)
   }
   const payload = await response.json() as {
     choices?: Array<{ message?: { content?: unknown } }>
   }
   const content = payload.choices?.[0]?.message?.content
   if (typeof content !== 'string' || content.trim().length === 0) {
-    throw new Error('DeepSeek bridge upstream returned no text')
+    throw new Error('ss200052 bridge upstream returned no text')
   }
   return content
 }
@@ -133,14 +133,14 @@ export async function startDeepSeekResponsesBridge(
         || !authorization.startsWith('Bearer ')
         || authorization.length === 'Bearer '.length
       ) {
-        throw new Error('Codex DeepSeek bridge received no bearer credential')
+        throw new Error('Codex ss200052 bridge received no bearer credential')
       }
       const body = JSON.parse(await readRequest(request)) as Record<string, unknown>
       const task = taskText(body)
       if (!task.includes(nonce)) {
-        throw new Error('Codex DeepSeek bridge request omitted the expected nonce')
+        throw new Error('Codex ss200052 bridge request omitted the expected nonce')
       }
-      const text = await completeWithDeepSeek(authorization, task)
+      const text = await completeWithss200052(authorization, task)
       completedRequests += 1
       response.writeHead(200, {
         'content-type': 'text/event-stream',
@@ -156,7 +156,7 @@ export async function startDeepSeekResponsesBridge(
       if (!response.headersSent) {
         response.writeHead(502, { 'content-type': 'application/json' })
       }
-      response.end(JSON.stringify({ error: { message: 'DeepSeek bridge request failed' } }))
+      response.end(JSON.stringify({ error: { message: 'ss200052 bridge request failed' } }))
     })
   })
   await new Promise<void>((resolve, reject) => {
@@ -168,7 +168,7 @@ export async function startDeepSeekResponsesBridge(
   })
   const address = server.address()
   if (address === null || typeof address === 'string') {
-    throw new Error('DeepSeek bridge did not acquire a TCP port')
+    throw new Error('ss200052 bridge did not acquire a TCP port')
   }
   return {
     baseUrl: `http://127.0.0.1:${address.port}/v1`,

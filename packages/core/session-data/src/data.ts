@@ -1,18 +1,18 @@
 /**
  * Session data: one Session's header, inherited cut, and event log, and the
  * service that creates and opens it.
- * @module @deepseek-ai/dsh-session-data
+ * @module @ss200052/genhai-session-data
  */
 
-import { Context, FiberState, Service } from '@deepseek-ai/cordis'
+import { Context, FiberState, Service } from '@ss200052/cordis'
 import type { ZodType } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { buildForkSeed, buildSessionHeader, SessionForkError, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId, SessionSeq, SessionSeqCursor } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@ss200052/genhai-error'
+import { buildForkSeed, buildSessionHeader, SessionForkError, SessionLogOffset } from '@ss200052/genhai-session'
+import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId, SessionSeq, SessionSeqCursor } from '@ss200052/genhai-session'
 import { SessionStateRegistry, viewOf } from './state.ts'
 import type { StateEntry } from './state.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     sessionData: SessionDataService
   }
@@ -587,7 +587,7 @@ export abstract class SessionDataService extends Service {
    * @returns writable data owned by the caller.
    * @throws `HarnessError` with code {@link SESSION_DATA_SERVICE_UNAVAILABLE} once this service instance expired,
    *   before any storage access; `SessionPersistenceNotFoundError` from
-   *   `@deepseek-ai/dsh-session-persistence` when no stored Session has `id` or no persistence backend is mounted;
+   *   `@ss200052/genhai-session-persistence` when no stored Session has `id` or no persistence backend is mounted;
    *   other storage and validation errors unchanged.
    */
   abstract open(id: SessionId, options: SessionDataWriteOptions): Promise<SessionData>

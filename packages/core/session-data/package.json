@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-session-data",
-  "description": "Session data layer for the DeepSeek Harness: the data views behind ctx.sessions and the abstract ctx.sessionData service that creates and opens them",
+  "name": "@ss200052/genhai-session-data",
+  "description": "Session data layer for the genhai: the data views behind ctx.sessions and the abstract ctx.sessionData service that creates and opens them",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/core/session-data"
   },
   "type": "module",
@@ -30,19 +30,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-session": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-agent-loop-testkit": "workspace:*",
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-session": "workspace:*",
+    "@ss200052/genhai-session-store": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
     "zod": "4.6.6"
   }
 }

@@ -1,10 +1,10 @@
 /** Runtime context that tells the model the absolute path of an app plugin's CLI. */
 
 import { posix, win32 } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-system-prompt'
+import type {} from '@ss200052/genhai-exec-host-policy'
+import type {} from '@ss200052/genhai-working-directory'
 
 /** What one app plugin states about its CLI. */
 export interface CliPathContext {

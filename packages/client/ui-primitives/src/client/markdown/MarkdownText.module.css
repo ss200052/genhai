@@ -227,7 +227,7 @@
 @media (hover: hover) {
   .tableScroll:where(:global(.md-table-wide):not(:hover, :focus-visible)) {
     overflow-x: hidden;
-    padding-bottom: var(--dsh-scrollbar-width, 5px);
+    padding-bottom: var(--genhai-scrollbar-width, 5px);
   }
 
   .tableScroll:where(:global(.md-table-wide):hover) {
@@ -357,8 +357,8 @@
   max-width: 100%;
   --dsl-markdown-image-half-gap: 2px;
   --dsl-markdown-paragraph-gap: 4px;
-  font-size: var(--dsh-content-font-size-secondary, 13px);
-  line-height: calc(20px + var(--dsh-content-font-delta-secondary, 0px));
+  font-size: var(--genhai-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--genhai-content-font-delta-secondary, 0px));
   color: var(--dsw-alias-label-tertiary);
 }
 

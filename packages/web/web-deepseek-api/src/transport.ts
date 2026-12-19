@@ -2,12 +2,12 @@
  * Authentication and redirect-rejecting transport shared by the Search and
  * Fetch API providers in this package
  * ([rationale](../../../../.agents/notes/archived/feature/2026-10-15-deepseek-search-fetch-api.md)).
- * @module @deepseek-ai/dsh-web-deepseek-api/transport
+ * @module @ss200052/genhai-web-deepseek-api/transport
  */
-import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthorization } from '@deepseek-ai/dsh-deepseek-auth'
-import { WebError } from '@deepseek-ai/dsh-web'
+import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthorization } from '@ss200052/genhai-deepseek-auth'
+import { WebError } from '@ss200052/genhai-web'
 
-const USER_AGENT = 'deepseek-harness/0.0.1'
+const USER_AGENT = 'genhai/0.0.1'
 
 /** One credential an operation can send, bound to the endpoint it is sent to. */
 export type DeepSeekWebAuthSource =
@@ -104,7 +104,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
  * @returns The stable provider error.
  */
 export function invalidResponse(): WebError {
-  return new WebError('DeepSeek returned an invalid response body', 'WEB_PROVIDER_ERROR')
+  return new WebError('ss200052 returned an invalid response body', 'WEB_PROVIDER_ERROR')
 }
 
 /** Dispatch one operation using a single settings and credential snapshot: one request, with the first present source.
@@ -154,14 +154,14 @@ export async function dispatchDeepSeekWeb<T>(
     throw interrupted(error) ?? searchEndpointError(
       guidance,
       endpoint,
-      `DeepSeek web request failed: ${String(error)}`,
+      `ss200052 web request failed: ${String(error)}`,
       error,
     )
   }
 
   if (!response.ok) {
     const status = response.status
-    let message = `DeepSeek API error (HTTP ${status})`
+    let message = `ss200052 API error (HTTP ${status})`
     let aborted: WebError | undefined
     try {
       const parsed: unknown = await response.json()
@@ -202,7 +202,7 @@ export async function dispatchDeepSeekWeb<T>(
     if (stopped !== undefined) throw stopped
     const message = error instanceof WebError
       ? error.message
-      : `DeepSeek returned an unprocessable response body: ${String(error)}`
+      : `ss200052 returned an unprocessable response body: ${String(error)}`
     throw searchEndpointError(guidance, endpoint, message, error)
   }
 }
@@ -228,7 +228,7 @@ function requestSignal(signal: AbortSignal | undefined, revoked: AbortSignal | u
 function credentialWithdrawnError(kind: DeepSeekAuthKind, cause: unknown): WebError {
   return new WebError(
     kind === 'account'
-      ? 'The DeepSeek account signed out before this web request finished. Guide the user to sign in to DeepSeek again;'
+      ? 'The ss200052 account signed out before this web request finished. Guide the user to sign in to ss200052 again;'
         + ' the endpoint does not need changing.'
       : 'The credential this web request carried was withdrawn before the request finished. Guide the user to check that'
         + ' credential on the Models page.',
@@ -237,11 +237,11 @@ function credentialWithdrawnError(kind: DeepSeekAuthKind, cause: unknown): WebEr
   )
 }
 
-/** Replace endpoint guidance with sign-in guidance when DeepSeek rejects the account token. */
+/** Replace endpoint guidance with sign-in guidance when ss200052 rejects the account token. */
 function accountRejectedError(message: string): WebError {
   return new WebError(
-    `${message}\n\nDeepSeek rejected the account sign-in used for this web request. `
-    + 'Guide the user to sign in to DeepSeek again; the endpoint does not need changing.',
+    `${message}\n\nss200052 rejected the account sign-in used for this web request. `
+    + 'Guide the user to sign in to ss200052 again; the endpoint does not need changing.',
     'WEB_PROVIDER_ERROR',
   )
 }
@@ -261,11 +261,11 @@ function searchEndpointError(
   const baseURLField = `${plugin}.${options.baseURLField}`, apiKeyEnvField = `${plugin}.${options.apiKeyEnvField}`
   const recovery = options.custom
     ? `${subject} sends the API key under ${apiKeyEnvField} to ${baseURLField}. If that endpoint is not intended, guide the`
-      + ` user to correct ${baseURLField} and ${apiKeyEnvField}, or to remove both so ${subject} uses the DeepSeek`
+      + ` user to correct ${baseURLField} and ${apiKeyEnvField}, or to remove both so ${subject} uses the ss200052`
       + ' credential of the conversation.'
-    : `${subject} derives this endpoint from the base URL of the DeepSeek model provider whose credential it uses. If that`
+    : `${subject} derives this endpoint from the base URL of the ss200052 model provider whose credential it uses. If that`
       + ' endpoint is not intended, guide the user to check that provider\'s base URL on the Models page, or to set'
-      + ` ${baseURLField} to a trusted DeepSeek endpoint and ${apiKeyEnvField} to the credential reference of its API key.`
+      + ` ${baseURLField} to a trusted ss200052 endpoint and ${apiKeyEnvField} to the credential reference of its API key.`
   return new WebError(
     `${message}\n\nThe web request used endpoint ${JSON.stringify(endpoint)}. ${recovery} Only the user should choose or`
     + ' change the endpoint.',
@@ -291,7 +291,7 @@ async function authorize(auth: DeepSeekWebAuth, signal?: AbortSignal): Promise<D
     if (authorization !== undefined) return authorization
   }
   throw new WebError(
-    auth.missingCredentialMessage ?? 'DeepSeek web access has no credential to send',
+    auth.missingCredentialMessage ?? 'ss200052 web access has no credential to send',
     'WEB_PROVIDER_CREDENTIAL_MISSING',
   )
 }
@@ -312,7 +312,7 @@ async function resolveCredential<T>(resolve: () => Promise<T>, signal?: AbortSig
   } catch (error: unknown) {
     if (signal?.aborted === true || isAbortError(error)) throw searchAborted(signal, error)
     throw new WebError(
-      `DeepSeek web credential resolution failed: ${String(error)}`,
+      `ss200052 web credential resolution failed: ${String(error)}`,
       'WEB_PROVIDER_ERROR',
       { cause: error },
     )
@@ -360,7 +360,7 @@ function throwIfSearchAborted(signal?: AbortSignal): void {
  * @returns a `WEB_ABORTED` error.
  */
 export function searchAborted(signal?: AbortSignal, fallback?: unknown): WebError {
-  return new WebError('DeepSeek web request aborted', 'WEB_ABORTED', {
+  return new WebError('ss200052 web request aborted', 'WEB_ABORTED', {
     cause: signal?.aborted === true ? signal.reason : fallback,
   })
 }

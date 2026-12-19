@@ -1,18 +1,18 @@
 /** A fake renderer-side frame-forwarding service for Office specs, built on the real bridge adapter and receive channel. */
 import { vi, type Mock } from 'vitest'
-import { brandNumber } from '@deepseek-ai/dsh-brand'
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/client'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { brandNumber } from '@ss200052/genhai-brand'
+import type { SharedTextureClientExport, SharedTextureLease } from '@ss200052/genhai-shared-texture/client'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
 // Declares the generated `frameForwarding` namespace that `FrameForwardingRemote` derives from.
-import type {} from '@deepseek-ai/dsh-frame-forwarding/remote'
-import { FrameDiscardedError } from '@deepseek-ai/dsh-frame-forwarding/src/client/errors.ts'
-import { FrameRx } from '@deepseek-ai/dsh-frame-forwarding/src/client/rx.ts'
-import { adaptFrameForwardingBridge, type FrameForwardingRemote } from '@deepseek-ai/dsh-frame-forwarding/src/client/wire.ts'
-import type { FrameForwardingFrameLease } from '@deepseek-ai/dsh-frame-forwarding/src/client/api.ts'
-import type { FrameForwardingClient } from '@deepseek-ai/dsh-frame-forwarding/client'
+import type {} from '@ss200052/genhai-frame-forwarding/remote'
+import { FrameDiscardedError } from '@ss200052/genhai-frame-forwarding/src/client/errors.ts'
+import { FrameRx } from '@ss200052/genhai-frame-forwarding/src/client/rx.ts'
+import { adaptFrameForwardingBridge, type FrameForwardingRemote } from '@ss200052/genhai-frame-forwarding/src/client/wire.ts'
+import type { FrameForwardingFrameLease } from '@ss200052/genhai-frame-forwarding/src/client/api.ts'
+import type { FrameForwardingClient } from '@ss200052/genhai-frame-forwarding/client'
 import type {
   FrameChannelState, FrameConnectionId, FrameFailureSource, FrameForwardingViewport, FrameRxId, FrameViewportResult,
-} from '@deepseek-ai/dsh-frame-forwarding/types'
+} from '@ss200052/genhai-frame-forwarding/types'
 
 /** A borrowed frame whose independently owned clone can be submitted to a video track. */
 export function fakeVideoFrame(): VideoFrame {

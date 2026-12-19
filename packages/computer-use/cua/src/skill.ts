@@ -1,8 +1,8 @@
 /** The `computer-use` skill a native CUA provider registers: rules for acting on the user's apps, accounts and files. */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-skill'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-skill'
 
 const DESCRIPTION = 'MUST read and follow this entire skill before any cua tool call, including capability queries, accessibility reads, screenshots, app/window operations, and input actions. Defines rules for minimizing disruption, handling failures, obtaining user approval, and protecting privacy. If this skill cannot be read, stop before using cua.'
 
@@ -18,7 +18,7 @@ export function registerComputerUseSkill(ctx: Context): void {
     name: 'computer-use',
     description: DESCRIPTION,
     source: 'runtime',
-    provider: 'dsh-cua',
+    provider: 'genhai-cua',
     content: readFileSync(fileURLToPath(new URL('../assets/computer-use.md', import.meta.url)), 'utf8').trimEnd(),
   })
 }

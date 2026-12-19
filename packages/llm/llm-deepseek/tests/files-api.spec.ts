@@ -1,8 +1,8 @@
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { describe, expect, it, vi } from 'vitest'
-import { LlmError, userAgent } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { LlmError, userAgent } from '@ss200052/genhai-llm'
+import { brandString } from '@ss200052/genhai-brand'
 import type { DeepSeekFileId } from '../src/file-id.ts'
 import {
   DeepSeekFilesClient,
@@ -43,7 +43,7 @@ describe('DeepSeekFilesClient', () => {
       expect(error.cause).toBeInstanceOf(SyntaxError)
       expect(error).toMatchObject({
         code: 'INVALID_RESPONSE',
-        message: `DeepSeek Files API returned invalid JSON for ${operation} (HTTP 200).`,
+        message: `ss200052 Files API returned invalid JSON for ${operation} (HTTP 200).`,
         failure: { status: 200 },
       })
       expect(fetchImpl).toHaveBeenCalledOnce()
@@ -275,7 +275,7 @@ describe('DeepSeekFilesClient', () => {
     })
     const error = await client.retrieve(brandString<DeepSeekFileId>('missing')).catch((caught: unknown) => caught)
     expect(error).toBeInstanceOf(DeepSeekFilesError)
-    expect(error).toMatchObject({ message: 'DeepSeek Files API error (HTTP 400)', detail: '' })
+    expect(error).toMatchObject({ message: 'ss200052 Files API error (HTTP 400)', detail: '' })
   })
 
   it('wraps transport failures but preserves an aborted request reason', async () => {
@@ -386,12 +386,12 @@ describe('DeepSeekFilesClient', () => {
   })
 })
 
-it('authenticates Files with the raw DSH token', async () => {
+it('authenticates Files with the raw GENHAI token', async () => {
   const client = new DeepSeekFilesClient({
-    baseURL: 'https://api.deepseek.com', headers: { 'x-dsh-auth-token': 'account-token' },
+    baseURL: 'https://api.deepseek.com', headers: { 'x-genhai-auth-token': 'account-token' },
     fetch: (_url, init) => {
       const headers = new Headers(init?.headers)
-      expect(headers.get('x-dsh-auth-token')).toBe('account-token')
+      expect(headers.get('x-genhai-auth-token')).toBe('account-token')
       expect(headers.has('authorization')).toBe(false)
       expect(headers.has('x-api-key')).toBe(false)
       return Promise.resolve(new Response(JSON.stringify({ object: 'list', data: [], has_more: false }), { status: 200 }))

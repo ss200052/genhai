@@ -5,15 +5,15 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, onTestFinished, vi } from 'vitest'
-import { Context, Logger, LoggerLevel, type Exporter } from '@deepseek-ai/cordis'
-import Authorization from '@deepseek-ai/dsh-authorization'
-import { LocalCredentialProvider } from '@deepseek-ai/dsh-credentials-local'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import Tools from '@deepseek-ai/dsh-tools'
+import { Context, Logger, LoggerLevel, type Exporter } from '@ss200052/cordis'
+import Authorization from '@ss200052/genhai-authorization'
+import { LocalCredentialProvider } from '@ss200052/genhai-credentials-local'
+import WebServer from '@ss200052/genhai-host-webserver'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import Tools from '@ss200052/genhai-tools'
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server'
 import { toNodeHandler, type NodeIncomingMessageLike } from '@modelcontextprotocol/node'
 import { z } from 'zod'
@@ -57,7 +57,7 @@ export async function oauthWorld(interactive = true, webHost = '127.0.0.1') {
   const server = createServer((request, response) => {
     void handle(request, response).catch(() => { response.writeHead(500).end() })
   })
-  const dir = await mkdtemp(join(tmpdir(), 'dsh-mcp-oauth-'))
+  const dir = await mkdtemp(join(tmpdir(), 'genhai-mcp-oauth-'))
   onTestFinished(async () => {
     for (const release of releases) release()
     try {

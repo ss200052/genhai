@@ -1,10 +1,10 @@
 /** Live: streaming through both drivers, in both modes, and plain edits. */
 import { afterAll, describe, expect, it } from 'vitest'
-import { h } from '@deepseek-ai/satori-element'
-import { markdown } from '@deepseek-ai/cordis-plugin-im-markdown'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
-import type TelegramBot from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
+import { h } from '@ss200052/satori-element'
+import { markdown } from '@ss200052/cordis-plugin-im-markdown'
+import type { Context } from '@ss200052/cordis'
+import type { Target } from '@ss200052/cordis-plugin-im-core'
+import type TelegramBot from '@ss200052/cordis-plugin-im-adapter-telegram'
 import { direct, group, mountLive, pngOf, sleep, token } from './harness.ts'
 
 const ANSWER = [

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-subprocess",
-  "description": "Subprocess seam (ctx.subprocess) for the DeepSeek Harness \u2014 managed process groups, bounded spill-backed output, and escalated kills behind one abstract service",
+  "name": "@ss200052/genhai-subprocess",
+  "description": "Subprocess seam (ctx.subprocess) for the genhai \u2014 managed process groups, bounded spill-backed output, and escalated kills behind one abstract service",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/subprocess/subprocess"
   },
   "type": "module",
@@ -35,14 +35,14 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-http-proxy": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-http-proxy": "workspace:*",
+    "@ss200052/genhai-launch-environment": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*"
   }
 }

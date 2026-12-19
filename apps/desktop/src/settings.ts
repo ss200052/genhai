@@ -9,7 +9,7 @@ export interface DesktopSettings {
 
 /**
  * Initialize the shared document explicitly at startup, then resolve shell preferences independently.
- * @param userData - Electron userData, independent of DSH_HOME.
+ * @param userData - Electron userData, independent of GENHAI_HOME.
  * @returns Resolved startup preferences. The Linux tray defaults on and the test-auth popup defaults off.
  */
 export async function readDesktopSettings(userData: string): Promise<DesktopSettings> {

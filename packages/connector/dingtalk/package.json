@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-dingtalk",
+  "name": "@ss200052/genhai-dingtalk",
   "description": "DingTalk plugin: the official dws CLI with its skills, and sign-in from the Plugins page",
   "version": "0.3.0-rc.4",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/connector/dingtalk"
   },
   "type": "module",
@@ -37,35 +37,35 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
+  "genhai": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-skill-filesystem": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/genhai-home-paths": "workspace:*",
+    "@ss200052/genhai-skill-filesystem": "workspace:*",
+    "@ss200052/genhai-timeout": "workspace:*",
+    "@ss200052/genhai-util-values": "workspace:*",
+    "@ss200052/schemastery": "workspace:~",
     "fflate": "^0.8.3",
     "tar": "^7.5.22",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-cli-account": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-cli-account": "workspace:*",
+    "@ss200052/genhai-skill": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-cli-account": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-app-boot": "workspace:*",
+    "@ss200052/genhai-cli-account": "workspace:*",
+    "@ss200052/genhai-client-ui-connector-account": "workspace:*",
+    "@ss200052/genhai-skill": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-session-data-persisted": "workspace:*"
   }
 }

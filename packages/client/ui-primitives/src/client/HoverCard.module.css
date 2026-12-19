@@ -29,17 +29,17 @@
 .compact {
   position-area: inline-end span-block-end;
   inset-block: 0 8px;
-  inset-inline: var(--dsh-hover-card-gap, 8px) 8px;
+  inset-inline: var(--genhai-hover-card-gap, 8px) 8px;
   position-try-fallbacks:
     flip-inline,
-    --dsh-hover-card-low,
-    --dsh-hover-card-low flip-inline,
-    --dsh-hover-card-below,
-    --dsh-hover-card-above,
-    --dsh-hover-card-held;
+    --genhai-hover-card-low,
+    --genhai-hover-card-low flip-inline,
+    --genhai-hover-card-below,
+    --genhai-hover-card-above,
+    --genhai-hover-card-held;
 }
 
-@position-try --dsh-hover-card-low {
+@position-try --genhai-hover-card-low {
   position-area: inline-end span-all;
   align-self: end;
 }
@@ -50,15 +50,15 @@
 .compactStart {
   position-area: inline-start span-block-end;
   inset-block: 0 8px;
-  inset-inline: 8px var(--dsh-hover-card-gap, 8px);
+  inset-inline: 8px var(--genhai-hover-card-gap, 8px);
   position-try-fallbacks:
-    --dsh-hover-card-low-start,
-    --dsh-hover-card-below,
-    --dsh-hover-card-above,
-    --dsh-hover-card-held;
+    --genhai-hover-card-low-start,
+    --genhai-hover-card-below,
+    --genhai-hover-card-above,
+    --genhai-hover-card-held;
 }
 
-@position-try --dsh-hover-card-low-start {
+@position-try --genhai-hover-card-low-start {
   position-area: inline-start span-all;
   align-self: end;
 }
@@ -75,17 +75,17 @@
   color: var(--dsw-alias-label-primary);
 }
 
-@position-try --dsh-hover-card-below {
+@position-try --genhai-hover-card-below {
   position-area: block-end span-inline-end;
   inset: 8px 8px 8px 0;
 }
 
-@position-try --dsh-hover-card-above {
+@position-try --genhai-hover-card-above {
   position-area: block-start span-inline-end;
   inset: 8px 8px 8px 0;
 }
 
-@position-try --dsh-hover-card-held {
+@position-try --genhai-hover-card-held {
   position-area: span-all;
   justify-self: end;
   align-self: end;
@@ -133,7 +133,7 @@
   color: var(--dsw-alias-label-primary);
   box-shadow: var(--dsw-elevation-panel);
   opacity: 1;
-  transition: opacity var(--dsh-hover-preview-fade) linear;
+  transition: opacity var(--genhai-hover-preview-fade) linear;
 }
 
 @starting-style {
@@ -151,8 +151,8 @@
 
 .inline { display: inline; }
 .media {
-  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
-  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  --genhai-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --genhai-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
   overflow: auto;
   padding: 8px;
   border: 0;

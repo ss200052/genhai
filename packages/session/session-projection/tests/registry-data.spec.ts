@@ -1,17 +1,17 @@
 /** Projection state over Session data: handles and snapshots read by key, shared-key registration lifetimes, and restored cells. */
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { buildSessionHeader, checkSessionLog, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import { buildSessionHeader, checkSessionLog, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionId } from '@ss200052/genhai-session'
+import { ArraySessionData } from '@ss200052/genhai-session-data'
+import type { SessionStateDefinition } from '@ss200052/genhai-session-data'
+import SessionStore, { Session } from '@ss200052/genhai-session-store'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@ss200052/genhai-session-projection/types' {
   interface SessionProjectionMap {
     testDataCount: number
     testReleased: number

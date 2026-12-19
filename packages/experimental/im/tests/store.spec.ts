@@ -1,9 +1,9 @@
 /** Message store: per-chat seq, redelivery idempotency, retention, and history queries. */
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createThreadChat, h } from '@deepseek-ai/cordis-plugin-im-core'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import { Context } from '@ss200052/cordis'
+import { createThreadChat, h } from '@ss200052/cordis-plugin-im-core'
+import Storage from '@ss200052/genhai-storage'
+import { DomainFacility } from '@ss200052/genhai-storage-domain'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import {
   ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImConfig,

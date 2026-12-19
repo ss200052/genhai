@@ -3,9 +3,9 @@
  * scanning user's open ID identifies the owner.
  * @see [Bind a bot by scanning](../README.md#bind-a-bot-by-scanning)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-http'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/cordis-plugin-http'
+import z from '@ss200052/schemastery'
 import { httpPoster, qqPlatform } from './platform.ts'
 
 export { QqBindingError, type BindingPoster } from './binding.ts'

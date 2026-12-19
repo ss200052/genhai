@@ -1,13 +1,13 @@
 /** Background browser upload implementation for Blob and byte-stream bodies. */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { ImageMediaType } from '@deepseek-ai/dsh-attachment/types'
-import { bytesToBase64 } from '@deepseek-ai/dsh-util-crypto'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult, TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
+import { Service, type Context } from '@ss200052/cordis'
+import type { ImageMediaType } from '@ss200052/genhai-attachment/types'
+import { bytesToBase64 } from '@ss200052/genhai-util-crypto'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import type { RemoteResult, TypertClientRemote } from '@ss200052/genhai-typert-protocol'
 // Merges the generated `fileUploads` namespace into the Remote face.
-import type {} from '@deepseek-ai/dsh-client-file-upload/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type {} from '@ss200052/genhai-client-file-upload/remote'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { FILE_UPLOAD_ROUTE } from '../protocol.ts'
 import type { ClientFileUploadHooks, FileUploadFetch, FileUploadValue, ImageUploadValue } from '../types.ts'
 import type { FileUploadBody, FileUploadService } from './contract.ts'
@@ -145,7 +145,7 @@ export function fileUploadWorker(
 }
 
 interface ClientFileUploadGlobal {
-  __DSH_FILE_UPLOAD__?: ClientFileUploadHooks
+  __GENHAI_FILE_UPLOAD__?: ClientFileUploadHooks
 }
 
 interface FileUploadTransport {
@@ -159,7 +159,7 @@ export class FileUploadRuntime extends Service implements FileUploadService {
   /** @param ctx - providing Client context. */
   constructor(ctx: Context) {
     super(ctx, 'fileUpload')
-    const hook = (globalThis as ClientFileUploadGlobal).__DSH_FILE_UPLOAD__
+    const hook = (globalThis as ClientFileUploadGlobal).__GENHAI_FILE_UPLOAD__
     this.transport = hook === undefined ? workerTransport() : customTransport(hook.fetch)
   }
 
@@ -272,7 +272,7 @@ function workerTransport(): FileUploadTransport {
       const workerUrl = URL.createObjectURL(new Blob([
         `(${fileUploadWorker.toString()})()`,
       ], { type: 'text/javascript' }))
-      const worker = new Worker(workerUrl, { name: 'dsh-file-upload' })
+      const worker = new Worker(workerUrl, { name: 'genhai-file-upload' })
       URL.revokeObjectURL(workerUrl)
       return new Promise((resolve, reject) => {
         let settled = false

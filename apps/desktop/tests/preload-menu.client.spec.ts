@@ -21,7 +21,7 @@ it('keeps caption menus absent until the application frame replaces loading', as
   document.body.replaceChildren()
   menu = installCaptionMenu()
   const loading = document.createElement('div')
-  loading.dataset.dshBoot = ''
+  loading.dataset.genhaiBoot = ''
   document.body.append(loading)
   await new Promise<void>((resolve) => { queueMicrotask(resolve) })
   expect(document.querySelector('[data-windows-menu]')).toBeNull()
@@ -157,7 +157,7 @@ it('targets only the focused Linux terminal and drops selection requests after f
   input.dataset.terminalInput = ''
   document.body.append(input)
   const select = vi.fn()
-  input.addEventListener('dsh-terminal-select-all', select)
+  input.addEventListener('genhai-terminal-select-all', select)
   input.focus()
   document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelectorAll('button')[1]!.click()
   expect(invoke).toHaveBeenCalledWith(DESKTOP_IPC.windowsMenu, 'terminal', 0, 0)

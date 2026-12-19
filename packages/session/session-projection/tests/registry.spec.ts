@@ -9,10 +9,10 @@
 
 import {
   checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@ss200052/genhai-agent-loop-testkit'
+import type { DecodedSessionLog } from '@ss200052/genhai-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { z } from 'zod'
 import {
   buildSessionHeader,
@@ -21,22 +21,22 @@ import {
   SessionLogOffset,
   SessionSeq,
   type SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionStateMeta } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@ss200052/genhai-session'
+import type { Session as SessionInterface } from '@ss200052/genhai-session'
+import SessionStore, { type Session } from '@ss200052/genhai-session-store'
+import type { SessionEvent, SessionHeader } from '@ss200052/genhai-session'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import type { ProjectionDefinition, ProjectionStateMeta } from '@ss200052/genhai-session-projection'
+import { brandString } from '@ss200052/genhai-brand'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@ss200052/genhai-session-projection/types' {
   interface SessionProjectionMap {
     'test/marks': { marks: string[] }
     'test/stable-view': { marks: string[] }
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     'test/mark': { marks: string[] }
   }

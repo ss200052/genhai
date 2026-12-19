@@ -1,7 +1,7 @@
 /** Localized failures shared by direct removal and inline shortcut editing. */
-import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@deepseek-ai/dsh-client-shortcuts/protocol'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@ss200052/genhai-client-shortcuts/protocol'
+import type { ShortcutCatalogEntry } from '@ss200052/genhai-client-shortcuts/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
 
 /**
  * Identify the unreadable preferences, their recovery path, and the bindings still in use.

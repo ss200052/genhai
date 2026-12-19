@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@ss200052/genhai-client-test-runtime'
+import type { GlobalStandardProps } from '@ss200052/genhai-client-ui-slots/client'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
+import type { SessionListState } from '@ss200052/genhai-api-session-controller/client'
 import type {
   WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
+} from '@ss200052/genhai-api-workspace-controller/client'
+import type {} from '@ss200052/genhai-client-locale/client'
+import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import { zh as commonZh } from '@ss200052/genhai-client-locale/src/locales/zh.ts'
+import type { SessionStatusSnapshot } from '@ss200052/genhai-client-ui-session-status/client'
 import type { DirectoryFlowOwnerProps, WorkspacePickerProps } from '../src/client/contract/slots.ts'
 import { WorkspacePicker } from '../src/client/WorkspacePicker.tsx'
 import { zh } from '../src/client/locales.ts'
@@ -247,16 +247,16 @@ describe('WorkspacePicker', () => {
 
   it('ranks name prefixes, substrings and fuzzy hits ahead of path matches', () => {
     const b = mount([
-      { ...workspace('path', 'Archive'), path: '/projects/dsh/Archive' },
-      workspace('fuzzy', 'deepseek-harness'),
-      workspace('substring', 'Team DSH'),
-      workspace('prefix', 'DSH release'),
+      { ...workspace('path', 'Archive'), path: '/projects/genhai/Archive' },
+      workspace('fuzzy', 'genhai'),
+      workspace('substring', 'Team GENHAI'),
+      workspace('prefix', 'GENHAI release'),
     ])
     const search = screen.getByRole('searchbox', { name: '搜索工作区' })
     expect(screen.queryByRole('button', { name: '清除搜索' })).toBeNull()
     fireEvent.change(search, { target: { value: 'ＤＳＨ' } })
     expect(screen.getAllByRole('menuitem').map(entry => entry.textContent))
-      .toEqual(['DSH release', 'Team DSH', 'deepseek-harness', 'Archive', '添加工作区…'])
+      .toEqual(['GENHAI release', 'Team GENHAI', 'genhai', 'Archive', '添加工作区…'])
     fireEvent.keyDown(search, { key: 'Enter' })
     expect(b.onPick).toHaveBeenCalledWith(wid('prefix'))
   })

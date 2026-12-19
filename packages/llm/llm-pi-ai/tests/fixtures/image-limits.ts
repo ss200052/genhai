@@ -1,10 +1,10 @@
 /** Recorded-session probe of catalog, fallback, and overridden image limits. */
 
 import { readFile } from 'node:fs/promises'
-import type { Context } from '@deepseek-ai/cordis'
-import { isAttachmentError } from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-llm'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import type { Context } from '@ss200052/cordis'
+import { isAttachmentError } from '@ss200052/genhai-attachment'
+import type {} from '@ss200052/genhai-llm'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
 
 export const name = 'snapshot-pi-image-limits'
 export const inject = ['tools', 'llm', 'attachments']

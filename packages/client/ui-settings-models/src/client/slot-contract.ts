@@ -4,10 +4,10 @@
  * @see [Extension slots](../../README.md#extension-slots)
  */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@ss200052/genhai-client-ui-slots/client'
 import type { ProviderDirectoryEntry } from './store.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotMap {
     /**
      * One provider card's adapter extension area, dispatched with the serving

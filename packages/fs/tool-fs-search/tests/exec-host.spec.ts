@@ -11,24 +11,24 @@ import * as path from 'node:path'
 import { tmpdir } from 'node:os'
 import { PassThrough } from 'node:stream'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
 import ExecHostRegistry, {
   ExecHostError, type ExecHostContext, type ExecHostDefineOptions, type ExecHostExecResult, type ExecHostFunction,
   type ExecHostHandlers, type ExecHostRunner, type ExecHostSandbox, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import { HarnessError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@deepseek-ai/dsh-spill'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime, { type ToolHostId, type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as ToolFsSearch from '@deepseek-ai/dsh-tool-fs-search'
+} from '@ss200052/genhai-exec-host'
+import { serveConnection } from '@ss200052/genhai-exec-host/src/daemon.ts'
+import { HarnessError, type ToolCallId } from '@ss200052/genhai-llm'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@ss200052/genhai-spill'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import { executeDefinitionFixture, executeToolFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import ToolRuntime, { type ToolHostId, type ToolExecutionResult } from '@ss200052/genhai-tools'
+import { provideWorkingDirectoryFixture } from '@ss200052/genhai-agent-loop-testkit'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import * as ToolFsSearch from '@ss200052/genhai-tool-fs-search'
 
 const buildHost = brandString<ToolHostId>('build-host')
 const maxMessageBytes = 1024 * 1024
@@ -202,7 +202,7 @@ async function file(name: string, content: string | Buffer = 'needle\n'): Promis
 }
 
 beforeAll(async () => {
-  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'dsh-search-exec-host-')))
+  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'genhai-search-exec-host-')))
   await file('.git/HEAD')
   await file('.gitignore', '*.log\nbuild/\n!keep.log\n')
   await file('.ignore', 'skipped.ts\n')
@@ -299,7 +299,7 @@ describe.each(kinds)('exec-host search %s', (_label, execHosts) => {
   it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
     'keeps the matches it found when a file cannot be read, like the local search',
     async () => {
-      const root = await realpath(await mkdtemp(path.join(tmpdir(), 'dsh-search-partial-')))
+      const root = await realpath(await mkdtemp(path.join(tmpdir(), 'genhai-search-partial-')))
       const locked = path.join(root, 'locked.txt')
       await writeFile(path.join(root, 'open.txt'), 'needle\n')
       await writeFile(locked, 'needle\n')

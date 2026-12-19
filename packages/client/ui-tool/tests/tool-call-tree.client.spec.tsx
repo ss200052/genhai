@@ -2,17 +2,17 @@
 /** ToolCallTree-owned root/subcall markers and keyed Tool dispatch. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindDisclosure, useDisclosure } from '@deepseek-ai/dsh-client-ui-chat/src/client/chat/use-disclosure.ts'
-import { presentationPolicyFor } from '@deepseek-ai/dsh-client-ui-chat/src/client/presentation-policy.ts'
-import type { SessionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { ToolCallBlock, ToolResultNode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import { contextMenuHook, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { bindDisclosure, useDisclosure } from '@ss200052/genhai-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { presentationPolicyFor } from '@ss200052/genhai-client-ui-chat/src/client/presentation-policy.ts'
+import type { SessionSnapshot } from '@ss200052/genhai-api-session-controller/client'
+import type { ToolCallBlock, ToolResultNode } from '@ss200052/genhai-client-ui-chat/client'
+import { contextMenuHook, makeTranslate } from '@ss200052/genhai-client-test-runtime'
+import { zh as commonZh } from '@ss200052/genhai-client-locale/src/locales/zh.ts'
 import type { ToolCallOwnerProps, ToolTreeProps } from '../src/client/contract/slots.ts'
 import { ToolCallTree } from '../src/client/tool/ToolCallTree.tsx'
-import { zh } from '@deepseek-ai/dsh-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import { zh } from '@ss200052/genhai-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@ss200052/genhai-util-values'
 
 afterEach(cleanup)
 

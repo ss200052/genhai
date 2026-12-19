@@ -80,7 +80,7 @@ export async function prepareDesktopRolloutCi(env: NodeJS.ProcessEnv) {
     || source.qualification !== desktopReleaseQualification(source.target)) {
     throw new Error('desktop rollout: repository or release qualification mismatch')
   }
-  const config = await readDesktopPublishConfig(z.string().parse(env.DSH_PACKAGING_CONFIG_DIR), source.preset)
+  const config = await readDesktopPublishConfig(z.string().parse(env.GENHAI_PACKAGING_CONFIG_DIR), source.preset)
   const zoneId = website ? requireDesktopEdgeOneZoneId(config) : undefined
   if (website) {
     const installerFilename = desktopInstallerFilename(source.version, source.target)
@@ -89,9 +89,9 @@ export async function prepareDesktopRolloutCi(env: NodeJS.ProcessEnv) {
     }
   }
   const environment = source.preset === 'test'
-    ? { DSH_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: config.origin,
+    ? { GENHAI_DESKTOP_AUTO_UPDATE_ENV: 'test', DOWNLOAD_TEST_ORIGIN: config.origin,
       DOWNLOAD_TEST_RELEASE_ID: source.testReleaseId ?? '', DOWNLOAD_TEST_COS_BUCKET: config.bucket }
-    : { DSH_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_COS_BUCKET: config.bucket }
+    : { GENHAI_DESKTOP_AUTO_UPDATE_ENV: 'production', DOWNLOAD_PROD_COS_BUCKET: config.bucket }
   const recordsRoot = join(dirname(root), 'upload-records')
   const plans = []
   for (const channel of channels) {

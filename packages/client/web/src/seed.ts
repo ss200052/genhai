@@ -1,12 +1,12 @@
 /** Initial module manifests; owned Client libraries are compiled before shell assembly. */
-import * as Cordis from '@deepseek-ai/cordis'
+import * as Cordis from '@ss200052/cordis'
 import * as Zod from 'zod'
-import * as ClientStore from '@deepseek-ai/dsh-client-store'
-import type { DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
+import * as ClientStore from '@ss200052/genhai-client-store'
+import type { GenhaiClientModuleManifest } from '@ss200052/genhai-package-manifest'
 import { STATIC_MODULE_MANIFEST_EXPORT, type PlatformModule } from './platform.ts'
 
 /** Read the manifest a `staticLinked` library exports beside its ordinary exports. */
-function compiledModule(id: string, namespace: object): DshClientModuleManifest {
+function compiledModule(id: string, namespace: object): GenhaiClientModuleManifest {
   const manifest: unknown = Reflect.get(namespace, STATIC_MODULE_MANIFEST_EXPORT)
   if (typeof manifest !== 'object' || manifest === null
     || !('id' in manifest) || manifest.id !== id
@@ -14,10 +14,10 @@ function compiledModule(id: string, namespace: object): DshClientModuleManifest 
     || ('meta' in manifest && manifest.meta !== undefined && typeof manifest.meta !== 'function')) {
     throw new Error(`web boot: ${id} must be built with staticLinked before shell assembly`)
   }
-  return manifest as DshClientModuleManifest
+  return manifest as GenhaiClientModuleManifest
 }
 
-function platform(id: string, exports: Record<string, unknown>): DshClientModuleManifest {
+function platform(id: string, exports: Record<string, unknown>): GenhaiClientModuleManifest {
   return { id, factory: () => exports }
 }
 
@@ -27,10 +27,10 @@ function platform(id: string, exports: Record<string, unknown>): DshClientModule
  * and the shell imports no React.
  * @returns Initial module registrations; JavaScript and metadata factories are not evaluated here.
  */
-export function getStaticModules(): readonly DshClientModuleManifest[] {
+export function getStaticModules(): readonly GenhaiClientModuleManifest[] {
   return Object.values({
-    '@deepseek-ai/cordis': platform('@deepseek-ai/cordis', Cordis),
+    '@ss200052/cordis': platform('@ss200052/cordis', Cordis),
     'zod': platform('zod', Zod),
-    '@deepseek-ai/dsh-client-store': compiledModule('@deepseek-ai/dsh-client-store', ClientStore),
-  } satisfies Partial<Record<PlatformModule, DshClientModuleManifest>>)
+    '@ss200052/genhai-client-store': compiledModule('@ss200052/genhai-client-store', ClientStore),
+  } satisfies Partial<Record<PlatformModule, GenhaiClientModuleManifest>>)
 }

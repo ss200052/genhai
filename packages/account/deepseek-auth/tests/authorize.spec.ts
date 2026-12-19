@@ -1,7 +1,7 @@
 /** Reading and releasing the credential of each kind, and choosing the first kind that has one. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import { DeepSeekAuthError } from '@ss200052/genhai-deepseek-auth'
 import { accountStub } from '../../deepseek-account/tests/account-stub.ts'
 import { candidate, disposeMounted, mount, request } from './harness.ts'
 
@@ -84,7 +84,7 @@ describe('the account sign-in', () => {
     const ctx = await mount({ account })
     expect(await candidate(ctx.deepseekAuth.candidates(signIn)[0]).configured()).toBe(true)
     const authorization = await ctx.deepseekAuth.authorize(signIn)
-    expect(authorization).toMatchObject({ kind: 'account', endpoint: SEARCH, headers: { 'x-dsh-auth-token': 'account-token' } })
+    expect(authorization).toMatchObject({ kind: 'account', endpoint: SEARCH, headers: { 'x-genhai-auth-token': 'account-token' } })
     expect(authorization?.revoked).toBe(signedOut.signal)
     expect(asked).toEqual([SEARCH, SEARCH])
     await authorization?.reject?.()
@@ -93,7 +93,7 @@ describe('the account sign-in', () => {
 
   it('forwards both account header maps and leaves API-key authorization unchanged', async () => {
     const clientHeaders = { 'x-client-platform': 'desktop-mac', 'x-client-version': '1.2.3' }
-    const credentialHeaders = { 'x-dsh-auth-token': 'account-token' }
+    const credentialHeaders = { 'x-genhai-auth-token': 'account-token' }
     const account = accountStub({ token: () => 'account-token', clientHeaders })
     const ctx = await mount({ account, stored: { DEEPSEEK_API_KEY: 'sk-stored' } })
     const authorized = await ctx.deepseekAuth.authorize(signIn)

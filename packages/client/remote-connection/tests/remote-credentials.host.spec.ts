@@ -1,7 +1,7 @@
 /** Durable Remote Cookie ownership and revocation through the issuer's credential provider. */
 import { randomBytes } from 'node:crypto'
-import { Context } from '@deepseek-ai/cordis'
-import { newDeviceId } from '@deepseek-ai/dsh-device-hub/identity'
+import { Context } from '@ss200052/cordis'
+import { newDeviceId } from '@ss200052/genhai-device-hub/identity'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { MemoryCredentials } from '../../../credentials/credentials/tests/memory.ts'
 import { openRemoteCredentials } from '../src/remote-credentials.ts'

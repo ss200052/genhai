@@ -3,7 +3,7 @@
     executionMode: persistent-in-memory
     replScoped: true
 
-# The live recording and its replay both use the DeepSeek flash model.
+# The live recording and its replay both use the ss200052 flash model.
 - id: agent-default-model
   config:
     provider: deepseek-official

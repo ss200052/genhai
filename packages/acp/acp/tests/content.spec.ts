@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import { AttachmentError } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import type { ModelSelection } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@ss200052/cordis'
+import { AttachmentError } from '@ss200052/genhai-attachment'
+import type { AttachmentId } from '@ss200052/genhai-attachment/types'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@ss200052/genhai-attachment'
+import type { ModelSelection } from '@ss200052/genhai-agent'
 import {
   AcpContentError,
   admitAcpPrompt,

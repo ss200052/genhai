@@ -1,20 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Session } from '@deepseek-ai/dsh-session'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@ss200052/cordis'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { Session } from '@ss200052/genhai-session'
+import WebRuntime from '@ss200052/genhai-web'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
 import {
   DeepSeekSearchApiProvider,
   DEEPSEEK_WEB_API_BASE_URL,
   mapSearchResponse,
   type DeepSeekSearchApiOptions,
-} from '@deepseek-ai/dsh-web-deepseek-api'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-deepseek-api'
-import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+} from '@ss200052/genhai-web-deepseek-api'
+import * as webApiPlugin from '@ss200052/genhai-web-deepseek-api'
+import { GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import { customGuidance } from './guidance.ts'
 import { keyCandidate } from './sources.ts'
 
@@ -219,19 +219,19 @@ describe('Search API triggering question', () => {
       await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(AgentRegistry)
       await ctx.plugin(WebRuntime, { searchProvider: 'deepseek-search-api' })
-      ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
+      ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
       await ctx.plugin(DeepSeekAuth)
       await ctx.plugin(webApiPlugin, config)
       const messages = [
         userMessage('m1', { kind: 'user' }, [{ type: 'text', text: 'Earlier question' }]),
         userMessage('m2', { kind: 'user' }, [
-          { type: 'text', text: 'What changed' }, { type: 'reasoning', text: 'not prompt text' }, { type: 'text', text: 'in DeepSeek V4?' },
+          { type: 'text', text: 'What changed' }, { type: 'reasoning', text: 'not prompt text' }, { type: 'text', text: 'in ss200052 V4?' },
         ]),
         userMessage('m3', { kind: 'system-prompt' }, [{ type: 'text', text: 'Injected instructions' }]),
       ]
       const session: Pick<Session, 'deriveMessages' | 'requestContext'> = { deriveMessages: () => messages, requestContext: () => undefined }
       const agent = { session } as Agent
-      await ctx.agents.withInitiator(agent, () => ctx.web.search({ query: 'DeepSeek V4' }))
+      await ctx.agents.withInitiator(agent, () => ctx.web.search({ query: 'ss200052 V4' }))
       const body = fetchMock.mock.calls[0]?.[1]?.body
       if (typeof body !== 'string') throw new Error('expected JSON request body')
       return JSON.parse(body) as Record<string, unknown>
@@ -239,7 +239,7 @@ describe('Search API triggering question', () => {
   }
 
   it('sends the latest human prompt as ori_question', async () => {
-    expect(await searchFromPrompt()).toMatchObject({ ori_question: 'What changed in DeepSeek V4?' })
+    expect(await searchFromPrompt()).toMatchObject({ ori_question: 'What changed in ss200052 V4?' })
   })
 
   it('omits ori_question when sending it is disabled', async () => {
@@ -254,7 +254,7 @@ describe('Search API configuration and failures', () => {
     const ctx = new Context()
     try {
       await ctx.plugin(WebRuntime, { searchProvider: 'deepseek-search-api' })
-      ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
+      ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
       await ctx.plugin(DeepSeekAuth)
       await ctx.plugin(webApiPlugin, {})
       await ctx.web.search({ query: 'q' })
@@ -269,7 +269,7 @@ describe('Search API configuration and failures', () => {
     const ctx = new Context()
     try {
       await ctx.plugin(WebRuntime, { searchProvider: 'deepseek-search-api' })
-      ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
+      ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: { DEEPSEEK_API_KEY: 'ds-key' } }]))
       await ctx.plugin(DeepSeekAuth)
       await ctx.plugin(webApiPlugin, { searchBaseURL: 'not a url' })
       await expect(ctx.web.search({ query: 'q' })).rejects.toMatchObject({ code: 'WEB_PROVIDER_CONFIGURED_UNAVAILABLE' })
@@ -279,18 +279,18 @@ describe('Search API configuration and failures', () => {
 
   it('retains the HTTP status when the error body is not an object', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(null, { status: 502 })))
-    await expect(searchProvider(options).search({ query: 'DeepSeek' })).rejects.toThrow('HTTP 502')
+    await expect(searchProvider(options).search({ query: 'ss200052' })).rejects.toThrow('HTTP 502')
   })
 
   it('names the Search settings in endpoint guidance', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { message: 'not found' } }, { status: 404 })))
-    await expect(searchProvider(options).search({ query: 'DeepSeek' })).rejects.toMatchObject({
+    await expect(searchProvider(options).search({ query: 'ss200052' })).rejects.toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'DeepSeek API error (HTTP 404): not found\n\n'
+      message: 'ss200052 API error (HTTP 404): not found\n\n'
         + 'The web request used endpoint "https://api.deepseek.test/api/v1/tools/search". '
         + 'Search sends the API key under web-deepseek-api.searchApiKeyEnv to web-deepseek-api.searchBaseURL. If that '
         + 'endpoint is not intended, guide the user to correct web-deepseek-api.searchBaseURL and '
-        + 'web-deepseek-api.searchApiKeyEnv, or to remove both so Search uses the DeepSeek credential of the conversation. '
+        + 'web-deepseek-api.searchApiKeyEnv, or to remove both so Search uses the ss200052 credential of the conversation. '
         + 'Only the user should choose or change the endpoint.',
     })
   })

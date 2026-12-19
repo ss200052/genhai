@@ -1,15 +1,15 @@
 /**
  * Human-facing `/goal` command over the persisted same-session goal domain.
- * @module @deepseek-ai/dsh-command-goal
+ * @module @ss200052/genhai-command-goal
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandDefinitionId } from '@deepseek-ai/dsh-commands/types'
-import type { CommandInvocation, CommandResult } from '@deepseek-ai/dsh-commands'
-import { GoalError } from '@deepseek-ai/dsh-goal'
-import type { GoalPhase, GoalRef, GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CommandDefinitionId } from '@ss200052/genhai-commands/types'
+import type { CommandInvocation, CommandResult } from '@ss200052/genhai-commands'
+import { GoalError } from '@ss200052/genhai-goal'
+import type { GoalPhase, GoalRef, GoalView } from '@ss200052/genhai-goal'
+import { createUserMessage } from '@ss200052/genhai-llm'
 
 export const name = 'command-goal'
 export const inject = ['commands', 'goals']
@@ -191,7 +191,7 @@ function executeGoalCommand(ctx: Context, invocation: CommandInvocation): Comman
 /** Register the Codex-shaped `/goal` command for every composed command adapter. */
 export function apply(ctx: Context): void {
   ctx.commands.register({
-    definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-command-goal'),
+    definitionId: brandString<CommandDefinitionId>('@ss200052/genhai-command-goal'),
     name: 'goal',
     description: 'Set or view the goal for a long-running task',
     input: { hint: '[<objective>|clear|edit <objective>|pause|resume]', attachments: true },

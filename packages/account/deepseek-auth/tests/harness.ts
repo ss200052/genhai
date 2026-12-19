@@ -1,8 +1,8 @@
-/** A context with the DeepSeek authentication service over stand-in credential planes. */
-import { Context } from '@deepseek-ai/cordis'
-import DeepSeekAuth, { type DeepSeekAuthCandidate, type DeepSeekAuthRequest, type DeepSeekAuthUnresolved } from '@deepseek-ai/dsh-deepseek-auth'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+/** A context with the ss200052 authentication service over stand-in credential planes. */
+import { Context } from '@ss200052/cordis'
+import DeepSeekAuth, { type DeepSeekAuthCandidate, type DeepSeekAuthRequest, type DeepSeekAuthUnresolved } from '@ss200052/genhai-deepseek-auth'
+import type { DeepSeekAccount } from '@ss200052/genhai-deepseek-account'
+import { GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 
 /** Credential planes of one test context. */
 export interface Planes {
@@ -29,7 +29,7 @@ export async function disposeMounted(): Promise<void> {
 export async function mount(planes: Planes = {}): Promise<Context> {
   const ctx = new Context()
   mounted.push(ctx)
-  ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: planes.environment ?? {} }]))
+  ctx.provide(GENHAI_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: planes.environment ?? {} }]))
   const { stored } = planes
   if (stored !== undefined) {
     ctx.provide('credentials', {

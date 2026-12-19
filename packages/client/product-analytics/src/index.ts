@@ -1,15 +1,15 @@
 /** Product analytics RPC and Session compaction collection. */
-import { type Context, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-host-product-telemetry-otel'
-import { collectEnvironment, type EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import type {} from '@deepseek-ai/dsh-settings'
-import type {} from '@deepseek-ai/dsh-app-boot'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-compaction/types'
+import { type Context, type Volatile } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-host-product-telemetry-otel'
+import { collectEnvironment, type EnvironmentAttributes } from '@ss200052/genhai-host-environment'
+import type {} from '@ss200052/genhai-deepseek-account'
+import type {} from '@ss200052/genhai-settings'
+import type {} from '@ss200052/genhai-app-boot'
+import type {} from '@ss200052/cordis-plugin-loader'
+import type {} from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-compaction/types'
 import type { ProductEvent } from './events.ts'
 
 /** Application-owned collection policy; no user settings surface. */
@@ -24,7 +24,7 @@ export interface Config {
   environmentQueryMaxOutputBytes: number
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     productAnalytics: ProductAnalytics
   }

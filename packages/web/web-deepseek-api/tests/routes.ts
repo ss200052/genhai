@@ -1,15 +1,15 @@
 /**
- * Connect DeepSeek model route settings to `ctx.deepseekAuth` the way the route plugins do. It reimplements their
+ * Connect ss200052 model route settings to `ctx.deepseekAuth` the way the route plugins do. It reimplements their
  * connection over the plugins' config resolvers, so `composition.spec.ts`, which boots the real route plugins through
  * the Loader, is what covers the production path.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-deepseek-auth'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { Config as AccountConfig } from '@deepseek-ai/dsh-llm-deepseek-account'
-import { plainAccountOptions, resolveAccountOptions } from '@deepseek-ai/dsh-llm-deepseek-account/src/config.ts'
-import { Config as OfficialConfig } from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import { plainOptions, resolveAdapterOptions } from '@deepseek-ai/dsh-llm-deepseek-api-key/src/config.ts'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-deepseek-auth'
+import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
+import { Config as AccountConfig } from '@ss200052/genhai-llm-deepseek-account'
+import { plainAccountOptions, resolveAccountOptions } from '@ss200052/genhai-llm-deepseek-account/src/config.ts'
+import { Config as OfficialConfig } from '@ss200052/genhai-llm-deepseek-api-key'
+import { plainOptions, resolveAdapterOptions } from '@ss200052/genhai-llm-deepseek-api-key/src/config.ts'
 
 /** One model route row. */
 export interface RouteRow {

@@ -7,7 +7,7 @@ using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
-using DeepSeek.Cua.Animations;
+using ss200052.Cua.Animations;
 using Forms = System.Windows.Forms;
 
 internal static class OverlayChecks
@@ -58,7 +58,7 @@ internal static class OverlayChecks
         Win32.SetThreadDpiAwarenessContext(-4);
         using var target = new Forms.Form
         {
-            Text = "DSH overlay check target",
+            Text = "GENHAI overlay check target",
             FormBorderStyle = Forms.FormBorderStyle.None,
             StartPosition = Forms.FormStartPosition.Manual,
             Location = new System.Drawing.Point(200, 200),
@@ -97,7 +97,7 @@ internal static class OverlayChecks
             for (var end = clock.Elapsed.TotalSeconds + seconds; clock.Elapsed.TotalSeconds < end; Thread.Sleep(15))
             {
                 Forms.Application.DoEvents();
-                samples.Add(new(clock.Elapsed.TotalSeconds, Overlay(process.Id, "DSH window border"), Overlay(process.Id, "DSH window pointer") != null));
+                samples.Add(new(clock.Elapsed.TotalSeconds, Overlay(process.Id, "GENHAI window border"), Overlay(process.Id, "GENHAI window pointer") != null));
             }
             return samples;
         }

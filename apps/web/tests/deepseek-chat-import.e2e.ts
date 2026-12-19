@@ -1,5 +1,5 @@
 /**
- * Web snapshot: the shipped Web composition stores a synthetic DeepSeek chat
+ * Web snapshot: the shipped Web composition stores a synthetic ss200052 chat
  * export as Sessions through the owner upload route, and one imported Session
  * continues with one recorded model turn. The committed Session is the imported
  * history the model receives: the newest-leaf branch, reasoning, the
@@ -7,8 +7,8 @@
  * round is left out entirely. The import records no agent preset, so the
  * composer offers the choice and the continued turn records the preset it
  * runs under.
- * Record: DSH_SNAPSHOT=record writes the current Session generation; a keyless
- * DSH_SNAPSHOT=refresh then writes the system-prompt and tool-schema pins.
+ * Record: GENHAI_SNAPSHOT=record writes the current Session generation; a keyless
+ * GENHAI_SNAPSHOT=refresh then writes the system-prompt and tool-schema pins.
  */
 import { readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { strToU8, zipSync } from 'fflate'
 import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFailed } from 'vitest'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
 import {
   assertFixtureInventory, fixtureUserPrompts, launchWebScaffold, recordFixture, selectedSessionFixture,
   watchConsole, webSnapshotMode, type WebScaffold,
@@ -120,7 +120,7 @@ async function importArchive(scaffold: WebScaffold, workspaceId: string): Promis
   return outcomes[0]!.outcome
 }
 
-it('continues a Session imported from a DeepSeek chat export with one model turn', async () => {
+it('continues a Session imported from a ss200052 chat export with one model turn', async () => {
   if (MODE !== 'record') {
     expect(fixtureUserPrompts(await readFile(await selectedSessionFixture(FIXTURE), 'utf8')).at(-1)).toBe(PROMPT)
   }

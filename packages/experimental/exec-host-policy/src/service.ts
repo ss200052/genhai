@@ -7,15 +7,15 @@
  * @module
  */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { WorkingDirectoryHost, WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import { Service, type Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { HarnessError } from '@ss200052/genhai-llm'
+import type { Session } from '@ss200052/genhai-session'
+import type { WorkingDirectoryHost, WorkingDirectoryService } from '@ss200052/genhai-working-directory'
 import type { ExecHostAliases } from './aliases.ts'
 import { sameMachine, type AllowedHost, type ExecHostSelection } from './selection.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     execHostPolicy: ExecHostPolicyService
   }

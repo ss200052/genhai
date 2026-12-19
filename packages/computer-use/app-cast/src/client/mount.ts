@@ -1,15 +1,15 @@
 /** Automatically show live previews of the on-screen Session's CUA windows in floating panels above the application. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { Context } from '@ss200052/cordis'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
+import type { TypertRemoteContribution } from '@ss200052/genhai-typert-protocol'
+import type { ConnectionHandle } from '@ss200052/genhai-client-connection/client'
+import type {} from '@ss200052/genhai-api-remotes/client'
+import type {} from '@ss200052/genhai-client-ui-layout/client'
+import type {} from '@ss200052/genhai-client-ui-sidebar-right/client'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type {} from '@ss200052/genhai-client-locale/client'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
+import type {} from '@ss200052/genhai-frame-forwarding/client'
 import type { AppCastOverlayData, AppCastId, AppCastState } from '../types.ts'
 import { frameAttacher, type AttachDisplay } from './display.ts'
 import { FloatLayer } from './FloatLayer.tsx'
@@ -26,7 +26,7 @@ export interface OverlayOwner {
   readonly frameRate: number
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotMap {
     /** A provider renders its latest snapshot in the preview, above video and below panel controls. */
     'app-cast.overlay': {
@@ -77,7 +77,7 @@ function viewportBounds(): FloatBounds {
   if (root.hasAttribute('data-windows-titlebar')) {
     // Desktop publishes the caption height in pixels on the root's inline style.
     const caption = root.hasAttribute('data-fullscreen')
-      ? 0 : Number.parseFloat(root.style.getPropertyValue('--dsh-windows-titlebar-height'))
+      ? 0 : Number.parseFloat(root.style.getPropertyValue('--genhai-windows-titlebar-height'))
     top = (Number.isNaN(caption) ? 0 : caption) + CAPTION_CLEARANCE
   }
   return { top, width: window.innerWidth, height: window.innerHeight }

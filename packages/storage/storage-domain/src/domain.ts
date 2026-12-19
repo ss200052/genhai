@@ -2,11 +2,11 @@
  * Serialize writes per domain. Commit to storage before changing memory or notifying observers. An unknown
  * storage outcome blocks reads and writes until close.
  * @see [Observable behavior and failures](../README.md#observable-behavior-and-failures)
- * @module @deepseek-ai/dsh-storage-domain/src/domain
+ * @module @ss200052/genhai-storage-domain/src/domain
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { StorageError, type KvUnit } from '@deepseek-ai/dsh-storage'
+import type { Context } from '@ss200052/cordis'
+import { StorageError, type KvUnit } from '@ss200052/genhai-storage'
 import { DomainError } from './error.ts'
 import type { DomainSpec, DomainGlobalSpec, TableKeyOf, TableValueOf } from './spec.ts'
 import type { DomainChanged } from './events.ts'

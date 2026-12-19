@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import type { TurnEndReason } from '@deepseek-ai/dsh-session'
-import { foldConsumedWork, foldConsumedWorkForEvent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@ss200052/cordis'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { type SessionId } from '@ss200052/genhai-session'
+import type { Session } from '@ss200052/genhai-session-store'
+import type { TurnEndReason } from '@ss200052/genhai-session'
+import { foldConsumedWork, foldConsumedWorkForEvent } from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import { createUnpublishedSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
 
 /** One pending message, as the inbox records it. */
 function message(text: string) {

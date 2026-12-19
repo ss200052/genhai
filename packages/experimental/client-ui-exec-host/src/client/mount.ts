@@ -2,16 +2,16 @@
  * The sidebar header action that adds a folder on another machine, the mark of the New Session workspace control,
  * and the Session panel row, over the generated `execHostOption` Remote.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-api-remotes/client'
+import type {} from '@ss200052/genhai-client-locale/client'
+import type { SnapshotStore } from '@ss200052/genhai-client-store'
+import type {} from '@ss200052/genhai-client-ui-conversation/client'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type {} from '@ss200052/genhai-client-ui-session-panel/client'
 // Type-only: the header action list's declaration.
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { RemoteError, remoteErrorOf, type TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@ss200052/genhai-client-ui-workspace/client'
+import { RemoteError, remoteErrorOf, type TypertRemoteContribution } from '@ss200052/genhai-typert-protocol'
 import type { ExecHostOptionHost } from '../types.ts'
 import { AddRemoteWorkspace, type AddRemoteWorkspaceFace } from './AddRemoteWorkspace.tsx'
 import { ExecHostMark } from './ExecHostMark.tsx'

@@ -1,5 +1,5 @@
-import { BrandWordmark, FishLogo } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SidebarBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import { BrandWordmark, FishLogo } from '@ss200052/genhai-client-ui-primitives/client'
+import type { SidebarBrandMarkOwnerProps } from '@ss200052/genhai-client-ui-sidebar/client'
 
 /**
  * Render the official mark with the presentation requested by its host surface.

@@ -5,8 +5,8 @@ import {
   IconApiOutlineRegular,
   IconChevronRightOutlineRegular,
   Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 import type { CompactionSummaryNode } from '../contract/snapshot.ts'
 import a11yCss from './accessibility.module.css'

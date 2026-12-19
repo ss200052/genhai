@@ -1,6 +1,6 @@
 /** This page's client plugin synchronization failures with a retry action. */
 import type { ReactNode } from 'react'
-import type { ClientEntryState } from '@deepseek-ai/dsh-client-modules/client'
+import type { ClientEntryState } from '@ss200052/genhai-client-modules/client'
 import { FailureNotice } from './FailureNotice.tsx'
 import type { Translate } from './presentation.ts'
 import css from './PluginManagerPage.module.css'

@@ -8,11 +8,11 @@
  * on the `end` change (or at {@link ImOutputRegistry.dispose}). One session's steps are serialized, so a renderer
  * never sees an `update` before its `begin` or after its `end`.
  */
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import type {
   ButtonEvent, CheckEvent, Fragment, SelectEvent, Session, StreamOptions,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+} from '@ss200052/cordis-plugin-im-core'
+import type { SessionId } from '@ss200052/genhai-session'
 import {
   ImChatKey, ImMessageKey,
   type ImActivity, type ImActivityChange, type ImButtonEvent, type ImChat, type ImCheckEvent,

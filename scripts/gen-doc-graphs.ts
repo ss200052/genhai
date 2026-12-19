@@ -10,9 +10,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import ts from 'typescript'
-import { projectCordisCatalog } from '@deepseek-ai/dsh-typert-generator'
+import { projectCordisCatalog } from '@ss200052/genhai-typert-generator'
 import { CORDIS_CATALOG_POLICY } from './gen-cordis-catalog.ts'
-import type { EventEntry, ServiceEntry } from '@deepseek-ai/dsh-typert-generator'
+import type { EventEntry, ServiceEntry } from '@ss200052/genhai-typert-generator'
 import {
   collectPackageGraph,
   escapeMermaidLabel as escLabel,
@@ -141,9 +141,9 @@ const SERVICE_ROLES: ServiceRole[] = [
   {
     key: 'deepseekChatImport',
     pkg: 'deepseek-chat-import',
-    title: 'DeepSeek chat export import',
+    title: 'ss200052 chat export import',
     mode: 'service',
-    note: 'Serves the owner-only routes that import each conversation of a DeepSeek chat export as a Session, from an upload or from the signed-in account, '
+    note: 'Serves the owner-only routes that import each conversation of a ss200052 chat export as a Session, from an upload or from the signed-in account, '
       + 'and the limits the browser reads first.',
   },
   {
@@ -267,7 +267,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Launcher-owned profile data',
     mode: 'core',
     consumers: ['plugin-manager'],
-    note: 'The dsh launcher supplies data-only profile locations and composition inputs; reload scheduling belongs to dsh-hmr.',
+    note: 'The genhai launcher supplies data-only profile locations and composition inputs; reload scheduling belongs to genhai-hmr.',
   },
   {
     key: 'connection',
@@ -432,7 +432,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Adapters register provider implementations; the loop and compaction call the provider-neutral stream service.',
   },
   {
-    key: 'sessionLogDeepSeek',
+    key: 'sessionLogss200052',
     pkg: 'session-log-deepseek',
     title: 'Session-log upload policy',
     mode: 'core',
@@ -442,7 +442,7 @@ const SERVICE_ROLES: ServiceRole[] = [
   {
     key: 'deepseekLlmApiExtensions',
     pkg: 'deepseek-llm-api-extensions',
-    title: 'Official DeepSeek request extensions',
+    title: 'Official ss200052 request extensions',
     mode: 'seam',
     implementations: ['session-log-deepseek', 'plugin-package-inventory-deepseek'],
     consumers: ['llm-deepseek'],
@@ -599,7 +599,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Runtime type registry',
     mode: 'core',
     consumers: ['typert-loader', 'api-gateway'],
-    note: 'Plugins register live zod contributions directly or through dsh-typert-loader; the API gateway consumes invocation descriptors and providers, while other runtime consumers query schemas and reflection metadata at their own edges.',
+    note: 'Plugins register live zod contributions directly or through genhai-typert-loader; the API gateway consumes invocation descriptors and providers, while other runtime consumers query schemas and reflection metadata at their own edges.',
   },
   {
     key: 'typertGateway',
@@ -673,20 +673,20 @@ const SERVICE_ROLES: ServiceRole[] = [
   {
     key: 'deepseekAccount',
     pkg: 'deepseek-account',
-    title: 'DeepSeek account',
+    title: 'ss200052 account',
     mode: 'service',
     implementations: [],
     consumers: ['deepseek-auth', 'llm-deepseek-account'],
-    note: 'The Host owns browser authorization and local credentials and releases per-request credentials to DeepSeek request authentication; the account model route registers its running-task report, and UI consumers receive state without tokens.',
+    note: 'The Host owns browser authorization and local credentials and releases per-request credentials to ss200052 request authentication; the account model route registers its running-task report, and UI consumers receive state without tokens.',
   },
   {
     key: 'deepseekAuth',
     pkg: 'deepseek-auth',
-    title: 'DeepSeek request authentication',
+    title: 'ss200052 request authentication',
     mode: 'service',
     implementations: [],
     consumers: ['llm-deepseek-account', 'llm-deepseek-api-key', 'web-deepseek-api', 'web-search-deepseek'],
-    note: 'Every DeepSeek API consumer names the credential kinds its API accepts; the service orders the API key and the account sign-in by billing, binds each to its deployment, and releases request headers.',
+    note: 'Every ss200052 API consumer names the credential kinds its API accepts; the service orders the API key and the account sign-in by billing, binds each to its deployment, and releases request headers.',
   },
   {
     key: 'authorization',
@@ -900,7 +900,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Concrete loop driver',
     mode: 'bundle',
     consumers: ['base', 'sdk-minimal'],
-    note: 'The one concrete loop plugin; extension packages depend on dsh-agent events and services, not on this package.',
+    note: 'The one concrete loop plugin; extension packages depend on genhai-agent events and services, not on this package.',
   },
   {
     key: 'mcpManager',
@@ -970,7 +970,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Managed bash environment registry',
     mode: 'core',
     consumers: ['tool-bash', 'tool-pwsh'],
-    note: 'Plugins declare effect-scoped DSH_* facts; each shell tool collects one trusted snapshot per execution and its executor rebuilds the namespace.',
+    note: 'Plugins declare effect-scoped GENHAI_* facts; each shell tool collects one trusted snapshot per execution and its executor rebuilds the namespace.',
   },
   {
     key: 'terminals',
@@ -1049,7 +1049,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     pkg: 'subagent',
     title: 'Subagent provider and continuation service',
     mode: 'seam',
-    implementations: ['subagent-spawn-in-process', 'subagent-fork-in-process', 'subagent-acp', 'subagent-codex', 'subagent-claude-code', 'subagent-dsh-sdk'],
+    implementations: ['subagent-spawn-in-process', 'subagent-fork-in-process', 'subagent-acp', 'subagent-codex', 'subagent-claude-code', 'subagent-genhai-sdk'],
     consumers: ['tool-subagent', 'tool-subagent-control'],
     note: 'Providers prepare local children or execute external tasks. One activation manager owns both lifecycles. The delegation tool selects a backend, and control tools deliver local follow-ups.',
   },
@@ -1143,7 +1143,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Served Web GUI',
     mode: 'core',
     consumers: ['harness-dev-context'],
-    note: 'The web-runtime row advertises one URL for its Web GUI: the configured publicUrl, otherwise the listener origin; DSH_WEB_URL, the startup URL, and harness-dev-context read the same value.',
+    note: 'The web-runtime row advertises one URL for its Web GUI: the configured publicUrl, otherwise the listener origin; GENHAI_WEB_URL, the startup URL, and harness-dev-context read the same value.',
   },
   {
     key: 'config',
@@ -1160,7 +1160,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     title: 'Client plugin graph host',
     mode: 'core',
     consumers: ['client-hmr'],
-    note: 'Composes the __DSH_BOOT__ entry graph from an incremental dsh.client scan, serves plugin bundles, and notifies rebuilt/graph-changed subscribers.',
+    note: 'Composes the __GENHAI_BOOT__ entry graph from an incremental genhai.client scan, serves plugin bundles, and notifies rebuilt/graph-changed subscribers.',
   },
   {
     key: 'webhookRuntime',
@@ -1330,11 +1330,11 @@ function stripYamlScalar(value: string): string {
 }
 
 const BASE_COMPOSITION = {
-  id: 'dsh_base',
-  title: 'DSH Base Composition',
+  id: 'genhai_base',
+  title: 'GENHAI Base Composition',
   label: 'packages/bundle/base/cordis.patch.yml',
   config: 'packages/bundle/base/cordis.patch.yml',
-  summary: 'The dsh-base bundle patch shared by the web, headless, sdk, sdk-preset, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.',
+  summary: 'The genhai-base bundle patch shared by the web, headless, sdk, sdk-preset, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.',
 }
 
 type AppExample = typeof BASE_COMPOSITION
@@ -1917,7 +1917,7 @@ function renderLifecycle(): string {
     '',
     'The `assistant/message` event records every successful provider call, including content-less and `max-tokens` finishes, and embeds the exact compact timed stream. Empty content stays out of derived history. A failed, retried, cancelled, or stream-error attempt that reaches settlement without a surface message records its stream as `assistant/attempt`. Live `agent/assistant-stream` chunk frames are transient; replay reads either durable settlement, and a hard process loss before settlement leaves no durable attempt stream.',
     '',
-    '`dsh-compaction-basic` uses `agent/pre-step` for pressure before request derivation and `agent/request-error` only for canonical context overflow. Once either trigger qualifies, optional tool-result pruning runs before summary selection. Recovery runs within the open step and retries only when pruning or summarization advances the surface replacement generation; otherwise the original request error remains authoritative. Each retry prepares its call and reconciles the retained rendered assembly before request derivation, without repeating assembly, pre-step, or user admission.',
+    '`genhai-compaction-basic` uses `agent/pre-step` for pressure before request derivation and `agent/request-error` only for canonical context overflow. Once either trigger qualifies, optional tool-result pruning runs before summary selection. Recovery runs within the open step and retries only when pruning or summarization advances the surface replacement generation; otherwise the original request error remains authoritative. Each retry prepares its call and reconciles the retained rendered assembly before request derivation, without repeating assembly, pre-step, or user admission.',
     '',
     'The returned `agent/pre-step` decision is authoritative; listeners wrapping `next()` preserve downstream messages and `startsRequestSeries` unless replacement is intentional. Steering and injected context pass through the same waterfall after a later claim operation takes their next-step batch.',
     '',

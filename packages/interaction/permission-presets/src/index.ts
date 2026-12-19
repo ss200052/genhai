@@ -2,30 +2,30 @@
  * Records preset intent even when two presets share settings. Write changed sandbox and approval values
  * through their own setters. Session-only presets cannot become defaults.
  * @see [Write path](../README.md#write-path)
- * @module dsh-permission-presets
+ * @module genhai-permission-presets
  */
-import type {} from '@deepseek-ai/dsh-settings'
-import type {} from '@deepseek-ai/dsh-agent'
+import type {} from '@ss200052/genhai-settings'
+import type {} from '@ss200052/genhai-agent'
 
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@ss200052/cordis'
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandDefinitionId } from '@deepseek-ai/dsh-commands/types'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CommandDefinitionId } from '@ss200052/genhai-commands/types'
+import z from '@ss200052/schemastery'
 import { z as zod } from 'zod'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { SANDBOX_MODES, setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type { Session, SessionEvent } from '@ss200052/genhai-session'
+import type { SandboxMode } from '@ss200052/genhai-sandbox'
+import { SANDBOX_MODES, setSandboxMode } from '@ss200052/genhai-sandbox-policy'
 // Side-effect type import: declaration-merges `ctx.shell` (the capability fact
 // `sandboxMode` this service reads), without a value dependency on the seam.
-import type {} from '@deepseek-ai/dsh-shell'
-import type { ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
-import { APPROVAL_POLICIES, setApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
+import type {} from '@ss200052/genhai-shell'
+import type { ApprovalPolicy } from '@ss200052/genhai-user-approval'
+import { APPROVAL_POLICIES, setApprovalPolicy } from '@ss200052/genhai-user-approval'
 // Type-only: resolves the required projection service and optional settings/command children.
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-commands'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import type {} from '@ss200052/genhai-commands'
 import type {
   PermissionCatalog,
   PermissionPresetSetRequest,
@@ -35,13 +35,13 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     permissionPresets: PermissionPresetService
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /**
      * Records the selected preset as durable, log-only user intent. The knob
@@ -268,7 +268,7 @@ export class PermissionPresetService extends TypertRemoteService {
     // activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-permission-presets'),
+        definitionId: brandString<CommandDefinitionId>('@ss200052/genhai-permission-presets'),
         name: 'permission',
         description: 'Switch the permission preset (sandbox mode + approval policy)',
         input: { hint: '<preset>' },

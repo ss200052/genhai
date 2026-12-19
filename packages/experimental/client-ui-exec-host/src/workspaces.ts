@@ -10,8 +10,8 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, realpath } from 'node:fs/promises'
 import { join, sep } from 'node:path'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { withFileLock, writeFileAtomic } from '@ss200052/genhai-atomic-write'
+import { HarnessError } from '@ss200052/genhai-error'
 
 /** Longest placeholder name in UTF-8 bytes; common file systems accept 255. */
 const MAX_NAME_BYTES = 120

@@ -2,12 +2,12 @@
 
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@ss200052/cordis'
+import { SessionId } from '@ss200052/genhai-session'
+import { createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
+import type {} from '@ss200052/genhai-session-title'
+import type {} from '@ss200052/genhai-storage-domain'
+import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@ss200052/genhai-workspace'
 
 /** Loader fixture identity. */
 export const name = 'session-list-seed'
@@ -22,7 +22,7 @@ export const inject = ['sessions', 'sessionPersistence', 'storageDomain']
  */
 export async function apply(ctx: Context): Promise<void> {
   const cwd = process.cwd()
-  const emptyPath = join(cwd, '.dsh', 'empty-workspace')
+  const emptyPath = join(cwd, '.genhai', 'empty-workspace')
   await mkdir(emptyPath, { recursive: true })
   const alpha = await createLiveSession(ctx, { id: SessionId('list-alpha'), meta: { cwd, createdAt: 1_000 } })
   alpha.append('session/title', { title: 'Alpha', messageSeqs: [], source: { kind: 'user' } })

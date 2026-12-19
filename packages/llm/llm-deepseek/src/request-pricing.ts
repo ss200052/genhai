@@ -1,19 +1,19 @@
 /**
- * Provider-side request-image pricing for DeepSeek routes: prices every
+ * Provider-side request-image pricing for ss200052 routes: prices every
  * retained surface occurrence at its per-model request target with
  * the published vision-token accounting, and every occurrence the surface
  * marks offloaded as its placeholder text. Consumed synchronously by the
  * token meter through `LlmAdapter.imageRequestPricing`; provider usage
  * remains the authoritative anchor for completed requests.
  *
- * @module dsh-llm-deepseek/request-pricing
+ * @module genhai-llm-deepseek/request-pricing
  */
 
 import { MAX_IMAGE_BYTES } from './defaults.ts'
-import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@deepseek-ai/dsh-llm'
-import type { ImageAttachmentAccessResolver, ImageBlock, LlmImageRequestPrice, LlmImageRequestPricing } from '@deepseek-ai/dsh-llm'
-import { longEdgeDimensions, requestImageDimensions } from '@deepseek-ai/dsh-attachment'
-import type { ImageAttachmentRef, ImageRequestTarget } from '@deepseek-ai/dsh-attachment'
+import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@ss200052/genhai-llm'
+import type { ImageAttachmentAccessResolver, ImageBlock, LlmImageRequestPrice, LlmImageRequestPricing } from '@ss200052/genhai-llm'
+import { longEdgeDimensions, requestImageDimensions } from '@ss200052/genhai-attachment'
+import type { ImageAttachmentRef, ImageRequestTarget } from '@ss200052/genhai-attachment'
 import { deepSeekImageTokens, deepSeekRequestImageDimensions } from './image-tokens.ts'
 import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 
@@ -32,7 +32,7 @@ export const DEFAULT_REQUEST_IMAGE_TARGET_BYTES = 2 * 1024 * 1024
 export const REQUEST_IMAGE_MAX_DIMENSION = 4096
 
 /**
- * Resolve the encoded-byte target one DeepSeek model route applies to every request image.
+ * Resolve the encoded-byte target one ss200052 model route applies to every request image.
  * @param model - Advertised model route and its optional image overrides.
  * @returns the route's encoded-byte target.
  * @internal
@@ -74,7 +74,7 @@ function textOnlyPrice(block: ImageBlock): LlmImageRequestPrice {
 }
 
 /**
- * Build the request-image pricing for one DeepSeek route from a validated
+ * Build the request-image pricing for one ss200052 route from a validated
  * connection snapshot. Uncatalogued and text-only models price every
  * occurrence as its deterministic text substitution; image-capable models
  * price an offloaded occurrence as its placeholder text and a retained one by

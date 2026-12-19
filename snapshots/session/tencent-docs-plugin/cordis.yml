@@ -4,9 +4,9 @@
 
 - insert:
     - id: mcp-manager
-      name: '@deepseek-ai/dsh-mcp-manager'
+      name: '@ss200052/genhai-mcp-manager'
       inject: [credentials, mcpResources]
     - id: tencent-docs
-      name: '@deepseek-ai/dsh-tencent-docs'
+      name: '@ss200052/genhai-tencent-docs'
       config:
-        url: !!js process.env.DSH_MCP_DEMO_URL
+        url: !!js process.env.GENHAI_MCP_DEMO_URL

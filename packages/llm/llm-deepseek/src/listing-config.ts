@@ -1,7 +1,7 @@
 /** Configuration of a route that follows a `/models` listing: cache timing and its validation. */
-import type { Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import type { Volatile } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
 
 /** Default deadline of one model-listing request and of a first-use wait. */
 export const DEFAULT_MODELS_TIMEOUT_MS = 5_000

@@ -2,16 +2,16 @@
  * Defines storage for oversized text. Backends return a locator and retrieval instructions. Callers own
  * retention limits and tool-result replacement.
  * @see [Ownership and boundaries](../README.md#ownership-and-boundaries)
- * @module @deepseek-ai/dsh-spill
+ * @module @ss200052/genhai-spill
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@ss200052/cordis'
 import type { SaveTextSpill, SpillRef } from './types.ts'
 
 export { SpillLocator } from './types.ts'
 export type { SaveTextSpill, SpillOwner, SpillRef, SpillSource } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     spillStore: SpillStore
   }

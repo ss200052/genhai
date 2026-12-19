@@ -2,11 +2,11 @@
  * Replaces owner-local image URLs on viewer pages with authorized object URLs. Restore the original source
  * on refusal so the page retains its normal failure state.
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/viewer-images
+ * @module @ss200052/genhai-experimental-liveshare/src/client/viewer-images
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
+import type { Context as ClientContext } from '@ss200052/cordis'
+import type { ConnectionHandle } from '@ss200052/genhai-client-connection/client'
 import { VIEWER_IMAGE_ENDPOINT, type ViewerAssetBody, type ViewerImageRequest } from '../viewer-channel.ts'
 
 export const name = 'liveshare-viewer-images'

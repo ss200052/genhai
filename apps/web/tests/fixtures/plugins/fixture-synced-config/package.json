@@ -9,9 +9,9 @@
     "./client": "./client.js"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "*"
+    "@ss200052/schemastery": "*"
   },
-  "dsh": {
+  "genhai": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },

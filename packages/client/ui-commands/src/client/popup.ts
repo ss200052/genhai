@@ -3,10 +3,10 @@
  * validate the draft before consuming the command token.
  * @see [Kinds and decorations](../../README.md#kinds-and-decorations)
  */
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { TokenSpan } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { SnapshotStore } from '@ss200052/genhai-client-store'
+import type { TokenSpan } from '@ss200052/genhai-client-ui-input-trigger/client'
+import { TextSearchIndex } from '@ss200052/genhai-util-text-search'
 import type { PopupSearchLabels, PopupSelectSpec, SelectOption } from './contract.ts'
 import { groupOptions } from './option-groups.ts'
 

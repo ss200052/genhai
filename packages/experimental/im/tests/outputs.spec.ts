@@ -1,11 +1,11 @@
 /** Output renderer registry: begin/update/end lifecycle, eligibility, io attribution and button routing. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createThreadChat } from '@deepseek-ai/cordis-plugin-im-core'
-import { createTextMode, mountFakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import { Context } from '@ss200052/cordis'
+import { createThreadChat } from '@ss200052/cordis-plugin-im-core'
+import { createTextMode, mountFakeAdapter } from '@ss200052/cordis-plugin-im-core/src/testing.ts'
+import { SessionId } from '@ss200052/genhai-session'
+import Storage from '@ss200052/genhai-storage'
+import { DomainFacility } from '@ss200052/genhai-storage-domain'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import {
   ImChatKey, ImMessageKey, ImSourceId,
@@ -368,11 +368,11 @@ describe('ImOutputRegistry buttons', () => {
     harness.sender.owners.set(message.key, hosted.sessionId)
 
     // The registry subscribes `interaction/button` itself.
-    harness.ctx.emit('interaction/button', click('dsh:more', { message: 'm1', data: 'payload', values: { field: 'v' } }))
+    harness.ctx.emit('interaction/button', click('genhai:more', { message: 'm1', data: 'payload', values: { field: 'v' } }))
     await flush()
     expect(harness.buttons).toHaveLength(1)
     expect(harness.buttons[0]).toMatchObject({
-      id: 'dsh:more',
+      id: 'genhai:more',
       data: 'payload',
       values: { field: 'v' },
       chat: chatOf(),
@@ -391,7 +391,7 @@ describe('ImOutputRegistry buttons', () => {
     harness.ctx.on('im/button', () => { throw new Error('button listener boom') })
     harness.ctx.on('im/select', () => { throw new Error('select listener boom') })
 
-    harness.ctx.emit('interaction/button', click('dsh:plain'))
+    harness.ctx.emit('interaction/button', click('genhai:plain'))
     harness.ctx.emit('interaction/select', pick('sel-size', ['l']))
     await flush()
     expect(warn.mock.calls.some(([fmt]) => String(fmt).includes('IM button click was not handled'))).toBe(true)
@@ -404,12 +404,12 @@ describe('ImOutputRegistry buttons', () => {
     harness.host({ output: 'probe' })
     harness.sources.set('team', { id: 'team', bot: BOT.id, writable: true, store: 'all', users: ['another-user'] })
 
-    harness.registry.button(click('dsh:plain'))
+    harness.registry.button(click('genhai:plain'))
     expect(harness.buttons).toEqual([])
 
     // The sender the rule admits reaches the host again.
     harness.sources.set('team', { id: 'team', bot: BOT.id, writable: true, store: 'all', users: ['user-1'] })
-    harness.registry.button(click('dsh:plain'))
+    harness.registry.button(click('genhai:plain'))
     expect(harness.buttons).toHaveLength(1)
   })
 
@@ -419,7 +419,7 @@ describe('ImOutputRegistry buttons', () => {
     // The chat record outlives the rule in `im_messages`; the click must not fall through to "no allowlist".
     harness.sources.delete('team')
 
-    harness.registry.button(click('dsh:plain'))
+    harness.registry.button(click('genhai:plain'))
     expect(harness.buttons).toEqual([])
   })
 
@@ -430,11 +430,11 @@ describe('ImOutputRegistry buttons', () => {
     // record stays in `im_messages`, but the old chat's members must not keep pressing the session's controls.
     harness.sources.set('team', { id: 'team', bot: BOT.id, writable: true, store: 'all', chats: ['elsewhere'] })
 
-    harness.registry.button(click('dsh:plain'))
+    harness.registry.button(click('genhai:plain'))
     expect(harness.buttons).toEqual([])
 
     harness.sources.set('team', { id: 'team', bot: BOT.id, writable: true, store: 'all', chats: [chatOf().ref.id] })
-    harness.registry.button(click('dsh:plain'))
+    harness.registry.button(click('genhai:plain'))
     expect(harness.buttons).toHaveLength(1)
   })
 
@@ -442,14 +442,14 @@ describe('ImOutputRegistry buttons', () => {
     const harness = booted()
     harness.host({ output: 'probe' })
 
-    harness.registry.button(click('dsh:plain'))
+    harness.registry.button(click('genhai:plain'))
     expect(harness.buttons).toHaveLength(1)
     expect(harness.buttons[0]?.message).toBeUndefined()
     expect(harness.buttons[0]?.session).toBeUndefined()
     expect(harness.buttons[0]?.data).toBeUndefined()
 
     // A click in a chat this host does not know is invisible.
-    harness.registry.button(click('dsh:plain', { chat: 'elsewhere' }))
+    harness.registry.button(click('genhai:plain', { chat: 'elsewhere' }))
     expect(harness.buttons).toHaveLength(1)
     // An envelope without a button is not a click.
     harness.registry.button(noClick())
@@ -464,7 +464,7 @@ describe('ImOutputRegistry buttons', () => {
     harness.sender.owners.set(key, hosted.sessionId)
     harness.sender.ownerChats.set(key, chatOf().key)
 
-    harness.registry.button(click('dsh:stop', { message: 'm-resumed' }))
+    harness.registry.button(click('genhai:stop', { message: 'm-resumed' }))
     expect(harness.buttons).toHaveLength(1)
     expect(harness.buttons[0]?.message).toBeUndefined()
     expect(harness.buttons[0]?.session).toBe(hosted.sessionId)
@@ -485,7 +485,7 @@ describe('ImOutputRegistry buttons', () => {
     const threadKey = ImMessageKey(BOT.id, 'm-live-thread')
     harness.sender.owners.set(threadKey, hosted.sessionId)
     harness.sender.ownerChats.set(threadKey, threadChat.key)
-    harness.registry.button(click('dsh:stop', { message: 'm-live-thread', chat: group.ref.id }))
+    harness.registry.button(click('genhai:stop', { message: 'm-live-thread', chat: group.ref.id }))
     expect(harness.buttons).toHaveLength(2)
     expect(harness.buttons[1]?.chat.key).toBe(threadChat.key)
     expect(harness.buttons[1]?.message).toBeUndefined()
@@ -497,19 +497,19 @@ describe('ImOutputRegistry buttons', () => {
     const otherKey = ImMessageKey(BOT.id, 'm-other-chat')
     harness.sender.owners.set(otherKey, hosted.sessionId)
     harness.sender.ownerChats.set(otherKey, otherChat.key)
-    harness.registry.button(click('dsh:stop', { message: 'm-other-chat' }))
+    harness.registry.button(click('genhai:stop', { message: 'm-other-chat' }))
     expect(harness.buttons).toHaveLength(3)
     expect(harness.buttons[2]?.session).toBeUndefined()
 
     const unknownChatKey = ImMessageKey(BOT.id, 'm-unknown-chat')
     harness.sender.owners.set(unknownChatKey, hosted.sessionId)
     harness.sender.ownerChats.set(unknownChatKey, ImChatKey(BOT.id, 'missing'))
-    harness.registry.button(click('dsh:stop', { message: 'm-unknown-chat' }))
+    harness.registry.button(click('genhai:stop', { message: 'm-unknown-chat' }))
     expect(harness.buttons).toHaveLength(4)
     expect(harness.buttons[3]?.session).toBeUndefined()
 
     // An unstored message id with no sender attribution resolves to the interaction chat without a session owner.
-    harness.registry.button(click('dsh:stop', { message: 'm-unattributed' }))
+    harness.registry.button(click('genhai:stop', { message: 'm-unattributed' }))
     expect(harness.buttons).toHaveLength(5)
     expect(harness.buttons[4]?.message).toBeUndefined()
     expect(harness.buttons[4]?.session).toBeUndefined()
@@ -524,7 +524,7 @@ describe('ImOutputRegistry buttons', () => {
     harness.messages.set(ImMessageKey('fake:bot', 'REFIDX_shared'), foreignMsg)
     harness.sender.owners.set(foreignMsg.key, foreign.sessionId)
 
-    harness.registry.button(click('dsh:plain', { message: 'REFIDX_shared' }))
+    harness.registry.button(click('genhai:plain', { message: 'REFIDX_shared' }))
     expect(harness.buttons).toHaveLength(1)
     expect(harness.buttons[0]?.message).toBeUndefined()
     expect(harness.buttons[0]?.session).toBeUndefined()
@@ -560,10 +560,10 @@ describe('ImOutputRegistry buttons', () => {
     harness.sender.owners.set(cardMsg.key, worker.sessionId)
 
     // Lark `card.action.trigger` reports only the parent `open_chat_id` (`chat`), not the synthetic thread id.
-    harness.registry.button(click('dsh:approve', { message: 'om_card', chat: 'chat' }))
+    harness.registry.button(click('genhai:approve', { message: 'om_card', chat: 'chat' }))
     expect(harness.buttons).toHaveLength(1)
     expect(harness.buttons[0]).toMatchObject({
-      id: 'dsh:approve',
+      id: 'genhai:approve',
       chat: threadChat,
       message: cardMsg,
       session: worker.sessionId,

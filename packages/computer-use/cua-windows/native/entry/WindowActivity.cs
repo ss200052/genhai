@@ -1,8 +1,8 @@
 // Each connection owns expiring watches and a queue of confirmed hits that survives watch expiry.
 using System.Globalization;
-using DeepSeek.Cua.Protocol;
+using ss200052.Cua.Protocol;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal sealed class WindowActivity(Func<long> now)
 {

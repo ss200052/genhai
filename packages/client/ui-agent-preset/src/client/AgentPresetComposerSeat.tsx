@@ -5,12 +5,12 @@
  */
 
 import { useCallback, useEffect } from 'react'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the composer tool row).
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry/types'
+import type {} from '@ss200052/genhai-client-ui-conversation/client'
+import type {} from '@ss200052/genhai-agent-preset-registry/types'
 import type { AgentPresetSeatInjected } from './AgentPresetSeat.tsx'
 import { presetDisplayText } from './locales.ts'
 import { PresetPicker } from './PresetPicker.tsx'

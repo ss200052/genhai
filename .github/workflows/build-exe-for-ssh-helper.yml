@@ -26,9 +26,9 @@ concurrency:
   cancel-in-progress: ${{ !inputs.release }}
 
 env:
-  DSH_TELEMETRY_DISABLED: '1'
+  GENHAI_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  GENHAI_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.GENHAI_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 jobs:
   plan:

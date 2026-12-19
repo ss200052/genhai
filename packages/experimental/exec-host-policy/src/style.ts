@@ -1,6 +1,6 @@
 /** Execution-host styles and the host registry that offers the selected root's entries through one. @module */
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type { ToolDefinition, ToolExecutionInput, ToolHostId, ToolHostTarget, ToolRegistry } from '@deepseek-ai/dsh-tools'
+import type { ScopeKey } from '@ss200052/genhai-scope'
+import type { ToolDefinition, ToolExecutionInput, ToolHostId, ToolHostTarget, ToolRegistry } from '@ss200052/genhai-tools'
 import type { ExecHostAliases } from './aliases.ts'
 import { HostNotAllowedError, type AllowedHost } from './selection.ts'
 

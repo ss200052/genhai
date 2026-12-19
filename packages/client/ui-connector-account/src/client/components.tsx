@@ -4,10 +4,10 @@
  * account by key elsewhere. Each reads this browser's state and calls the Host through the injected callbacks.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Button, IconWarningOutlineRegular, Modal, StateDot, Tag, Toast, type StateDotState, type TagTone } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsRuntime, Translate } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { Button, IconWarningOutlineRegular, Modal, StateDot, Tag, Toast, type StateDotState, type TagTone } from '@ss200052/genhai-client-ui-primitives/client'
+import type { InjectFace, PropsRuntime, Translate } from '@ss200052/genhai-client-ui-slots/client'
+import type {} from '@ss200052/genhai-client-ui-plugin-manager/client'
+import { assertNever } from '@ss200052/genhai-util-values'
 import type { ConnectorAccountButton, ConnectorAccountCommand, ConnectorAccountConfirmation, ConnectorAccountEntry, ConnectorAccountPhase } from '../types.ts'
 import css from './ConnectorAccount.module.css'
 import type { ConnectorAccountKey } from './locales.ts'
@@ -79,7 +79,7 @@ function useAccountCommand(
   return { busy, linked, run }
 }
 
-/** Ask before an action that changes the account outside DSH; the dialog closes before it confirms. */
+/** Ask before an action that changes the account outside GENHAI; the dialog closes before it confirms. */
 function Confirm(props: {
   readonly t: Translate<ConnectorAccountKey>
   readonly title: string

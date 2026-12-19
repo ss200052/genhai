@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-im-connector-qq",
+  "name": "@ss200052/genhai-im-connector-qq",
   "description": "QQ official bots for the IM connector: the qq platform, QR-code bot binding and credential checks",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/experimental/im-connector-qq"
   },
   "type": "module",
@@ -32,25 +32,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-http": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-adapter-qq": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/dsh-im-connector": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-http": "workspace:~",
+    "@ss200052/cordis-plugin-im-adapter-qq": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/genhai-im-connector": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-http": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-adapter-qq": "workspace:~",
-    "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-im-connector": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/cordis-plugin-http": "workspace:~",
+    "@ss200052/cordis-plugin-im-adapter-qq": "workspace:~",
+    "@ss200052/cordis-plugin-im-core": "workspace:~",
+    "@ss200052/genhai-authorization": "workspace:*",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-im": "workspace:*",
+    "@ss200052/genhai-im-connector": "workspace:*",
+    "@ss200052/genhai-storage-domain": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@ss200052/schemastery": "workspace:~",
     "zod": "4.6.6"
   }
 }

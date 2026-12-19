@@ -7,14 +7,14 @@
 
 import { createHash } from 'node:crypto'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
+import { Context } from '@ss200052/cordis'
+import Http from '@ss200052/cordis-plugin-http'
 import {
   createThreadChat, normalize, PlatformError, Satori, type ChatRef, type MessageHandle, type SendContext,
   type SentPart, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import LarkBot, { Config, LarkApiError, type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
-import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
+} from '@ss200052/cordis-plugin-im-core'
+import LarkBot, { Config, LarkApiError, type LarkConfig } from '@ss200052/cordis-plugin-im-adapter-lark'
+import * as Markdown from '@ss200052/cordis-plugin-im-markdown'
 import {
   deleteSentPart, editMessagePayload, partKindOf, receiveIdTypeOf, replyPlan, sendMessagePayload, type LarkPayload,
 } from '../src/send.ts'

@@ -1,6 +1,6 @@
 /** Host Loader entry declaring the Models credential-onboarding choice; onboarding belongs to the Client. */
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import type { ModelsConfig } from './types.ts'
 
 /** Credential-onboarding choice synced to the browser. */

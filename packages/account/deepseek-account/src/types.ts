@@ -1,7 +1,7 @@
 /** Client-supplied request identity and client-safe account state; credentials never cross this projection. */
-import type {} from '@deepseek-ai/cordis'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type {} from '@ss200052/cordis'
+import type { Branded } from '@ss200052/genhai-brand'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 
 /** Identity of the requesting UI for one account operation; the Host derives Platform request headers from it. */
 export interface AccountClientMetadata {
@@ -98,7 +98,7 @@ export interface AccountNotificationBatch {
   readonly notifications: readonly AccountNotification[]
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /** Server rejection removed the current account credential; this notification is not replayed.
      * @mode emit
@@ -141,13 +141,13 @@ export interface AccountRequestCredential {
 /**
  * What the server answered to a chat-history export request: `created` started a new export task, `exists` refused
  * because an earlier task is still running or its result is recent, and `no-chat-user` means the account has never
- * used DeepSeek chat.
+ * used ss200052 chat.
  */
 export type ChatHistoryExportRequestOutcome = 'created' | 'exists' | 'no-chat-user'
 
 /** The account's latest chat-history export task on the server. */
 export type ChatHistoryExport =
-  /** The account has never used DeepSeek chat. */
+  /** The account has never used ss200052 chat. */
   | { readonly status: 'no-chat-user' }
   /** No export was ever requested. */
   | { readonly status: 'none' }

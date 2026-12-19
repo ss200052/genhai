@@ -1,21 +1,21 @@
 /** Subscribers share a read-only device directory for the current connection. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import { RemoteError, remoteErrorOf, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-device-hub/remote'
+import type { Context } from '@ss200052/cordis'
+import type { ResourceProvider } from '@ss200052/genhai-client-resources/client'
+import { RemoteError, remoteErrorOf, type RemoteResult } from '@ss200052/genhai-typert-protocol'
+import type {} from '@ss200052/genhai-device-hub/remote'
 import type { DeviceList } from '../types.ts'
 import { hubRetryDelay } from './retry.ts'
 
 export type { DeviceList } from '../types.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /** The Host identifier and read-only device directory for this connection. */
     'device-hub': DeviceList
   }
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The device list request did not return a response. */
     'device-hub/read-failed': {}

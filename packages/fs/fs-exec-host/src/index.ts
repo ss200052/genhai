@@ -1,18 +1,18 @@
 /**
  * The `FileSystem` operations of a registered execution host: {@link fileOperation} runs where the file lives
- * through `ctx.execHosts`. `@deepseek-ai/dsh-exec-host` is imported only for types; callers pass the registry they
+ * through `ctx.execHosts`. `@ss200052/genhai-exec-host` is imported only for types; callers pass the registry they
  * read with `ctx.get('execHosts')`. A mutation takes its sandbox policy per call, as every `FileSystem` mutation
  * does, and its runs carry it to the exec host, which enforces it itself — the daemon's file guard refuses a denied
  * write before it touches the file, so a denial arrives as `FS_SANDBOX_DENIED` here. The rules themselves are
- * `fileOperation` from `@deepseek-ai/dsh-util-file-operations`, the same function `LocalFileSystem` runs on this host,
+ * `fileOperation` from `@ss200052/genhai-util-file-operations`, the same function `LocalFileSystem` runs on this host,
  * so an exec host's files and the local provider's cannot diverge.
- * @module @deepseek-ai/dsh-fs-exec-host
+ * @module @ss200052/genhai-fs-exec-host
  */
 
-import type { ExecHostHandle, ExecHostRegistry, ExecHostRemoteFailure, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { FS_ERROR_CODES, FsError, type FileSystem, type FsTarget } from '@deepseek-ai/dsh-fs'
-import { fileOperation, fileOperations, type FileOperationRequest, type FileOperationResults, type SharedFileOperations } from '@deepseek-ai/dsh-util-file-operations'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+import type { ExecHostHandle, ExecHostRegistry, ExecHostRemoteFailure, ExecHostRunner } from '@ss200052/genhai-exec-host'
+import { FS_ERROR_CODES, FsError, type FileSystem, type FsTarget } from '@ss200052/genhai-fs'
+import { fileOperation, fileOperations, type FileOperationRequest, type FileOperationResults, type SharedFileOperations } from '@ss200052/genhai-util-file-operations'
+import type { SandboxExecutionPolicy } from '@ss200052/genhai-sandbox'
 import { z } from 'zod'
 
 /**
@@ -52,7 +52,7 @@ const results: { readonly [K in keyof FileOperationResults]: z.ZodType<FileOpera
 }
 
 /**
- * The exec-host seam's code for a file effect its sandbox denied; `@deepseek-ai/dsh-exec-host` exports this
+ * The exec-host seam's code for a file effect its sandbox denied; `@ss200052/genhai-exec-host` exports this
  * constant, which stays a literal here because this package reads the seam as types only. Route on the code alone: the
  * daemon artifact carries no harness error class, so the failure crosses under a name of its own.
  */

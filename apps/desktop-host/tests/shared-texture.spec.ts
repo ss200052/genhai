@@ -7,7 +7,7 @@ import { EventEmitter } from 'node:events'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SharedTextureHostMessage } from '../src/types.ts'
 import * as plugin from '../src/shared-texture.ts'
@@ -27,10 +27,10 @@ const native = {
   }),
   close: vi.fn((_native: object) => {}),
 }
-const fixtureDirectory = mkdtempSync(join(tmpdir(), 'dsh-shared-texture-hop-'))
+const fixtureDirectory = mkdtempSync(join(tmpdir(), 'genhai-shared-texture-hop-'))
 const hopPath = join(fixtureDirectory, 'hop.cjs')
-Object.assign(globalThis, { __dshSharedTextureHopFixture: native })
-writeFileSync(hopPath, 'module.exports = globalThis.__dshSharedTextureHopFixture\n')
+Object.assign(globalThis, { __genhaiSharedTextureHopFixture: native })
+writeFileSync(hopPath, 'module.exports = globalThis.__genhaiSharedTextureHopFixture\n')
 afterAll(() => { rmSync(fixtureDirectory, { recursive: true, force: true }) })
 
 const originalProcess = process

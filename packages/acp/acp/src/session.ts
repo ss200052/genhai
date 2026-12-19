@@ -1,7 +1,7 @@
 /** One standard ACP session's Agent, configuration, prompt, update, and teardown lifecycle. */
 
-import type {} from '@deepseek-ai/dsh-fs'
-import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@ss200052/genhai-fs'
+import type { Context } from '@ss200052/cordis'
 import {
   RequestError,
   type McpServer,
@@ -11,10 +11,10 @@ import {
   type SessionNotification,
   type StopReason,
 } from '@agentclientprotocol/sdk'
-import type { Agent, AgentHandle, AgentOptions, AgentStatus } from '@deepseek-ai/dsh-agent'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, errorChain, type UserMessage } from '@deepseek-ai/dsh-llm'
-import { type Session, type SessionEvent, type SessionId, type TurnEndReason } from '@deepseek-ai/dsh-session'
+import type { Agent, AgentHandle, AgentOptions, AgentStatus } from '@ss200052/genhai-agent'
+import { installModelSelection } from '@ss200052/genhai-agent'
+import { createUserMessage, errorChain, type UserMessage } from '@ss200052/genhai-llm'
+import { type Session, type SessionEvent, type SessionId, type TurnEndReason } from '@ss200052/genhai-session'
 import { AcpContentError, admitAcpPrompt } from './content.ts'
 import { turnEndToStopReason } from './codec.ts'
 import { mountAcpMcpServers } from './mcp.ts'

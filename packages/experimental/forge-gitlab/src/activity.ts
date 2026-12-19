@@ -5,7 +5,7 @@
 
 import type {
   ChangeRequestActivity, ChangeRequestActivityItem, ChangeRequestRef, ForgeCommentAuthor, ForgeCommit, ForgeFailure, ReviewVerdict,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@ss200052/genhai-experimental-forge'
 import { z } from 'zod'
 import type { GitLabApi } from './api.ts'
 import { PROJECT_ID, withUploadAddresses } from './description.ts'

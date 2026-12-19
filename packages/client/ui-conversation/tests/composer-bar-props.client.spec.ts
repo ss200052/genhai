@@ -1,6 +1,6 @@
 import { expect, expectTypeOf, it, vi } from 'vitest'
-import type { ComposerBarInjected, ComposerBarProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { SlotCore, type ChildrenDecl, type PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ComposerBarInjected, ComposerBarProps } from '@ss200052/genhai-client-ui-conversation/client'
+import { SlotCore, type ChildrenDecl, type PropsRenderSlots } from '@ss200052/genhai-client-ui-slots/client'
 
 it('accepts props supplied by existing composer bar registrations', () => {
   const slots = new SlotCore()

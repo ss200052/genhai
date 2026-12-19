@@ -1,5 +1,5 @@
 /**
- * Real Loader composition of the account service, the account route, and the Agent loop against a loopback DeepSeek
+ * Real Loader composition of the account service, the account route, and the Agent loop against a loopback ss200052
  * stand-in: a sign-out ends the requests that carry its token, whether or not their route is still mounted.
  */
 import { once } from 'node:events'
@@ -9,26 +9,26 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import AuthorizationService from '@deepseek-ai/dsh-authorization'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import LocalCredentials from '@deepseek-ai/dsh-credentials-local'
-import DeepSeekAccount, { type AccountClientMetadata } from '@deepseek-ai/dsh-deepseek-account'
-import LlmRuntime, { APP_IDENTITY, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import * as AccountRoute from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import AuthorizationService from '@ss200052/genhai-authorization'
+import { brandString } from '@ss200052/genhai-brand'
+import { credentialKey } from '@ss200052/genhai-credentials'
+import LocalCredentials from '@ss200052/genhai-credentials-local'
+import DeepSeekAccount, { type AccountClientMetadata } from '@ss200052/genhai-deepseek-account'
+import LlmRuntime, { APP_IDENTITY, type StreamChunk } from '@ss200052/genhai-llm'
+import * as AccountRoute from '@ss200052/genhai-llm-deepseek-account'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import { type SessionId } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
 import { sourceModuleLoader, sse, start, user } from './helpers.ts'
 
@@ -52,7 +52,7 @@ interface OpenResponse {
   closed: Promise<undefined>
 }
 
-/** Loopback DeepSeek stand-in: the account listing, the logout call, and Messages responses that stream until closed. */
+/** Loopback ss200052 stand-in: the account listing, the logout call, and Messages responses that stream until closed. */
 async function upstream() {
   const responses: OpenResponse[] = []
   const listings: IncomingHttpHeaders[] = []
@@ -105,24 +105,24 @@ async function upstream() {
 
 /** Boot the profile through the Loader with a signed-in account whose inference origin is the stand-in. */
 async function boot(origin: string) {
-  const home = await mkdtemp(join(tmpdir(), 'dsh-account-signout-'))
+  const home = await mkdtemp(join(tmpdir(), 'genhai-account-signout-'))
   cleanup.push(() => rm(home, { recursive: true, force: true }))
-  vi.stubEnv('DSH_HOME', home)
+  vi.stubEnv('GENHAI_HOME', home)
   vi.stubEnv('DEEPSEEK_BASE_URL', '')
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
   const modules = new Map<string, { module: unknown; config?: object }>([
-    ['@deepseek-ai/dsh-llm', { module: LlmRuntime }], ['@deepseek-ai/dsh-session-store', { module: SessionStore }], ['@deepseek-ai/dsh-session-data-persisted', { module: PersistedSessionDataService }],
-    ['@deepseek-ai/dsh-session-projection', { module: SessionProjectionRegistry }], ['@deepseek-ai/dsh-system-prompt', { module: SystemPrompt }],
-    ['@deepseek-ai/dsh-tools', { module: ToolRuntime }], ['@deepseek-ai/dsh-tool-registry-native', { module: NativeToolRegistry }],
-    ['@deepseek-ai/dsh-agent', { module: AgentRegistry }], ['@deepseek-ai/dsh-agent-loop', { module: AgentLoop, config: {} }],
-    ['@deepseek-ai/dsh-credentials-local', { module: LocalCredentials, config: { path: join(home, '.credentials.yaml'), watch: false } }],
-    ['@deepseek-ai/dsh-authorization', { module: AuthorizationService }],
-    ['@deepseek-ai/dsh-deepseek-account', { module: DeepSeekAccount, config: {
+    ['@ss200052/genhai-llm', { module: LlmRuntime }], ['@ss200052/genhai-session-store', { module: SessionStore }], ['@ss200052/genhai-session-data-persisted', { module: PersistedSessionDataService }],
+    ['@ss200052/genhai-session-projection', { module: SessionProjectionRegistry }], ['@ss200052/genhai-system-prompt', { module: SystemPrompt }],
+    ['@ss200052/genhai-tools', { module: ToolRuntime }], ['@ss200052/genhai-tool-registry-native', { module: NativeToolRegistry }],
+    ['@ss200052/genhai-agent', { module: AgentRegistry }], ['@ss200052/genhai-agent-loop', { module: AgentLoop, config: {} }],
+    ['@ss200052/genhai-credentials-local', { module: LocalCredentials, config: { path: join(home, '.credentials.yaml'), watch: false } }],
+    ['@ss200052/genhai-authorization', { module: AuthorizationService }],
+    ['@ss200052/genhai-deepseek-account', { module: DeepSeekAccount, config: {
       platformOrigin: origin, inferenceOrigin: origin, allowLoopbackHttp: true, logoutRetryDelayMs: 1,
     } }],
-    ['@deepseek-ai/dsh-deepseek-auth', { module: DeepSeekAuth }],
-    ['@deepseek-ai/dsh-llm-deepseek-account', { module: AccountRoute, config: { baseURL: `${origin}/anthropic` } }],
+    ['@ss200052/genhai-deepseek-auth', { module: DeepSeekAuth }],
+    ['@ss200052/genhai-llm-deepseek-account', { module: AccountRoute, config: { baseURL: `${origin}/anthropic` } }],
   ])
   await writeFile(join(home, 'cordis.yml'), JSON.stringify(
     [...modules].map(([name, { config }]) => ({ name, ...config === undefined ? {} : { config } })),
@@ -165,7 +165,7 @@ it.each([
   agent.followup(user())
   const { headers } = await http.streaming(2)
   const expectedHeaders = {
-    'x-dsh-auth-token': 'test-platform-grant', 'x-client-platform': 'web', 'x-client-version': APP_IDENTITY.version,
+    'x-genhai-auth-token': 'test-platform-grant', 'x-client-platform': 'web', 'x-client-version': APP_IDENTITY.version,
   }
   expect(headers).toMatchObject(expectedHeaders)
   expect(headers).not.toHaveProperty('x-api-key')
@@ -198,6 +198,6 @@ it('ends an account model request outside an Agent turn at sign-out, as a sign-i
   await response.closed
   expect(chunks.at(-1)).toMatchObject({ type: 'finish', reason: { kind: 'error', failure: {
     code: 'ACCOUNT_SIGN_IN_REQUIRED',
-    message: 'The DeepSeek account signed out before this request finished. Sign in to DeepSeek to use the account provider.',
+    message: 'The ss200052 account signed out before this request finished. Sign in to ss200052 to use the account provider.',
   } } })
 })

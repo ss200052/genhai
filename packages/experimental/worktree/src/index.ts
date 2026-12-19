@@ -4,20 +4,20 @@
  * removed checkout.
  */
 
-import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import * as sandboxPolicyGit from '@deepseek-ai/dsh-sandbox-policy-git'
-import type {} from '@deepseek-ai/dsh-settings'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type { WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import { Context, Service, type Volatile } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type { Agent } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-fs'
+import type { SandboxExecutionPolicy } from '@ss200052/genhai-sandbox'
+import type {} from '@ss200052/genhai-sandbox-policy'
+import * as sandboxPolicyGit from '@ss200052/genhai-sandbox-policy-git'
+import type {} from '@ss200052/genhai-settings'
+import { appendPluginRecord } from '@ss200052/genhai-session-store'
+import type { Session, SessionId } from '@ss200052/genhai-session'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import type { WorkingDirectoryHost } from '@ss200052/genhai-working-directory'
+import { HarnessError } from '@ss200052/genhai-error'
+import { MAX_TIMER_DELAY_MS } from '@ss200052/genhai-timeout'
 import { within, WorktreeReclamation } from './archive.ts'
 import { WorktreeError } from './error.ts'
 import { PREPARE_DIRECTORY } from './directory.ts'
@@ -81,7 +81,7 @@ const REMOTE_REFS = 'refs/remotes/'
 /** Runs one confined Git command; output with an exit code outside `allowedExitCodes` throws. */
 type GitRun = (directory: string, args: string[], allowedExitCodes?: number[], env?: NodeJS.ProcessEnv) => ReturnType<typeof runCommand>
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     worktrees: WorktreeService
   }
@@ -109,7 +109,7 @@ export class WorktreeService extends Service {
   static Config = z.object({
     retainOnArchive: z.boolean().default(false).volatile(),
     directory: z.string().default('.agents/worktrees'),
-    namePrefix: z.string().default('dsh-'),
+    namePrefix: z.string().default('genhai-'),
     gitCommand: z.string().default('git'),
     nodeCommand: z.string().default('node'),
     timeoutMs: z.number().default(300_000),

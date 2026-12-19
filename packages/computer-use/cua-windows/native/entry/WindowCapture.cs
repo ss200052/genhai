@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using DeepSeek.Cua.Protocol;
+using ss200052.Cua.Protocol;
 using global::Windows.Graphics.Capture;
 using global::Windows.Graphics.DirectX;
 using global::Windows.Graphics.DirectX.Direct3D11;
@@ -9,7 +9,7 @@ using global::Windows.Graphics.Imaging;
 using global::Windows.Storage.Streams;
 using System.Runtime.InteropServices.WindowsRuntime;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal sealed class WindowCapture
 {

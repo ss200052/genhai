@@ -5,22 +5,22 @@
  * @see [Understand the implementation](../../README.md#understand-the-implementation)
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { Context as ClientContext } from '@ss200052/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { WebProviderInfo, WebProviderList as ProviderList } from '@deepseek-ai/dsh-web/types'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type {} from '@ss200052/genhai-api-remotes/client'
+import type { WebProviderInfo, WebProviderList as ProviderList } from '@ss200052/genhai-web/types'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
 import {
   SettingsFormModel, settingsNumberField, settingsTextField,
   type SettingsFieldState, type SettingsFormActions, type SettingsFormShell, type SettingsFormScope,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@ss200052/genhai-client-ui-primitives/client'
 
 /**
  * Namespaces this page edits. Spelled here rather than imported: a client
  * package must not depend on a Host package.
  */
 export const WEB_SEARCH_NS = 'web-search-deepseek'
-/** Namespace of the DeepSeek Search and Fetch API providers. */
+/** Namespace of the ss200052 Search and Fetch API providers. */
 export const WEB_API_NS = 'web-deepseek-api'
 /** Namespace of the web service's provider selection. */
 export const WEB_NS = 'web'
@@ -75,7 +75,7 @@ export interface WebLegacySettings {
   maxUses?: number
 }
 
-/** Credential a DeepSeek Search or Fetch API capability sends, as `web-deepseek-api` names it. */
+/** Credential a ss200052 Search or Fetch API capability sends, as `web-deepseek-api` names it. */
 export type WebBilling = 'auto' | 'account' | 'api-key'
 
 /** The Search and Fetch API fields this page edits. */
@@ -162,11 +162,11 @@ export interface WebSearchCardState extends SettingsFormShell {
   search: WebProviderSectionState<WebSearchKind>
   /** The Fetch section. */
   fetch: WebProviderSectionState<WebFetchKind>
-  /** Search API results per search, shown in the Search section while it selects the DeepSeek Search API. */
+  /** Search API results per search, shown in the Search section while it selects the ss200052 Search API. */
   count: SettingsFieldState
-  /** Search API billing, present only while the Search section selects the DeepSeek Search API. */
+  /** Search API billing, present only while the Search section selects the ss200052 Search API. */
   searchBilling: WebBillingState | undefined
-  /** Fetch API billing, present only while the Fetch section selects the DeepSeek Fetch API. */
+  /** Fetch API billing, present only while the Fetch section selects the ss200052 Fetch API. */
   fetchBilling: WebBillingState | undefined
   /** Legacy Messages endpoint. */
   messagesBaseURL: SettingsFieldState
@@ -196,7 +196,7 @@ export interface WebSearchCardFace extends Pick<SettingsFormActions, 'save' | 'd
   resolveText: (text: NonNullable<WebProviderOption['description']>) => string
 }
 
-/** A capability whose DeepSeek API has a billing menu. */
+/** A capability whose ss200052 API has a billing menu. */
 type WebBillingCapability = 'search' | 'fetch'
 
 /** Billing values the Host accepts. */

@@ -6,8 +6,8 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { bindSnapshotSelector } from '@ss200052/genhai-client-test-runtime'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import type { CustomServersState } from '../src/client/custom-servers-store.ts'
 import type { ImportPreview, ImportState, OpenImportState } from '../src/client/import-store.ts'
 import { ImportServersOverlay, type ImportServersOverlayProps } from '../src/client/ImportServersAction.tsx'
@@ -138,7 +138,7 @@ const track = (): HTMLElement => toolButtons().firstElementChild as HTMLElement
 function thumb(): { left: string; width: string; slides: boolean } {
   const mark = track().querySelector('span[aria-hidden="true"]') as HTMLElement
   return {
-    left: mark.style.getPropertyValue('--dsh-thumb-left'), width: mark.style.getPropertyValue('--dsh-thumb-width'),
+    left: mark.style.getPropertyValue('--genhai-thumb-left'), width: mark.style.getPropertyValue('--genhai-thumb-width'),
     slides: mark.classList.contains(css.slides as string),
   }
 }

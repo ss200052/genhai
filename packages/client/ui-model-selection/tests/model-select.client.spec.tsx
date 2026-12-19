@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { RemoteError, responsiveHooks, SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
-import type { TeamProjection } from '@deepseek-ai/dsh-agent-team/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { RemoteError, responsiveHooks, SlotTestRuntime } from '@ss200052/genhai-client-test-runtime'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { ModelSelection } from '@ss200052/genhai-api-remotes/client'
+import type { TeamProjection } from '@ss200052/genhai-agent-team/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 import type { ComponentProps } from 'react'
-import type { OwnerOf } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { OwnerOf } from '@ss200052/genhai-client-ui-slots/client'
 import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect as ModelSelectSlot } from '../src/client/ModelSelect.tsx'
 import { en, zh } from '../src/client/locales.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { zh as commonZh } from '@ss200052/genhai-client-locale/src/locales/zh.ts'
+import { brandString } from '@ss200052/genhai-brand'
+import { createDocumentPortal } from '@ss200052/genhai-client-ui-renderer/src/client/document-portal.tsx'
 
 /** The renderer's portal into this test document, as a mounted Slot receives it. */
 const Portal = createDocumentPortal(document)
@@ -60,7 +60,7 @@ function state(overrides: Partial<ModelDirectoryState> = {}): ModelDirectoryStat
     routable: true,
     groups: [{
       id: 'deepseek-official',
-      name: 'DeepSeek',
+      name: 'ss200052',
       models: [{
         id: 'deepseek-v4-flash',
         name: 'DeepSeek-V4-Flash',
@@ -178,7 +178,7 @@ describe('ModelSelect catalog badges', () => {
     current: { provider: 'deepseek-official', model: 'deepseek-flash' },
     groups: [{
       id: 'deepseek-official',
-      name: 'DeepSeek',
+      name: 'ss200052',
       models: [
         { id: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash', badge: BADGE },
         { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro' },
@@ -394,7 +394,7 @@ describe('ModelSelect reasoning effort', () => {
     expect(screen.getAllByRole('menuitemradio').map(item => item.textContent)).toEqual(rows)
   })
 
-  it('names a saved off selection on a DeepSeek route without listing it', () => {
+  it('names a saved off selection on a ss200052 route without listing it', () => {
     const directory = createSnapshotStore(state({
       groups: withOff('deepseek-official', 'high'),
       current: { provider: 'deepseek-official', model: 'model', reasoningEffort: 'off' },
@@ -490,7 +490,7 @@ describe('ModelSelect reasoning effort', () => {
   it.each([false, true])('announces rejected selections with ownership guidance only for held writers (%s)', async (sessionInUse) => {
     const groups = [{
       id: 'deepseek-official',
-      name: 'DeepSeek',
+      name: 'ss200052',
       models: [
         { id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', reasoning },
         { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro' },
@@ -534,7 +534,7 @@ describe('ModelSelect reasoning effort', () => {
   it('spins on the trigger and the chosen model row until the selection settles, across pane changes', async () => {
     const groups = [{
       id: 'deepseek-official',
-      name: 'DeepSeek',
+      name: 'ss200052',
       models: [
         { id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', reasoning },
         { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro' },
@@ -609,9 +609,9 @@ describe('ModelSelect reasoning effort', () => {
     // Outside the composer subtree — column overflow clips cannot crop it.
     expect(container.contains(menu)).toBe(false)
     expect(document.body.contains(menu)).toBe(true)
-    const anchor = trigger.style.getPropertyValue('--dsh-model-anchor')
-    expect(anchor).toMatch(/^--dsh-model-/)
-    expect(menu.style.getPropertyValue('--dsh-model-anchor')).toBe(anchor)
+    const anchor = trigger.style.getPropertyValue('--genhai-model-anchor')
+    expect(anchor).toMatch(/^--genhai-model-/)
+    expect(menu.style.getPropertyValue('--genhai-model-anchor')).toBe(anchor)
     expect(menu.style.left).toBe('')
     expect(menu.style.top).toBe('')
     expect(measure).not.toHaveBeenCalled()
@@ -1117,7 +1117,7 @@ describe('ModelSelect search', () => {
     const directory = createSnapshotStore(state({
       current: { provider: 'deepseek-official', model: 'beta' },
       groups: [
-        { id: 'deepseek-official', name: 'DeepSeek', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
+        { id: 'deepseek-official', name: 'ss200052', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
         { id: 'other', name: 'Other', models: [
           { id: 'delta', name: 'Delta' }, { id: 'epsilon', name: 'Epsilon' }, { id: 'gamma', name: 'Gamma' },
         ] },
@@ -1190,7 +1190,7 @@ describe('ModelSelect search', () => {
     expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['Gemini Flash'])
     expect(screen.getByRole('searchbox')).toBe(search)
     expect(document.activeElement).toBe(search)
-    expect(screen.queryByRole('group', { name: 'DeepSeek' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'ss200052' })).toBeNull()
     expect(trigger.textContent).toContain('DeepSeek-V4-Flash')
     fireEvent.change(search, { target: { value: 'zzzz' } })
     const status = screen.getByRole('status')
@@ -1262,7 +1262,7 @@ it('places account and official models before third-party models', async () => {
 
 it.each([en, zh])('localizes the account group while preserving external names', (copy) => {
   const groups = ['deepseek-account', 'custom'].map(id => ({
-    id, name: id === 'deepseek-account' ? 'DeepSeek Account' : 'My Gateway',
+    id, name: id === 'deepseek-account' ? 'ss200052 Account' : 'My Gateway',
     models: [{ id: 'model', name: 'Model' }],
   }))
   render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel} locked={false} available
@@ -1274,18 +1274,18 @@ it.each([en, zh])('localizes the account group while preserving external names',
 })
 
 it('restores the account model name after login without changing the saved route', () => {
-  const groups = [{ id: 'deepseek-account', name: 'DeepSeek Account', models: [
-    { id: 'deepseek-flash', name: 'DeepSeek Flash', reasoning },
+  const groups = [{ id: 'deepseek-account', name: 'ss200052 Account', models: [
+    { id: 'deepseek-flash', name: 'ss200052 Flash', reasoning },
   ] }]
   const selected = { provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'high' }
   const directory = createSnapshotStore(state({ current: selected, groups, retainedEffort: 'High' }))
   render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel} locked={false} available directory={directory} load={vi.fn()}
     resolveText={resolveText} select={vi.fn()} t={t} />)
-  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('DeepSeek FlashHigh')
+  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('ss200052 FlashHigh')
   act(() => { directory.update((snapshot) => { snapshot.groups = []; snapshot.routable = false }) })
   expect(screen.getByRole('button', { name: '请选择模型' }).textContent).toBe('请选择模型')
   act(() => { directory.update((snapshot) => { snapshot.groups = groups; snapshot.routable = true }) })
-  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('DeepSeek FlashHigh')
+  expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('ss200052 FlashHigh')
   expect(directory.getSnapshot().current).toEqual(selected)
 })
 

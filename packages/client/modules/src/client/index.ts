@@ -2,13 +2,13 @@
  * Enrolls the browser module system as ctx.modules. The shell must bootstrap it before Cordis can load
  * plugins. Reuse those same exports for the package's graph entry.
  * @see [Boot manifest injection](../../README.md#boot-manifest-injection)
- * @module @deepseek-ai/dsh-client-modules/client
+ * @module @ss200052/genhai-client-modules/client
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Loader } from '@deepseek-ai/cordis-plugin-loader'
+import type { Context } from '@ss200052/cordis'
+import type { Loader } from '@ss200052/cordis-plugin-loader'
 import { ClientModuleSystem } from './system.ts'
 import { parseBootManifest } from './manifest.ts'
-import type { SyncedConfig, SyncedConfigService } from '@deepseek-ai/dsh-client-config/types'
+import type { SyncedConfig, SyncedConfigService } from '@ss200052/genhai-client-config/types'
 import type {
   ClientBootstrapModule, ClientModuleCreateOptions, ClientModuleLoader, ClientModuleLoaderTarget,
 } from './manifest.ts'
@@ -21,7 +21,7 @@ export { exactPackageSpecifier, parseBootManifest, parseDshClient, stripClientSu
 export type {
   BootManifest, BootModuleRow, BootPluginRow, ClientBootstrapModule, ClientBundleRegistration, ClientIsolation,
   ClientModuleCreateOptions, ClientModuleLoader, ClientModuleLoaderTarget, ClientModuleRecord,
-  ClientModuleSystemOptions, DshWindow,
+  ClientModuleSystemOptions, GenhaiWindow,
   WebBootEntry, WebBootGraph, WebBootRelease,
 } from './manifest.ts'
 

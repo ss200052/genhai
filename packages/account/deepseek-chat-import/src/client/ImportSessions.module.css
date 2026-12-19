@@ -347,15 +347,15 @@
   inset: 0;
   transform-origin: left;
   background: var(--dsw-alias-state-business-primary);
-  animation: dsh-chat-import-run 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+  animation: genhai-chat-import-run 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
 }
 
 .progressRunLate {
-  animation: dsh-chat-import-run-late 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite both;
+  animation: genhai-chat-import-run-late 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite both;
 }
 
 /* The first run enters short and leaves long. */
-@keyframes dsh-chat-import-run {
+@keyframes genhai-chat-import-run {
   from {
     transform: translateX(-35%) scaleX(0.35);
   }
@@ -367,7 +367,7 @@
 }
 
 /* The second run enters long and leaves short, after the first has passed the middle. */
-@keyframes dsh-chat-import-run-late {
+@keyframes genhai-chat-import-run-late {
   from {
     transform: translateX(-200%) scaleX(2);
   }
@@ -486,7 +486,7 @@
 .skeletonBar {
   border-radius: var(--dsw-radius-xs);
   background: var(--dsw-alias-bg-skeleton);
-  animation: dsh-account-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+  animation: genhai-account-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
 }
 
 .skeletonName {
@@ -501,7 +501,7 @@
   margin-block: 3px;
 }
 
-@keyframes dsh-account-skeleton {
+@keyframes genhai-account-skeleton {
   0% { opacity: 1; }
   40% { opacity: 0.6; }
   80%, 100% { opacity: 1; }

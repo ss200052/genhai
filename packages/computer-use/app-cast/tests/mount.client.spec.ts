@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
 /** Mounting app casting registers the preview layer and follows the on-screen Session. */
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@ss200052/cordis'
 import { afterEach, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ConnectionGeneration, ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { FrameRx } from '@deepseek-ai/dsh-frame-forwarding/client'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import { RemoteMock, ok, openStream } from '@deepseek-ai/dsh-remote-mock'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ConnectionGeneration, ConnectionHandle } from '@ss200052/genhai-client-connection/client'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { SlotRegistry } from '@ss200052/genhai-client-ui-renderer/client'
+import type { FrameRx } from '@ss200052/genhai-frame-forwarding/client'
+import type { FrameRxId } from '@ss200052/genhai-frame-forwarding/types'
+import { RemoteMock, ok, openStream } from '@ss200052/genhai-remote-mock'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { TypertRemoteContribution } from '@ss200052/genhai-typert-protocol'
 import { FloatLayer } from '../src/client/FloatLayer.tsx'
 import { inject, mountAppCast, type CastLayerInjected } from '../src/client/mount.ts'
 import type { AppCastId, AppCastState } from '../src/types.ts'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-app-cast', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@ss200052/genhai-app-cast', descriptors: [] }
 const first = brandString<SessionId>('first')
 const second = brandString<SessionId>('second')
 const generationOf = (id: number): ConnectionGeneration => ({ id, host: { home: '/home/user' } })
@@ -27,7 +27,7 @@ afterEach(() => {
   localStorage.clear()
   root.removeAttribute('data-windows-titlebar')
   root.removeAttribute('data-fullscreen')
-  root.style.removeProperty('--dsh-windows-titlebar-height')
+  root.style.removeProperty('--genhai-windows-titlebar-height')
   Object.assign(window, { innerWidth: viewport.width, innerHeight: viewport.height })
 })
 
@@ -133,7 +133,7 @@ it('places a panel for each window accessed in the on-screen Session and closes 
 
 it('reads the viewport below the Windows caption and follows window resizes', async () => {
   root.setAttribute('data-windows-titlebar', '')
-  root.style.setProperty('--dsh-windows-titlebar-height', '32px')
+  root.style.setProperty('--genhai-windows-titlebar-height', '32px')
   const f = await fixture()
   try {
     await f.mount()
@@ -143,7 +143,7 @@ it('reads the viewport below the Windows caption and follows window resizes', as
     window.dispatchEvent(new Event('resize'))
     expect(bounds().top).toBe(20)
     root.removeAttribute('data-fullscreen')
-    root.style.removeProperty('--dsh-windows-titlebar-height')
+    root.style.removeProperty('--genhai-windows-titlebar-height')
     Object.assign(window, { innerWidth: 900, innerHeight: 700 })
     window.dispatchEvent(new Event('resize'))
     expect(bounds()).toEqual({ top: 20, width: 900, height: 700 })

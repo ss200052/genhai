@@ -6,20 +6,20 @@ import { mkdir, mkdtemp, readdir, readFile, realpath, rm, writeFile } from 'node
 import { tmpdir } from 'node:os'
 import * as path from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import { FileSystem } from '@deepseek-ai/dsh-fs'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ApprovalService, { type ApprovalOutcome } from '@deepseek-ai/dsh-user-approval'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
+import { Context } from '@ss200052/cordis'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import { FileSystem } from '@ss200052/genhai-fs'
+import * as FsPolicy from '@ss200052/genhai-fs-observation-policy'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import type { SandboxMode } from '@ss200052/genhai-sandbox'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime from '@ss200052/genhai-tools'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import ApprovalService, { type ApprovalOutcome } from '@ss200052/genhai-user-approval'
+import { provideWorkingDirectoryFixture } from '@ss200052/genhai-agent-loop-testkit'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
 import { buildHost, callIn, mountExecHost } from './exec-host-daemon.ts'
 import { sessionAgent } from './session-fixture.ts'
 
@@ -78,7 +78,7 @@ let dir: string
 
 beforeEach(async (context) => {
   // Only the directory this test created is removed.
-  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'dsh-tool-fs-exec-host-')))
+  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'genhai-tool-fs-exec-host-')))
   context.onTestFinished(() => rm(dir, { recursive: true, force: true }))
 })
 

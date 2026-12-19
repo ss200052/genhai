@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import type { Context } from '@deepseek-ai/cordis'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { Session } from '@deepseek-ai/dsh-session'
+import type { ProjectionDefinition } from '@ss200052/genhai-session-projection'
+import type { Context } from '@ss200052/cordis'
+import { pluginRecordOf } from '@ss200052/genhai-session-store'
+import type { Session } from '@ss200052/genhai-session'
 import {
   activitySchema,
   annotationRecordSchema,

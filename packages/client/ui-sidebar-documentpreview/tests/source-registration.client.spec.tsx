@@ -2,12 +2,12 @@
 /** New file preview registration lifetimes through the production document, settings, and Slot registries. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act } from '@testing-library/react'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
-import type { ShortcutFixedCommand } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { SyncedConfigRef } from '@deepseek-ai/dsh-client-config/types'
+import { SlotTestRuntime } from '@ss200052/genhai-client-test-runtime'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import type { ConfigFormSnapshot } from '@ss200052/genhai-client-ui-settings/client'
+import type { ShortcutFixedCommand } from '@ss200052/genhai-client-shortcuts/client'
+import type { SyncedConfigRef } from '@ss200052/genhai-client-config/types'
 import { apply as applyCode } from '../src/client/code/index.ts'
 import { CodeBody } from '../src/client/code/CodeBody.tsx'
 import { apply } from '../src/client/source/index.ts'
@@ -18,7 +18,7 @@ import type { NewFilePreviewSettings, SettingsRowInjected } from '../src/client/
 import { DocumentPreviewRegistry } from '../src/client/document/registry.ts'
 import { documentTabInfoFactory } from '../src/client/document/contract.ts'
 
-const CODE_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/code'
+const CODE_ID = '@ss200052/genhai-client-ui-sidebar-documentpreview/code'
 const SLOT = 'sidebar.right.tab.document'
 const ROW = 'settings.general.group.display.item'
 const code = { inject: ['slots', 'locale', 'documentPreviews'], apply: applyCode }

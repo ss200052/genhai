@@ -1,20 +1,20 @@
 /** Anonymous text translation with optional durable provider-independent Session results. */
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import type { TranslationProvider, TranslationRequest, TranslationSpec } from './types.ts'
 import { TranslationError } from './error.ts'
 import { anonymousRecipe, translateText } from './provider.ts'
 import { TranslationStorage } from './storage.ts'
 import { addAbortListener } from 'node:events'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { availablePaidProviders, deepseekRecipe, translateWithDeepSeek } from './deepseek.ts'
+import { assertNever } from '@ss200052/genhai-util-values'
+import { availablePaidProviders, deepseekRecipe, translateWithss200052 } from './deepseek.ts'
 import type { TranslationIdentity } from './types.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
 
 export type * from './types.ts'
 export { TranslationError } from './error.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Experimental text translator with optional durable Session reuse. */
     translator: Translator
@@ -131,7 +131,7 @@ export default class Translator extends Service {
       switch (spec.provider) {
         case 'deepseek-account':
         case 'deepseek-official':
-          return translateWithDeepSeek(this.ctx, spec, this.config, combined, (work) => { this.track(work) }, log, identity)
+          return translateWithss200052(this.ctx, spec, this.config, combined, (work) => { this.track(work) }, log, identity)
         case 'google':
         case 'bing': {
           const requestSeq = await log.request(identity)

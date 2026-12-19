@@ -1,16 +1,16 @@
 /** Inbox projection delivery and queue-operation transport. */
 
 import { describe, expect, onTestFinished } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { SessionControlFrame } from '@deepseek-ai/dsh-api-session-controller/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { InboxState } from '@ss200052/genhai-agent/types'
+import type { SessionControlFrame } from '@ss200052/genhai-api-session-controller/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { SessionManager } from '../src/client/sessions/manager.ts'
-import { ok } from '@deepseek-ai/dsh-remote-mock'
-import { createClientTest, type ClientTestFixtures, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import { ok } from '@ss200052/genhai-remote-mock'
+import { createClientTest, type ClientTestFixtures, webApp } from '@ss200052/genhai-client-test-runtime/src/assembly/index.ts'
 import type { SessionRemotes } from '../src/client/sessions/remotes.ts'
 
-const it = createClientTest({ roster: webApp.closure(['@deepseek-ai/dsh-api-gateway']) })
+const it = createClientTest({ roster: webApp.closure(['@ss200052/genhai-api-gateway']) })
 
 function makeManager(remote: ClientTestFixtures['remote']): SessionManager {
   const manager = new SessionManager(remote as unknown as SessionRemotes)

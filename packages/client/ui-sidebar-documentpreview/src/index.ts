@@ -1,6 +1,6 @@
 /** Host Loader entry declaring the browser document preview limits; previews belong to the Client. */
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import { EXCEL_DEFAULTS, OFFICE_DEFAULTS } from './defaults.ts'
 import type { DocumentPreviewConfig, ExcelLimits, OfficeLimits } from './types.ts'
 

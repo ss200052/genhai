@@ -1,12 +1,12 @@
 /**
  * Array-backed Session data and its read-only forwarding view.
- * @module @deepseek-ai/dsh-session-data/data-array
+ * @module @ss200052/genhai-session-data/data-array
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import { needsInheritedSeedMarker, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@ss200052/genhai-error'
+import { deepFreeze } from '@ss200052/genhai-util-values'
+import { needsInheritedSeedMarker, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { CheckSessionLogResult, SessionEvent, SessionHeader, SessionId } from '@ss200052/genhai-session'
 import { SESSION_DATA_READONLY, SESSION_DATA_SERVICE_UNAVAILABLE } from './data.ts'
 import type {
   ReadonlySessionData, SessionData, SessionDataService, SessionForkOptions, SessionStateEntry, SessionStateKeySelection,

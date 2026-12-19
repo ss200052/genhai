@@ -2,27 +2,27 @@
  * Commits plan selections only on accepted steps. Retries reuse the same assembly. Leaving plan mode keeps
  * the exit tool available and never changes sandbox or approval policy.
  * @see [Durable state and step-boundary appends](../README.md#durable-state-and-step-boundary-appends)
- * @module @deepseek-ai/dsh-plan-mode
+ * @module @ss200052/genhai-plan-mode
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context, Service } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { UserQuestionError, type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
-import type { CommandDefinitionId, CommandId } from '@deepseek-ai/dsh-commands'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { Agent, PreStepDecision } from '@ss200052/genhai-agent'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { ContextFormed } from '@ss200052/genhai-llm'
+import type { Session, UserMessage } from '@ss200052/genhai-session'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@ss200052/genhai-tools'
+import { AgentToolRegistry } from '@ss200052/genhai-tools/pipeline'
+import { UserQuestionError, type AskUserQuestionAnswer } from '@ss200052/genhai-user-questions'
+import type { CommandDefinitionId, CommandId } from '@ss200052/genhai-commands'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import type {} from '@ss200052/genhai-session-projection'
+import type { ProjectionDefinition, ProjectionHandle } from '@ss200052/genhai-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
 import { PlanModeError } from './error.ts'
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
   }
@@ -30,7 +30,7 @@ declare module '@deepseek-ai/dsh-llm' {
 export type * from './types.ts'
 export { PlanModeError, type PlanModeErrorCode } from './error.ts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /**
      * Whether plan mode is in force from this point on: log-only, non-surface,
@@ -41,7 +41,7 @@ declare module '@deepseek-ai/dsh-session/types' {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     planMode: PlanModeController
   }
@@ -224,7 +224,7 @@ export class PlanModeController extends Service {
       try {
         narration = this.onBoundary(agent.session)
       } catch (error) {
-        ctx.logger.warn('dsh-plan-mode: failed to append selected plan mode at step start: %o', error)
+        ctx.logger.warn('genhai-plan-mode: failed to append selected plan mode at step start: %o', error)
         return decision
       }
       this.offerExit(agent)
@@ -232,7 +232,7 @@ export class PlanModeController extends Service {
         ? decision
         : { ...decision, messages: [...decision.messages, narration] }
     })
-    ctx.effect(() => () => { disposed = true }, 'dsh-plan-mode: close service lifetime')
+    ctx.effect(() => () => { disposed = true }, 'genhai-plan-mode: close service lifetime')
     ctx.on('agent/created', ({ agent }) => { this.offerExit(agent) })
     // A blank Session's preset change moves its live Agent into this service's scope without a creation event.
     ctx.on('session/event', (session, event) => {
@@ -244,7 +244,7 @@ export class PlanModeController extends Service {
     // The command child activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-plan-mode'),
+        definitionId: brandString<CommandDefinitionId>('@ss200052/genhai-plan-mode'),
         name: 'plan',
         description: 'Enter or leave plan mode',
         input: { hint: '[off|message]', attachments: true },
@@ -395,7 +395,7 @@ export class PlanModeController extends Service {
         title: 'Plan review',
         content: result.content,
       }),
-    })), 'dsh-plan-mode: exit tool')
+    })), 'genhai-plan-mode: exit tool')
     // Including after registration lets a name conflict fail this service at load.
     ctx.tools.include(this.exitTool)
     // Agents created before this service loaded receive no creation event.

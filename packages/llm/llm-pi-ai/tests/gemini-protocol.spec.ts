@@ -1,10 +1,10 @@
 /** A hand-declared route can speak the Gemini API protocol. */
 
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createMessage } from '@deepseek-ai/dsh-llm'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { createMessage } from '@ss200052/genhai-llm'
+import type { ReasoningEffortId } from '@ss200052/genhai-llm'
 import * as PiAi from '../src/index.ts'
 import type { PiAiModelProfile } from '../src/catalog.ts'
 import { assemble } from './assemble.ts'

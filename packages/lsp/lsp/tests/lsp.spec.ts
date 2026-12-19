@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { Context } from '@deepseek-ai/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import { Context } from '@ss200052/cordis'
 import Lsp, {
   finalExtension,
   LspError,
@@ -8,7 +8,7 @@ import Lsp, {
   type LspProvider,
   type LspProviderQuery,
   type LspQueryResult,
-} from '@deepseek-ai/dsh-lsp'
+} from '@ss200052/genhai-lsp'
 
 /** A scripted provider that records the queries it receives. */
 function makeProvider(

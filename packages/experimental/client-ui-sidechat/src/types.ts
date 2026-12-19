@@ -4,7 +4,7 @@
  * Session keeps for each side conversation, and the projection that lists them.
  * Types only.
  */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
 
 /** `sidechat.fork` request: the source conversation and optional localized title prefix; the Host selects the cut. */
 export interface SidechatForkRequest {
@@ -42,14 +42,14 @@ export interface SidechatForkedRecord {
   readonly childCreatedAt: number
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface PluginRecordMap {
     /** A side conversation forked from the Session carrying the record. */
     'plugin:client-ui-sidechat/forked': SidechatForkedRecord
   }
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@ss200052/genhai-session-projection/types' {
   interface SessionProjectionMap {
     /** The Session's own used side conversations in first-use order, excluding fork-inherited records. */
     sideConversations: SessionId[]

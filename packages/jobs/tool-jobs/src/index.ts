@@ -2,24 +2,24 @@
  * Registers job controls and delivers uncollected completions to the owning agent. Reading output
  * withdraws a pending notice. Only wake idle owners within their configured wake limit.
  * @see [Completion notices](../README.md#completion-notices)
- * @module @deepseek-ai/dsh-tool-jobs
+ * @module @ss200052/genhai-tool-jobs
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { boundContextSummary, createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageId } from '@deepseek-ai/dsh-llm'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ToolDefinition, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { JobId } from '@deepseek-ai/dsh-jobs'
-import type { JobEvent, JobView, JobRead } from '@deepseek-ai/dsh-jobs'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import { boundContextSummary, createUserMessage, type ContentBlock } from '@ss200052/genhai-llm'
+import type { ContextFormed, MessageId } from '@ss200052/genhai-llm'
+import { TextRetainer } from '@ss200052/genhai-output-retention'
+import { defineTool, ToolArgsError } from '@ss200052/genhai-tools'
+import type { GenericCallView, ToolDefinition, ToolExecution } from '@ss200052/genhai-tools'
+import type { JobId } from '@ss200052/genhai-jobs'
+import type { JobEvent, JobView, JobRead } from '@ss200052/genhai-jobs'
+import type { Agent } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-agent'
 import { publicJob, renderModelDelta, statusLine } from './render.ts'
 import type { PublicJobSnapshot } from './render.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-declare module '@deepseek-ai/dsh-llm' {
+import { brandString } from '@ss200052/genhai-brand'
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     'tool-jobs': { kind: 'tool-jobs' } & ContextFormed
   }

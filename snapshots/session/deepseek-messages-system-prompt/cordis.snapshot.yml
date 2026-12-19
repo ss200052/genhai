@@ -3,11 +3,11 @@
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@ss200052/genhai-llm-replay'
       config:
         providers:
           - id: deepseek-messages
-            name: DeepSeek
+            name: ss200052
             models:
               - id: deepseek-v4-flash
                 systemPromptUpdate: in-history

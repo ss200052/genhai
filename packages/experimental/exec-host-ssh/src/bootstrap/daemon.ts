@@ -3,8 +3,8 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { posix } from 'node:path'
-import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@deepseek-ai/dsh-exec-host'
-import type { BootstrapRelease } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@ss200052/genhai-exec-host'
+import type { BootstrapRelease } from '@ss200052/genhai-exec-host/bootstrap-releases'
 import { gt, satisfies, valid } from 'semver'
 import { z } from 'zod'
 import { installBinaryWithFallback, readBootstrapFile, tryBinarySources } from './binary-install.ts'
@@ -14,7 +14,7 @@ import { downloadRipgrep, RIPGREP_TARBALL_MAX_BYTES, type RipgrepDownload } from
 import { SILENT_PROGRESS } from '../progress.ts'
 
 
-const metadataPrefix = '// dsh-exec-host-daemon '
+const metadataPrefix = '// genhai-exec-host-daemon '
 
 /** Wire protocol a daemon artifact speaks: both ends of a connection require an equal major. */
 export interface DaemonProtocol {
@@ -53,7 +53,7 @@ const metadataSchema = z.object({
  */
 export async function loadDaemon(): Promise<DaemonBundle> {
   try {
-    const source = await readFile(new URL(import.meta.resolve('@deepseek-ai/dsh-exec-host/daemon.js')), 'utf8')
+    const source = await readFile(new URL(import.meta.resolve('@ss200052/genhai-exec-host/daemon.js')), 'utf8')
     const newline = source.indexOf('\n')
     const line = source.slice(0, newline)
     if (newline < 0 || !line.startsWith(metadataPrefix) || Buffer.byteLength(line) > 4096) throw new Error('missing or oversized daemon metadata banner')
@@ -124,7 +124,7 @@ const downloadRipgrep = ${downloadRipgrep.toString()};
   }
   const { fs, path, crypto, os, child_process: childProcess } = dependencies;
   // A daemon serves the protocol major it was built for, so releases of different majors keep their own file.
-  daemonPath = daemonPath || path.join(os.homedir(), '.cache', 'dsh', 'daemon', 'daemon-' + request.protocol.major + '.js');
+  daemonPath = daemonPath || path.join(os.homedir(), '.cache', 'genhai', 'daemon', 'daemon-' + request.protocol.major + '.js');
   // The name carries the release and target, so Harness releases that pin different ripgrep releases keep their own file.
   const ripgrepPath = path.join(path.dirname(daemonPath), 'rg-' + request.ripgrep + '-' + process.platform + '-' + process.arch);
   const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -206,8 +206,8 @@ const downloadRipgrep = ${downloadRipgrep.toString()};
       const newline = first.subarray(0, count).indexOf(10);
       if (newline < 0) incompatible('missing or oversized daemon metadata banner');
       const line = first.subarray(0, newline).toString('utf8');
-      const prefix = '// dsh-exec-host-daemon ';
-      const legacyPrefix = '// dsh-environment-daemon ';
+      const prefix = '// genhai-exec-host-daemon ';
+      const legacyPrefix = '// genhai-environment-daemon ';
       let matched;
       if (line.startsWith(prefix)) matched = prefix;
       else if (line.startsWith(legacyPrefix)) matched = legacyPrefix;
@@ -453,7 +453,7 @@ export async function bootstrapDaemon(
       if (payload !== undefined) stdin = Buffer.concat([header, payload])
     } else {
       const executable = shellQuote(config.node)
-      command = `command -v ${executable} >/dev/null 2>&1 || { printf '%s\\n' 'DSH_NODE_NOT_FOUND' >&2; exit 127; }; exec ${executable} -e ${shellQuote(posixScript)} ${shellQuote(JSON.stringify(request))}`
+      command = `command -v ${executable} >/dev/null 2>&1 || { printf '%s\\n' 'GENHAI_NODE_NOT_FOUND' >&2; exit 127; }; exec ${executable} -e ${shellQuote(posixScript)} ${shellQuote(JSON.stringify(request))}`
     }
     let result: SshCommandResult
     try {
@@ -467,7 +467,7 @@ export async function bootstrapDaemon(
     if (fields.mode === 'ripgrep' && (result.exitCode === 255 || result.exitCode === null)) {
       throw new RipgrepSshUnavailable('EXEC_HOST_SSH_BOOTSTRAP_FAILED', `SSH connection failed on ${config.host}: ${result.stderr}`)
     }
-    if (result.exitCode === 127 && result.stderr.trim() === 'DSH_NODE_NOT_FOUND') {
+    if (result.exitCode === 127 && result.stderr.trim() === 'GENHAI_NODE_NOT_FOUND') {
       throw new SshExecHostError('EXEC_HOST_SSH_NODE_NOT_FOUND', `Node executable ${config.node} was not found on ${config.host}. Install Node ${bundle.node} or configure its executable path.`)
     }
     try {

@@ -3,12 +3,12 @@
  * order, outcome recording, own-outbound storage and restart re-dispatch.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createThreadChat, h, normalize } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Bot, InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
-import { createTextMode, mountFakeAdapter, type FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import { Context } from '@ss200052/cordis'
+import { createThreadChat, h, normalize } from '@ss200052/cordis-plugin-im-core'
+import type { Bot, InboundMessage } from '@ss200052/cordis-plugin-im-core'
+import { createTextMode, mountFakeAdapter, type FakeAdapter } from '@ss200052/cordis-plugin-im-core/src/testing.ts'
+import Storage from '@ss200052/genhai-storage'
+import { DomainFacility } from '@ss200052/genhai-storage-domain'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import {
   ImChatKey, ImMessageKey, ImSourceId, type ImConfig, type ImDelivery, type ImMessage, type ImSourceConfig, type ImSourceInput,

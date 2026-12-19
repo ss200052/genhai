@@ -9,7 +9,7 @@ kind: "package-group"
 
 ## 概述
 
-DSH 的自动电脑操作可在 macOS 和 Windows 上观察和操作应用。共享注册服务确保每个配置只启用一个桌面提供方。
+GENHAI 的自动电脑操作可在 macOS 和 Windows 上观察和操作应用。共享注册服务确保每个配置只启用一个桌面提供方。
 
 ## 目录
 

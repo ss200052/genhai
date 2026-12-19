@@ -8,14 +8,14 @@
     ".": "./index.js",
     "./client": "./client.js"
   },
-  "dsh": {
+  "genhai": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-experimental-client-ui-forge"
+        "@ss200052/genhai-experimental-client-ui-forge"
       ]
     }
   }

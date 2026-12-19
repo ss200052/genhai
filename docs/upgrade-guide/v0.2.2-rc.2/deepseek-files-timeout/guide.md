@@ -1,8 +1,8 @@
 ---
 kind: upgrade-guide
-description: "Keep a longer image upload deadline on slow DeepSeek gateways."
+description: "Keep a longer image upload deadline on slow ss200052 gateways."
 ---
-# DeepSeek image upload timeout
+# ss200052 image upload timeout
 
 English | [中文](guide.zh.md)
 
@@ -12,4 +12,4 @@ The default `filesApiTimeoutMs` falls from 60,000 to 20,000 milliseconds. After 
 
 ## Migration
 
-If your gateway needs the previous deadline, set `filesApiTimeoutMs: 60000` on the DeepSeek provider in the active profile’s `cordis.patch.yml`. Existing explicit values take effect as configured. Run `dsh --profile <profile> --dump-config` and check the value on the provider entry.
+If your gateway needs the previous deadline, set `filesApiTimeoutMs: 60000` on the ss200052 provider in the active profile’s `cordis.patch.yml`. Existing explicit values take effect as configured. Run `genhai --profile <profile> --dump-config` and check the value on the provider entry.

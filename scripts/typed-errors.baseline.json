@@ -5787,13 +5787,13 @@
     "d932f4388b5ac05b9a6ffbafa988559512e3b5779d6af9265df5bb5db339878b": 2,
     "f8c57a265030f9dbd8898ccd503a67aca8dc41c9c754d0b568965f2ba60d46ac": 1
   },
-  "packages/subagent/subagent-dsh-sdk/src/index.ts": {
+  "packages/subagent/subagent-genhai-sdk/src/index.ts": {
     "096dfb1fefcda02683fa5c46f9c2f4f6a59880850296dce8ac2a87bd36e61044": 1,
     "646f4cc9e49d0c783814dddf1649038e76104e22f2280c94022493da5f0a404a": 1,
     "d0f7ac240de343c41e2abcd4aaef0b1b8d1bfc1c116723bc8d6d062f096eddc5": 1,
     "dbb3ba3500e75babefbc0a8733df833e425c40d2f3bec4097049c7d53a9fbae3": 1
   },
-  "packages/subagent/subagent-dsh-sdk/src/run.ts": {
+  "packages/subagent/subagent-genhai-sdk/src/run.ts": {
     "076910dc0dfd44aea3e205022322b5eca48b253fa57a4064d77266bf8002a624": 1,
     "0df54d2404c439cd3b06f4f7ff597608b933a61cf82d1c2fe9e49bc416d90f20": 1,
     "10c719ca39e766bce26c1feda2d430be43d8c4af39de8bed654b73bdfe80eee4": 1,

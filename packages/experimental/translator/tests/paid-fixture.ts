@@ -1,28 +1,28 @@
 /** Real Loader/native adapters with fixture-owned credentials and a bounded loopback wire. */
-import { prepareStoredSession, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { prepareStoredSession, createLiveSession } from '@ss200052/genhai-agent-loop-testkit'
 import { mockDeepSeekDomain } from '../../../test-support/llm-mock-server/tests/deepseek-domain.ts'
-import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SqliteSessionQuery from '@deepseek-ai/dsh-session-query-sqlite'
-import * as Official from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as Account from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@deepseek-ai/dsh-session-log-deepseek'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+import type { ModuleLoaderV2 } from '@ss200052/cordis-plugin-loader'
+import { boot } from '@ss200052/genhai-app-boot'
+import LlmRuntime from '@ss200052/genhai-llm'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import * as JsonlPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SqliteSessionQuery from '@ss200052/genhai-session-query-sqlite'
+import * as Official from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import * as Account from '@ss200052/genhai-llm-deepseek-account'
+import DeepSeekLlmApiExtensionRegistry from '@ss200052/genhai-deepseek-llm-api-extensions'
+import * as SessionLogss200052 from '@ss200052/genhai-session-log-deepseek'
+import { createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import { once } from 'node:events'
 import { createServer, type ServerResponse } from 'node:http'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import Translator, { type Config } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 
 /** Provider-visible request, without credential values. */
@@ -78,13 +78,13 @@ export interface RestartOptions {
 
 /** Boot actual native provider rows; cleanup is registered as soon as resources exist. */
 export async function paidFixture(cleanups: Array<() => Promise<void>>, options: FixtureOptions = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-paid-translator-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-paid-translator-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
-  const previousHome = process.env.DSH_HOME
-  process.env.DSH_HOME = root
+  const previousHome = process.env.GENHAI_HOME
+  process.env.GENHAI_HOME = root
   cleanups.push(async () => {
-    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'DSH_HOME')
-    else process.env.DSH_HOME = previousHome
+    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'GENHAI_HOME')
+    else process.env.GENHAI_HOME = previousHome
   })
   const requests: NativeRequest[] = [], errors: unknown[] = [], handlers = new Set<Promise<void>>()
   let auditId = brandString<SessionId>('paid-translation')
@@ -104,8 +104,8 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
       const payload: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'))
       if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) throw new Error('Expected native Messages request object')
       const input: NativeRequest = { path: request.url ?? '', body: payload as Record<string, unknown>,
-        accountAuth: request.headers['x-dsh-auth-token'] !== undefined, officialAuth: request.headers['x-api-key'] !== undefined,
-        sessionHeader: request.headers['x-deepseek-harness-session-id'] !== undefined,
+        accountAuth: request.headers['x-genhai-auth-token'] !== undefined, officialAuth: request.headers['x-api-key'] !== undefined,
+        sessionHeader: request.headers['x-genhai-session-id'] !== undefined,
         audit: await readEvents(auditId) }
       requests.push(input)
       response.writeHead(options.responseStatus ?? 200, { 'content-type': 'text/event-stream' })
@@ -135,40 +135,40 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
   let translator = options.translator ?? {}, withNativeOwners = true
   const rows = () => {
     const queryRows = options.withSessionQuery === true ? [
-      { id: 'projections', name: '@deepseek-ai/dsh-session-projection' },
-      { id: 'query', name: '@deepseek-ai/dsh-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
+      { id: 'projections', name: '@ss200052/genhai-session-projection' },
+      { id: 'query', name: '@ss200052/genhai-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
     ] : []
     const sessionRows = options.withSession !== false || options.withSessionQuery === true
-      ? [{ id: 'session-data', name: '@deepseek-ai/dsh-session-data-persisted' }, ...queryRows]
+      ? [{ id: 'session-data', name: '@ss200052/genhai-session-data-persisted' }, ...queryRows]
       : []
     return [
-      { id: 'llm', name: '@deepseek-ai/dsh-llm' },
-      { id: 'session', name: '@deepseek-ai/dsh-session-store' },
-      { id: 'storage', name: '@deepseek-ai/dsh-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
-      { id: 'deepseek-auth', name: '@deepseek-ai/dsh-deepseek-auth' },
-      { id: 'official-custom-id', name: options.officialName ?? '@deepseek-ai/dsh-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
+      { id: 'llm', name: '@ss200052/genhai-llm' },
+      { id: 'session', name: '@ss200052/genhai-session-store' },
+      { id: 'storage', name: '@ss200052/genhai-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
+      { id: 'deepseek-auth', name: '@ss200052/genhai-deepseek-auth' },
+      { id: 'official-custom-id', name: options.officialName ?? '@ss200052/genhai-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
         baseURL, apiKeyEnv: 'PAID_TRANSLATION_FIXTURE_KEY', models: options.officialModels ?? [{ id: 'deepseek-flash', name: 'Flash version-independent name' }],
       } },
-      { id: 'account-custom-id', name: '@deepseek-ai/dsh-llm-deepseek-account', disabled: !withNativeOwners, config: { baseURL } },
-      { id: 'translator', name: '@deepseek-ai/dsh-experimental-translator', config: translator },
+      { id: 'account-custom-id', name: '@ss200052/genhai-llm-deepseek-account', disabled: !withNativeOwners, config: { baseURL } },
+      { id: 'translator', name: '@ss200052/genhai-experimental-translator', config: translator },
       ...sessionRows,
       ...options.withSessionLog === true ? [
-        { id: 'deepseek-llm-api-extensions', name: '@deepseek-ai/dsh-deepseek-llm-api-extensions' },
-        { id: 'session-log-deepseek', name: '@deepseek-ai/dsh-session-log-deepseek' },
+        { id: 'deepseek-llm-api-extensions', name: '@ss200052/genhai-deepseek-llm-api-extensions' },
+        { id: 'session-log-deepseek', name: '@ss200052/genhai-session-log-deepseek' },
       ] : [],
     ]
   }
   await writeFile(configPath, JSON.stringify(rows()))
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime], ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence], ['@deepseek-ai/dsh-session-query-sqlite', SqliteSessionQuery],
-    ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    [options.officialName ?? '@deepseek-ai/dsh-llm-deepseek-api-key', Official],
-    ['@deepseek-ai/dsh-llm-deepseek-account', Account], ['@deepseek-ai/dsh-experimental-translator', Translator],
-    ['@deepseek-ai/dsh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
-    ['@deepseek-ai/dsh-session-log-deepseek', SessionLogDeepSeek],
+    ['@ss200052/genhai-llm', LlmRuntime], ['@ss200052/genhai-session-store', SessionStore],
+    ['@ss200052/genhai-session-persistence-jsonl', JsonlPersistence], ['@ss200052/genhai-session-query-sqlite', SqliteSessionQuery],
+    ['@ss200052/genhai-deepseek-auth', DeepSeekAuth],
+    ['@ss200052/genhai-session-projection', SessionProjectionRegistry],
+    ['@ss200052/genhai-session-data-persisted', PersistedSessionDataService],
+    [options.officialName ?? '@ss200052/genhai-llm-deepseek-api-key', Official],
+    ['@ss200052/genhai-llm-deepseek-account', Account], ['@ss200052/genhai-experimental-translator', Translator],
+    ['@ss200052/genhai-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
+    ['@ss200052/genhai-session-log-deepseek', SessionLogss200052],
   ])
   const start = () => boot('paid-translator-composition', configPath, [], (host) => {
     const sourceModules: ModuleLoaderV2 = {

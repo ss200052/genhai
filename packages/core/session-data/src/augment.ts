@@ -2,13 +2,13 @@
  * Module augmentation of the SessionStore definition with `prepare`, which
  * constructs over Session data. A program that calls the member must load
  * this package.
- * @module @deepseek-ai/dsh-session-data/augment
+ * @module @ss200052/genhai-session-data/augment
  */
 
 import type { SessionData } from './data.ts'
-import type { Session, SessionConstructionOptions } from '@deepseek-ai/dsh-session'
+import type { Session, SessionConstructionOptions } from '@ss200052/genhai-session'
 
-declare module '@deepseek-ai/dsh-session' {
+declare module '@ss200052/genhai-session' {
   interface SessionStore {
     /**
      * Construct a store-owned, unentered Session from data that no other Session

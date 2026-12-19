@@ -2,7 +2,7 @@
 
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import css from './ChangesLoading.module.css'
 

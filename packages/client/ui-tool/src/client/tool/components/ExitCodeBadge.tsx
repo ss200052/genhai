@@ -1,5 +1,5 @@
 /** Inline exit status for a settled command. */
-import { Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Tag } from '@ss200052/genhai-client-ui-primitives/client'
 import css from './ExitCodeBadge.module.css'
 
 /**

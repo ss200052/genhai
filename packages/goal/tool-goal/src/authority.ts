@@ -1,11 +1,11 @@
 /** Execution-time authority checks for the model-facing goal tools. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ToolRunContext } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import type { GoalView } from '@ss200052/genhai-goal'
+import { HarnessError } from '@ss200052/genhai-llm'
+import type { Session } from '@ss200052/genhai-session'
+import type { ToolRunContext } from '@ss200052/genhai-tools'
 import type { GoalToolTurnState, OpenTurnAuthority } from './projection.ts'
 
 /** Read a Session's open-turn authority inputs at its current cursor. */

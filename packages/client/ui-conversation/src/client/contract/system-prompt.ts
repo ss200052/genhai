@@ -1,7 +1,7 @@
 /** Immutable system-only interpretation of the loaded Session surface. */
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import { isSurfaceEvent } from '@deepseek-ai/dsh-session/types'
+import { extractTextContent } from '@ss200052/genhai-llm/message'
+import type { SessionEvent } from '@ss200052/genhai-session/types'
+import { isSurfaceEvent } from '@ss200052/genhai-session/types'
 import type {
   EffectiveSystemSection, SystemMessageSections, SystemPromptNode, SystemSectionChange,
 } from './request-inspection.ts'

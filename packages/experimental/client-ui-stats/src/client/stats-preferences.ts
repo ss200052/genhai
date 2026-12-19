@@ -1,6 +1,6 @@
 /** Browser-wide Statistics table preferences, shared by every Session and View instance. */
 
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
 import type { StatsPreferences } from './stats-preferences-contract.ts'
 
 export type { StatsPreferences, ViewMode } from './stats-preferences-contract.ts'
@@ -16,5 +16,5 @@ export function createStatsPreferences(): SnapshotStore<StatsPreferences> {
     showEvents: false,
     showContextDelta: false,
     contextMode: 'latest',
-  }, { persist: { name: 'dsh.stats.preferences' } })
+  }, { persist: { name: 'genhai.stats.preferences' } })
 }

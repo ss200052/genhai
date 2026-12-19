@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import type { ChatSnapshot, UseChat } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import type { ChatSnapshot, UseChat } from '@ss200052/genhai-client-ui-chat/client'
+import type { PropsRuntime } from '@ss200052/genhai-client-ui-slots/client'
+import { PartialArguments } from '@ss200052/genhai-util-values'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ApprovalCommand, commandOf } from '../src/client/chat/ApprovalCommand.tsx'

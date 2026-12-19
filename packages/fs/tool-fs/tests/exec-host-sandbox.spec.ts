@@ -11,26 +11,26 @@ import * as fsPromises from 'node:fs/promises'
 import * as path from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
 import ExecHostRegistry, {
   ExecHostError, type ExecHostCapabilities, type ExecHostContext, type ExecHostDefineOptions,
   type ExecHostFunction, type ExecHostHandlers, type ExecHostRunner, type ExecHostSandbox, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { FileSystem } from '@deepseek-ai/dsh-fs'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { escalationHintMarker, type SandboxExecutionPolicy, type SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import ApprovalService, { type ApprovalOutcome } from '@deepseek-ai/dsh-user-approval'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolHostId, type ToolHostTarget, type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import { executeDefinitionFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
+} from '@ss200052/genhai-exec-host'
+import { FileSystem } from '@ss200052/genhai-fs'
+import * as FsPolicy from '@ss200052/genhai-fs-observation-policy'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import { escalationHintMarker, type SandboxExecutionPolicy, type SandboxMode } from '@ss200052/genhai-sandbox'
+import SandboxPolicyService from '@ss200052/genhai-sandbox-policy'
+import ApprovalService, { type ApprovalOutcome } from '@ss200052/genhai-user-approval'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import ToolRuntime, { type ToolHostId, type ToolHostTarget, type ToolExecutionResult } from '@ss200052/genhai-tools'
+import { executeDefinitionFixture } from '@ss200052/genhai-tool-testkit'
+import * as NativeToolRegistry from '@ss200052/genhai-tool-registry-native'
+import { provideWorkingDirectoryFixture } from '@ss200052/genhai-agent-loop-testkit'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
 import { sessionAgent } from './session-fixture.ts'
 
 const buildHost = brandString<ToolHostId>('build-host')
@@ -257,7 +257,7 @@ function writeRuns(sandbox: SandboxExecutionPolicy | undefined): Run[] {
 }
 
 beforeEach(async () => {
-  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'dsh-exec-host-fs-sandbox-')))
+  dir = await realpath(await mkdtemp(path.join(tmpdir(), 'genhai-exec-host-fs-sandbox-')))
 })
 
 afterEach(async () => {

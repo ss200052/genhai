@@ -1,11 +1,11 @@
 /** Historical Session events from removed plugins. Readers preserve the records without replaying the actions. */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@ss200052/genhai-brand'
 
 /** Identifies one run in Session logs written by the retired workflow tool. */
 type WorkflowRunId = Branded<'WorkflowRunId'>
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /**
      * Recorded display name of a top-level run of the retired workflow tool.

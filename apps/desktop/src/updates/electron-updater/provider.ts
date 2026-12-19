@@ -71,11 +71,11 @@ export function buildDesktopFeedHeaders(
   deviceId: string,
 ): Record<string, string> {
   return {
-    'x-dsh-config-version': metadata.configVersion,
+    'x-genhai-config-version': metadata.configVersion,
     'x-client-update-channel': metadata.channel,
     'x-client-channel-source': metadata.channelSource,
     'x-client-version': metadata.clientVersion,
-    'x-client-bundled-dsh-version': metadata.bundledDshVersion,
+    'x-client-bundled-genhai-version': metadata.bundledDshVersion,
     'x-client-platform': resolveDesktopFeedPlatform(metadata.platform),
     'x-client-arch': resolveDesktopFeedArch(metadata.arch),
     'x-client-device-id': deviceId,

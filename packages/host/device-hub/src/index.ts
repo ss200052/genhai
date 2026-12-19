@@ -1,12 +1,12 @@
 /** Host-owned device directory and connection presence for authenticated Peers. */
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import z from '@deepseek-ai/schemastery'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { Remote, RemoteError, TypertRemoteService, type PeerScope } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type {} from '@ss200052/genhai-client-connection'
+import z from '@ss200052/schemastery'
+import { HarnessError } from '@ss200052/genhai-error'
+import { Remote, RemoteError, TypertRemoteService, type PeerScope } from '@ss200052/genhai-typert-protocol'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 import { mergeBrowserDetails, readBrowserDetailsReport, sameBrowserPlatform, withBrowserDetails } from './browser-details.ts'
 import { browserProfileSource, isBrowserProfileKey, recognizedDeviceId } from './recognition.ts'
 import { DeviceLifecycle } from './lifecycle.ts'
@@ -22,7 +22,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Device registration and presence in the current Host. */
     deviceHub: DeviceHub
@@ -111,7 +111,7 @@ function info(row: Row): DeviceInfo {
   const states: DevicePresenceState[] = []
   if (row.connected) {
     const live = bindings.some(binding => binding.connections > 0)
-    states.push({ source: 'dsh/gateway', status: live ? 'live' : 'disconnected' })
+    states.push({ source: 'genhai/gateway', status: live ? 'live' : 'disconnected' })
   }
   for (const binding of bindings) {
     for (const state of binding.states.values()) states.push({ ...state })
@@ -120,7 +120,7 @@ function info(row: Row): DeviceInfo {
     let status: 'pending' | 'preparing' | 'unknown' = 'unknown'
     if (row.login === 'pending') status = 'pending'
     else if (bindings.length > 0) status = 'preparing'
-    states.push({ source: 'dsh/admission', status })
+    states.push({ source: 'genhai/admission', status })
   }
   const secure = bindings.length === 0 ? row.identity.secure : bindings.every(binding => binding.admitted.secure)
   let display = row.identity
@@ -426,7 +426,7 @@ export default class DeviceHub extends TypertRemoteService {
   /**
    * Publish the latest status of one provider-owned connection in its bound device's directory entry.
    * @param peer - authenticated Peer whose binding owns these observations.
-   * @param source - provider's source name. The Hub reserves dsh/admission and dsh/gateway.
+   * @param source - provider's source name. The Hub reserves genhai/admission and genhai/gateway.
    * @param open - called once at registration. Its stream must end pending reads on abort. Completion or failure withdraws its entry.
    * @returns a disposer that withdraws the entry immediately and waits for the stream to finish.
    */
@@ -434,7 +434,7 @@ export default class DeviceHub extends TypertRemoteService {
     this.available()
     const binding = this.peers.get(peer)
     if (!binding) throw new HarnessError('Device presence requires a bound Peer.', 'DEVICE_HUB_UNBOUND')
-    if (source === 'dsh/admission' || source === 'dsh/gateway') {
+    if (source === 'genhai/admission' || source === 'genhai/gateway') {
       throw new HarnessError(`Device presence source "${source}" is reserved by the Hub.`, 'DEVICE_HUB_RESERVED_SOURCE')
     }
     const id = brandString<DevicePresenceId>(randomUUID())

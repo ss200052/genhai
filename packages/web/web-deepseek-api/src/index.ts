@@ -1,18 +1,18 @@
 /**
- * Registers direct DeepSeek search and fetch requests. Bind each credential to its deployment and fail if
+ * Registers direct ss200052 search and fetch requests. Bind each credential to its deployment and fail if
  * the selected route cannot resolve. Explicit endpoint or key overrides bypass the billing selection.
  * @see [Authentication](../README.md#authentication)
- * @module @deepseek-ai/dsh-web-deepseek-api
+ * @module @ss200052/genhai-web-deepseek-api
  */
-import type { Context, Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved } from '@deepseek-ai/dsh-deepseek-auth'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import type {} from '@deepseek-ai/dsh-web'
+import type { Context, Volatile } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-agent'
+import { credentialRef } from '@ss200052/genhai-credentials'
+import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved } from '@ss200052/genhai-deepseek-auth'
+import { extractTextContent } from '@ss200052/genhai-llm/message'
+import type { Session } from '@ss200052/genhai-session'
+import { errorMessage } from '@ss200052/genhai-error'
+import type {} from '@ss200052/genhai-web'
 import { DeepSeekFetchApiProvider } from './fetch.ts'
 import {
   DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL, DeepSeekSearchApiProvider,
@@ -32,12 +32,12 @@ export type { DeepSeekSearchApiOptions } from './search.ts'
 /** Cordis plugin name used by loader diagnostics. */
 export const name = 'web-deepseek-api'
 
-/** The web seam both providers register into, and the DeepSeek authentication their operations ask for credentials. */
+/** The web seam both providers register into, and the ss200052 authentication their operations ask for credentials. */
 export const inject = ['web', 'deepseekAuth']
 
 /**
  * Settings read by the next search or fetch without re-registering either provider. A non-empty `*BaseURL` or
- * `*ApiKeyEnv` gives that capability its own endpoint and key; with neither, its `*Billing` chooses its DeepSeek
+ * `*ApiKeyEnv` gives that capability its own endpoint and key; with neither, its `*Billing` chooses its ss200052
  * credential. Stored fields of earlier settings (`baseURL`, `apiKeyEnv`, `apiKey`) are not schema fields: they load
  * without error and have no effect.
  */
@@ -54,7 +54,7 @@ export interface Config {
   sendOriginalQuestion: Volatile<boolean>
   /**
    * Credential Search sends without {@link searchBaseURL} and {@link searchApiKeyEnv}. `auto` uses the conversation's
-   * DeepSeek account or API key while it chats on a DeepSeek model route, and otherwise the API key, then the signed-in
+   * ss200052 account or API key while it chats on a ss200052 model route, and otherwise the API key, then the signed-in
    * account; `account` uses only the signed-in account; `api-key` uses only the API key. Defaults to `auto`.
    */
   searchBilling: Volatile<'auto' | 'account' | 'api-key'>
@@ -100,10 +100,10 @@ type Billing = Config['searchBilling'] extends Volatile<infer B> ? B : never
  */
 type Rule = 'account-conversation' | 'official-conversation' | 'other-conversation' | 'account' | 'api-key'
 
-/** Path prefix of the Search and Fetch APIs under a DeepSeek origin. */
+/** Path prefix of the Search and Fetch APIs under a ss200052 origin. */
 const TOOLS_PATH = '/v1/tools'
 
-/** Credential reference of the official DeepSeek API key. */
+/** Credential reference of the official ss200052 API key. */
 const DEEPSEEK_API_KEY = credentialRef('DEEPSEEK_API_KEY')
 
 /** Rule of an `auto` billing by the credential kind that bills the conversation's model route. */
@@ -114,7 +114,7 @@ const CONVERSATION_RULE = {
 } as const satisfies Record<DeepSeekAuthKind | 'other', Rule>
 
 /**
- * Launch-environment variable naming the DeepSeek deployment the model routes default to. Without the account route,
+ * Launch-environment variable naming the ss200052 deployment the model routes default to. Without the account route,
  * its origin receives the signed-in account's credential.
  */
 const DEEPSEEK_BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
@@ -183,7 +183,7 @@ export function apply(ctx: Context, config: Config): void {
  * Resolve the ordered credentials and endpoint guidance of one capability without reading credential values.
  * `ctx.deepseekAuth` orders the credential kinds and binds each to the capability's path under the origin of its
  * deployment.
- * @param ctx - context with the DeepSeek authentication service.
+ * @param ctx - context with the ss200052 authentication service.
  * @param capability - the capability being resolved.
  * @param own - the capability's own base URL and credential reference, where empty values count as unset, and its
  *   billing.
@@ -209,7 +209,7 @@ function resolveTarget(
     }).filter(isCandidate)
     return { guidance: guidance(true), auth: {
       sources,
-      missingCredentialMessage: `DeepSeek ${subject} API sends the API key under ${json} to its own endpoint, and no key is`
+      missingCredentialMessage: `ss200052 ${subject} API sends the API key under ${json} to its own endpoint, and no key is`
         + ` configured for ${json}. Guide the user to export ${json} in the launching environment, or to correct`
         + ` ${name}.${prefix}ApiKeyEnv.`,
     } }
@@ -252,8 +252,8 @@ function unresolved(capability: Capability, candidate: DeepSeekAuthUnresolved): 
  * @returns the source whose diagnostic names the route and both recoveries.
  */
 function misconfigured(capability: Capability, kind: DeepSeekAuthKind, error: unknown): DeepSeekWebAuthSource {
-  const provider = kind === 'account' ? 'DeepSeek account model provider' : 'DeepSeek API-key model provider'
-  const credential = kind === 'account' ? 'the DeepSeek account sign-in' : 'that provider\'s API key'
+  const provider = kind === 'account' ? 'ss200052 account model provider' : 'ss200052 API-key model provider'
+  const credential = kind === 'account' ? 'the ss200052 account sign-in' : 'that provider\'s API key'
   return unresolvedSource(capability, `${credential} to the origin of the ${provider}, and that provider's settings do not resolve`,
     error, 'correct that provider\'s settings on the Models page or in the deployment configuration')
 }
@@ -265,14 +265,14 @@ function misconfigured(capability: Capability, kind: DeepSeekAuthKind, error: un
  * @returns the source whose diagnostic names the variable and both recoveries.
  */
 function misconfiguredDeployment(capability: Capability, error: unknown): DeepSeekWebAuthSource {
-  return unresolvedSource(capability, `the DeepSeek account sign-in to the origin of ${DEEPSEEK_BASE_URL_ENV}, and that value does not resolve`,
+  return unresolvedSource(capability, `the ss200052 account sign-in to the origin of ${DEEPSEEK_BASE_URL_ENV}, and that value does not resolve`,
     error, `correct ${DEEPSEEK_BASE_URL_ENV} in the launching environment`)
 }
 
 /** A misconfigured source whose diagnostic names what the operation sends where, the failure, and both recoveries. */
 function unresolvedSource(capability: Capability, destination: string, error: unknown, recovery: string): DeepSeekWebAuthSource {
   const { subject, prefix } = CAPABILITY[capability]
-  return { kind: 'misconfigured', message: `DeepSeek ${subject} API sends ${destination}: ${errorMessage(error)}. ${subject} did not`
+  return { kind: 'misconfigured', message: `ss200052 ${subject} API sends ${destination}: ${errorMessage(error)}. ${subject} did not`
     + ` send the request. Guide the user to ${recovery}, or to set ${name}.${prefix}BaseURL and ${name}.${prefix}ApiKeyEnv so`
     + ` ${subject} uses its own endpoint.` }
 }
@@ -287,28 +287,28 @@ function unresolvedSource(capability: Capability, destination: string, error: un
 function missingMessage(capability: Capability, rule: Rule, keyRef: string): string {
   const { subject, prefix } = CAPABILITY[capability]
   const ref = JSON.stringify(keyRef)
-  const addKey = `add the DeepSeek API key on the Models page or export ${ref} in the launching environment`
+  const addKey = `add the ss200052 API key on the Models page or export ${ref} in the launching environment`
   const billing = `${name}.${prefix}Billing`
   const settings = 'on the Web search and fetch settings page'
   switch (rule) {
     case 'account-conversation':
-      return `DeepSeek ${subject} API uses the DeepSeek account sign-in of this conversation, then the DeepSeek API key, and`
-        + ` neither is available: no signed-in DeepSeek account is available, and no key is configured for ${ref}. Guide the`
-        + ` user to sign in to DeepSeek, or to ${addKey}.`
+      return `ss200052 ${subject} API uses the ss200052 account sign-in of this conversation, then the ss200052 API key, and`
+        + ` neither is available: no signed-in ss200052 account is available, and no key is configured for ${ref}. Guide the`
+        + ` user to sign in to ss200052, or to ${addKey}.`
     case 'official-conversation':
-      return `DeepSeek ${subject} API uses the DeepSeek API key, as this conversation's model provider does, and no key is`
-        + ` configured for ${ref}. Guide the user to ${addKey}, or to sign in to DeepSeek and set ${billing} to "account"`
+      return `ss200052 ${subject} API uses the ss200052 API key, as this conversation's model provider does, and no key is`
+        + ` configured for ${ref}. Guide the user to ${addKey}, or to sign in to ss200052 and set ${billing} to "account"`
         + ` ${settings}.`
     case 'other-conversation':
-      return `DeepSeek ${subject} API uses the DeepSeek API key, then the DeepSeek account sign-in, and neither is available:`
-        + ` no key is configured for ${ref}, and no signed-in DeepSeek account is available. Guide the user to ${addKey}, or`
-        + ' to sign in to DeepSeek.'
+      return `ss200052 ${subject} API uses the ss200052 API key, then the ss200052 account sign-in, and neither is available:`
+        + ` no key is configured for ${ref}, and no signed-in ss200052 account is available. Guide the user to ${addKey}, or`
+        + ' to sign in to ss200052.'
     case 'account':
-      return `DeepSeek ${subject} API bills only the signed-in DeepSeek account, and no signed-in DeepSeek account is`
-        + ` available. ${subject} did not send the request. Guide the user to sign in to DeepSeek, or to set ${billing} to`
+      return `ss200052 ${subject} API bills only the signed-in ss200052 account, and no signed-in ss200052 account is`
+        + ` available. ${subject} did not send the request. Guide the user to sign in to ss200052, or to set ${billing} to`
         + ` "api-key" or "auto" ${settings}.`
     case 'api-key':
-      return `DeepSeek ${subject} API bills only the DeepSeek API key, and no key is configured for ${ref}. Guide the user to`
+      return `ss200052 ${subject} API bills only the ss200052 API key, and no key is configured for ${ref}. Guide the user to`
         + ` ${addKey}, or to set ${billing} to "account" or "auto" ${settings}.`
     /* v8 ignore next -- the switch is exhaustive. */
     default: return assertNever(rule)

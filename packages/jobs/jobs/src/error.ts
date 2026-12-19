@@ -1,6 +1,6 @@
 /** Machine-routable background-job failures. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@ss200052/genhai-error'
 
 /**
  * Every {@link JobError} code:

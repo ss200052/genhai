@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SharedTextureIngressBindings, SharedTextureIngressEvent, SharedTextureIngressReply } from '../src/shared-texture/ingress.ts'
-import type { SharedTextureMainCapabilities } from '@deepseek-ai/dsh-desktop-host/types'
+import type { SharedTextureMainCapabilities } from '@ss200052/genhai-desktop-host/types'
 
 const f = vi.hoisted(() => ({
   ownerAvailable: true, destroyed: false, rendererDestroyed: false,
@@ -539,7 +539,7 @@ describe('adapter LUID', () => {
 
 describe('ingress binding', () => {
   it('maps replies to the addon\'s reply kinds and passes the native object to every operation', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'dsh-shared-texture-ingress-'))
+    const directory = mkdtempSync(join(tmpdir(), 'genhai-shared-texture-ingress-'))
     try {
       const calls: unknown[][] = []
       const native = { native: true }
@@ -552,7 +552,7 @@ describe('ingress binding', () => {
         adapterLuid: (handle: Buffer) => { calls.push(['adapter', handle]); return '0:42' },
         sameTexture: (first: Buffer, second: Buffer) => { calls.push(['same', first, second]); return true },
       }
-      const key = '__dshSharedTextureIngressFixture'
+      const key = '__genhaiSharedTextureIngressFixture'
       Object.assign(globalThis, { [key]: fake })
       const path = join(directory, 'ingress.cjs')
       writeFileSync(path, `module.exports = globalThis.${key}\n`)

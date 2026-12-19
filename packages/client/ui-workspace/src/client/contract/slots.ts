@@ -4,27 +4,27 @@
  * would activate and retain it.
  * @see [The directory-flow hole](../../../README.md#the-directory-flow-hole)
  */
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import type {} from '@ss200052/genhai-client-ui-context-menu/client'
 import type {
   FactoryComponentPropsOf, HostObservable, InjectFace, PropsHooks, PropsLocale, PropsRenderFactories, PropsRenderSlots,
   PropsRuntime, PropsStore, SlotHookFactory,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@ss200052/genhai-client-ui-slots/client'
 // Type-only: pull the owner SlotMap merges into programs that resolve the
 // runtime shares below.
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type { EmptyWorkspaceOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { SessionSearchResultItem } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionActivity, WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
+import type {} from '@ss200052/genhai-client-ui-sidebar/client'
+import type { EmptyWorkspaceOwnerProps } from '@ss200052/genhai-client-ui-conversation/client'
+import type {} from '@ss200052/genhai-client-ui-layout/client'
+import type { SessionSearchResultItem } from '@ss200052/genhai-api-session-controller/client'
+import type { RemoteHostFacts } from '@ss200052/genhai-api-remotes/client'
+import type { SessionActivity, WorkspaceId, WorkspaceView } from '@ss200052/genhai-api-workspace-controller/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { ShortcutCatalogEntry } from '@ss200052/genhai-client-shortcuts/client'
 import type { WorkspaceShortcutState } from '../shortcuts.ts'
 import type { StartSessionOptions } from '../navigation.ts'
 import type {} from './toast.ts'
 import type { createWorkspaceViewStore } from '../stores.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-context-menu/client' {
+declare module '@ss200052/genhai-client-ui-context-menu/client' {
   interface ContextMenuTargetMap {
     /** Registered Workspace header; path and title belong to the clicked row. */
     workspace: { readonly workspaceId: WorkspaceId; readonly path: string; readonly displayTitle: string }
@@ -89,7 +89,7 @@ export interface SessionRowOwnerProps {
  * Drag data type a Session row sets to its Session id. The drag allows `copy`, and `move` while the row can be reordered;
  * a drop target outside the list that accepts the Session sets `dropEffect` to `copy`, which discards the pending reorder.
  */
-export type SessionDragType = 'application/x-dsh-session'
+export type SessionDragType = 'application/x-genhai-session'
 
 /** The row menu's open state as its owner holds it: the `useState` pair. */
 export type MenuOpenState = readonly [open: boolean, setOpen: (open: boolean) => void]
@@ -128,7 +128,7 @@ export interface SessionRowTrailingOwnerProps {
   readonly sessionId: SessionId
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface SlotMap {
     /** Directory-flow hole under the conversation empty-state picker (declared by the WorkspacePicker entry). */
     'conversation.hero.workspace.directoryFlow': { kind: 'single'; scope: 'root'; owner: DirectoryFlowOwnerProps }
@@ -155,7 +155,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
      * return {
      *   inject: ['slots'],
      *   apply(ctx) {
-     *     // import { Button, IconFolderOpenOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+     *     // import { Button, IconFolderOpenOutlineRegular, Tooltip } from '@ss200052/genhai-client-ui-primitives/client'
      *     const label = 'Add a shared folder' // Localize in the contributing package.
      *     ctx.slots.inject('sidebar.workspaces.header.action', () => ctx.slots.register(
      *       { name: 'sidebar.workspaces.header.action', id: 'add-shared-folder', order: 100 },

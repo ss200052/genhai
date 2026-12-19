@@ -11,7 +11,7 @@ Archived: 2026-12-13
 
 ## 决策
 
-[检查器](../../../../scripts/verify-empty-catch.ts)通过 `pnpm run verify-empty-catch` 运行，使用 TypeScript 语法树解析第一方 JavaScript 和 TypeScript，并报告未命名、未说明原因或包裹多语句 `try` 的空子句；空子句指主体中除 `;` 外不含任何语句的子句。单独的 `_` 视为未命名；lint 要求未使用的绑定以 `_` 开头，因此 `_alreadyGone` 这类符合要求的名称可以说明预期的失败。主体含有其他语句的子句不属于此规则的范围，因为语法无法表明它是否处理了错误。检查器确认形式；审查依据 [dsh-error-handling](../../../skills/dsh-error-handling/SKILL.md#empty-catch-clauses) 中的指引确认名称和原因属实。
+[检查器](../../../../scripts/verify-empty-catch.ts)通过 `pnpm run verify-empty-catch` 运行，使用 TypeScript 语法树解析第一方 JavaScript 和 TypeScript，并报告未命名、未说明原因或包裹多语句 `try` 的空子句；空子句指主体中除 `;` 外不含任何语句的子句。单独的 `_` 视为未命名；lint 要求未使用的绑定以 `_` 开头，因此 `_alreadyGone` 这类符合要求的名称可以说明预期的失败。主体含有其他语句的子句不属于此规则的范围，因为语法无法表明它是否处理了错误。检查器确认形式；审查依据 [genhai-error-handling](../../../skills/genhai-error-handling/SKILL.md#empty-catch-clauses) 中的指引确认名称和原因属实。
 
 检查器复用[清单模块](../../../../scripts/baseline-inventory.ts)的源码发现规则，在整个扫描范围内执行零静默空 catch 子句约束，不维护基线文件或豁免列表。
 

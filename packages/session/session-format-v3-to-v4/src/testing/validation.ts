@@ -1,5 +1,5 @@
-import { SessionFormatEventCollector } from '@deepseek-ai/dsh-session-format'
-import type { SessionFormatArtifact } from '@deepseek-ai/dsh-session-format'
+import { SessionFormatEventCollector } from '@ss200052/genhai-session-format'
+import type { SessionFormatArtifact } from '@ss200052/genhai-session-format'
 import { releasedV4SessionFormatCodec } from '../codec.ts'
 
 /**

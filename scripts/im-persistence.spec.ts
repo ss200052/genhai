@@ -1,11 +1,11 @@
 /** IM attribution remains readable without the producer in released V4 and current readers. */
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService, replaySessionFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@deepseek-ai/dsh-session'
-import { SessionFormatEventCollector, type SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
-import { releasedV4SessionFormatCodec as released, restoreReleasedV4Artifact } from '@deepseek-ai/dsh-session-format-v3-to-v4'
-import { sessionFormatCatalog } from '@deepseek-ai/dsh-session-format-catalog'
+import { Context } from '@ss200052/cordis'
+import { MemorySessionDataService, replaySessionFixture } from '@ss200052/genhai-agent-loop-testkit'
+import { SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@ss200052/genhai-session'
+import { SessionFormatEventCollector, type SessionFormatEvent } from '@ss200052/genhai-session-format'
+import { releasedV4SessionFormatCodec as released, restoreReleasedV4Artifact } from '@ss200052/genhai-session-format-v3-to-v4'
+import { sessionFormatCatalog } from '@ss200052/genhai-session-format-catalog'
 
 const header = { version: 4, id: SessionId('im-reader'), createdAt: 1, isSeeded: false, delegationDepth: 0 } satisfies SessionHeader
 

@@ -2,7 +2,7 @@
 export const name = 'python-snapshot-subagent-order'
 
 /**
- * @param {import('@deepseek-ai/cordis').Context} ctx - Scenario-local host context.
+ * @param {import('@ss200052/cordis').Context} ctx - Scenario-local host context.
  * @param {{ parentSessionId: string, prompt: string, callId: string }} config - Parent call and child prompt.
  */
 export function apply(ctx, config) {

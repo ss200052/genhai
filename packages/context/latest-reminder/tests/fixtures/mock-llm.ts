@@ -1,5 +1,5 @@
-import type { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter, type StreamChunk } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@ss200052/cordis'
+import { LlmAdapter, type StreamChunk } from '@ss200052/genhai-llm'
 
 /** Deterministic one-step adapter for the latest-reminder Loader fixture. */
 class LatestReminderMockAdapter extends LlmAdapter {

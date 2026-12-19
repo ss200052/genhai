@@ -66,36 +66,36 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
         if (id !== 'electron') throw new Error(`sandbox cannot load ${id}`)
         return electron
       },
-      process: { argv: ['electron', '--dsh-welcome-locale=en'], isMainFrame: true },
-      location: new URL('dsh-app://app/'),
+      process: { argv: ['electron', '--genhai-welcome-locale=en'], isMainFrame: true },
+      location: new URL('genhai-app://app/'),
       navigation: new EventTarget(),
       URL,
       exports: {},
     })
-    // Only the product document receives the shared textures behind dshDesktop.textures.
-    expect(on.mock.calls.filter(([channel]) => channel === 'dsh-desktop:shared-texture')).toHaveLength(name === 'preload-app' ? 1 : 0)
+    // Only the product document receives the shared textures behind genhaiDesktop.textures.
+    expect(on.mock.calls.filter(([channel]) => channel === 'genhai-desktop:shared-texture')).toHaveLength(name === 'preload-app' ? 1 : 0)
     if (name === 'preload-app') {
-      expect(Object.keys((exposed.get('dshDesktop') as { textures: object }).textures)).toEqual(['onFrame'])
+      expect(Object.keys((exposed.get('genhaiDesktop') as { textures: object }).textures)).toEqual(['onFrame'])
       // Frame forwarding offers fullscreen to plugins through the document's Fullscreen API; Desktop exposes no window control.
-      expect(exposed.get('dshDesktop')).not.toHaveProperty('window')
-      const product = exposed.get('dshDesktop') as { deviceInfo(): Promise<string> }
+      expect(exposed.get('genhaiDesktop')).not.toHaveProperty('window')
+      const product = exposed.get('genhaiDesktop') as { deviceInfo(): Promise<string> }
       invoke.mockResolvedValueOnce('platform=darwin; memory_gib=32.0')
       await expect(product.deviceInfo()).resolves.toBe('platform=darwin; memory_gib=32.0')
-      expect(invoke).toHaveBeenCalledWith('dsh-desktop:device-info')
+      expect(invoke).toHaveBeenCalledWith('genhai-desktop:device-info')
       browser.loadTheme('dark')
-      expect(send).toHaveBeenCalledWith('dsh-desktop:native-theme-set', 'dark')
+      expect(send).toHaveBeenCalledWith('genhai-desktop:native-theme-set', 'dark')
       browser.changeTheme('light')
-      expect(send).toHaveBeenCalledWith('dsh-desktop:native-theme-set', 'light')
-      const bridge = exposed.get('__DSH_LOCALE__') as { read(): unknown; onChange(locale: string): void }
+      expect(send).toHaveBeenCalledWith('genhai-desktop:native-theme-set', 'light')
+      const bridge = exposed.get('__GENHAI_LOCALE__') as { read(): unknown; onChange(locale: string): void }
       bridge.read()
-      expect(invoke).toHaveBeenCalledWith('dsh-desktop:locale-bootstrap')
+      expect(invoke).toHaveBeenCalledWith('genhai-desktop:locale-bootstrap')
       bridge.onChange('zh')
-      expect(send).toHaveBeenCalledWith('dsh-desktop:locale-changed', 'zh')
+      expect(send).toHaveBeenCalledWith('genhai-desktop:locale-changed', 'zh')
     } else {
-      expect(exposed.has('dshWelcome')).toBe(true)
-      const bridge = exposed.get('dshWelcome') as { takeNotice(): Promise<unknown> }
+      expect(exposed.has('genhaiWelcome')).toBe(true)
+      const bridge = exposed.get('genhaiWelcome') as { takeNotice(): Promise<unknown> }
       void bridge.takeNotice()
-      expect(invoke).toHaveBeenCalledWith('dsh-welcome:take-notice')
+      expect(invoke).toHaveBeenCalledWith('genhai-welcome:take-notice')
     }
   })
 })

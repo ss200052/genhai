@@ -1,20 +1,20 @@
-import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SurfaceIntent } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
-import SessionStore, { Session as SessionClass } from '@deepseek-ai/dsh-session-store'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { snapshotSubagentDescriptor } from '@deepseek-ai/dsh-subagent'
-import { subagentIdentityProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/projection.ts'
+import { Context } from '@ss200052/cordis'
+import { createLiveSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import { createScope } from '@ss200052/genhai-scope'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { Session, SessionEvent, SessionHeader, SurfaceIntent } from '@ss200052/genhai-session'
+import { ArraySessionData } from '@ss200052/genhai-session-data'
+import SessionStore, { Session as SessionClass } from '@ss200052/genhai-session-store'
+import type { SessionObservation } from '@ss200052/genhai-session-query'
+import { snapshotSubagentDescriptor } from '@ss200052/genhai-subagent'
+import { subagentIdentityProjectionDefinition } from '@ss200052/genhai-subagent/src/projection.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HistoryController } from '../src/history/controller.ts'
 import { WebController } from '../src/web/controller.ts'
 import {
   attachStoredSession, installSessionReadTestServices, mountTestPersistence, observationData, storeSession, testSessionPersistence,
 } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const signal = (): AbortSignal => new AbortController().signal
 

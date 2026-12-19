@@ -1,6 +1,6 @@
 /** Machine-routable worktree creation, entry, exit, restoration, and execution-host selection failures. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@ss200052/genhai-error'
 
 /**
  * Every {@link WorktreeError} code:

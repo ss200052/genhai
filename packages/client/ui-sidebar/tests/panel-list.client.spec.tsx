@@ -1,20 +1,20 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
 /** Global panel rows and DOM focus through the production slot renderer. */
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { IconGlobeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ILayout, MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { TrackProductEvent } from '@deepseek-ai/dsh-client-product-analytics/client'
+import { SlotTestRuntime } from '@ss200052/genhai-client-test-runtime'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import { en as commonEn } from '@ss200052/genhai-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@ss200052/genhai-client-locale/src/locales/zh.ts'
+import { IconGlobeOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
+import type { ILayout, MainPanelId } from '@ss200052/genhai-client-ui-layout/client'
+import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@ss200052/genhai-client-ui-slots/client'
+import type { TrackProductEvent } from '@ss200052/genhai-client-product-analytics/client'
 import { apply, inject } from '../src/client/index.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@ss200052/genhai-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'sidebar-panel-test': 'alpha'
   }
@@ -335,7 +335,7 @@ describe('sidebar global panels', () => {
 })
 
 describe('sidebar launcher pins', () => {
-  const PINS_KEY = 'dsh.slot.manual-order.sidebar.panellist.v1'
+  const PINS_KEY = 'genhai.slot.manual-order.sidebar.panellist.v1'
 
   it('ignores stored unpinned panels and shows all registered launchers', async () => {
     localStorage.setItem(PINS_KEY, JSON.stringify({ unpinned: [ALPHA, BETA, PLUGINS, 'removed-plugin'] }))

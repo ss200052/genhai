@@ -4,11 +4,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import { Context } from '@deepseek-ai/cordis'
-import AuthorizationService from '@deepseek-ai/dsh-authorization'
-import { LocalCredentialProvider } from '@deepseek-ai/dsh-credentials-local'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { AccountClientMetadata } from '@deepseek-ai/dsh-deepseek-account'
+import { Context } from '@ss200052/cordis'
+import AuthorizationService from '@ss200052/genhai-authorization'
+import { LocalCredentialProvider } from '@ss200052/genhai-credentials-local'
+import { credentialKey } from '@ss200052/genhai-credentials'
+import type { AccountClientMetadata } from '@ss200052/genhai-deepseek-account'
 import { DeepSeekAccount } from '../src/index.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
@@ -32,7 +32,7 @@ interface Answer {
 
 /** Mount the account service over a credentials file, with the given Platform configuration. */
 async function mount(config: ConstructorParameters<typeof DeepSeekAccount>[1]) {
-  const home = await mkdtemp(join(tmpdir(), 'dsh-chat-history-'))
+  const home = await mkdtemp(join(tmpdir(), 'genhai-chat-history-'))
   cleanups.push(() => rm(home, { recursive: true, force: true }))
   const ctx = new Context()
   const credentials = ctx.plugin(LocalCredentialProvider, { path: join(home, 'credentials.yaml'), watch: false })
@@ -56,7 +56,7 @@ async function fixture() {
   const answers: { export: Answer; download: Answer } = { export: {}, download: {} }
   const handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     requests.push({
-      method: req.method, url: req.url, token: req.headers['x-dsh-auth-token'] as string | undefined,
+      method: req.method, url: req.url, token: req.headers['x-genhai-auth-token'] as string | undefined,
       platform: req.headers['x-client-platform'] as string | undefined,
       version: req.headers['x-client-version'] as string | undefined,
       locale: req.headers['x-client-locale'] as string | undefined,

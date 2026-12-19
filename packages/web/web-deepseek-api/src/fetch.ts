@@ -1,9 +1,9 @@
 /**
- * DeepSeek Fetch API provider: page Markdown through one direct request, without
+ * ss200052 Fetch API provider: page Markdown through one direct request, without
  * a model request.
- * @module @deepseek-ai/dsh-web-deepseek-api/fetch
+ * @module @ss200052/genhai-web-deepseek-api/fetch
  */
-import type { WebFetchProvider, WebFetchRequest, WebFetchResult } from '@deepseek-ai/dsh-web'
+import type { WebFetchProvider, WebFetchRequest, WebFetchResult } from '@ss200052/genhai-web'
 import {
   dispatchDeepSeekWeb, hasDeepSeekWebCredential, invalidResponse, isRecord,
   type DeepSeekWebAuth, type DeepSeekWebGuidance,
@@ -21,7 +21,7 @@ export interface DeepSeekFetchApiOptions {
 }
 
 /**
- * Fetch page Markdown through the DeepSeek Fetch API. The API reports neither the
+ * Fetch page Markdown through the ss200052 Fetch API. The API reports neither the
  * target's status nor a final URL, and it fails when the target yields no usable
  * content, so a success is the requested page retrieved with HTTP 200.
  */

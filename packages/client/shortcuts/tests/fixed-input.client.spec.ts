@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
 import { fireEvent } from '@testing-library/dom'
-import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { syncedConfig } from '@deepseek-ai/dsh-client-test-runtime'
+import { Context } from '@ss200052/cordis'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import { syncedConfig } from '@ss200052/genhai-client-test-runtime'
 import { installKeyboard } from '../src/client/dom.ts'
 import ShortcutsService from '../src/client/index.ts'
 import { ShortcutRegistry } from '../src/client/registry.ts'

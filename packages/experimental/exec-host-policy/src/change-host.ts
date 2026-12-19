@@ -1,7 +1,7 @@
 /** The `change_host` tool. @module */
-import type { ExecHostContext, ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import { defineTool, RUN_CODE_NAME, ToolArgsError, ToolContextUnavailableError, type ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import type { ExecHostContext, ExecHostRegistry } from '@ss200052/genhai-exec-host'
+import { defineTool, RUN_CODE_NAME, ToolArgsError, ToolContextUnavailableError, type ToolDefinition } from '@ss200052/genhai-tools'
+import type { WorkingDirectoryService } from '@ss200052/genhai-working-directory'
 import { z } from 'zod'
 import type { ExecHostAliases } from './aliases.ts'
 import type { ExecHostSelection } from './selection.ts'

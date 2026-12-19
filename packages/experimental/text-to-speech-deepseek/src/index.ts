@@ -1,19 +1,19 @@
 /**
- * Optional DeepSeek cloud synthesizer. Each text goes to `/v1/tools/tts`, authenticated through `ctx.deepseekAuth`
- * with the DeepSeek account sign-in first and the API key second, and comes back as streamed 24 kHz PCM. Activation
+ * Optional ss200052 cloud synthesizer. Each text goes to `/v1/tools/tts`, authenticated through `ctx.deepseekAuth`
+ * with the ss200052 account sign-in first and the API key second, and comes back as streamed 24 kHz PCM. Activation
  * sends no text and contacts no service.
- * @module @deepseek-ai/dsh-text-to-speech-deepseek
+ * @module @ss200052/genhai-text-to-speech-deepseek
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-credentials'
+import { DeepSeekAuthError } from '@ss200052/genhai-deepseek-auth'
 import type {
   DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved, DeepSeekAuthorization,
-} from '@deepseek-ai/dsh-deepseek-auth'
-import { SpeechSynthesisError } from '@deepseek-ai/dsh-text-to-speech'
-import type { SynthesisAvailability, SynthesisInput } from '@deepseek-ai/dsh-text-to-speech/types'
-import { idleWatchdog, timeoutOf } from '@deepseek-ai/dsh-timeout'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@ss200052/genhai-deepseek-auth'
+import { SpeechSynthesisError } from '@ss200052/genhai-text-to-speech'
+import type { SynthesisAvailability, SynthesisInput } from '@ss200052/genhai-text-to-speech/types'
+import { idleWatchdog, timeoutOf } from '@ss200052/genhai-timeout'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { CredentialAvailability } from './availability.ts'
 import { Config, resolveOptions, type ResolvedOptions } from './config.ts'
 import { describeTransport, openSynthesis } from './request.ts'
@@ -42,7 +42,7 @@ const LOG_TAG = '[text-to-speech-deepseek]'
 
 /**
  * Register the cloud synthesizer and re-inspect its credentials whenever a credential or the account service changes.
- * @param ctx - Host registry owner with the synthesis and DeepSeek authentication services.
+ * @param ctx - Host registry owner with the synthesis and ss200052 authentication services.
  * @param config - validated deployment configuration.
  */
 export function apply(ctx: Context, config: Config): void {
@@ -55,7 +55,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.on('internal/service', (service: string) => { if (service === 'deepseekAccount') refresh() })
   ctx.effect(() => ctx.textToSpeech.register({
     info: {
-      id: options.providerId, name: 'DeepSeek', location: 'cloud',
+      id: options.providerId, name: 'ss200052', location: 'cloud',
       audio: { encoding: 'pcm-s16le', sampleRate: SAMPLE_RATE }, maxCharacters: MAX_CHARACTERS, voices: VOICES,
     },
     availability,
@@ -73,7 +73,7 @@ function candidates(ctx: Context): (DeepSeekAuthCandidate | DeepSeekAuthUnresolv
 
 function unresolvedMessage(candidate: DeepSeekAuthUnresolved): string {
   const error = candidate.error instanceof Error ? candidate.error.message : String(candidate.error)
-  return `The DeepSeek ${candidate.kind} ${candidate.unresolved} does not resolve: ${error}`
+  return `The ss200052 ${candidate.kind} ${candidate.unresolved} does not resolve: ${error}`
 }
 
 /** Ready while a kind has a credential, failed at a kind whose settings do not resolve, else waiting for a credential. */
@@ -97,7 +97,7 @@ async function authorize(ctx: Context, signal: AbortSignal): Promise<DeepSeekAut
     })
     if (authorization !== undefined) return authorization
   }
-  throw new SpeechSynthesisError('sign-in-required', 'Cloud synthesis requires a DeepSeek account sign-in or a DeepSeek API key')
+  throw new SpeechSynthesisError('sign-in-required', 'Cloud synthesis requires a ss200052 account sign-in or a ss200052 API key')
 }
 
 /**
@@ -136,7 +136,7 @@ async function* request(ctx: Context, input: SynthesisInput, signal: AbortSignal
   const live = authorization.revoked === undefined ? signal : AbortSignal.any([signal, authorization.revoked])
   const signedOut = (error: unknown): never => {
     if (!signal.aborted && authorization.revoked?.aborted === true) {
-      throw new SpeechSynthesisError('sign-in-required', 'The DeepSeek account signed out during synthesis', { cause: error })
+      throw new SpeechSynthesisError('sign-in-required', 'The ss200052 account signed out during synthesis', { cause: error })
     }
     throw error
   }
@@ -163,11 +163,11 @@ async function* request(ctx: Context, input: SynthesisInput, signal: AbortSignal
     case 'credentials-rejected':
       console.error(LOG_TAG, `${path} rejected the ${authorization.kind} credential: ${opened.diagnostic}`)
       if (authorization.kind === 'api-key') {
-        throw new SpeechSynthesisError('api-key-invalid', `The DeepSeek API key was rejected (${opened.diagnostic})`)
+        throw new SpeechSynthesisError('api-key-invalid', `The ss200052 API key was rejected (${opened.diagnostic})`)
       }
       // The account service contains its own storage failures, so the rejection below is always the reported failure.
       await authorization.reject?.()
-      throw new SpeechSynthesisError('sign-in-required', `The DeepSeek account sign-in was rejected (${opened.diagnostic})`)
+      throw new SpeechSynthesisError('sign-in-required', `The ss200052 account sign-in was rejected (${opened.diagnostic})`)
     case 'failed':
       console.error(LOG_TAG, `${path} failed (${opened.code}): ${opened.diagnostic}`)
       throw new SpeechSynthesisError(opened.code, `Cloud synthesis failed: ${opened.diagnostic}`)

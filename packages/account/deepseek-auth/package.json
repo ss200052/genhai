@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-deepseek-auth",
-  "description": "DeepSeek request authentication (ctx.deepseekAuth): choose between the API key and the account sign-in for one DeepSeek API request and release its headers",
+  "name": "@ss200052/genhai-deepseek-auth",
+  "description": "ss200052 request authentication (ctx.deepseekAuth): choose between the API key and the account sign-in for one ss200052 API request and release its headers",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/account/deepseek-auth"
   },
   "type": "module",
@@ -37,22 +37,22 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-deepseek-account": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-launch-environment": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-deepseek-account": {
+    "@ss200052/genhai-deepseek-account": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-credentials": "workspace:*",
+    "@ss200052/genhai-deepseek-account": "workspace:*",
+    "@ss200052/genhai-error": "workspace:*",
+    "@ss200052/genhai-launch-environment": "workspace:*"
   }
 }

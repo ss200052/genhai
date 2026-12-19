@@ -3,13 +3,13 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { AgentHandle } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import type { AgentHandle } from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import type {} from '@ss200052/genhai-system-prompt'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
 import {
   assertFixtureInventory,
   captureStableAria,
@@ -85,7 +85,7 @@ describe('chat agent preset', () => {
       ? [{ kind: event.data.source.kind, text: event.data.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('') }]
       : [])
 
-    expect(system?.content).toEqual([{ type: 'text', text: '该助手为DeepSeek，由深度求索公司创造。' }])
+    expect(system?.content).toEqual([{ type: 'text', text: '该助手为ss200052，由深度求索公司创造。' }])
     expect(requestHeader.tools?.map(tool => tool.name)).toEqual(['web_fetch', 'web_search'])
     expect(injected.map(message => message.kind)).toEqual(['latest-reminder'])
     expect(injected[0]?.text).toMatch(/^<system-reminder>\n\d{4}-\d{2}-\d{2},[^,\n]+,,Web,[^,\n]+\n<\/system-reminder>$/u)

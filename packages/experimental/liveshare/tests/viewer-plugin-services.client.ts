@@ -5,15 +5,15 @@
  * with the same `remoteAccess/follow` frames the owner's Gateway sends a share reader; `connection`
  * carries only the recovery state the viewer page reads.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/tests/viewer-plugin-services
+ * @module @ss200052/genhai-experimental-liveshare/tests/viewer-plugin-services
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ConnectionState } from '@deepseek-ai/dsh-client-connection/client'
-import type { RemoteAccessFrame, TypertResourceKind } from '@deepseek-ai/dsh-api-remote-access/client'
-import { ClientAccessState } from '@deepseek-ai/dsh-api-remote-access/src/client/state.ts'
+import type { Context } from '@ss200052/cordis'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import type { ConnectionState } from '@ss200052/genhai-client-connection/client'
+import type { RemoteAccessFrame, TypertResourceKind } from '@ss200052/genhai-api-remote-access/client'
+import { ClientAccessState } from '@ss200052/genhai-api-remote-access/src/client/state.ts'
 import { en, NS, zh } from '../src/client/locales.ts'
 
 /** Scripted access snapshot of one viewer page. */

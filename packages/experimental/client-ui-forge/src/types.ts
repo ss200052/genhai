@@ -1,12 +1,12 @@
 /** Browser-safe panel state, the worktree request record, Remote error codes, and Host configuration of the forge panel. */
 
-import type {} from '@deepseek-ai/dsh-typert-protocol'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type {} from '@ss200052/genhai-typert-protocol'
+import type { Branded } from '@ss200052/genhai-brand'
 import type {
   ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestState, ChangeRequestSummary, ChangeRequestUpdate, ForgeCommit, ForgeDescription,
   ForgeFailure, ForgeReadiness, ForgeRepository, ForgeViewerFilter, ForgeViewerOrder,
-} from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session/types'
+} from '@ss200052/genhai-experimental-forge/types'
+import type { SessionChangeRequest } from '@ss200052/genhai-experimental-forge-session/types'
 
 /** Git facts for the checkout that contains the Session's current directory. */
 export interface ForgeCheckout {
@@ -473,7 +473,7 @@ export interface ForgeDiffHunk {
 export type ForgeDiffStatus = 'added' | 'deleted' | 'modified' | 'renamed'
 
 /**
- * Review layer of a changed file: the layer the repository's root `.gitattributes` names with `dsh-review-layer`, else
+ * Review layer of a changed file: the layer the repository's root `.gitattributes` names with `genhai-review-layer`, else
  * `test` for a file it marks `linguist-generated`, else the first of `testPaths`, `interfacePaths`, and the built-in
  * test and interface rules that the path matches, else `implementation`.
  */
@@ -778,7 +778,7 @@ export interface Config {
   reviewPageSize?: number
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@ss200052/genhai-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No registered provider serves the change request URL. */
     'forgePanel/unrecognized-url': Record<string, never>
@@ -875,14 +875,14 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface PluginRecordMap {
     /** A request, withdrawal, or creation of the worktree a Session starts in. */
     'plugin:client-ui-forge/worktree': WorktreeRecord
   }
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@ss200052/genhai-session-projection/types' {
   interface SessionProjectionMap {
     /** The worktree the panel created for the Session while the Session works in it, else null. */
     forgeWorktree: ForgeSessionWorktree | null

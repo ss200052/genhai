@@ -13,8 +13,8 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
   const shadow = host.attachShadow({ mode: 'open' })
   const style = document.createElement('style')
   style.textContent = `
-    :host { position: fixed; top: 0; left: var(--dsh-windows-menu-start, 48px); z-index: 1100;
-      height: var(--dsh-windows-titlebar-height); display: flex; align-items: center;
+    :host { position: fixed; top: 0; left: var(--genhai-windows-menu-start, 48px); z-index: 1100;
+      height: var(--genhai-windows-titlebar-height); display: flex; align-items: center;
       font-family: var(--dsw-font-family); -webkit-app-region: no-drag; }
     :host-context(html[data-fullscreen]) { display: none; }
     [role=menubar] { display: flex; gap: 2px; }
@@ -52,7 +52,7 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
   }
   document.addEventListener('focusout', rememberEditor, true)
   const focusedTerminal = () => document.activeElement?.closest('[data-terminal-input]')
-  const selectAll = (): void => { focusedTerminal()?.dispatchEvent(new Event('dsh-terminal-select-all')) }
+  const selectAll = (): void => { focusedTerminal()?.dispatchEvent(new Event('genhai-terminal-select-all')) }
   if (process.platform === 'linux') ipcRenderer.on(DESKTOP_IPC.terminalSelectAll, selectAll)
   const createButton = (name: 'application' | 'edit', index: 0 | 1): HTMLButtonElement => {
     const button = document.createElement('button')

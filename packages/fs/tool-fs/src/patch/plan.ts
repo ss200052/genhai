@@ -1,14 +1,14 @@
 /** Patch parsing and target identity shared by preflight and sequential commits. */
-import type { Context } from '@deepseek-ai/cordis'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { FsTarget, FsTargetKey, FsVersion, FsWriteIntent } from '@deepseek-ai/dsh-fs'
-import { parsePatch } from '@deepseek-ai/dsh-fs-patch'
+import type { Context } from '@ss200052/cordis'
+import { FsError } from '@ss200052/genhai-fs'
+import type { FsTarget, FsTargetKey, FsVersion, FsWriteIntent } from '@ss200052/genhai-fs'
+import { parsePatch } from '@ss200052/genhai-fs-patch'
 
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { ToolExecution } from '@ss200052/genhai-tools'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { remediateFsError } from '../error.ts'
 import type { CallFiles } from '../exec-host.ts'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+import type { SandboxExecutionPolicy } from '@ss200052/genhai-sandbox'
 import type { FsSandboxController } from '../sandbox.ts'
 import type { PatchExecutionRequest, PatchFailure, PatchOperationRecord, PatchPlan, PlannedOperation } from './types.ts'
 

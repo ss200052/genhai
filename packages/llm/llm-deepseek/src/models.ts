@@ -1,4 +1,4 @@
-/** Default DeepSeek model catalog. */
+/** Default ss200052 model catalog. */
 import type { DeepSeekCatalogModel } from './types.ts'
 
 /** Context window of both official models, as the official `/models` listing declares it. */

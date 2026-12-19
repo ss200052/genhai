@@ -6,22 +6,22 @@
 import { mkdtemp, mkdir, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import * as Fork from '@deepseek-ai/dsh-subagent-fork-in-process'
-import * as Spawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
-import * as ExecHostPolicy from '@deepseek-ai/dsh-exec-host-policy'
-import type { AllowedHost } from '@deepseek-ai/dsh-exec-host-policy'
-import { defineTool, type ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@ss200052/genhai-agent'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { Session, SessionEvent, SessionId } from '@ss200052/genhai-session'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import { pluginRecordOf } from '@ss200052/genhai-session-store'
+import * as Fork from '@ss200052/genhai-subagent-fork-in-process'
+import * as Spawn from '@ss200052/genhai-subagent-spawn-in-process'
+import * as ExecHostPolicy from '@ss200052/genhai-exec-host-policy'
+import type { AllowedHost } from '@ss200052/genhai-exec-host-policy'
+import { defineTool, type ToolHostTarget } from '@ss200052/genhai-tools'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import SubagentRuntime from '../src/index.ts'
 import { startTestActivation } from './local-activation.ts'
@@ -40,7 +40,7 @@ type Script = ConstructorParameters<typeof MockAdapter>[0]
  *   the local machine.
  */
 async function fixture(script: Script, hosts?: readonly AllowedHost[]) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-child-exec-hosts-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-child-exec-hosts-')))
   const origin = join(root, 'origin')
   const other = join(origin, 'other')
   await mkdir(other, { recursive: true })

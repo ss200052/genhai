@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
-import { FiberState } from '@deepseek-ai/cordis'
-import { readProfileManifest } from '@deepseek-ai/dsh-app-boot'
-import { HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
+import { FiberState } from '@ss200052/cordis'
+import { readProfileManifest } from '@ss200052/genhai-app-boot'
+import { HIDDEN_BUNDLES } from '@ss200052/genhai-official-bundles'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
 import { join } from 'node:path'
 import {
@@ -35,7 +35,7 @@ const { version: badgeVersion } = JSON.parse(await readFile(
 )) as { version: string }
 const MODE = webSnapshotMode()
 /** The profile manifest's bundles as the scaffold initializes them. */
-const SCAFFOLD_BUNDLES = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', SCAFFOLD_DEFAULTS_BUNDLE]
+const SCAFFOLD_BUNDLES = ['@ss200052/genhai-base', '@ss200052/genhai-web-app', SCAFFOLD_DEFAULTS_BUNDLE]
 
 describe('web e2e: plugin manager', () => {
   let scaffold: WebScaffold
@@ -266,7 +266,7 @@ describe('web e2e: plugin manager', () => {
           'const requested = process.argv[2] ?? name;',
           'console.log(JSON.stringify(requested === name',
           '  ? { versions, time: Object.fromEntries(versions.map(version => [version, "2026-01-01T00:00:00.000Z"])), "dist-tags": { latest: versions.at(-1) } }',
-          '  : { name, version: requested.slice(name.length + 1), dsh: { bundle: { patch: [] } } }));',
+          '  : { name, version: requested.slice(name.length + 1), genhai: { bundle: { patch: [] } } }));',
           '',
         ].join('\n'))
         const context = await browser.newContext({ viewport: { width: 1440, height: 820 }, locale: ZH_BROWSER_LOCALE })
@@ -399,9 +399,9 @@ describe('web e2e: plugin manager', () => {
             facts.push(`${width}px: Version information gap = ${await gap()}px`)
           }
           await probe.setViewportSize({ width: 1440, height: 900 })
-          const autoReviewRow = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-auto-review"]')
+          const autoReviewRow = panel.locator('[data-plugin-package="@ss200052/genhai-experimental-auto-review"]')
           await autoReviewRow.getByRole('button').first().click()
-          const singleTab = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]')
+          const singleTab = panel.locator('[data-plugin-detail="@ss200052/genhai-experimental-auto-review"]')
           await singleTab.locator('[data-plugin-preview] img').waitFor({ state: 'visible' })
           await expect.poll(() => singleTab.locator('[data-tabs]').getAttribute('data-tabs')).toBe('visible')
           expect(await singleTab.getByRole('tab').allTextContents()).toEqual(['设置'])
@@ -684,7 +684,7 @@ describe('web e2e: plugin manager', () => {
 
   it('uses icon actions before shrinking tabs and wraps only when both still cannot fit', async () => {
     const compactScaffold = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-experimental-plugin-market-bundle'] },
+      profile: { packages: [], bundles: ['@ss200052/genhai-experimental-plugin-market-bundle'] },
     })
     const context = await browser.newContext({ viewport: { width: 1280, height: 480 }, locale: 'en-US', reducedMotion: 'reduce' })
     try {
@@ -698,7 +698,7 @@ describe('web e2e: plugin manager', () => {
       await panel.locator('[data-plugin-package]').first().waitFor()
       await panel.locator('[data-mine-group="experimental"] button[aria-expanded]').click()
       await panel.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
-      const forge = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+      const forge = panel.locator('[data-plugin-detail="@ss200052/genhai-experimental-forge-bundle"]')
       await forge.waitFor()
       await forge.locator('[data-plugin-preview] img').waitFor()
       await bar.getByRole('tablist').waitFor()
@@ -1123,8 +1123,8 @@ describe('web e2e: plugin manager', () => {
       }), MODE)
     await toggle.click()
     await expect.poll(async () => (JSON.parse(await homeFile('profiles', 'scaffold', 'package.json')) as {
-      dsh: { profile: { bundles: string[] } }
-    }).dsh.profile.bundles, { timeout: 10_000 }).toEqual(SCAFFOLD_BUNDLES)
+      genhai: { profile: { bundles: string[] } }
+    }).genhai.profile.bundles, { timeout: 10_000 }).toEqual(SCAFFOLD_BUNDLES)
     await expect.poll(() => panel.getByText(/cannot resolve profile bundle/).count(), { timeout: 10_000 }).toBe(0)
     expect((await scaffold.ctx.pluginManager.listBundles()).some(row => row.name === '@fixture/missing-bundle')).toBe(false)
     expect(tripwire.pageErrors).toEqual([])
@@ -1160,36 +1160,36 @@ describe('web e2e: plugin manager', () => {
     // Profile bundles stay in Installed; configuration pages and offered bundles have their own groups.
     expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package]').count()).toBe(2)
     expect(await panel.locator('[data-mine-group="builtin"] [data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-inspector"]').count()).toBe(0)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]').getByRole('switch', { name: '启用 语音输入', exact: true }).getAttribute('aria-checked')).toBe('false')
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-plugin-market-bundle"]').getByRole('switch', { name: '启用 自定义插件索引', exact: true }).getAttribute('aria-checked')).toBe('false')
+    expect(await panel.locator('[data-plugin-package="@ss200052/genhai-experimental-inspector"]').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@ss200052/genhai-experimental-voice-input-bundle"]').getByRole('switch', { name: '启用 语音输入', exact: true }).getAttribute('aria-checked')).toBe('false')
+    expect(await panel.locator('[data-plugin-package="@ss200052/genhai-experimental-plugin-market-bundle"]').getByRole('switch', { name: '启用 自定义插件索引', exact: true }).getAttribute('aria-checked')).toBe('false')
     expect(await panel.getByRole('switch', { name: '启用 开发者工具', exact: true }).count()).toBe(0)
     expect(await panel.getByText(/Cordis|Chrome DevTools/).count()).toBe(0)
     // A bundle the installation ships but the profile runs no row of stays out of both lists: the
     // LiveShare card appears only once its own plugins run (covered by the visibility scenario below).
     const experimental = panel.locator('[data-mine-group="experimental"]')
-    expect(await experimental.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-liveshare"]').count()).toBe(0)
+    expect(await experimental.locator('[data-plugin-package="@ss200052/genhai-experimental-liveshare"]').count()).toBe(0)
     const expand = experimental.locator('button[aria-expanded]')
     await expand.click()
     await panel.getByRole('button', { name: '开发者工具', exact: true }).click()
     await panel.getByText(experimentalBundleDescription('inspector-profile', 'zh'), { exact: true }).waitFor()
     const bundles = await scaffold.ctx.pluginManager.listBundles()
-    expect(bundles.some(bundle => bundle.name === '@deepseek-ai/dsh-experimental-terminal-bundle')).toBe(true)
-    expect(await experimental.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-terminal-bundle"]').getByRole('switch', { name: '启用 持久终端', exact: true }).getAttribute('aria-checked')).toBe('false')
+    expect(bundles.some(bundle => bundle.name === '@ss200052/genhai-experimental-terminal-bundle')).toBe(true)
+    expect(await experimental.locator('[data-plugin-package="@ss200052/genhai-experimental-terminal-bundle"]').getByRole('switch', { name: '启用 持久终端', exact: true }).getAttribute('aria-checked')).toBe('false')
     await compareOrRefreshGolden(TERMINAL_EXPECTED, await captureStableAria(
-      page, '[data-mine-group="experimental"] [data-plugin-package="@deepseek-ai/dsh-experimental-terminal-bundle"]', scaffold.workspaceCwd,
+      page, '[data-mine-group="experimental"] [data-plugin-package="@ss200052/genhai-experimental-terminal-bundle"]', scaffold.workspaceCwd,
     ), MODE)
     // Web omits Desktop Office preview even when its Host ships the bundle, and omits LiveShare until its rows run.
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-office-frame-forwarding-bundle"]').count()).toBe(0)
-    expect(await experimental.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-liveshare"]').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@ss200052/genhai-office-frame-forwarding-bundle"]').count()).toBe(0)
+    expect(await experimental.locator('[data-plugin-package="@ss200052/genhai-experimental-liveshare"]').count()).toBe(0)
     expect(await experimental.locator('[data-plugin-package]').count())
       .toBe(bundles.filter(bundle => !HIDDEN_BUNDLES.has(bundle.name)
-        && bundle.name !== '@deepseek-ai/dsh-experimental-liveshare' && bundle.name !== '@deepseek-ai/dsh-office-frame-forwarding-bundle'
+        && bundle.name !== '@ss200052/genhai-experimental-liveshare' && bundle.name !== '@ss200052/genhai-office-frame-forwarding-bundle'
         && bundle.official && (bundle.listedByDefault !== false || bundle.enabled || bundle.installed)).length)
-    expect(bundles.find(bundle => bundle.name === '@deepseek-ai/dsh-cua-bundle'))
+    expect(bundles.find(bundle => bundle.name === '@ss200052/genhai-cua-bundle'))
       .toBeUndefined()
     expect(await experimental.locator('[data-plugin-item="ui-cua"]').count()).toBe(0)
-    const search = '@deepseek-ai/dsh-experimental-session-search'
+    const search = '@ss200052/genhai-experimental-session-search'
     expect(bundles.find(bundle => bundle.name === search))
       .toMatchObject({ enabled: false, optional: true, availability: 'installation', listedByDefault: false })
     expect(await panel.locator(`[data-plugin-package="${search}"]`).count()).toBe(0)
@@ -1198,21 +1198,21 @@ describe('web e2e: plugin manager', () => {
       await row.getAttribute('data-plugin-package'),
       await row.getAttribute('data-enabled'),
     ]))).toEqual([
-      ['@deepseek-ai/dsh-experimental-voice-input-bundle', 'false'],
-      ['@deepseek-ai/dsh-read-aloud-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-plugin-market-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-auto-review', 'false'],
-      ['@deepseek-ai/dsh-experimental-forge-bundle', 'false'],
-      ['@deepseek-ai/dsh-client-ui-connectors', 'false'],
-      ['@deepseek-ai/dsh-experimental-inspector-profile', 'false'],
-      ['@deepseek-ai/dsh-timeline', 'false'],
-      ['@deepseek-ai/dsh-experimental-terminal-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-cot-translation-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-session-titles-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-badge-skill-bundle', 'false'],
-      ['@deepseek-ai/dsh-session-auto-resume', 'false'],
-      ['@deepseek-ai/dsh-subagent-codex', 'false'],
-      ['@deepseek-ai/dsh-subagent-claude-code', 'false'],
+      ['@ss200052/genhai-experimental-voice-input-bundle', 'false'],
+      ['@ss200052/genhai-read-aloud-bundle', 'false'],
+      ['@ss200052/genhai-experimental-plugin-market-bundle', 'false'],
+      ['@ss200052/genhai-experimental-auto-review', 'false'],
+      ['@ss200052/genhai-experimental-forge-bundle', 'false'],
+      ['@ss200052/genhai-client-ui-connectors', 'false'],
+      ['@ss200052/genhai-experimental-inspector-profile', 'false'],
+      ['@ss200052/genhai-timeline', 'false'],
+      ['@ss200052/genhai-experimental-terminal-bundle', 'false'],
+      ['@ss200052/genhai-experimental-cot-translation-bundle', 'false'],
+      ['@ss200052/genhai-experimental-session-titles-bundle', 'false'],
+      ['@ss200052/genhai-experimental-badge-skill-bundle', 'false'],
+      ['@ss200052/genhai-session-auto-resume', 'false'],
+      ['@ss200052/genhai-subagent-codex', 'false'],
+      ['@ss200052/genhai-subagent-claude-code', 'false'],
     ])
     expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package]').count()).toBe(2)
     await expand.click()
@@ -1234,7 +1234,7 @@ describe('web e2e: plugin manager', () => {
 
   it('authenticates Timeline edits and withdraws the channel when the plugin unloads', async () => {
     const timeline = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-timeline'] },
+      profile: { packages: [], bundles: ['@ss200052/genhai-timeline'] },
     })
     try {
       const request = (method: string, payload: object | string): RequestInit => ({
@@ -1283,7 +1283,7 @@ describe('web e2e: plugin manager', () => {
 
   it('shows the automatic Timeline sidebar setting and saves an opt-out', async () => {
     const timeline = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-timeline'] },
+      profile: { packages: [], bundles: ['@ss200052/genhai-timeline'] },
     })
     try {
       const probe = await newEnglishPage(browser)
@@ -1322,7 +1322,7 @@ describe('web e2e: plugin manager', () => {
       'utf8',
     )
     const timeline = await launchWebScaffold({
-      profile: { packages: [], bundles: ['@deepseek-ai/dsh-timeline'] },
+      profile: { packages: [], bundles: ['@ss200052/genhai-timeline'] },
     })
     try {
       const source = await seedSession(timeline, fixture, 'timeline-fork-source')
@@ -1359,15 +1359,15 @@ describe('web e2e: plugin manager', () => {
   it('enables a default-hidden shipped bundle by name without adding a profile dependency', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-bundled-enable'))
     const profileDir = join(scaffold.harnessHome, 'profiles', 'scaffold')
-    const before = readProfileManifest('dsh', profileDir).dependencies
-    const name = '@deepseek-ai/dsh-experimental-session-search'
+    const before = readProfileManifest('genhai', profileDir).dependencies
+    const name = '@ss200052/genhai-experimental-session-search'
     const panel = await openPluginsPanel()
     expect(await panel.locator(`[data-plugin-package="${name}"]`).count()).toBe(0)
     await panel.getByRole('button', { name: '添加插件', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: '添加插件', exact: true })
     await dialog.getByRole('textbox', { name: '包名或地址', exact: true }).fill(name)
     await dialog.getByRole('button', { name: '安装', exact: true }).click()
-    const ready = page.getByRole('dialog', { name: '插件已随 DSH 提供', exact: true })
+    const ready = page.getByRole('dialog', { name: '插件已随 GENHAI 提供', exact: true })
     await ready.waitFor()
     expect((await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(false)
     expect(await ready.getByText('无需下载，启用即可使用', { exact: true }).count()).toBe(1)
@@ -1375,7 +1375,7 @@ describe('web e2e: plugin manager', () => {
     const card = panel.locator(`[data-plugin-package="${name}"]`)
     await card.waitFor()
     expect((await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(true)
-    expect(readProfileManifest('dsh', profileDir).dependencies).toEqual(before)
+    expect(readProfileManifest('genhai', profileDir).dependencies).toEqual(before)
     await card.hover()
     await card.getByRole('switch', { name: '启用 会话搜索', exact: true }).click()
     await card.waitFor({ state: 'hidden' })
@@ -1385,7 +1385,7 @@ describe('web e2e: plugin manager', () => {
 
   it('lists no row for the Execution Host bundle, disabled or enabled', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-exec-host-hidden'))
-    const name = '@deepseek-ai/dsh-client-ui-exec-host'
+    const name = '@ss200052/genhai-client-ui-exec-host'
     const enabled = async (): Promise<boolean | undefined> =>
       (await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled
     expect(await enabled()).toBe(false)
@@ -1415,7 +1415,7 @@ describe('web e2e: plugin manager', () => {
   }, 60_000)
 
   it('offers Enable now after installing disabled Codex and Claude Code catalog entries', async () => {
-    const names = ['@deepseek-ai/dsh-subagent-codex', '@deepseek-ai/dsh-subagent-claude-code']
+    const names = ['@ss200052/genhai-subagent-codex', '@ss200052/genhai-subagent-claude-code']
     const originalBundles = scaffold.ctx.pluginManager.listBundles.bind(scaffold.ctx.pluginManager)
     const bundlesSpy = vi.spyOn(scaffold.ctx.pluginManager, 'listBundles').mockImplementation(async () =>
       (await originalBundles()).map((bundle): typeof bundle => {
@@ -1459,9 +1459,9 @@ describe('web e2e: plugin manager', () => {
         await entry.click()
         const title = await entry.getAttribute('aria-label')
         const facts = panel.locator('[data-plugin-source]')
-        expect(await facts.getByText('当前 DSH 对应来源', { exact: true }).count()).toBe(0)
-        expect(await facts.getByText('当前 DSH 对应版本', { exact: true }).count()).toBe(0)
-        trace.push('Catalog metadata: DSH target source and version omitted', await facts.ariaSnapshot())
+        expect(await facts.getByText('当前 GENHAI 对应来源', { exact: true }).count()).toBe(0)
+        expect(await facts.getByText('当前 GENHAI 对应版本', { exact: true }).count()).toBe(0)
+        trace.push('Catalog metadata: GENHAI target source and version omitted', await facts.ariaSnapshot())
         await panel.getByRole('button', { name: `安装 ${title}`, exact: true }).click()
         const dialog = probe.getByRole('dialog', { name: '已安装', exact: true })
         await dialog.waitFor({ timeout: 10_000 })
@@ -1544,9 +1544,9 @@ describe('web e2e: plugin manager', () => {
       images.push(`${label}: image, ${size.width}×${size.height}, decoded`)
     }
     await checkImage('[data-plugin-package="@fixture/bundle"]', fixtureIcon, 'Third-party bundle card')
-    const team = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]')
+    const team = panel.locator('[data-plugin-package="@ss200052/genhai-experimental-voice-input-bundle"]')
     expect(await team.getByRole('switch').getAttribute('aria-checked')).toBe('false')
-    await checkImage('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]', voiceIcon, 'Disabled Voice Input card')
+    await checkImage('[data-plugin-package="@ss200052/genhai-experimental-voice-input-bundle"]', voiceIcon, 'Disabled Voice Input card')
     try {
       for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme })
@@ -1577,9 +1577,9 @@ describe('web e2e: plugin manager', () => {
     const panel = await openPluginsPanel()
     const expand = panel.locator('[data-mine-group="experimental"] button[aria-expanded]')
     await expand.click()
-    await panel.getByRole('button', { name: 'DSH 徽章技能', exact: true }).click()
+    await panel.getByRole('button', { name: 'GENHAI 徽章技能', exact: true }).click()
     const detail = panel.locator('[data-plugin-detail]')
-    const preview = detail.locator('[data-plugin-preview]').getByRole('img', { name: 'DSH 徽章技能功能预览', exact: true })
+    const preview = detail.locator('[data-plugin-preview]').getByRole('img', { name: 'GENHAI 徽章技能功能预览', exact: true })
     await preview.waitFor()
     await preview.evaluate(async (image: HTMLImageElement) => { await image.decode() })
     expect(await preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(640)
@@ -1602,7 +1602,7 @@ describe('web e2e: plugin manager', () => {
     try {
       await setLanguage('en')
       const englishPreview = detail.locator('[data-plugin-preview]')
-        .getByRole('img', { name: 'DSH badge skill feature preview', exact: true })
+        .getByRole('img', { name: 'GENHAI badge skill feature preview', exact: true })
       await englishPreview.waitFor()
       await englishPreview.evaluate(async (image: HTMLImageElement) => { await image.decode() })
       expect(await englishPreview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(640)
@@ -1711,15 +1711,15 @@ describe('web e2e: plugin manager', () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-locale'))
     const panel = await openPluginsPanel()
     await panel.getByRole('button', { name: '语音输入', exact: true }).click()
-    const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-voice-input-bundle"]')
+    const detail = panel.locator('[data-plugin-detail="@ss200052/genhai-experimental-voice-input-bundle"]')
     const packageName = panel.locator('[data-plugin-name]')
-    expect(await packageName.textContent()).toBe('@deepseek-ai/dsh-experimental-voice-input-bundle')
-    expect(await panel.getByText('登录 DeepSeek 账号或配置 API Key 后使用云端识别转写录音，也可以下载本地 SenseVoice 模型。').count()).toBe(1)
+    expect(await packageName.textContent()).toBe('@ss200052/genhai-experimental-voice-input-bundle')
+    expect(await panel.getByText('登录 ss200052 账号或配置 API Key 后使用云端识别转写录音，也可以下载本地 SenseVoice 模型。').count()).toBe(1)
     try {
       await setLanguage('en')
       await panel.getByRole('heading', { name: 'Voice input', exact: true }).waitFor()
-      expect(await packageName.textContent()).toBe('@deepseek-ai/dsh-experimental-voice-input-bundle')
-      expect(await panel.getByText('Dictate with DeepSeek cloud recognition through a DeepSeek account or API key, or download the local SenseVoice model').count()).toBe(1)
+      expect(await packageName.textContent()).toBe('@ss200052/genhai-experimental-voice-input-bundle')
+      expect(await panel.getByText('Dictate with ss200052 cloud recognition through a ss200052 account or API key, or download the local SenseVoice model').count()).toBe(1)
       await panel.getByRole('button', { name: 'Voice input', exact: true }).waitFor()
       expect(await detail.getByRole('switch', { name: 'Enable Voice input', exact: true }).count()).toBe(1)
       // Schedule ships in the delivered composition, so no bundle card carries it in either language.
@@ -1740,7 +1740,7 @@ describe('web e2e: plugin manager', () => {
     onTestFinished(closeSettings)
     const panel = await openPluginsPanel()
     expect(await panel.getByRole('switch', { name: '启用 智能体团队', exact: true }).count()).toBe(0)
-    expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-agent-team-profile"]').count()).toBe(0)
+    expect(await panel.locator('[data-plugin-package="@ss200052/genhai-experimental-agent-team-profile"]').count()).toBe(0)
     expect([...scaffold.ctx.loader.entries()].filter(entry =>
       ['agent-team', 'tool-agent-team', 'ui-agent-team'].includes(entry.options.id)
         && entry.fiber?.state === FiberState.ACTIVE)).toHaveLength(3)
@@ -1946,16 +1946,16 @@ describe('web e2e: plugin manager', () => {
     const install = dialog.getByRole('button', { name: '安装', exact: true })
     expect(await install.isDisabled()).toBe(true)
     expect(await dialog.getByRole('note').textContent()).toContain('请确认插件来源可信')
-    expect(await dialog.getByRole('note').textContent()).toContain('按需安装的官方插件会在版本与 DSH 不同时提供“更新”')
+    expect(await dialog.getByRole('note').textContent()).toContain('按需安装的官方插件会在版本与 GENHAI 不同时提供“更新”')
     expect(await dialog.getByRole('note').textContent()).toContain('其他插件请先卸载再安装新版')
     await dialog.getByRole('button', { name: '插件安装引导和示例' }).click()
     // The guide carries the package-name example only; the former template strings keep their replacement reminder.
     await expect.poll(() => dialog.getByRole('listitem').count()).toBe(1)
-    await dialog.getByRole('button', { name: '填入示例 dsh-plugin-whale-pet' }).click()
-    expect(await field.inputValue()).toBe('dsh-plugin-whale-pet')
+    await dialog.getByRole('button', { name: '填入示例 genhai-plugin-whale-pet' }).click()
+    expect(await field.inputValue()).toBe('genhai-plugin-whale-pet')
     expect(await dialog.getByRole('status').count()).toBe(0)
     for (const [example, hint] of [
-      ['https://github.com/author/dsh-plugin', '请替换为实际的 Git 仓库地址'],
+      ['https://github.com/author/genhai-plugin', '请替换为实际的 Git 仓库地址'],
       ['/Users/name/my-plugin', '请替换为本机插件目录的实际路径'],
     ] as const) {
       await field.fill(example)
@@ -1997,8 +1997,8 @@ describe('web e2e: plugin manager', () => {
     await toggle.click()
 
     const bundles = async () => (JSON.parse(await homeFile('profiles', 'scaffold', 'package.json')) as {
-      dsh: { profile: { bundles: string[] } }
-    }).dsh.profile.bundles
+      genhai: { profile: { bundles: string[] } }
+    }).genhai.profile.bundles
     await expect.poll(bundles, { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toEqual([...SCAFFOLD_BUNDLES, '@fixture/bundle'])
     // A live profile: the row mounts once the whole tree recomposed, the switch is on, and nothing waits for a restart.
     await expect.poll(() => mounted()?.fiber?.state, { timeout: 20_000 }).toBe(2)
@@ -2039,7 +2039,7 @@ describe('web e2e: plugin manager', () => {
       await probe.getByRole('button', { name: '插件', exact: true }).click()
       const panel = probe.locator('[data-plugin-panel]')
       await panel.getByRole('heading', { name: '插件', exact: true }).waitFor({ timeout: 20_000 })
-      const liveShare = '@deepseek-ai/dsh-experimental-liveshare'
+      const liveShare = '@ss200052/genhai-experimental-liveshare'
       const card = panel.locator(`[data-plugin-package="${liveShare}"]`)
       // The profile is a managed one (the plugin manager lists its bundles) whose base bundle keeps HMR
       // on, so writing the patch file recomposes the running loader; each step first waits for that
@@ -2065,7 +2065,7 @@ describe('web e2e: plugin manager', () => {
       await writeFile(patchFile, [
         '- insert:',
         '    - id: liveshare-share-host',
-        "      name: '@deepseek-ai/dsh-experimental-liveshare'",
+        "      name: '@ss200052/genhai-experimental-liveshare'",
         '',
       ].join('\n'))
       await expect.poll(shareHostRow, {
@@ -2110,7 +2110,7 @@ describe('web e2e: plugin manager', () => {
 
       // Searching auto-expands collapsed experimental entries and matches by packageName as well as title.
       await search.fill('terminal-bundle')
-      const terminalRow = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-terminal-bundle"]')
+      const terminalRow = panel.locator('[data-plugin-package="@ss200052/genhai-experimental-terminal-bundle"]')
       await terminalRow.waitFor()
       expect(await panel.locator('[data-plugin-package="@fixture/bundle"]').count()).toBe(0)
 
@@ -2272,14 +2272,14 @@ describe('web e2e: startup-applied plugin management', () => {
       const mounted = () => [...scaffold.ctx.loader.entries()].find(entry => entry.options.id === 'fixture-row')
       const bundles = async () => {
         const text = await readFile(join(scaffold.harnessHome, 'profiles', 'scaffold', 'package.json'), 'utf8')
-        return (JSON.parse(text) as { dsh: { profile: { bundles: string[] } } }).dsh.profile.bundles
+        return (JSON.parse(text) as { genhai: { profile: { bundles: string[] } } }).genhai.profile.bundles
       }
       expect(mounted()?.fiber?.state).toBeUndefined()
       await toggle.click()
       // The selection is saved and the switch turns on, but nothing mounts before the next start; a toast says so.
       await expect.poll(bundles, { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toEqual([...SCAFFOLD_BUNDLES, '@fixture/bundle'])
       await expect.poll(() => toggle.getAttribute('aria-checked'), { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toBe('true')
-      await page.getByText('请重启 DSH 使更改生效。这个 profile 只在启动时应用更改。', { exact: true }).waitFor({ timeout: 10_000 })
+      await page.getByText('请重启 GENHAI 使更改生效。这个 profile 只在启动时应用更改。', { exact: true }).waitFor({ timeout: 10_000 })
       expect(mounted()?.fiber?.state).toBeUndefined()
       // The pack's settings tab lists its rows from their declarations, with no live entry to switch.
       await panel.locator('[data-plugin-row]', { hasText: 'fixture-row' }).waitFor({ timeout: 10_000 })

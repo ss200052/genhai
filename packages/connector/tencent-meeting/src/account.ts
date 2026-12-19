@@ -3,8 +3,8 @@
  * `ctx.cliAccounts` runs.
  */
 
-import type { CliOperationControl } from '@deepseek-ai/dsh-cli-account/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { CliOperationControl } from '@ss200052/genhai-cli-account/types'
+import { assertNever } from '@ss200052/genhai-util-values'
 import type { TencentMeetingAccountState, TencentMeetingCommand, TencentMeetingOperationKind, TencentMeetingPhase } from './types.ts'
 
 const LOGIN_LINK = /^authorize url: (https:\/\/\S+)[ \t]*$/u

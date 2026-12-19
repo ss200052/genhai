@@ -1,7 +1,7 @@
 /** Shared Host directory and authenticated Gateway presence for device plugin tests. */
-import { Context } from '@deepseek-ai/cordis'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import type { PeerScope, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@ss200052/cordis'
+import * as Connection from '@ss200052/genhai-client-connection'
+import type { PeerScope, RemoteInvocation } from '@ss200052/genhai-typert-protocol'
 import { onTestFinished } from 'vitest'
 import DeviceHub from '../src/index.ts'
 import { newDeviceId } from '../src/identity.ts'

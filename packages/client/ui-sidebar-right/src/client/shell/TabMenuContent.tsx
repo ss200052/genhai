@@ -1,6 +1,6 @@
 /** Preserve existing tab-menu extensions under the clicked Session's retained scope. */
-import type { PropsRuntime, PropsRenderSlots, InjectFace } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { PropsRuntime, PropsRenderSlots, InjectFace } from '@ss200052/genhai-client-ui-slots/client'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
 import type { SidebarSessionViewSnapshot } from '../session-views.ts'
 
 type Props = PropsRuntime<'contextMenu.content'> & PropsRenderSlots<'sidebar.right.tab.menu.item'> & InjectFace<{

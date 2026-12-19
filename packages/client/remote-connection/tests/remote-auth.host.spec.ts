@@ -1,10 +1,10 @@
 /** Remote browser credentials retain their own durable key and fixed authority-scoped expiry. */
 
 import { createHmac, randomBytes } from 'node:crypto'
-import { Context } from '@deepseek-ai/cordis'
-import { CredentialProvider, credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialKey, CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { Context } from '@ss200052/cordis'
+import { CredentialProvider, credentialKey } from '@ss200052/genhai-credentials'
+import type { CredentialKey, CredentialRecord } from '@ss200052/genhai-credentials'
+import { HarnessError } from '@ss200052/genhai-error'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { RemoteBrowserAuth, newBrowserIdentity } from '../src/remote-auth.ts'
 
@@ -87,7 +87,7 @@ describe('Remote browser credentials', () => {
     const { pair, setCookie } = issue(first)
     expect(setCookie).toContain('; Max-Age=2592000; Path=/; Expires=')
     expect(setCookie).toMatch(/; HttpOnly; SameSite=Strict$/u)
-    expect(pair).toMatch(/^dsh-remote-[A-Za-z0-9_-]+=v2\./u)
+    expect(pair).toMatch(/^genhai-remote-[A-Za-z0-9_-]+=v2\./u)
     expect(store.record).toMatchObject({ kind: 'grant', payload: { version: 1 } })
     const saved = structuredClone(store.record)
     const restarted = await RemoteBrowserAuth.create(store, 30)
@@ -182,7 +182,7 @@ describe('Remote browser credentials', () => {
     vi.setSystemTime(renewedAt)
     const renewal = auth.renewSessionCookie(read(previous)!)
     const renewed = renewal.cookie.split(';', 1)[0]!
-    expect(renewed).toMatch(/^dsh-remote-[A-Za-z0-9_-]+=v3\./u)
+    expect(renewed).toMatch(/^genhai-remote-[A-Za-z0-9_-]+=v3\./u)
     expect(renewal.expiresAt).toBe(renewedAt + DAY)
     expect(read(renewed)).toEqual({ ...original, renewed: true, issuedAt: renewedAt, expiresAt: renewedAt + DAY })
     expect(read(renewed, 'other.example')).toBeUndefined()

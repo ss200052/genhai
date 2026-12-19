@@ -3,17 +3,17 @@
  * click enables it, installing an official connector the profile does not hold.
  */
 import { z } from 'zod'
-import { Service, type Context } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import { CONNECTOR_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { isPluginStopping } from '@deepseek-ai/dsh-action-cards'
-import type { ActionCardDecision, ActionCardId, ActionCardProposalOf, ActionCardResult } from '@deepseek-ai/dsh-action-cards'
-import type {} from '@deepseek-ai/dsh-plugin-manager'
-import type { BundleInfo, ChangeResult } from '@deepseek-ai/dsh-plugin-manager/types'
-import type {} from '@deepseek-ai/dsh-skill'
+import { Service, type Context } from '@ss200052/cordis'
+import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
+import type { Agent } from '@ss200052/genhai-agent'
+import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { CONNECTOR_BUNDLES } from '@ss200052/genhai-official-bundles'
+import { assertNever } from '@ss200052/genhai-util-values'
+import { isPluginStopping } from '@ss200052/genhai-action-cards'
+import type { ActionCardDecision, ActionCardId, ActionCardProposalOf, ActionCardResult } from '@ss200052/genhai-action-cards'
+import type {} from '@ss200052/genhai-plugin-manager'
+import type { BundleInfo, ChangeResult } from '@ss200052/genhai-plugin-manager/types'
+import type {} from '@ss200052/genhai-skill'
 import { CONNECTORS_TAB_BUNDLE } from './connectors.ts'
 import { eligible, registerOfficialPluginsSkill, targetOf } from './skill.ts'
 import type { PluginData, PluginDetails, PluginPhase, RecommendationDetails } from './types.ts'
@@ -24,7 +24,7 @@ export const name = 'plugin-recommendations'
 /** Services the plugin uses; `actionCards` owns card state and user actions. */
 export const inject = ['pluginManager', 'agents', 'skills', 'actionCards']
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context { pluginRecommendations: PluginRecommendations }
 }
 
@@ -100,7 +100,7 @@ export class PluginRecommendations extends TypertRemoteService {
       action: ACTION, details: detailsSchema,
       verbs: { enable: { global: true }, approve: { global: true } },
       openPhases: ['failed', 'unconfirmed'],
-      statusGuidance: 'Plugin cards: enabled means the plugin is on now, or after a DSH restart when application is restart-required; '
+      statusGuidance: 'Plugin cards: enabled means the plugin is on now, or after a GENHAI restart when application is restart-required; '
         + 'already-enabled means it was on before; failed, or unconfirmed when a reload cut enabling off, can be retried from the card; '
         + 'dismissed means the user declined it, so do not offer it again in this conversation; enabling authorizes nothing beyond that plugin; '
         + 'an enabled connector works once the user connects their account from the card or its Plugins page.',
@@ -203,7 +203,7 @@ export class PluginRecommendations extends TypertRemoteService {
     }
     const { packageName: name } = target.connector
     return this.settle(record, name, async () => {
-      // Each release publishes the connectors at the DSH version; any other package or version is undone.
+      // Each release publishes the connectors at the GENHAI version; any other package or version is undone.
       const version = getDshRuntimeVersion()
       const result = await this.ctx.pluginManager.installBundle(`${name}@${version}`, {
         saveExact: true, expected: { name, version }, ...approvedBuilds === undefined ? {} : { approvedBuilds },

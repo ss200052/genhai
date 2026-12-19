@@ -4,9 +4,9 @@ import { randomUUID } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { type SubagentStartRequest } from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@ss200052/cordis'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import { type SubagentStartRequest } from '@ss200052/genhai-subagent'
 import { onTestFinished } from 'vitest'
 
 /**
@@ -15,7 +15,7 @@ import { onTestFinished } from 'vitest'
  */
 export async function mountLocalActivations(ctx: Context): Promise<void> {
   await mountWorkingDirectoryFixture(ctx)
-  const root = await mkdtemp(join(tmpdir(), 'dsh-local-activation-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-local-activation-'))
   onTestFinished(async () => {
     await ctx.fiber.dispose()
     await rm(root, { recursive: true, force: true })

@@ -1,8 +1,8 @@
 /** Shared Files resolution, bounded stale-id recovery, and normalized-image diagnostics. */
 
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import type { RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+import type { AttachmentId } from '@ss200052/genhai-attachment/types'
+import type { RequestImageAttachment } from '@ss200052/genhai-attachment'
+import { deadline } from '@ss200052/genhai-timeout'
 import { FILES_API_TIMEOUT, type DeepSeekFileStore, type DeepSeekFileConnection, type DeepSeekFilePolicy, type FileRequestBackoff } from './file-store.ts'
 import type { DeepSeekFileId } from './file-id.ts'
 
@@ -15,7 +15,7 @@ export interface ImageWireLocation {
 /** A file upload failure eligible for request-wide inline fallback. */
 export class FileResolutionFailure extends Error {
   constructor(cause: unknown) {
-    super('DeepSeek Files API could not resolve a request image.', { cause })
+    super('ss200052 Files API could not resolve a request image.', { cause })
     this.name = 'FileResolutionFailure'
   }
 }
@@ -78,14 +78,14 @@ function normalizedImageDiagnostic(
   const exact = files.find(file => detailNamesFileId(providerDetail, file.fileId))
   const target = exact ?? (files.length === 1 ? files[0] : undefined)
   if (target !== undefined) {
-    return `DeepSeek rejected normalized image ${normalizedImageFacts(target)}: ${providerMessage}. `
+    return `ss200052 rejected normalized image ${normalizedImageFacts(target)}: ${providerMessage}. `
       + 'The provider rejected bytes already normalized by the harness; PNG, JPEG, WebP, and GIF remain supported input formats.'
   }
   const candidates = [...new Map(files.map(file => [
     `${file.version.variantId}\0${file.location.message}\0${file.location.image}`,
     file,
   ])).values()]
-  return `DeepSeek rejected a normalized request image: ${providerMessage}. Candidate images: `
+  return `ss200052 rejected a normalized request image: ${providerMessage}. Candidate images: `
     + `${candidates.map(normalizedImageFacts).join('; ')}. `
     + 'The provider rejected bytes already normalized by the harness; PNG, JPEG, WebP, and GIF remain supported input formats.'
 }

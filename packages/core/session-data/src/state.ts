@@ -2,14 +2,14 @@
  * The State Map behind `ctx.sessionData`: the registration table of state
  * definitions and, per data view, one cell per key holding the state and the
  * seq of the last event folded into it.
- * @module @deepseek-ai/dsh-session-data/state
+ * @module @ss200052/genhai-session-data/state
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import type { ZodType } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SessionSeqCursor } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@ss200052/genhai-error'
+import { SessionLogOffset, SessionSeq } from '@ss200052/genhai-session'
+import type { Session, SessionEvent, SessionHeader, SessionSeqCursor } from '@ss200052/genhai-session'
 import type {
   ReadonlySessionData,
   SessionStateEntry,

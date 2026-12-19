@@ -1,10 +1,10 @@
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { compactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-tools'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
+import { brandString } from '@ss200052/genhai-brand'
+import type { CompactionId } from '@ss200052/genhai-compaction/types'
+import { compactCheckpointSource } from '@ss200052/genhai-compaction'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type {} from '@ss200052/genhai-tools'
 
 export const name = 'workspace-context-compaction'
 

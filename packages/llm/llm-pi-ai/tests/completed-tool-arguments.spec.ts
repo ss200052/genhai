@@ -1,18 +1,18 @@
 /** Completed provider arguments fail before a malformed call can enter successful history or dispatch. */
 
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { BlockAssembler, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { PiAiAdapter } from '@deepseek-ai/dsh-llm-pi-ai'
-import * as Retry from '@deepseek-ai/dsh-llm-retry'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { Context } from '@ss200052/cordis'
+import LlmRuntime, { BlockAssembler, createUserMessage } from '@ss200052/genhai-llm'
+import type { StreamChunk } from '@ss200052/genhai-llm'
+import { PiAiAdapter } from '@ss200052/genhai-llm-pi-ai'
+import * as Retry from '@ss200052/genhai-llm-retry'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import type { SessionId } from '@ss200052/genhai-session'
+import { defineContentToolFixture } from '@ss200052/genhai-tool-testkit'
 import { resolveProfiles } from '../src/config.ts'
 import { memoryAuth } from './auth-double.ts'
 import { anthropicFrame, anthropicMessageStart, closeMockServers, mockServer } from './mock-server.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 afterEach(closeMockServers)
 

@@ -2,17 +2,17 @@
  * Limits Host plugin access to allowed operations and declared services. Reject context-valued returns,
  * rebuild VM values in the Host realm and validate schemas and presentation data before registration.
  * @see [Trust stance](../README.md#trust-stance)
- * @module @deepseek-ai/dsh-cordis-host-runner/guard
+ * @module @ss200052/genhai-cordis-host-runner/guard
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import type { Plugin } from '@deepseek-ai/cordis'
-import { scopeOf } from '@deepseek-ai/dsh-scope'
-import { assertSupportedJsonSchema, defineTool, projectToolSchema } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition, ToolExecution } from '@deepseek-ai/dsh-tools'
-import { errorMessage, HarnessError } from '@deepseek-ai/dsh-error'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { Context } from '@ss200052/cordis'
+import type { Plugin } from '@ss200052/cordis'
+import { scopeOf } from '@ss200052/genhai-scope'
+import { assertSupportedJsonSchema, defineTool, projectToolSchema } from '@ss200052/genhai-tools'
+import type { ToolDefinition, ToolExecution } from '@ss200052/genhai-tools'
+import { errorMessage, HarnessError } from '@ss200052/genhai-error'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import type { JsonValue } from '@ss200052/genhai-util-values'
 
 const DYNAMIC_TOOL = Symbol('cordis-host-runner.dynamic-tool')
 const SCHEMA_TYPES = new Set<unknown>(['string', 'number', 'integer', 'boolean', 'null', 'object', 'array', 'json'])
@@ -814,7 +814,7 @@ function sandboxContext(ctx: Context, reportFailure: (error: Error) => void): Co
   }
   const get = (name: string): unknown => readService(name, false)
   // The browser half builds the same façade over its own Context
-  // (`@deepseek-ai/dsh-cordis-client-runner`, whose CTX_VERBS names this one its
+  // (`@ss200052/genhai-cordis-client-runner`, whose CTX_VERBS names this one its
   // twin), and the sameness is the point: a package author meets ONE contract on
   // both halves. Folding them together is not available — the two halves compile
   // in separate programs where `Context` merges different service keys — so the

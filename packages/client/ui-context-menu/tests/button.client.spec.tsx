@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
-import { syncedConfig } from '@deepseek-ai/dsh-client-test-runtime'
+import { syncedConfig } from '@ss200052/genhai-client-test-runtime'
 import { act, cleanup, fireEvent } from '@testing-library/react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { Context } from '@deepseek-ai/cordis'
+import { SlotTestRuntime } from '@ss200052/genhai-client-test-runtime'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { Context } from '@ss200052/cordis'
 import { useState } from 'react'
 import { apply, inject } from '../src/client/index.ts'
 import type { ContextMenuTarget, MenuAction } from '../src/client/types.ts'
 import { isContextMenuTrigger } from '../src/client/external-trigger.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
-declare module '@deepseek-ai/dsh-client-ui-context-menu/client' {
+declare module '@ss200052/genhai-client-ui-context-menu/client' {
   interface ContextMenuTargetMap {
     header: { readonly sessionId: SessionId }
     entity: { readonly id: string; readonly title: string }

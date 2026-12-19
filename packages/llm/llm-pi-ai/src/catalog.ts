@@ -2,7 +2,7 @@
  * Merges profile overrides with installed model defaults. Validate before saving changes. Stored invalid
  * entries retain diagnostics without blocking valid models on the same route.
  * @see [Resolve the model catalog](../README.md#resolve-the-model-catalog)
- * @module dsh-llm-pi-ai/catalog
+ * @module genhai-llm-pi-ai/catalog
  */
 
 import { builtinProviders, getAllBuiltinModels, getBuiltinModels } from '@earendil-works/pi-ai/providers/all'

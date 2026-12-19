@@ -2,17 +2,17 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { Socket } from 'node:net'
-import { Context } from '@deepseek-ai/cordis'
-import Gateway from '@deepseek-ai/dsh-api-gateway'
-import { parseRemoteStreamServerMessage, type RemoteStreamServerMessage } from '@deepseek-ai/dsh-api-gateway/stream-protocol'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import { credentialKey, credentialKeyScope } from '@deepseek-ai/dsh-credentials'
-import DeviceHub from '@deepseek-ai/dsh-device-hub'
-import { browserProfileId } from '@deepseek-ai/dsh-device-hub/identity'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
-import type { PeerScope, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import Registry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@ss200052/cordis'
+import Gateway from '@ss200052/genhai-api-gateway'
+import { parseRemoteStreamServerMessage, type RemoteStreamServerMessage } from '@ss200052/genhai-api-gateway/stream-protocol'
+import RemoteAccess from '@ss200052/genhai-api-remote-access'
+import * as Connection from '@ss200052/genhai-client-connection'
+import { credentialKey, credentialKeyScope } from '@ss200052/genhai-credentials'
+import DeviceHub from '@ss200052/genhai-device-hub'
+import { browserProfileId } from '@ss200052/genhai-device-hub/identity'
+import WebServer from '@ss200052/genhai-host-webserver'
+import type { PeerScope, RemoteInvocation } from '@ss200052/genhai-typert-protocol'
+import Registry from '@ss200052/genhai-typert-registry'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import WebSocket, { WebSocketServer } from 'ws'
 import { BrowserAuth } from '../src/browser-auth.ts'
@@ -99,7 +99,7 @@ function previousCookie(credentials: RecordCredentials, authority: string): stri
   const issuedAt = Date.now() - 1000
   const body = Buffer.from(JSON.stringify({ version: 1, authority, issuedAt, expiresAt: issuedAt + 86_400_000 })).toString('base64url')
   const signature = createHmac('sha256', Buffer.from(record.payload.secret, 'base64url')).update(body).digest('base64url')
-  const name = 'dsh-auth-' + createHash('sha256').update(authority).digest('base64url')
+  const name = 'genhai-auth-' + createHash('sha256').update(authority).digest('base64url')
   return name + '=v1.' + body + '.' + signature
 }
 
@@ -222,7 +222,7 @@ it('lists one device when an identified Token login reconnects before reporting 
   expect(returning.peer).not.toBe(peer)
   const directory = management(ctx, returning.peer, 'list').list(returning.peer.signal)
   expect(directory.currentDeviceId).toBeNull()
-  expect(directory.devices).toMatchObject([{ id, states: [{ source: 'dsh/gateway', status: 'disconnected' }] }])
+  expect(directory.devices).toMatchObject([{ id, states: [{ source: 'genhai/gateway', status: 'disconnected' }] }])
 })
 
 it('restores each live Token login’s last recognized device when only the Hub reloads', async () => {
@@ -315,7 +315,7 @@ it('revokes the saved credential of a disconnected browser after Token and Hub r
   first.ws.close()
   second.ws.close()
   await Promise.all([first.closed, second.closed])
-  await expect.poll(() => ctx.deviceHub.get(target)?.states).toContainEqual({ source: 'dsh/gateway', status: 'disconnected' })
+  await expect.poll(() => ctx.deviceHub.get(target)?.states).toContainEqual({ source: 'genhai/gateway', status: 'disconnected' })
   await token.dispose()
   await hub.restart()
   await mount()

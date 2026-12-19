@@ -2,11 +2,11 @@
  * Creates and recognizes persisted checkpoint messages without loading Cordis. Clients import the source
  * type through the types entry to avoid Host Context declarations.
  * @see [Recognizing condensed history](../README.md#recognizing-condensed-history)
- * @module @deepseek-ai/dsh-compaction/checkpoint
+ * @module @ss200052/genhai-compaction/checkpoint
  */
 
-import type { MessageSource } from '@deepseek-ai/dsh-llm/message'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import type { MessageSource } from '@ss200052/genhai-llm/message'
+import type { CommandId } from '@ss200052/genhai-commands/types'
 import type { CompactionId } from './brand.ts'
 import type { CompactionCheckpointSource } from './types.ts'
 

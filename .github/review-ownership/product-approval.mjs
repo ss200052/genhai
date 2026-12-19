@@ -511,17 +511,17 @@ export async function productApprovalScope(pull, api, options) {
   const baseRef = `refs/heads/${current.base.ref}`
   await git(process.cwd(), ['check-ref-format', baseRef], { env: childEnvironment })
 
-  const tempRepo = await mkdtemp(join(tmpdir(), 'dsh-product-approval-'))
+  const tempRepo = await mkdtemp(join(tmpdir(), 'genhai-product-approval-'))
   try {
     await git(tempRepo, ['init', '--bare', '-q'], { env: childEnvironment })
     await git(tempRepo, ['remote', 'add', 'origin', `${server}/${pull.repository}.git`], { env: childEnvironment })
-    const refspecs = [`+${baseRef}:refs/dsh/base`, `+${pull.headSha}:refs/dsh/head`]
+    const refspecs = [`+${baseRef}:refs/genhai/base`, `+${pull.headSha}:refs/genhai/head`]
     await git(tempRepo, [
       '-c', 'maintenance.auto=false', '-c', 'gc.auto=0',
       'fetch', '--no-tags', '--no-write-fetch-head', '--filter=blob:none', `--depth=${initialDepth}`,
       'origin', ...refspecs,
     ], { env: gitEnvironment })
-    const probe = await git(tempRepo, ['merge-base', 'refs/dsh/base', 'refs/dsh/head'], {
+    const probe = await git(tempRepo, ['merge-base', 'refs/genhai/base', 'refs/genhai/head'], {
       env: childEnvironment,
       allowExitCodes: [0, 1],
     })
@@ -535,7 +535,7 @@ export async function productApprovalScope(pull, api, options) {
         ], { env: gitEnvironment })
       }
     }
-    const { files } = await inspectProductApprovalDiff(tempRepo, 'refs/dsh/base', 'refs/dsh/head', {
+    const { files } = await inspectProductApprovalDiff(tempRepo, 'refs/genhai/base', 'refs/genhai/head', {
       childEnvironment,
       gitEnvironment,
       git,

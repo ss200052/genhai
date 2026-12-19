@@ -3,17 +3,17 @@
  * scheduling and drain started calls. Abort fills skipped results. Terminal failures leave recovery to the
  * step.
  * @see [Execution and cancellation](../README.md#execution-and-cancellation)
- * @module dsh-tools/batch
+ * @module genhai-tools/batch
  */
 
 import { ToolBatchExecutionError } from './registry.ts'
 import { TOOL_ABORTED_BEFORE_DISPATCH } from './contracts.ts'
 import type { ToolBatchInput, ToolBatchResult, ToolCallResult } from './registry.ts'
-import { createToolResultMessage, type ToolCallBlock } from '@deepseek-ai/dsh-llm'
-import type { SessionSeq, UserMessage } from '@deepseek-ai/dsh-session'
+import { createToolResultMessage, type ToolCallBlock } from '@ss200052/genhai-llm'
+import type { SessionSeq, UserMessage } from '@ss200052/genhai-session'
 import type { ToolExecutionInput, ToolExecutionMode, ToolExecutionResult, ToolRunContext } from './contracts.ts'
 import type { ScheduledToolDispatch, ToolExecutionPipeline } from './pipeline.ts'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@ss200052/genhai-util-values'
 
 /** Concurrency-safe calls of one batch that run at once when the batch sets no `maxParallelToolCalls`. */
 export const DEFAULT_MAX_PARALLEL_TOOL_CALLS = 10

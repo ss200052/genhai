@@ -1,15 +1,15 @@
 ---
-description: "使用 DeepSeek 语音合成接口合成语音，以 DeepSeek 账号或 API Key 鉴权。"
+description: "使用 ss200052 语音合成接口合成语音，以 ss200052 账号或 API Key 鉴权。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-text-to-speech-deepseek
+# @ss200052/genhai-text-to-speech-deepseek
 
 [English](README.md) | 中文
 
 ## 概述
 
-此 Provider 向 `text-to-speech` 注册 `deepseek-tts`，把每段文本发送到 DeepSeek 语音合成接口 `POST /v1/tools/tts`，接口流式返回 24 kHz、16 位单声道 PCM。[`ctx.deepseekAuth`](../../account/deepseek-auth/README.zh.md) 为每次请求提供鉴权：优先使用 DeepSeek 账号登录，没有登录时使用 DeepSeek API Key。启用时不发送文本，也不访问任何服务。
+此 Provider 向 `text-to-speech` 注册 `deepseek-tts`，把每段文本发送到 ss200052 语音合成接口 `POST /v1/tools/tts`，接口流式返回 24 kHz、16 位单声道 PCM。[`ctx.deepseekAuth`](../../account/deepseek-auth/README.zh.md) 为每次请求提供鉴权：优先使用 ss200052 账号登录，没有登录时使用 ss200052 API Key。启用时不发送文本，也不访问任何服务。
 
 ## 目录
 
@@ -29,7 +29,7 @@ kind: "package-reference"
 
 Provider 先向 `ctx.deepseekAuth` 请求账号登录凭据，再请求 API Key，两者都绑定到该凭据所属部署 origin 下的 `/v1/tools/tts`。任一凭据已配置时为 `ready`，都没有时为带 `sign-in-required` 的 `unavailable`。部署的 base URL 指向没有 `/v1/tools/tts` 的服务时，每次请求以 `service-unavailable` 失败。
 
-接口按提交的字符数对每次请求计费，一个汉字计 2，并且每次请求最多接受 10,000 个这样的单位，所以 Provider 声明 `maxCharacters: 5000`。Bundle 详情以界面语言链接到 DeepSeek 的语音合成指南，其中列出价格。
+接口按提交的字符数对每次请求计费，一个汉字计 2，并且每次请求最多接受 10,000 个这样的单位，所以 Provider 声明 `maxCharacters: 5000`。Bundle 详情以界面语言链接到 ss200052 的语音合成指南，其中列出价格。
 
 -----
 
@@ -81,6 +81,6 @@ HTTP 401 只按状态码分类：账号登录凭据通过授权对象的 `reject
 <details>
 <summary>维护者细节 — 点击展开</summary>
 
-测试通过回环替身 `tests/service-double.ts` 配合真实的 `DeepSeekAuth` 运行。没有测试调用生产接口。2026-11-23 生产接口对无效的 `x-dsh-auth-token` 回答为无效的账号 token，对缺少凭据回答为缺少 key，说明它识别两种凭据；本仓库没有用有效凭据做过合成。
+测试通过回环替身 `tests/service-double.ts` 配合真实的 `DeepSeekAuth` 运行。没有测试调用生产接口。2026-11-23 生产接口对无效的 `x-genhai-auth-token` 回答为无效的账号 token，对缺少凭据回答为缺少 key，说明它识别两种凭据；本仓库没有用有效凭据做过合成。
 
 </details>

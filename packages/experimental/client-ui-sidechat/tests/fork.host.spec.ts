@@ -7,31 +7,31 @@
  * stay out of the inherited prefix, and a subagent, a side conversation, or a
  * source without a started turn is refused.
  */
-import { Context, Service } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentHandle, AgentOptions, CreateAgentFromDataOptions } from '@deepseek-ai/dsh-agent'
+import { Context, Service } from '@ss200052/cordis'
+import AgentRegistry from '@ss200052/genhai-agent'
+import type { Agent, AgentHandle, AgentOptions, CreateAgentFromDataOptions } from '@ss200052/genhai-agent'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness, prepareStoredSession, registerTestAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { GoalId, goalProjectionDefinition } from '@deepseek-ai/dsh-goal'
-import { type ToolCallId, createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import PlanModeController, { planProjectionDefinition } from '@deepseek-ai/dsh-plan-mode'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
-import type { TodoItem } from '@deepseek-ai/dsh-tool-todo'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { Workspace, WorkspaceId } from '@deepseek-ai/dsh-workspace'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness, prepareStoredSession, registerTestAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@ss200052/genhai-agent-preset-registry'
+import { brandString } from '@ss200052/genhai-brand'
+import { GoalId, goalProjectionDefinition } from '@ss200052/genhai-goal'
+import { type ToolCallId, createMessage, createUserMessage } from '@ss200052/genhai-llm'
+import PlanModeController, { planProjectionDefinition } from '@ss200052/genhai-plan-mode'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session'
+import SessionStore from '@ss200052/genhai-session-store'
+import type { Session, SessionEvent, SessionHeader, SessionId } from '@ss200052/genhai-session'
+import type { SessionData } from '@ss200052/genhai-session-data'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SessionQueryEngine from '@ss200052/genhai-session-query'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ToolTodo from '@ss200052/genhai-tool-todo'
+import type { TodoItem } from '@ss200052/genhai-tool-todo'
+import { remoteErrorOf } from '@ss200052/genhai-typert-protocol'
+import type { Workspace, WorkspaceId } from '@ss200052/genhai-workspace'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { createServiceBackedSession, createSessionTestController } from '../../../api/session-controller/tests/test-remote.ts'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
@@ -95,7 +95,7 @@ async function composed(workspaces: readonly ForkWorkspace[] = []): Promise<Cont
   await ctx.plugin(SessionStore)
   await ctx.plugin(PersistedSessionDataService)
   // Sources and forked children are stored through the JSONL backend on a root the context's disposal removes.
-  const root = await mkdtemp(join(tmpdir(), 'dsh-sidechat-fork-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-sidechat-fork-'))
   ctx.effect(() => () => rm(root, { recursive: true, force: true }), 'fork.host.spec composed()')
   await ctx.plugin(JsonlSessionPersistence, { root, compression: 'none' })
   await ctx.plugin(SessionProjectionRegistry)

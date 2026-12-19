@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-cli-account",
+  "name": "@ss200052/genhai-cli-account",
   "description": "Host Service of CLI app plugins: each plugin registers its third-party CLI and account, and the Service gives the model the CLI's absolute path, runs one account operation at a time, and shows the account on the Plugins page",
   "version": "0.3.0-rc.4",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ss200052/genhai.git",
     "directory": "packages/connector/cli-account"
   },
   "type": "module",
@@ -35,24 +35,24 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@ss200052/genhai-brand": "workspace:*",
+    "@ss200052/genhai-timeout": "workspace:*",
+    "@ss200052/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-exec-host-policy": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@ss200052/cordis": "workspace:~",
+    "@ss200052/genhai-client-ui-connector-account": "workspace:*",
+    "@ss200052/genhai-package-manifest": "workspace:*",
+    "@ss200052/genhai-subprocess": "workspace:*",
+    "@ss200052/genhai-session-projection": "workspace:*",
+    "@ss200052/genhai-system-prompt": "workspace:*",
+    "@ss200052/genhai-session-data-persisted": "workspace:*",
+    "@ss200052/genhai-exec-host-policy": "workspace:*",
+    "@ss200052/genhai-working-directory": "workspace:*"
   }
 }

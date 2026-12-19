@@ -1,15 +1,15 @@
 ---
-description: "Control Session-log upload with DeepSeek API requests from General settings."
+description: "Control Session-log upload with ss200052 API requests from General settings."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-settings-session-log
+# @ss200052/genhai-client-ui-settings-session-log
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Use **Upload session log when using the official model API** in **Settings → General → Data management** to control Session-log upload with DeepSeek API requests. The switch shows the accepted Host setting and saves each change immediately. It appears only while the Host exposes the upload setting; read-only clients cannot change it.
+Use **Upload session log when using the official model API** in **Settings → General → Data management** to control Session-log upload with ss200052 API requests. The switch shows the accepted Host setting and saves each change immediately. It appears only while the Host exposes the upload setting; read-only clients cannot change it.
 
 ## Table of Contents
 

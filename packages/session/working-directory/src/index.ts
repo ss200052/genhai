@@ -1,24 +1,24 @@
 /**
  * Session working directories, durable changes, and change notices.
- * @module @deepseek-ai/dsh-working-directory
+ * @module @ss200052/genhai-working-directory
  */
 
 import { isAbsolute } from 'node:path'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
 import { z as zod } from 'zod'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { Agent } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-fs'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import type { Session } from '@ss200052/genhai-session'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
 import { WorkingDirectoryError } from './error.ts'
 import type { WorkingDirectoryHost } from './types.ts'
 
 export type * from './types.ts'
 export { WorkingDirectoryError, type WorkingDirectoryErrorCode } from './error.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Events {
     /**
      * Coordinate directory validation and publication with a resource operation
@@ -52,7 +52,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@ss200052/genhai-llm' {
   interface MessageSourceMap {
     /**
      * A committed change of the directory the Session's tool calls use, which on an execution host is the host's own
@@ -63,7 +63,7 @@ declare module '@deepseek-ai/dsh-llm' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@ss200052/genhai-session/types' {
   interface SessionEventMap {
     /**
      * Directory change recorded by releases whose model could move the directory. Readers ignore it: a

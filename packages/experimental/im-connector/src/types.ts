@@ -1,13 +1,13 @@
 /**
- * Public types of `@deepseek-ai/dsh-im-connector`: bot records, platform registrations and bot states.
+ * Public types of `@ss200052/genhai-im-connector`: bot records, platform registrations and bot states.
  * Runtime code lives in `index.ts`.
  */
-import type { Plugin } from '@deepseek-ai/cordis'
-import type { Status } from '@deepseek-ai/cordis-plugin-im-core'
-import type { AuthorizationNotice, AuthorizationPrompt } from '@deepseek-ai/dsh-authorization/types'
-import type { ImSourceDispatchInput } from '@deepseek-ai/dsh-im'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type z from '@deepseek-ai/schemastery'
+import type { Plugin } from '@ss200052/cordis'
+import type { Status } from '@ss200052/cordis-plugin-im-core'
+import type { AuthorizationNotice, AuthorizationPrompt } from '@ss200052/genhai-authorization/types'
+import type { ImSourceDispatchInput } from '@ss200052/genhai-im'
+import type { Branded } from '@ss200052/genhai-brand'
+import type z from '@ss200052/schemastery'
 
 /** Local id of one connector bot (`bot-<hex>`); independent of the platform application id. */
 export type ImBotId = Branded<'ImBotId'>

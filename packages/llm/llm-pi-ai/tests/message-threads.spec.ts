@@ -1,11 +1,11 @@
 /** Anthropic message threads across the requests of one Session. */
 
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Message } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import LlmRuntime, { createUserMessage } from '@ss200052/genhai-llm'
+import type { Message } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
 import * as PiAi from '../src/index.ts'
 import { assemble } from './assemble.ts'
 import { anthropicTextEvents, closeMockServers, mockServer } from './mock-server.ts'

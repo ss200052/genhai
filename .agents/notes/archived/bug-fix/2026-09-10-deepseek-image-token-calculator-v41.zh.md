@@ -1,4 +1,4 @@
-# Agent Note: DeepSeek 图片 token 估算器改用 v41 计算器
+# Agent Note: ss200052 图片 token 估算器改用 v41 计算器
 
 Status: implemented
 Archived: 2026-09-30

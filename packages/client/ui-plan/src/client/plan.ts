@@ -1,8 +1,8 @@
 /** Plan text and resource identities derived from logged native or PTC calls. */
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionAddress } from '@deepseek-ai/dsh-api-session-controller/types'
+import type {} from '@ss200052/genhai-tool-registry-ptc/client'
+import type { ToolCallId } from '@ss200052/genhai-llm/types'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import type { SessionAddress } from '@ss200052/genhai-api-session-controller/types'
 
 /** Complete Markdown and the heading displayed by a plan preview. */
 export interface PlanDocument {
@@ -58,7 +58,7 @@ export function planAddress(target: PlanAddress): string {
   const parts = session.kind === 'session'
     ? [session.sessionId, callId]
     : ['subagent', session.parentSessionId, session.childSessionId, session.mode, callId]
-  return `dsh-resource://plan/${parts.map(encodeURIComponent).join('/')}`
+  return `genhai-resource://plan/${parts.map(encodeURIComponent).join('/')}`
 }
 
 /**
@@ -67,7 +67,7 @@ export function planAddress(target: PlanAddress): string {
  * @returns the decoded identity, or undefined for an unsupported address.
  */
 export function parsePlanAddress(address: string): PlanAddress | undefined {
-  const match = /^dsh-resource:\/\/plan\/([^?#]+)$/.exec(address)
+  const match = /^genhai-resource:\/\/plan\/([^?#]+)$/.exec(address)
   if (match === null) return undefined
   try {
     const parts = (match[1] as string).split('/').map(decodeURIComponent)

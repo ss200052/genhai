@@ -2,21 +2,21 @@
  * Send the resolved sandbox policy with each remote Bash run. Refuse before spawn if the target cannot
  * enforce it. Job cancellation waits for the host to confirm termination.
  * @see [Running on a remote execution host](../README.md#running-on-a-remote-execution-host)
- * @module @deepseek-ai/dsh-tool-bash/exec-host
+ * @module @ss200052/genhai-tool-bash/exec-host
  */
 
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import type {
   ExecHostContext, ExecHostHandle, ExecHostRegistry, ExecHostRunner, ExecHostSandboxEnforcement,
-} from '@deepseek-ai/dsh-exec-host'
-import type { JobHandle, JobHooks, JobOutcome } from '@deepseek-ai/dsh-jobs'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+} from '@ss200052/genhai-exec-host'
+import type { JobHandle, JobHooks, JobOutcome } from '@ss200052/genhai-jobs'
+import { HarnessError } from '@ss200052/genhai-llm'
 import { posix } from 'node:path'
-import { HostUnavailableError, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { remoteSandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
+import { HostUnavailableError, ToolArgsError } from '@ss200052/genhai-tools'
+import type { ToolHostTarget } from '@ss200052/genhai-tools'
+import { remoteSandboxPolicy } from '@ss200052/genhai-sandbox'
+import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@ss200052/genhai-sandbox'
+import type { ShellSandboxInfo } from '@ss200052/genhai-shell'
 import { z } from 'zod'
 import { processOutcome } from './background.ts'
 

@@ -3,12 +3,12 @@
  * of its Loader entry's plugin, and a change of those values republishes the graph.
  */
 import { isDeepStrictEqual } from 'node:util'
-import { FiberState } from '@deepseek-ai/cordis'
-import type { Context, Fiber } from '@deepseek-ai/cordis'
-import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
-import type z from '@deepseek-ai/schemastery'
-import type { SyncedConfigValues } from '@deepseek-ai/dsh-client-config/types'
-import type { Principal } from '@deepseek-ai/dsh-typert-protocol'
+import { FiberState } from '@ss200052/cordis'
+import type { Context, Fiber } from '@ss200052/cordis'
+import type { Entry } from '@ss200052/cordis-plugin-loader'
+import type z from '@ss200052/schemastery'
+import type { SyncedConfigValues } from '@ss200052/genhai-client-config/types'
+import type { Principal } from '@ss200052/genhai-typert-protocol'
 import type { WebBootEntry, WebBootGraph } from './protocol.ts'
 import { hasSyncedFields, syncedValues } from './config-projection.ts'
 

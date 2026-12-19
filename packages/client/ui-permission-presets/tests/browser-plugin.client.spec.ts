@@ -7,20 +7,20 @@
  * disposal removes the contribution (HMR safety). The same plugin registers
  * its Settings row and invalidates that row on host settings changes.
  */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import { remoteDefaultResponses } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/remote-default-responses.ts'
-import { RemoteMock } from '@deepseek-ai/dsh-remote-mock'
-import { apply as settingsApply, inject as settingsInject } from '@deepseek-ai/dsh-client-ui-settings/client'
-import type { CommandDecoration, PopupSelectSpec } from '@deepseek-ai/dsh-client-ui-commands/client'
-import { PopupSelectController } from '@deepseek-ai/dsh-client-ui-commands/client'
+import { SlotRegistry } from '@ss200052/genhai-client-ui-renderer/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
+import { LocaleRuntime } from '@ss200052/genhai-client-locale/client'
+import { TestRemote } from '@ss200052/genhai-client-test-runtime'
+import { remoteDefaultResponses } from '@ss200052/genhai-client-test-runtime/src/assembly/remote-default-responses.ts'
+import { RemoteMock } from '@ss200052/genhai-remote-mock'
+import { apply as settingsApply, inject as settingsInject } from '@ss200052/genhai-client-ui-settings/client'
+import type { CommandDecoration, PopupSelectSpec } from '@ss200052/genhai-client-ui-commands/client'
+import { PopupSelectController } from '@ss200052/genhai-client-ui-commands/client'
 import type {
   PermissionCatalog, PermissionSelection,
-} from '@deepseek-ai/dsh-permission-presets/client'
+} from '@ss200052/genhai-permission-presets/client'
 import {
   PermissionRow, type PermissionRowInjected,
 } from '../src/client/PermissionRow.tsx'

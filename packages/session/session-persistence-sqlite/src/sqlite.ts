@@ -1,32 +1,32 @@
 /** SQLite event rows keyed by Session id, projected through SessionPersistence handles. @module */
 import { LiveWriteBuffer } from './buffer.ts'
 import { createHash, randomUUID } from 'node:crypto'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
+import type { Branded } from '@ss200052/genhai-brand'
 import type { DatabaseSync, StatementSync } from 'node:sqlite'
 import { mkdir, open, rename, stat, readdir, realpath, rm } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { setImmediate, setTimeout as delay } from 'node:timers/promises'
 import { isDeepStrictEqual } from 'node:util'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@ss200052/cordis'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionId as sessionIdentity } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@ss200052/genhai-llm'
+import { SESSION_FORMAT_VERSION, KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionId as sessionIdentity } from '@ss200052/genhai-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@ss200052/genhai-session'
 import {
   SESSION_FORK_INHERITED_COUNT_MISMATCH, assertContiguous, checkForkSource, materializeAppendBatch, validateStoredEvents,
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistenceCorruptionError,
   SessionPersistenceNotFoundError, SessionPersistenceRevision, SessionReadOnlyError,
-  sessionFormatVersionRefusal } from '@deepseek-ai/dsh-session-persistence'
+  sessionFormatVersionRefusal } from '@ss200052/genhai-session-persistence'
 import type { SessionAccess, SessionHandle, SessionHandleAppendOptions, SessionHandleFlushOptions,
-  SessionHandleReadOptions, SessionPersistenceCreateOptions, SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
+  SessionHandleReadOptions, SessionPersistenceCreateOptions, SessionPersistenceSnapshot } from '@ss200052/genhai-session-persistence'
 import { decodeHeader, decodeEvent, materializeHeader } from './codec.ts'
 import { SessionWriteLease } from './lease.ts'
 import { ensureDurableDirectoryWin32 } from './win32.ts'
-import { SessionFormatUnsupportedMigrationError } from '@deepseek-ai/dsh-session-format'
-import type { SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
-import { restoreReleasedV4Artifact } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { SessionFormatUnsupportedMigrationError } from '@ss200052/genhai-session-format'
+import type { SessionFormatEvent } from '@ss200052/genhai-session-format'
+import { restoreReleasedV4Artifact } from '@ss200052/genhai-session-format-v3-to-v4'
 import { sessionDir } from './paths.ts'
 import { decodeRow, encodeRow, eventRow } from './row.ts'
 import type { EventCompression, EventRow } from './row.ts'
@@ -390,7 +390,7 @@ export class SqliteStore {
    */
   private lockOutcome(error: unknown): Error {
     return new HarnessError(`SQLite Session database "${this.path}" is locked by another process, which may be writing it; `
-      + 'close every other DSH process that uses this storage root and open the Session again',
+      + 'close every other GENHAI process that uses this storage root and open the Session again',
     'SESSION_STORAGE_LOCKED', { cause: asError(error) })
   }
 

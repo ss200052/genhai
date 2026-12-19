@@ -1,7 +1,7 @@
 /** Reconstruct durable steering identity from the event-sourced agent inbox. */
 
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import type { InboxTarget } from '@deepseek-ai/dsh-agent/types'
+import type { SessionEvent } from '@ss200052/genhai-session/types'
+import type { InboxTarget } from '@ss200052/genhai-agent/types'
 
 /** Minimal pending identity retained while replaying durable inbox splices. */
 interface PendingIdentity {

@@ -19,9 +19,9 @@ export const desktopPublishTargetSchema = z.enum(['mac-arm64', 'mac-x64', 'win-x
  * @returns Versioned payload basename.
  */
 export function desktopUpdatePayloadFilename(version: string, target: keyof typeof desktopPackageWorkflows): string {
-  if (target === 'linux-x64') return `deepseek-harness-${version}-linux-x86_64.AppImage`
+  if (target === 'linux-x64') return `genhai-${version}-linux-x86_64.AppImage`
   const suffix = `${target}.${target === 'win-x64' ? 'exe' : 'zip'}`
-  return `deepseek-harness-${version}-${suffix}`
+  return `genhai-${version}-${suffix}`
 }
 
 /**
@@ -30,7 +30,7 @@ export function desktopUpdatePayloadFilename(version: string, target: keyof type
  * @returns Versioned installer for the fixed website download.
  */
 export function desktopInstallerFilename(version: string, target: keyof typeof desktopPackageWorkflows): string {
-  if (target === 'mac-arm64' || target === 'mac-x64') return `deepseek-harness-${version}-${target}.dmg`
+  if (target === 'mac-arm64' || target === 'mac-x64') return `genhai-${version}-${target}.dmg`
   return desktopUpdatePayloadFilename(version, target)
 }
 
@@ -46,7 +46,7 @@ export function desktopReleaseQualification(target: keyof typeof desktopPackageW
 
 /** Machine labels are unique; a scalar target is shorthand for a one-element target list. */
 export const desktopPublishRunnersSchema = z.record(z.string(), z.object({
-  label: z.string().regex(/^dsh-[a-z0-9-]+$/u),
+  label: z.string().regex(/^genhai-[a-z0-9-]+$/u),
   target: z.union([desktopPublishTargetSchema, z.array(desktopPublishTargetSchema).min(1)])
     .transform(value => typeof value === 'string' ? [value] : value),
 }))

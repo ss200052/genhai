@@ -1,0 +1,15 @@
+# Keyless parent-model overlay for the GENHAI SDK diagnostic snapshot.
+
+- id: llm-deepseek
+  name: '@ss200052/genhai-llm-deepseek-api-key'
+  disabled: true
+
+- insert:
+    - id: llm-replay
+      name: '@ss200052/genhai-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: ss200052
+            models:
+              - id: deepseek-v4-flash

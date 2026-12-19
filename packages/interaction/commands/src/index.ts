@@ -1,20 +1,20 @@
 /**
  * Plugin-owned human-command registry shared by interactive UI adapters.
- * @module @deepseek-ai/dsh-commands
+ * @module @ss200052/genhai-commands
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { AttachmentError, admitEncodedImages } from '@deepseek-ai/dsh-attachment'
-import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment/types'
-import type { FileBlock, ImageBlock } from '@deepseek-ai/dsh-llm'
-import { NamedEntries, ScopedLayers } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer } from '@deepseek-ai/dsh-scope'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@ss200052/cordis'
+import { randomUUID } from '@ss200052/genhai-util-crypto'
+import type { Agent } from '@ss200052/genhai-agent'
+import { AttachmentError, admitEncodedImages } from '@ss200052/genhai-attachment'
+import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@ss200052/genhai-attachment/types'
+import type { FileBlock, ImageBlock } from '@ss200052/genhai-llm'
+import { NamedEntries, ScopedLayers } from '@ss200052/genhai-scope'
+import type { ScopeKey, ScopeLayer } from '@ss200052/genhai-scope'
+import { SessionSeq } from '@ss200052/genhai-session'
+import type { Session, SessionEvent, SessionEventMap } from '@ss200052/genhai-session'
+import { TypertRemoteService, Remote } from '@ss200052/genhai-typert-protocol'
+import { brandString } from '@ss200052/genhai-brand'
 import type { CommandDefinitionId, CommandId } from './brand.ts'
 import type {
   CommandDescriptor,
@@ -110,7 +110,7 @@ class CommandLayer implements ScopeLayer {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     commands: CommandRuntime
   }

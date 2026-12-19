@@ -1,10 +1,10 @@
 /** Web tools that each Agent sees only while its model route can use them. @module */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-agent-preset-registry'
+import type {} from '@ss200052/genhai-credentials'
+import { AgentToolRegistry } from '@ss200052/genhai-tools/pipeline'
+import type { ToolDefinition } from '@ss200052/genhai-tools'
 
 /**
  * Register a Web tool that each Agent sees only while the route of its next

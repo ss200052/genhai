@@ -5,18 +5,18 @@
  */
 
 import { createHash } from 'node:crypto'
-import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import { brandNumber, brandString } from '@ss200052/genhai-brand'
+import { HarnessError } from '@ss200052/genhai-error'
 import type {
   AssistantMessage, ContentBlock, LlmFailure, MessageId, SystemMessage, ToolCallBlock, ToolCallId, ToolResultMessage,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import { normalizeSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@deepseek-ai/dsh-tool-web'
-import type { WebFetchResult, WebSearchResult } from '@deepseek-ai/dsh-web'
+} from '@ss200052/genhai-llm'
+import type { SessionEvent, SessionSeq } from '@ss200052/genhai-session'
+import { normalizeSessionTitle } from '@ss200052/genhai-session-title'
+import type { JsonValue } from '@ss200052/genhai-util-values'
+import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@ss200052/genhai-tool-web'
+import type { WebFetchResult, WebSearchResult } from '@ss200052/genhai-web'
 import { parseExportTime, parseKnownFragment } from './format.ts'
 import type { ExportFileEntry, ExportMessage, ExportSessionFile, KnownFragment } from './format.ts'
 
@@ -142,7 +142,7 @@ export function messageTime(message: ExportMessage): number {
 }
 
 /**
- * Convert one conversation into the seed log of a DSH Session.
+ * Convert one conversation into the seed log of a GENHAI Session.
  * @param file - one validated conversation file.
  * @param options - id source and saved images.
  * @returns the title, creation time, and seed events.
@@ -482,7 +482,7 @@ function openCall(id: string, fragment: Extract<KnownFragment, { type: 'TOOL_OPE
     return { block, result: [{ type: 'text', text: 'Error: the page could not be opened.' }], isError: true }
   }
   const title = nonEmpty(fragment.title)
-  const notice = 'The page content is not included in the DeepSeek chat export.'
+  const notice = 'The page content is not included in the ss200052 chat export.'
   const value: WebFetchResult = {
     url, statusCode: 200, truncated: false,
     body: { kind: 'text', content: title === undefined ? notice : `${title}\n\n${notice}` },

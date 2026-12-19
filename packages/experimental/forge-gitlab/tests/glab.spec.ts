@@ -7,7 +7,7 @@ import { GlabMissingError, GlabOutputLimitError, GlabTimeoutError, GlabUnavailab
 let root = ''
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'dsh-forge-glab-'))
+  root = await mkdtemp(join(tmpdir(), 'genhai-forge-glab-'))
 })
 
 afterEach(async () => {

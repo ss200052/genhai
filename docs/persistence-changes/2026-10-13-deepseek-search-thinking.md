@@ -9,7 +9,7 @@ English | [中文](2026-10-13-deepseek-search-thinking.zh.md)
 
 ## Summary
 
-Adds the optional `thinking` member to the logged DeepSeek search request body, recording that the auxiliary search turn disables thinking.
+Adds the optional `thinking` member to the logged ss200052 search request body, recording that the auxiliary search turn disables thinking.
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@ changes:
 <a id="compatibility"></a>
 ## Compatibility
 
-Existing records remain valid: absence means the request omitted the field and DeepSeek applied its default. The event is log-only; no reader replays or interprets the body for behavior, and the provider writes the member on every new request.
+Existing records remain valid: absence means the request omitted the field and ss200052 applied its default. The event is log-only; no reader replays or interprets the body for behavior, and the provider writes the member on every new request.
 
 <a id="verification"></a>
 ## Verification

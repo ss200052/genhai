@@ -1,44 +1,44 @@
 /** Explicit exceptions and Host packages for the published dependency policy. */
 
-/** Packages treated as Client/Host packages without declaring `dsh.client`. */
+/** Packages treated as Client/Host packages without declaring `genhai.client`. */
 const CLIENT_FACE_INCLUDE: readonly string[] = []
 
-/** Packages exempted from automatic Client/Host treatment despite declaring `dsh.client`. */
+/** Packages exempted from automatic Client/Host treatment despite declaring `genhai.client`. */
 const CLIENT_FACE_EXCLUDE: readonly string[] = [
-  '@deepseek-ai/dsh-api-session-controller',
-  '@deepseek-ai/dsh-api-workspace-controller',
+  '@ss200052/genhai-api-session-controller',
+  '@ss200052/genhai-api-workspace-controller',
 ]
 
 /** Host-only packages whose peer relays are deliberately flattened. */
 const HOST_DEPENDENCY_PACKAGES: readonly string[] = [
-  '@deepseek-ai/dsh-llm',
-  '@deepseek-ai/dsh-session',
-  '@deepseek-ai/dsh-session-store',
+  '@ss200052/genhai-llm',
+  '@ss200052/genhai-session',
+  '@ss200052/genhai-session-store',
 ]
 
 /** Required peers whose Host imports are type-only: Cordis services, and packages whose types a published declaration exposes. */
 const REQUIRED_SERVICE_PEERS = {
-  '@deepseek-ai/dsh-api-terminal-controller': ['@deepseek-ai/dsh-subprocess'],
-  // Not a service: the published Session event types are built from dsh-llm message types, which must resolve
-  // wherever dsh-session is installed.
-  '@deepseek-ai/dsh-session': ['@deepseek-ai/dsh-llm'],
+  '@ss200052/genhai-api-terminal-controller': ['@ss200052/genhai-subprocess'],
+  // Not a service: the published Session event types are built from genhai-llm message types, which must resolve
+  // wherever genhai-session is installed.
+  '@ss200052/genhai-session': ['@ss200052/genhai-llm'],
   // The published Session construction signatures name Session data types, which must resolve wherever
   // session-store is installed.
-  '@deepseek-ai/dsh-session-store': ['@deepseek-ai/dsh-session-data'],
+  '@ss200052/genhai-session-store': ['@ss200052/genhai-session-data'],
 } as const satisfies Readonly<Record<string, readonly string[]>>
 
 /** Development-only package relationships not represented by source imports. */
 const CONFIGURATION_ONLY_DEV_DEPENDENCIES = {
-  '@deepseek-ai/dsh-client-locale': ['@deepseek-ai/dsh-api-remotes'],
-  '@deepseek-ai/dsh-client-ui-conversation': [
-    '@deepseek-ai/dsh-api-remotes',
-    '@deepseek-ai/dsh-client-ui-workspace',
+  '@ss200052/genhai-client-locale': ['@ss200052/genhai-api-remotes'],
+  '@ss200052/genhai-client-ui-conversation': [
+    '@ss200052/genhai-api-remotes',
+    '@ss200052/genhai-client-ui-workspace',
   ],
-  '@deepseek-ai/dsh-client-ui-model-selection': ['@deepseek-ai/dsh-client-ui-input-trigger'],
-  '@deepseek-ai/dsh-client-ui-sidebar': ['@deepseek-ai/dsh-client-ui-workspace'],
-  '@deepseek-ai/dsh-client-ui-subagent': ['@deepseek-ai/dsh-client-ui-input-trigger'],
-  '@deepseek-ai/dsh-client-ui-theme': ['@deepseek-ai/dsh-api-remotes'],
-  '@deepseek-ai/dsh-client-ui-tool': ['@deepseek-ai/dsh-api-remotes'],
+  '@ss200052/genhai-client-ui-model-selection': ['@ss200052/genhai-client-ui-input-trigger'],
+  '@ss200052/genhai-client-ui-sidebar': ['@ss200052/genhai-client-ui-workspace'],
+  '@ss200052/genhai-client-ui-subagent': ['@ss200052/genhai-client-ui-input-trigger'],
+  '@ss200052/genhai-client-ui-theme': ['@ss200052/genhai-api-remotes'],
+  '@ss200052/genhai-client-ui-tool': ['@ss200052/genhai-api-remotes'],
 } as const satisfies Readonly<Record<string, readonly string[]>>
 
 /**
@@ -47,7 +47,7 @@ const CONFIGURATION_ONLY_DEV_DEPENDENCIES = {
  * presumes the package's tsdown configuration keeps inlining it.
  */
 const BUNDLED_HOST_IMPORTS = {
-  '@deepseek-ai/dsh-experimental-liveshare': [
+  '@ss200052/genhai-experimental-liveshare': [
     'mdast-util-from-markdown',
     'mdast-util-gfm',
     'mdast-util-math',
@@ -58,13 +58,13 @@ const BUNDLED_HOST_IMPORTS = {
 
 /** Workspace packages whose complete runtime surface is safe across duplicate installations. */
 const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
-  '@deepseek-ai/dsh-brand',
-  '@deepseek-ai/dsh-lazy-require',
-  '@deepseek-ai/dsh-typert-protocol',
-  '@deepseek-ai/dsh-util-code-language',
-  '@deepseek-ai/dsh-util-crypto',
-  '@deepseek-ai/dsh-util-text-search',
-  '@deepseek-ai/dsh-util-values',
+  '@ss200052/genhai-brand',
+  '@ss200052/genhai-lazy-require',
+  '@ss200052/genhai-typert-protocol',
+  '@ss200052/genhai-util-code-language',
+  '@ss200052/genhai-util-crypto',
+  '@ss200052/genhai-util-text-search',
+  '@ss200052/genhai-util-values',
 ]
 
 /**
@@ -74,104 +74,104 @@ const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
  * prominent heading in the pull request description.
  */
 const SAFE_HOST_DEPENDENCY_EXPORTS = {
-  '@deepseek-ai/dsh-atomic-write': ['withFileLock', 'writeFileAtomic'],
-  '@deepseek-ai/dsh-deque': ['Deque'],
+  '@ss200052/genhai-atomic-write': ['withFileLock', 'writeFileAtomic'],
+  '@ss200052/genhai-deque': ['Deque'],
   // Pure rendering of the caller's own value; no shared class identity or module state.
-  '@deepseek-ai/dsh-error': ['errorMessage'],
+  '@ss200052/genhai-error': ['errorMessage'],
   // Each consumer defines its own file operations over its own registry instance; nothing shares identity.
-  '@deepseek-ai/dsh-fs-exec-host': ['ExecHostFiles'],
+  '@ss200052/genhai-fs-exec-host': ['ExecHostFiles'],
   // Builds a dispatcher from the resolved proxy policy; the caller owns and closes it.
-  '@deepseek-ai/dsh-http-proxy': ['createRouteDispatcher'],
+  '@ss200052/genhai-http-proxy': ['createRouteDispatcher'],
   // Stateless host metadata reads over node:os and fixed system commands; each call owns its child processes.
-  '@deepseek-ai/dsh-host-environment': ['collectEnvironment'],
+  '@ss200052/genhai-host-environment': ['collectEnvironment'],
   // Only read the caller's Context or make structural calls on the caller's launch snapshot; the fallback creates a
   // plain object on the spot, and neither function checks class identity or keeps module state.
-  '@deepseek-ai/dsh-launch-environment': ['launchEnvironmentOf', 'launchedThroughSsh'],
+  '@ss200052/genhai-launch-environment': ['launchEnvironmentOf', 'launchedThroughSsh'],
   // The Liveshare wire codec and identity helpers are stateless functions over caller-owned values.
-  '@deepseek-ai/dsh-experimental-liveshare-protocol': [
+  '@ss200052/genhai-experimental-liveshare-protocol': [
     'LIVESHARE_CAPABILITIES', 'LIVESHARE_PROTOCOL_VERSION', 'parseRelayFrame', 'parseShareAccessState',
     'parseTunnelWorkerCommand', 'parseTunnelWorkerEvent', 'rawText', 'sendFrame', 'unsupportedFrameRefusal',
     'viewerRequestFields', 'identityFromKey', 'identityKeyOf',
   ],
   // The shipped profile templates are plain data; a consumer reads their bundle names only.
-  '@deepseek-ai/dsh-official-bundles': ['PROFILE_TEMPLATES'],
+  '@ss200052/genhai-official-bundles': ['PROFILE_TEMPLATES'],
   // Messages and assembled blocks are plain data. Each caller owns its assembler.
-  '@deepseek-ai/dsh-llm': ['BlockAssembler', 'callConfigEquals', 'createUserMessage'],
-  '@deepseek-ai/dsh-session-format': ['sessionFormatLogFilename'],
+  '@ss200052/genhai-llm': ['BlockAssembler', 'callConfigEquals', 'createUserMessage'],
+  '@ss200052/genhai-session-format': ['sessionFormatLogFilename'],
   // A string constant: the error code a kernel read reports for an unregistered state key.
-  '@deepseek-ai/dsh-session-data': ['SESSION_STATE_UNREGISTERED'],
-  '@deepseek-ai/dsh-storage-domain': ['defineDomain'],
-  '@deepseek-ai/dsh-timeout': ['MAX_TIMER_DELAY_MS'],
+  '@ss200052/genhai-session-data': ['SESSION_STATE_UNREGISTERED'],
+  '@ss200052/genhai-storage-domain': ['defineDomain'],
+  '@ss200052/genhai-timeout': ['MAX_TIMER_DELAY_MS'],
   // Both operate only on the caller's subprocess service and handle; the module memoizes only the binary path.
-  '@deepseek-ai/dsh-util-ripgrep': ['readRipgrepLines', 'spawnRipgrep'],
-  '@deepseek-ai/schemastery': ['default'],
+  '@ss200052/genhai-util-ripgrep': ['readRipgrepLines', 'spawnRipgrep'],
+  '@ss200052/schemastery': ['default'],
 } as const satisfies HostDependencyExports
 
 /** Runtime exports that require every consumer to resolve the provider's shared peer instance. */
 const PEER_REQUIRED_HOST_EXPORTS = {
   // A native group registers its children in the running Loader’s entry tree.
-  '@deepseek-ai/cordis-plugin-loader': ['Group'],
+  '@ss200052/cordis-plugin-loader': ['Group'],
   // Agent notifications must use the installed Agent and scope dispatch implementation.
-  '@deepseek-ai/dsh-agent': ['emitAgentEvent'],
+  '@ss200052/genhai-agent': ['emitAgentEvent'],
   // File queries and launches use the Host's installed desktop integration.
-  '@deepseek-ai/dsh-native-command': [
+  '@ss200052/genhai-native-command': [
     'canOpenNativePath', 'nativeFileManager', 'nativeFileApplications', 'openNativeFileApplication',
     'openNativeAssociatedPath', 'revealNativePath',
   ],
   // Profile settings must match the installed Node provider's configuration schema.
-  '@deepseek-ai/dsh-ptc-runtime-node/configuration': ['resolvePersistentExecution'],
+  '@ss200052/genhai-ptc-runtime-node/configuration': ['resolvePersistentExecution'],
   // CUA mounts the installed provider and shares registry error classes with PTC.
-  '@deepseek-ai/dsh-ptc-runtime-node': ['default'],
-  '@deepseek-ai/dsh-tool-registry-ptc': ['PtcToolRegistry'],
+  '@ss200052/genhai-ptc-runtime-node': ['default'],
+  '@ss200052/genhai-tool-registry-ptc': ['PtcToolRegistry'],
   // CUA checks UserQuestionError and preserves AttachmentError from image admission; longEdgeDimensions is pure
   // arithmetic that rides the same peer.
-  '@deepseek-ai/dsh-attachment': ['admitEncodedImages', 'longEdgeDimensions'],
-  '@deepseek-ai/dsh-user-questions': ['UserQuestionError'],
+  '@ss200052/genhai-attachment': ['admitEncodedImages', 'longEdgeDimensions'],
+  '@ss200052/genhai-user-questions': ['UserQuestionError'],
   // The tool registry and every subclass rely on `instanceof` against one HarnessError class.
-  '@deepseek-ai/dsh-error': ['HarnessError'],
+  '@ss200052/genhai-error': ['HarnessError'],
   // The Remote plugin uses the injected credential service; its key helper follows that peer.
-  '@deepseek-ai/dsh-credentials': ['credentialKey'],
+  '@ss200052/genhai-credentials': ['credentialKey'],
   // The two login issuers share the directory's display fields and requested browser hints.
-  '@deepseek-ai/dsh-device-hub/identity': ['newDeviceId', 'readBrowserDeviceDetails', 'BROWSER_DEVICE_HINTS'],
+  '@ss200052/genhai-device-hub/identity': ['newDeviceId', 'readBrowserDeviceDetails', 'BROWSER_DEVICE_HINTS'],
   // `instanceof` checks need the translator's own class instance.
-  '@deepseek-ai/dsh-experimental-translator': ['TranslationError'],
+  '@ss200052/genhai-experimental-translator': ['TranslationError'],
   // Stateless; a safe classification would turn the forge panel's forge and worktree peers into dependencies.
-  '@deepseek-ai/dsh-experimental-forge': ['changeRequestKey'],
-  '@deepseek-ai/dsh-experimental-worktree': ['generatedWorktreeName', 'CREATED_RECORD', 'createdWorktreeSchema'],
+  '@ss200052/genhai-experimental-forge': ['changeRequestKey'],
+  '@ss200052/genhai-experimental-worktree': ['generatedWorktreeName', 'CREATED_RECORD', 'createdWorktreeSchema'],
   // Stateless; the injected WebServer remains a peer. The adaptive directory picker's boot resolution hands only a
   // scalar address text to isLoopbackHost, a pure predicate; it shares no WebServer instance through it.
-  '@deepseek-ai/dsh-host-webserver': ['isLoopbackHost', 'normalizeBindAddress'],
+  '@ss200052/genhai-host-webserver': ['isLoopbackHost', 'normalizeBindAddress'],
   // A server saved from the Connectors form must match the installed MCP manager's server row schema.
-  '@deepseek-ai/dsh-mcp-manager/server': ['Config'],
+  '@ss200052/genhai-mcp-manager/server': ['Config'],
   // The IM bot page maps connector failures with `instanceof ImConnectorError`; Status is a stateless constant of the
   // IM core peer the connector already requires.
-  '@deepseek-ai/dsh-im-connector': ['ImConnectorError'],
-  '@deepseek-ai/cordis-plugin-im-core': ['Status'],
+  '@ss200052/genhai-im-connector': ['ImConnectorError'],
+  '@ss200052/cordis-plugin-im-core': ['Status'],
   // The forge panel matches ctx.fs failures with `instanceof FsError`.
-  '@deepseek-ai/dsh-fs': ['FsError'],
-  '@deepseek-ai/dsh-scope': ['carrierKeyOf', 'createScope', 'scopeChainOf', 'scopeOf', 'scopeTarget'],
-  // The DeepSeek chat importer writes its seed header with the installed Session format version.
+  '@ss200052/genhai-fs': ['FsError'],
+  '@ss200052/genhai-scope': ['carrierKeyOf', 'createScope', 'scopeChainOf', 'scopeOf', 'scopeTarget'],
+  // The ss200052 chat importer writes its seed header with the installed Session format version.
   // The side conversation's log offsets follow the installed Session log's event validation.
   // The Session Store declares the definition package as a peer: it checks, folds, and forks logs with the installed copy.
-  '@deepseek-ai/dsh-session': [
+  '@ss200052/genhai-session': [
     'SESSION_FORMAT_VERSION', 'SessionLogOffset',
     'MESSAGE_PROJECTION_EVENT_TYPES', 'SessionSeq', 'assertSourceEventReferences', 'checkSessionLog',
     'deriveEventMessage', 'needsInheritedSeedMarker', 'validateSessionEventData', 'validateSurfaceMetadata',
   ],
   // appendPluginRecord writes through the Session class's private log; pluginRecordOf is stateless.
-  // The DeepSeek chat importer validates its seed with the installed Session log validation before storing it.
-  '@deepseek-ai/dsh-session-store': ['appendPluginRecord', 'pluginRecordOf', 'validateSessionLog'],
-  '@deepseek-ai/dsh-session-persistence': ['SessionPersistenceNotFoundError'],
+  // The ss200052 chat importer validates its seed with the installed Session log validation before storing it.
+  '@ss200052/genhai-session-store': ['appendPluginRecord', 'pluginRecordOf', 'validateSessionLog'],
+  '@ss200052/genhai-session-persistence': ['SessionPersistenceNotFoundError'],
   // The side conversation's fork matches a missing source with `instanceof` against the installed query's error class.
-  '@deepseek-ai/dsh-session-query': ['SessionQueryError'],
+  '@ss200052/genhai-session-query': ['SessionQueryError'],
   // Imported titles follow the installed title service's normalization.
-  '@deepseek-ai/dsh-session-title': ['normalizeSessionTitle'],
+  '@ss200052/genhai-session-title': ['normalizeSessionTitle'],
   // Error classes have instance identity; CUA and Liveshare throw the registry's own copy so `instanceof` against it matches.
-  '@deepseek-ai/dsh-tools': ['defineTool', 'ToolArgsError', 'ToolContextUnavailableError', 'RUN_CODE_NAME'],
+  '@ss200052/genhai-tools': ['defineTool', 'ToolArgsError', 'ToolContextUnavailableError', 'RUN_CODE_NAME'],
   // Readers recognize a deadline's TimeoutReason only by `instanceof` against their own copy.
-  '@deepseek-ai/dsh-timeout': ['deadline', 'timeoutOf'],
+  '@ss200052/genhai-timeout': ['deadline', 'timeoutOf'],
   // Imported web tool results must render exactly like the installed web tools' results and cards.
-  '@deepseek-ai/dsh-tool-web': ['fetchMetaFromValue', 'formatFetchOutput', 'formatSearchOutput', 'searchMetaFromValue'],
+  '@ss200052/genhai-tool-web': ['fetchMetaFromValue', 'formatFetchOutput', 'formatSearchOutput', 'searchMetaFromValue'],
 } as const satisfies HostDependencyExports
 
 /** Exact import specifier to reviewed runtime exports. */
@@ -208,6 +208,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Whether a package manifest declares a dynamically loaded Client entry. */
-export function hasClientDeclaration(dshField: unknown): boolean {
-  return isRecord(dshField) && Object.hasOwn(dshField, 'client')
+export function hasClientDeclaration(genhaiField: unknown): boolean {
+  return isRecord(genhaiField) && Object.hasOwn(genhaiField, 'client')
 }

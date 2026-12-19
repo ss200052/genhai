@@ -1,7 +1,7 @@
 /** The seam owns the `fileReferences` Remote namespace and delegates to its provider. */
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@ss200052/cordis'
+import type { Agent } from '@ss200052/genhai-agent'
+import { remoteMethods } from '@ss200052/genhai-typert-protocol'
 import { describe, expect, it, vi } from 'vitest'
 import { FileReferenceService } from '../src/index.ts'
 import type { FileReferenceCandidate } from '../src/types.ts'

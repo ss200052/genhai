@@ -1,15 +1,15 @@
 /**
  * Authenticated, cancellation-aware Client access to paced read-aloud. The Client asks for one segment of a reply at
  * a time, so text the listener has not reached is never submitted for synthesis.
- * @module @deepseek-ai/dsh-read-aloud
+ * @module @ss200052/genhai-read-aloud
  */
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import { SpeechSynthesisError } from '@deepseek-ai/dsh-text-to-speech'
-import type { SynthesisProviderView, SynthesisSnapshot } from '@deepseek-ai/dsh-text-to-speech/types'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-session'
+import type {} from '@ss200052/genhai-session-persistence'
+import { SpeechSynthesisError } from '@ss200052/genhai-text-to-speech'
+import type { SynthesisProviderView, SynthesisSnapshot } from '@ss200052/genhai-text-to-speech/types'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
 import { pcmFrames } from './frames.ts'
 import { findReply, replyAt, type StoredReply } from './message.ts'
 import { segmentSpeech, type SegmentRule } from './segments.ts'
@@ -20,7 +20,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Experimental read-aloud Remote controller. */
     readAloud: ReadAloudController

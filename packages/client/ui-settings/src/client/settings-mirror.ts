@@ -4,9 +4,9 @@
  * @see [The describe mirror](../../README.md#the-describe-mirror)
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { Context as ClientContext } from '@ss200052/cordis'
+import type { SettingsNamespaceView } from '@ss200052/genhai-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
 
 /** The full `settings.describe` answer the mirror serves. */
 export interface SettingsDescribeView {

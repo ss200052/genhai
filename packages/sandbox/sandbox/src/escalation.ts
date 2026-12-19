@@ -3,11 +3,11 @@
  * EscalationAsk} with the calling agent and tool identity so all families share the same ordering and
  * refusal messages.
  * @see [Denied calls and escalation](../README.md#denied-calls-and-escalation)
- * @module dsh-sandbox/escalation
+ * @module genhai-sandbox/escalation
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { HarnessError } from '@ss200052/genhai-error'
+import { assertNever } from '@ss200052/genhai-util-values'
 import { escalationDisplayReason } from './locales.ts'
 import type { SandboxMode } from './index.ts'
 

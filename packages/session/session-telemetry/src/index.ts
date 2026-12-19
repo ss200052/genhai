@@ -2,13 +2,13 @@
  * Captures Session events and tracks progress across reloads. The backend owns batching, retries and data
  * loss after SessionTelemetryBackend.emit.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-session-telemetry
+ * @module @ss200052/genhai-session-telemetry
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
+import { Context, Service } from '@ss200052/cordis'
+import type { SessionEvent, SessionId } from '@ss200052/genhai-session'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     sessionTelemetry: SessionTelemetryBackend
   }

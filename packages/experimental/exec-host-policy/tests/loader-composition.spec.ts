@@ -7,38 +7,38 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createDetachedSession, registerScopedAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import * as LocalExecHost from '@deepseek-ai/dsh-exec-host-local'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import LlmRuntime, { LlmAdapter, ToolCallId, type GenerateOptions, type LlmModelInfo, type LlmResolvedModelInfo, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import LocalBashExecutor from '@deepseek-ai/dsh-bash-local'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as ToolFsSearch from '@deepseek-ai/dsh-tool-fs-search'
-import * as ToolJobs from '@deepseek-ai/dsh-tool-jobs'
-import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import AgentRegistry, { type Agent } from '@ss200052/genhai-agent'
+import { createDetachedSession, registerScopedAgent } from '@ss200052/genhai-agent-loop-testkit'
+import { brandString } from '@ss200052/genhai-brand'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import * as LocalExecHost from '@ss200052/genhai-exec-host-local'
+import LocalFileSystem from '@ss200052/genhai-fs-local'
+import LocalJobRegistry from '@ss200052/genhai-jobs-local'
+import LlmRuntime, { LlmAdapter, ToolCallId, type GenerateOptions, type LlmModelInfo, type LlmResolvedModelInfo, type StreamChunk } from '@ss200052/genhai-llm'
+import LocalSandbox from '@ss200052/genhai-sandbox-local'
+import SandboxPolicy from '@ss200052/genhai-sandbox-policy'
+import type { SessionId } from '@ss200052/genhai-session'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import LocalSubprocess from '@ss200052/genhai-subprocess-local'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import * as ToolFs from '@ss200052/genhai-tool-fs'
+import * as NativeRoot from '@ss200052/genhai-tool-registry-native'
+import LocalAttachmentStore from '@ss200052/genhai-attachment-local'
+import LocalBashExecutor from '@ss200052/genhai-bash-local'
+import * as ShellEnv from '@ss200052/genhai-shell-env'
+import * as ToolBash from '@ss200052/genhai-tool-bash'
+import * as ToolFsSearch from '@ss200052/genhai-tool-fs-search'
+import * as ToolJobs from '@ss200052/genhai-tool-jobs'
+import ToolRuntime, { defineTool } from '@ss200052/genhai-tools'
+import WorkingDirectory from '@ss200052/genhai-working-directory'
 import * as ExecHostPolicy from '../src/index.ts'
 import type { AllowedHost } from '../src/index.ts'
 
-const daemon = fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-exec-host/src/daemon-entry.ts'))
+const daemon = fileURLToPath(import.meta.resolve('@ss200052/genhai-exec-host/src/daemon-entry.ts'))
 
 /** 1x1 red PNG. */
 const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC', 'base64')
@@ -120,7 +120,7 @@ interface Booted {
  * @returns the context and the two directories the composition uses.
  */
 async function boot(options: { style?: 'switch' | 'parameter' | 'prefix'; extraHosts?: readonly string[] } = {}): Promise<Booted> {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-policy-loader-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'genhai-exec-host-policy-loader-')))
   const local = join(root, 'local')
   const remote = join(root, 'remote')
   const { mkdir } = await import('node:fs/promises')
@@ -148,7 +148,7 @@ async function boot(options: { style?: 'switch' | 'parameter' | 'prefix'; extraH
     '- name: cordis:tools',
     '- name: cordis:agent',
     '- name: cordis:llm', '- name: cordis:vision',
-    '- name: cordis:attachments', '  config:', `    dshHome: ${JSON.stringify(join(root, 'home'))}`,
+    '- name: cordis:attachments', '  config:', `    genhaiHome: ${JSON.stringify(join(root, 'home'))}`,
     '- name: cordis:fs-local', '  config:', `    cwd: ${JSON.stringify(local)}`,
     '- name: cordis:working-directory', '  config:', `    defaultDirectory: ${JSON.stringify(local)}`,
     '- name: cordis:tool-fs',

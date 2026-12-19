@@ -7,12 +7,12 @@
  * removing every contribution (HMR safety), and the inert node entry.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { StaticUiResponsive, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyLocale, inject as localeInject } from '@deepseek-ai/dsh-client-locale/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Context } from '@ss200052/cordis'
+import { createSnapshotStore } from '@ss200052/genhai-client-store'
+import { SlotRegistry } from '@ss200052/genhai-client-ui-renderer/client'
+import { StaticUiResponsive, stubConfigForm } from '@ss200052/genhai-client-test-runtime'
+import { apply as applyLocale, inject as localeInject } from '@ss200052/genhai-client-locale/client'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import { apply, inject } from '../src/client/index.ts'
 import {
   SessionPanelActivityHub,

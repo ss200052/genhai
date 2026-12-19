@@ -3,12 +3,12 @@
  * occurrence. Undoing removal creates a new occurrence that may need to fetch again.
  * @see [The Tab domain](../../README.md#the-tab-domain)
  */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
-import type { LayoutState, PaneId, TabId, TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import { findTabPane } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { Branded } from '@ss200052/genhai-brand'
+import { randomUUID } from '@ss200052/genhai-util-crypto'
+import type { LayoutState, PaneId, TabId, TabRecord } from '@ss200052/genhai-client-ui-dockkit/client'
+import { findTabPane } from '@ss200052/genhai-client-ui-dockkit/client'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import type { SessionId } from '@ss200052/genhai-session/types'
 import type { SidebarRightNavigationParams } from './contract/params.ts'
 import type { SidebarRightTabActions, SidebarRightTabCommands, SidebarRightTabNavigation, SidebarRightTabPlacement } from './contract/slots.ts'
 import type { SidebarRightOpenResourceOptions, SidebarRightOpenTabOptions, SidebarRightPlacement } from './service.ts'

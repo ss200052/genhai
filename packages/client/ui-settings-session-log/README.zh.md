@@ -1,15 +1,15 @@
 ---
-description: "在通用设置中控制随 DeepSeek API 请求上传会话日志。"
+description: "在通用设置中控制随 ss200052 API 请求上传会话日志。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-settings-session-log
+# @ss200052/genhai-client-ui-settings-session-log
 
 [English](README.md) | 中文
 
 ## 概述
 
-使用**设置 → 通用**中版本号上方的**在使用官方模型 API 时上传 Session Log**开关控制随 DeepSeek API 请求上传会话日志。开关显示 Host 已接受的设置，并立即保存每次修改。仅当 Host 提供上传设置时显示该项；只读客户端无法修改。
+使用**设置 → 通用**中版本号上方的**在使用官方模型 API 时上传 Session Log**开关控制随 ss200052 API 请求上传会话日志。开关显示 Host 已接受的设置，并立即保存每次修改。仅当 Host 提供上传设置时显示该项；只读客户端无法修改。
 
 ## 目录
 

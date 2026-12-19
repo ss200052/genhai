@@ -1,14 +1,14 @@
 /** Scripted CLI processes for CLI account specs. */
 
 import { PassThrough } from 'node:stream'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { SubprocessRuntime } from '@ss200052/genhai-subprocess'
 import type {
   SubprocessCollectedOutputs,
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
   SubprocessTerminalEnvironment,
-} from '@deepseek-ai/dsh-subprocess'
+} from '@ss200052/genhai-subprocess'
 
 /** The executable name every spec runs. */
 export const PROGRAM = 'fixture-cli'

@@ -1,5 +1,5 @@
 /** Execution environment facts stamped onto shipped Session-log records. */
-import type { ExecutionEnvironmentSnapshot } from '@deepseek-ai/dsh-otel'
+import type { ExecutionEnvironmentSnapshot } from '@ss200052/genhai-otel'
 
 /**
  * Map an execution environment snapshot to Session-log attribute names.

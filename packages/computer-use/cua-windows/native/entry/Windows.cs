@@ -2,10 +2,10 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
-using DeepSeek.Cua.Protocol;
+using ss200052.Cua.Protocol;
 using Forms = System.Windows.Forms;
 
-namespace DeepSeek.Cua.Windows;
+namespace ss200052.Cua.Windows;
 
 internal readonly record struct Bounds(double X, double Y, double Width, double Height);
 internal readonly record struct WindowGeometry(Win32.Rect Pixels, uint Dpi)

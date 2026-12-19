@@ -1,8 +1,8 @@
 /** Native-owned held input, program-end reminders, and failure/cancellation cleanup. */
-import type { Context } from '@deepseek-ai/cordis'
-import { emitAgentEvent, type Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { RUN_CODE_NAME, type ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@ss200052/cordis'
+import { emitAgentEvent, type Agent } from '@ss200052/genhai-agent'
+import { createUserMessage } from '@ss200052/genhai-llm'
+import { RUN_CODE_NAME, type ToolExecution } from '@ss200052/genhai-tools'
 import { z } from 'zod'
 import { NativeError, type NativeClient } from './native-client.ts'
 

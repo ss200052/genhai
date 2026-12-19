@@ -10,7 +10,7 @@ import {
   Intents,
   resolveBaseUrl,
   type QQConfig,
-} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+} from '@ss200052/cordis-plugin-im-adapter-qq'
 
 /** Parse like the loader does: the schema accepts raw user input. */
 function parse(input: Record<string, unknown>): QQConfig {

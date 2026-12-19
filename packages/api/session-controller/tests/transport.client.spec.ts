@@ -3,13 +3,13 @@ import {
   RemoteStream,
   RemoteStreamCarrierError,
   type RemoteStreamOptions,
-} from '@deepseek-ai/dsh-api-gateway/client'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { streamHandle } from '@deepseek-ai/dsh-remote-mock'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { LlmAttemptId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult, RemoteStreamHandle } from '@deepseek-ai/dsh-typert-protocol'
+} from '@ss200052/genhai-api-gateway/client'
+import { RemoteError } from '@ss200052/genhai-typert-protocol'
+import { streamHandle } from '@ss200052/genhai-remote-mock'
+import { brandString } from '@ss200052/genhai-brand'
+import type { LlmAttemptId } from '@ss200052/genhai-llm'
+import { SESSION_FORMAT_VERSION } from '@ss200052/genhai-session/types'
+import type { RemoteResult, RemoteStreamHandle } from '@ss200052/genhai-typert-protocol'
 import {
   createSessionControlStream,
   SessionEventStream,

@@ -2,11 +2,11 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import AuthorizationService from '@deepseek-ai/dsh-authorization'
-import { LocalCredentialProvider } from '@deepseek-ai/dsh-credentials-local'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@ss200052/cordis'
+import AuthorizationService from '@ss200052/genhai-authorization'
+import { LocalCredentialProvider } from '@ss200052/genhai-credentials-local'
+import { credentialKey } from '@ss200052/genhai-credentials'
+import { remoteMethods } from '@ss200052/genhai-typert-protocol'
 import { afterEach, expect, it } from 'vitest'
 import { DeepSeekAccount } from '../src/index.ts'
 
@@ -14,7 +14,7 @@ const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => { while (cleanups.length) await cleanups.pop()!() })
 
 async function fixture() {
-  const home = await mkdtemp(join(tmpdir(), 'dsh-account-remote-'))
+  const home = await mkdtemp(join(tmpdir(), 'genhai-account-remote-'))
   cleanups.push(() => rm(home, { recursive: true, force: true }))
   const ctx = new Context()
   cleanups.push(() => ctx.fiber.dispose())

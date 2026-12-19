@@ -1,8 +1,8 @@
 /** Observable source for the live Slot declaration tree. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { HostObservable, LiveCompositionNode } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-client-ui-renderer/client'
+import type { HostObservable, LiveCompositionNode } from '@ss200052/genhai-client-ui-slots/client'
 
 /**
  * Build the live Slot declaration source.

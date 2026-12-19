@@ -2,14 +2,14 @@
  * Stores one complete checkpoint per Session ID. The domain defines record format and version. Storage
  * routing selects the backend.
  * @see [How checkpoints are written](../README.md#how-checkpoints-are-written)
- * @module @deepseek-ai/dsh-session-projection-cache/src/spec
+ * @module @ss200052/genhai-session-projection-cache/src/spec
  */
 
 import { z } from 'zod'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionId, SessionSeqCursor } from '@deepseek-ai/dsh-session'
-import { defineDomain, domainTable } from '@deepseek-ai/dsh-storage-domain'
+import type { JsonValue } from '@ss200052/genhai-util-values'
+import { SessionLogOffset } from '@ss200052/genhai-session'
+import type { SessionId, SessionSeqCursor } from '@ss200052/genhai-session'
+import { defineDomain, domainTable } from '@ss200052/genhai-storage-domain'
 
 /**
  * One persisted checkpoint row (the RFC's `(sessionId, key, ver, seq, val)`

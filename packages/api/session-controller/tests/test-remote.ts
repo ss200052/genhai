@@ -3,19 +3,19 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { MemorySessionDataService, prepareStoredSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { buildSessionHeader, SessionLogOffset, checkSessionLog } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ModelSelection as AgentModelSelection } from '@deepseek-ai/dsh-agent'
+import { MemorySessionDataService, prepareStoredSession } from '@ss200052/genhai-agent-loop-testkit'
+import { buildSessionHeader, SessionLogOffset, checkSessionLog } from '@ss200052/genhai-session'
+import { ArraySessionData } from '@ss200052/genhai-session-data'
+import { Context, Service } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import type { ModelSelection as AgentModelSelection } from '@ss200052/genhai-agent'
 import type {
   AdmittedPromptContentPart,
   AttachmentAdmissionPart,
   ImageAttachmentLimits,
-} from '@deepseek-ai/dsh-attachment'
-import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
+} from '@ss200052/genhai-attachment'
+import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId } from '@ss200052/genhai-session'
+import type { SessionObservation } from '@ss200052/genhai-session-query'
 import type { SessionProjectionsValue } from '../src/types.ts'
 import {
   SessionPersistenceNotFoundError,
@@ -28,18 +28,18 @@ import {
   type SessionPersistenceOpenOptions,
   type SessionPersistenceSnapshot,
   type SessionPersistenceStatOptions,
-} from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
+} from '@ss200052/genhai-session-persistence'
+import * as JsonlSessionPersistence from '@ss200052/genhai-session-persistence-jsonl'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionQueryEngine from '@ss200052/genhai-session-query'
 import { vi } from 'vitest'
 import {
   RemoteError,
   remoteErrorOf,
   type RemoteResult,
-} from '@deepseek-ai/dsh-typert-protocol'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
+} from '@ss200052/genhai-typert-protocol'
+import RemoteAccessService from '@ss200052/genhai-api-remote-access'
 import SessionController from '../src/index.ts'
 import type {
   SessionAttachmentRequest,
@@ -246,7 +246,7 @@ export async function createServiceBackedSession(ctx: Context, id: SessionId, me
  * @returns the backend's session root directory.
  */
 export async function mountTestPersistence(ctx: Context): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-session-controller-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-session-controller-'))
   ctx.effect(() => () => rm(root, { recursive: true, force: true }), 'test-remote.mountTestPersistence()')
   const sessions = join(root, 'sessions')
   await ctx.plugin(JsonlSessionPersistence, { root: sessions, compression: 'none' })

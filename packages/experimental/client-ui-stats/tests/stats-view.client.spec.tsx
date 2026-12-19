@@ -11,10 +11,10 @@
 import { createElement, isValidElement, type ReactElement } from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { AttachmentId, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import type { AttachmentId, ImageAttachmentRef } from '@ss200052/genhai-attachment/types'
+import { brandString } from '@ss200052/genhai-brand'
+import { createSnapshotStore, type SnapshotStore } from '@ss200052/genhai-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@ss200052/genhai-client-test-runtime'
 import { StatsView } from '../src/client/StatsView.tsx'
 import { COLUMNS, turnRows } from '../src/client/StatsTable.tsx'
 import { zh } from '../src/client/locales.ts'
@@ -456,15 +456,15 @@ describe('empty state and footer', () => {
 
 describe('remembered footer choices', () => {
   it('rehydrates the stored choices and writes each change back', () => {
-    localStorage.setItem('dsh.stats.preferences', JSON.stringify({ showTotals: true, contextMode: 'cumulative' }))
+    localStorage.setItem('genhai.stats.preferences', JSON.stringify({ showTotals: true, contextMode: 'cumulative' }))
     const stored = createStatsPreferences()
     // Seeded only with the keys the earlier version stored; absent ones keep their shipped default.
     expect(stored.getSnapshot()).toMatchObject({ showTotals: true, contextMode: 'cumulative' })
     stored.set({ ...stored.getSnapshot(), showEvents: true })
-    expect(JSON.parse(localStorage.getItem('dsh.stats.preferences') ?? '{}')).toMatchObject({
+    expect(JSON.parse(localStorage.getItem('genhai.stats.preferences') ?? '{}')).toMatchObject({
       showTotals: true, showEvents: true, contextMode: 'cumulative',
     })
-    localStorage.removeItem('dsh.stats.preferences')
+    localStorage.removeItem('genhai.stats.preferences')
   })
 
   /** Two turns so the totals row and the fold controls both have content. */

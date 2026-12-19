@@ -1,8 +1,8 @@
 /** Native root registry for direct tool calls, optionally limited by name. @module */
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import type { Context } from '@ss200052/cordis'
+import z from '@ss200052/schemastery'
+import type {} from '@ss200052/genhai-tools'
+import { NativeToolRegistry } from '@ss200052/genhai-tools/pipeline'
 
 export { NativeToolRegistry }
 

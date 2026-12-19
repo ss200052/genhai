@@ -7,22 +7,22 @@ import { chmod, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
-import CliAccounts from '@deepseek-ai/dsh-cli-account'
-import type { ConnectorAccountRegistration } from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@ss200052/cordis'
+import CliAccounts from '@ss200052/genhai-cli-account'
+import type { ConnectorAccountRegistration } from '@ss200052/genhai-client-ui-connector-account/types'
+import SkillRegistry from '@ss200052/genhai-skill'
+import { SubprocessRuntime } from '@ss200052/genhai-subprocess'
 import type {
   SubprocessCollectedOutputs,
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
   SubprocessTerminalEnvironment,
-} from '@deepseek-ai/dsh-subprocess'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import UpstreamSkills, { type Config as UpstreamSkillsConfig } from '@deepseek-ai/dsh-upstream-skills'
+} from '@ss200052/genhai-subprocess'
+import PersistedSessionDataService from '@ss200052/genhai-session-data-persisted'
+import SessionProjectionRegistry from '@ss200052/genhai-session-projection'
+import SystemPrompt from '@ss200052/genhai-system-prompt'
+import UpstreamSkills, { type Config as UpstreamSkillsConfig } from '@ss200052/genhai-upstream-skills'
 import { executableFileName } from '../src/directory.ts'
 import type { WecomState } from '../src/types.ts'
 
@@ -115,7 +115,7 @@ export class ScriptedSubprocess extends SubprocessRuntime {
  * @returns the absolute bin directory.
  */
 export async function createBinDir(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'dsh-wecom-bin-'))
+  const directory = await mkdtemp(join(tmpdir(), 'genhai-wecom-bin-'))
   await writeFile(join(directory, executableFileName(process.platform)), '')
   await chmod(join(directory, executableFileName(process.platform)), 0o755)
   return directory
@@ -154,7 +154,7 @@ export async function createHost(skills: Partial<UpstreamSkillsConfig> = {}): Pr
   await ctx.plugin(SystemPrompt)
   const host: WecomHost = {
     ctx, subprocess: ctx.subprocess as ScriptedSubprocess, binDir: await createBinDir(),
-    skillsDir: await mkdtemp(join(tmpdir(), 'dsh-wecom-skills-')), pages: [], withdrawn: 0,
+    skillsDir: await mkdtemp(join(tmpdir(), 'genhai-wecom-skills-')), pages: [], withdrawn: 0,
   }
   ctx.provide('connectorAccounts', {
     register: (page: WecomPage) => {

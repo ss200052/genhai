@@ -3,9 +3,9 @@
  * content so it cannot introduce an apparent chat header.
  * @see [Outbound publication, formatting, and history](../README.md#outbound-publication-formatting-and-history)
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { h, toText, type Element, type UserRef } from '@deepseek-ai/cordis-plugin-im-core'
-import type { ContentBlock, UserMessage } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@ss200052/cordis'
+import { h, toText, type Element, type UserRef } from '@ss200052/cordis-plugin-im-core'
+import type { ContentBlock, UserMessage } from '@ss200052/genhai-llm'
 import type { ImConfig, ImFormatOptions, ImHistory, ImMessage } from './api.ts'
 import { mediaKindOf, mediaLabel, mediaRefAt, mediaRefs, type ImMediaStore } from './media.ts'
 

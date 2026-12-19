@@ -1,23 +1,23 @@
 # Keyless replay counterpart to pty.cordis.yml.
 - id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  name: '@ss200052/genhai-llm-deepseek-api-key'
   disabled: true
 
 - insert:
     - id: pty
-      name: '@deepseek-ai/dsh-terminal'
+      name: '@ss200052/genhai-terminal'
     - id: pty-snapshot-backend
       name: './pty-snapshot-backend.mjs'
     - id: tool-terminal
-      name: '@deepseek-ai/dsh-tool-terminal'
+      name: '@ss200052/genhai-tool-terminal'
       config:
         maxResultBytes: 64
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@ss200052/genhai-llm-replay'
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: ss200052
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro

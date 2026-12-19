@@ -1,6 +1,6 @@
-import type { Context } from '@deepseek-ai/cordis'
-import { IconBrowseOutlineRegular, IconGlobeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { Context } from '@ss200052/cordis'
+import { IconBrowseOutlineRegular, IconGlobeOutlineRegular } from '@ss200052/genhai-client-ui-primitives/client'
+import type { PropsLocale } from '@ss200052/genhai-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { webCardModel, webFetchHref } from '../models/web-card-model.ts'
 import { toolRowModel } from '../models/tool-call-model.ts'
@@ -14,7 +14,7 @@ const WEB_TITLE_KEYS = {
   web_fetch: 'tool.title.webFetch',
 } as const
 
-/** Collapsed-row summaries for the transport failure codes of `dsh-web-fetch-http` (`src/transport-failure.ts`). */
+/** Collapsed-row summaries for the transport failure codes of `genhai-web-fetch-http` (`src/transport-failure.ts`). */
 const WEB_FETCH_FAILURE_KEYS = {
   WEB_FETCH_DNS_FAILED: 'tool.webFetch.failure.dns',
   WEB_FETCH_CONNECTION_REFUSED: 'tool.webFetch.failure.refused',

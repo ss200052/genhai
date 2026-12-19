@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { Context } from '@ss200052/cordis'
+import { AttachmentId } from '@ss200052/genhai-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@ss200052/genhai-attachment'
+import { SESSION_FORMAT_VERSION, SessionId } from '@ss200052/genhai-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@ss200052/genhai-agent-loop-testkit'
+import type { ContentBlock } from '@ss200052/genhai-llm'
+import type { SessionEvent } from '@ss200052/genhai-session'
 import {
   convertConversation, ExportConversationError, IMPORTED_MODEL_SOURCE, messageTime, selectBranch,
 } from '../src/conversation.ts'
@@ -280,7 +280,7 @@ describe('convertConversation', () => {
     })
     expect(resultText(results[0]?.data.message.content)).toContain('- [Route A](https://a.example/route) — Take bus 1')
     expect(results[1]?.data.meta).toEqual({ url: 'https://a.example/route', statusCode: 200, truncated: false })
-    expect(resultText(results[1]?.data.message.content)).toContain('Route A\n\nThe page content is not included in the DeepSeek chat export.')
+    expect(resultText(results[1]?.data.message.content)).toContain('Route A\n\nThe page content is not included in the ss200052 chat export.')
     expect(results[2]?.data).not.toHaveProperty('meta')
     expect(results[2]?.data.message.content).toEqual([{ type: 'text', text: 'Error: the page could not be opened.' }])
     expect(converted.events.map(event => event.time - BASE).filter((time, index, all) => time !== all[index - 1]))

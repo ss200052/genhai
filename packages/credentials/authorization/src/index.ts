@@ -3,12 +3,12 @@
  * and credential write. The service owns the attempt lifecycle and relays notices and prompts to the
  * initiating UI.
  * @see [Registering a flow](../README.md#registering-a-flow)
- * @module @deepseek-ai/dsh-authorization
+ * @module @ss200052/genhai-authorization
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import type { CredentialKey, CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { Context, Service } from '@ss200052/cordis'
+import type { CredentialKey, CredentialRecord } from '@ss200052/genhai-credentials'
+import { HarnessError } from '@ss200052/genhai-error'
 
 import type {
   AuthorizationEntry, AuthorizationMethod, AuthorizationNotice, AuthorizationOutcome, AuthorizationPrompt,
@@ -20,7 +20,7 @@ export type {
   AuthorizationPromptOption, AuthorizationSettlement, AuthorizationStatus,
 } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     authorization: AuthorizationService
   }

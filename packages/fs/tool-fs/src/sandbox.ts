@@ -2,16 +2,16 @@
  * Shares sandbox policy and escalation handling across file mutations. Request approval locally with the
  * target host named and forward the resolved policy with each remote operation.
  * @see [Policy and sandbox behavior](../README.md#policy-and-sandbox-behavior)
- * @module @deepseek-ai/dsh-tool-fs/sandbox
+ * @module @ss200052/genhai-tool-fs/sandbox
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { ESCALATION_TARGETS, approveEscalation, escalationHintMarker, sandboxDenialMarker, sandboxPermissionsDescription, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import { FsError } from '@deepseek-ai/dsh-fs'
+import type { Context } from '@ss200052/cordis'
+import { ToolArgsError } from '@ss200052/genhai-tools'
+import type { ToolExecution } from '@ss200052/genhai-tools'
+import type { SandboxExecutionPolicy, SandboxMode } from '@ss200052/genhai-sandbox'
+import { ESCALATION_TARGETS, approveEscalation, escalationHintMarker, sandboxDenialMarker, sandboxPermissionsDescription, validateEscalationArgs } from '@ss200052/genhai-sandbox'
+import type { SandboxPolicyService } from '@ss200052/genhai-sandbox-policy'
+import { FsError } from '@ss200052/genhai-fs'
 import type { CallFileSelection } from './exec-host.ts'
 
 /** The two escalation arguments a mutating tool may carry (advertised only under a confining backend). */

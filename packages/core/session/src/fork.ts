@@ -1,6 +1,6 @@
 /**
  * Fork seed construction over an exact source-event prefix.
- * @module @deepseek-ai/dsh-session/fork
+ * @module @ss200052/genhai-session/fork
  */
 
 import { openTurnClosers } from './repair.ts'

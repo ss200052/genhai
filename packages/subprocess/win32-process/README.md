@@ -3,7 +3,7 @@ description: "Low-level Win32 process primitives for maintainers implementing or
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-win32-process
+# @ss200052/genhai-win32-process
 
 English | [中文](README.zh.md)
 

@@ -41,9 +41,9 @@ permissions:
 env:
   # CI runs must never report to the production telemetry endpoint baked
   # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
-  DSH_TELEMETRY_DISABLED: '1'
+  GENHAI_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  GENHAI_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.GENHAI_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 defaults:
   run:
@@ -84,7 +84,7 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
-        run: pnpm install --filter @deepseek-ai/node-addon-system-workspace... --frozen-lockfile
+        run: pnpm install --filter @ss200052/node-addon-system-workspace... --frozen-lockfile
 
       - name: Install musl toolchain
         if: runner.os == 'Linux'

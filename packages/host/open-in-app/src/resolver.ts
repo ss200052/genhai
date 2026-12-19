@@ -10,8 +10,8 @@ import { homedir, platform as osPlatform } from 'node:os'
 import { dirname, isAbsolute, join } from 'node:path'
 import {
   canOpenNativePath, openNativePath, runNativeCommand, desktopEntryFields, desktopDataDirectories, type NativeCommandRunner,
-} from '@deepseek-ai/dsh-native-command'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
+} from '@ss200052/genhai-native-command'
+import { scrubbedParentEnv } from '@ss200052/genhai-subprocess'
 import {
   OPEN_IN_APP_CATALOG, PATH_TOKEN,
   type OpenInAppApp, type OpenInAppLaunch, type OpenInAppLocator, type OpenInAppPlatformSpec,
@@ -51,7 +51,7 @@ export type OpenInAppLaunchOutcome = 'launched' | 'missing' | 'failed'
  * Launch one application adapter detached from this process: the child gets a
  * credential-scrubbed environment (never the harness's `*KEY*`/`*SECRET*`
  * variables) without an inherited `ELECTRON_RUN_AS_NODE`, plus the adapter's
- * explicit environment entries, holds no stdio pipe, and outlives dsh. Windows
+ * explicit environment entries, holds no stdio pipe, and outlives genhai. Windows
  * GUI processes remain visible unless the adapter explicitly hides its own CLI
  * process. Launch success is decoupled from process exit — launchers such as
  * kitty or the JetBrains IDEs stay in the foreground for their whole window

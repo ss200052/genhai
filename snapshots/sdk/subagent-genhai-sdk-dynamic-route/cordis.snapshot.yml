@@ -1,0 +1,26 @@
+# Keyless replay layer for the GENHAI SDK dynamic-route snapshot.
+
+- insert:
+    - id: llm-replay
+      name: '@ss200052/genhai-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: ss200052
+            models:
+              - id: mock-delegate
+          - id: mock
+            name: Mock
+            models:
+              - id: mock-routed
+                reasoningEfforts: [max]
+
+    - id: sdk-jsonrpc-server-dynamic-replay
+      name: '@ss200052/genhai-sdk-jsonrpc-server'
+      inject: [sdkAppStartup, loader]
+      config:
+        maxTokensAsSuccess: true
+
+- id: session-log-deepseek
+  config:
+    enabled: false

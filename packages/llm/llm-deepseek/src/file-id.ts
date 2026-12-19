@@ -1,8 +1,8 @@
-/** DeepSeek Files API identifiers. @module dsh-llm-deepseek/file-id */
+/** ss200052 Files API identifiers. @module genhai-llm-deepseek/file-id */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@ss200052/genhai-brand'
 
-/** Opaque identifier returned by the DeepSeek Files API. */
+/** Opaque identifier returned by the ss200052 Files API. */
 export type DeepSeekFileId = Branded<'DeepSeekFileId'>
 
 /**

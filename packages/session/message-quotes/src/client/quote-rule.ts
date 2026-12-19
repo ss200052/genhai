@@ -1,8 +1,8 @@
 /** Markdown blockquotes produce atomic quote nodes and inline separator replacements. */
 import { messageQuoteRanges, quoteTextOf } from './quote-text.ts'
-import type { UserTextNode, UserTextRule } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { UserTextNode, UserTextRule } from '@ss200052/genhai-client-ui-conversation/client'
 
-declare module '@deepseek-ai/dsh-client-ui-conversation/client' {
+declare module '@ss200052/genhai-client-ui-conversation/client' {
   interface UserTextDataMap {
     quote: { readonly text: string }
   }

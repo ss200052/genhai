@@ -1,6 +1,6 @@
 /**
  * React, the module the row provides as `react`.
- * @module @deepseek-ai/dsh-client-ui-react/src/client/react
+ * @module @ss200052/genhai-client-ui-react/src/client/react
  */
 
 import * as React from 'react'

@@ -1,4 +1,4 @@
-/** Loopback double of the DeepSeek speech synthesis API for provider specs. */
+/** Loopback double of the ss200052 speech synthesis API for provider specs. */
 import { createServer, type IncomingHttpHeaders, type ServerResponse } from 'node:http'
 import { onTestFinished } from 'vitest'
 

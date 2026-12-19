@@ -1,0 +1,29 @@
+# SDK-profile patch for the child runtime in the cwd-inheritance proof.
+
+- id: llm-deepseek
+  name: '@ss200052/genhai-llm-deepseek-api-key'
+  disabled: true
+
+- id: system-prompt
+  name: '@ss200052/genhai-system-prompt'
+  config:
+    personaPrefix: 'Echo where you run.'
+
+- id: agent-instructions
+  name: '@ss200052/genhai-agent-instructions'
+  disabled: true
+
+- id: skill-filesystem
+  name: '@ss200052/genhai-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: session-persistence-jsonl
+  name: '@ss200052/genhai-session-persistence-jsonl'
+  config:
+    root: !!js genhaiHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: child-mock-llm
+      name: './child-mock-llm.ts'

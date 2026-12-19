@@ -1,16 +1,16 @@
 /** Application decisions are checked at dispatch and revocation cancels owned work. */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@ss200052/cordis'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as JsonStorage from '@deepseek-ai/dsh-storage-json'
-import * as Domains from '@deepseek-ai/dsh-storage-domain'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import UserQuestions, { UserQuestionError, type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
-import type { AskUserQuestionRequestEvent } from '@deepseek-ai/dsh-user-questions/types'
+import Storage from '@ss200052/genhai-storage'
+import * as JsonStorage from '@ss200052/genhai-storage-json'
+import * as Domains from '@ss200052/genhai-storage-domain'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import type { SessionId } from '@ss200052/genhai-session'
+import SubagentRuntime from '@ss200052/genhai-subagent'
+import UserQuestions, { UserQuestionError, type AskUserQuestionAnswer } from '@ss200052/genhai-user-questions'
+import type { AskUserQuestionRequestEvent } from '@ss200052/genhai-user-questions/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { bindSubagentActivation } from '../../../subagent/subagent/tests/manager-internals.ts'
 import { ApplicationAuthorizationResult, ApplicationAccess } from '../src/application-access.ts'
@@ -19,7 +19,7 @@ import type { CuaAppHandle } from '../src/types.ts'
 import { NativeClient, NativeError } from '../src/native-client.ts'
 import { permissionFixture } from './permission-fixture.ts'
 import { CuaPermissionStore } from '../src/permission-store.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const native = vi.hoisted(() => ({ instances: [] as Array<{
   disposed: boolean
@@ -1069,7 +1069,7 @@ it('awaits helper disposal and active operation settlement on Always deny and lo
   await Promise.all([denied, rejected])
   expect(invalidate).not.toHaveBeenCalled()
   expect(dispose).toHaveBeenCalledOnce()
-  expect(logged).toHaveBeenCalledWith('dsh-cua helper cleanup failed after persistent denial: %s', expect.any(Error))
+  expect(logged).toHaveBeenCalledWith('genhai-cua helper cleanup failed after persistent denial: %s', expect.any(Error))
 })
 
 it('merges observed attributes and revokes newly bridged aliases when hitting an existing Always deny', async () => {

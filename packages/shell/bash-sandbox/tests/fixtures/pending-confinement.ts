@@ -1,10 +1,10 @@
 /** Snapshot provider that awaits cancellation and records any premature process allocation. */
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { SandboxProvider } from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import type { Context } from '@ss200052/cordis'
+import { SandboxProvider } from '@ss200052/genhai-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@ss200052/genhai-sandbox'
+import LocalSubprocessRuntime from '@ss200052/genhai-subprocess-local'
 
 export const name = 'snapshot-pending-confinement'
 

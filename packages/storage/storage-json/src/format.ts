@@ -5,11 +5,11 @@
  * units are a directory with one compact, version-stamped document per record
  * (`<table>/<key>.json`) plus a `global.json` for the global slot, so a write
  * rewrites one record instead of the whole unit.
- * @module @deepseek-ai/dsh-storage-json/src/format
+ * @module @ss200052/genhai-storage-json/src/format
  */
 
-import { StorageError } from '@deepseek-ai/dsh-storage'
-import type { KvUnitDescriptor } from '@deepseek-ai/dsh-storage'
+import { StorageError } from '@ss200052/genhai-storage'
+import type { KvUnitDescriptor } from '@ss200052/genhai-storage'
 
 /** In-memory authoritative state of one unit; the file is its projection. `global` is `null` until first written. */
 export interface UnitState {

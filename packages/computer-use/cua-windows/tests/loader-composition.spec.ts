@@ -5,28 +5,28 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { WindowsNativeRuntime } from '../src/native-runtime.ts'
 import { watchWindowActivity } from '../src/recent-activity.ts'
-import { StateResult } from '@deepseek-ai/dsh-cua/protocol'
+import { StateResult } from '@ss200052/genhai-cua/protocol'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CuaOperation } from '@deepseek-ai/dsh-cua/api'
-import UserQuestions from '@deepseek-ai/dsh-user-questions'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { NativeError, NativeClient, type NativeChannel } from '@deepseek-ai/dsh-cua/native-client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@ss200052/genhai-agent-loop-testkit'
+import type { CuaOperation } from '@ss200052/genhai-cua/api'
+import UserQuestions from '@ss200052/genhai-user-questions'
+import ComputerUseRegistry from '@ss200052/genhai-computer-use'
+import { NativeError, NativeClient, type NativeChannel } from '@ss200052/genhai-cua/native-client'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import SubprocessLocal from '@ss200052/genhai-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import * as WindowsProvider from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const native = vi.hoisted(() => ({ connect: vi.fn<WindowsNativeRuntime['connect']>(), request: vi.fn<NativeClient['request']>(),
   cleanup: vi.fn<NativeClient['requestCleanup']>(), clients: [] as { disposed: boolean }[],
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async original => ({
-  ...await original<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@ss200052/genhai-cua/native-client', async original => ({
+  ...await original<typeof import('@ss200052/genhai-cua/native-client')>(),
   NativeClient: class {
     private channel: NativeChannel
     constructor(...args: ConstructorParameters<typeof NativeClient>) {
@@ -62,7 +62,7 @@ async function setup(allow: boolean, history: number | 'off' = 30_000) {
   native.request.mockReset().mockResolvedValue([])
   native.cleanup.mockReset().mockResolvedValue({})
   native.clients.length = 0
-  const directory = await mkdtemp(join(tmpdir(), 'dsh-cua-windows-loader-'))
+  const directory = await mkdtemp(join(tmpdir(), 'genhai-cua-windows-loader-'))
   const ctx = new Context()
   onTestFinished(async () => {
     try { await ctx.fiber.dispose() } finally { await rm(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }) }
@@ -100,7 +100,7 @@ it.each([false, true])('shows and dispatches explicit Windows system input only 
   const { ctx, agent, call } = await setup(allow)
   expect(ctx.tools.get('cua', agent)).toBeDefined()
   const prompt = await ctx.systemPrompt.assemble({ scope: agent })
-  const promptText = prompt.sections.find(section => section.name === 'computer-use:dsh-cua')?.text
+  const promptText = prompt.sections.find(section => section.name === 'computer-use:genhai-cua')?.text
   if (promptText === undefined) throw new Error('Windows CUA prompt section is missing')
   expect(promptText).toContain('Windows:')
   expect(promptText.includes('You can request system input.')).toBe(allow)

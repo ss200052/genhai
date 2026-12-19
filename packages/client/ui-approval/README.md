@@ -2,7 +2,7 @@
 description: "Browser approval UI that answers Host permission requests through the scoped interaction path."
 kind: "package-reference"
 ---
-# @deepseek-ai/dsh-client-ui-approval
+# @ss200052/genhai-client-ui-approval
 
 English | [中文](README.zh.md)
 

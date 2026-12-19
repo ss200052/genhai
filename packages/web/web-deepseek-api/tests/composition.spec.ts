@@ -1,5 +1,5 @@
 /**
- * Real Loader composition: the DeepSeek model routes, the web seam, and this plugin boot from a `cordis.yml`, so the
+ * Real Loader composition: the ss200052 model routes, the web seam, and this plugin boot from a `cordis.yml`, so the
  * API-key and account endpoints and the key come from the route entries the Loader activated. Only the network and the account service
  * are stubbed.
  */
@@ -7,16 +7,16 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import * as Account from '@deepseek-ai/dsh-llm-deepseek-account'
-import * as Official from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-deepseek-api'
+import type { Context } from '@ss200052/cordis'
+import type { ModuleLoaderV2 } from '@ss200052/cordis-plugin-loader'
+import { boot } from '@ss200052/genhai-app-boot'
+import { createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
+import LlmRuntime from '@ss200052/genhai-llm'
+import * as Account from '@ss200052/genhai-llm-deepseek-account'
+import * as Official from '@ss200052/genhai-llm-deepseek-api-key'
+import DeepSeekAuth from '@ss200052/genhai-deepseek-auth'
+import WebRuntime from '@ss200052/genhai-web'
+import * as webApiPlugin from '@ss200052/genhai-web-deepseek-api'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 
 const cleanups: Array<() => Promise<void>> = []
@@ -27,12 +27,12 @@ afterEach(async () => {
 })
 
 const MODULES = new Map<string, unknown>([
-  ['@deepseek-ai/dsh-llm', LlmRuntime],
-  ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-  ['@deepseek-ai/dsh-llm-deepseek-api-key', Official],
-  ['@deepseek-ai/dsh-llm-deepseek-account', Account],
-  ['@deepseek-ai/dsh-web', WebRuntime],
-  ['@deepseek-ai/dsh-web-deepseek-api', webApiPlugin],
+  ['@ss200052/genhai-llm', LlmRuntime],
+  ['@ss200052/genhai-deepseek-auth', DeepSeekAuth],
+  ['@ss200052/genhai-llm-deepseek-api-key', Official],
+  ['@ss200052/genhai-llm-deepseek-account', Account],
+  ['@ss200052/genhai-web', WebRuntime],
+  ['@ss200052/genhai-web-deepseek-api', webApiPlugin],
 ])
 
 /** One dispatched Search or Fetch API request. */
@@ -60,22 +60,22 @@ async function bootComposition(
     return Response.json(url.endsWith('/search') ? { results: [] } : { content: '# Page' })
   })
   vi.stubGlobal('fetch', fetchMock)
-  const root = await mkdtemp(join(tmpdir(), 'dsh-web-deepseek-api-composition-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-web-deepseek-api-composition-'))
   cleanups.push(async () => { await rm(root, { recursive: true, force: true }) })
-  const previousHome = process.env.DSH_HOME
-  process.env.DSH_HOME = root
+  const previousHome = process.env.GENHAI_HOME
+  process.env.GENHAI_HOME = root
   cleanups.push(async () => {
-    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'DSH_HOME')
-    else process.env.DSH_HOME = previousHome
+    if (previousHome === undefined) Reflect.deleteProperty(process.env, 'GENHAI_HOME')
+    else process.env.GENHAI_HOME = previousHome
   })
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, JSON.stringify([
-    { id: 'llm', name: '@deepseek-ai/dsh-llm' },
-    { id: 'deepseek-auth', name: '@deepseek-ai/dsh-deepseek-auth' },
-    { id: 'llm-deepseek', name: '@deepseek-ai/dsh-llm-deepseek-api-key' },
-    { id: 'llm-deepseek-account', name: '@deepseek-ai/dsh-llm-deepseek-account' },
-    { id: 'web', name: '@deepseek-ai/dsh-web', config: { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' } },
-    { id: 'web-deepseek-api', name: '@deepseek-ai/dsh-web-deepseek-api', config: web },
+    { id: 'llm', name: '@ss200052/genhai-llm' },
+    { id: 'deepseek-auth', name: '@ss200052/genhai-deepseek-auth' },
+    { id: 'llm-deepseek', name: '@ss200052/genhai-llm-deepseek-api-key' },
+    { id: 'llm-deepseek-account', name: '@ss200052/genhai-llm-deepseek-account' },
+    { id: 'web', name: '@ss200052/genhai-web', config: { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' } },
+    { id: 'web-deepseek-api', name: '@ss200052/genhai-web-deepseek-api', config: web },
   ]))
   const ctx: Context = await boot('web-deepseek-api-composition', configPath, [], (host) => {
     const modules: ModuleLoaderV2 = {
@@ -99,7 +99,7 @@ async function bootComposition(
   const sent = (): Sent[] => fetchMock.mock.calls.flatMap(([endpoint, init]) => {
     if (!endpoint.includes('/v1/tools/')) return []
     const headers = new Headers(init?.headers)
-    return [{ endpoint, authorization: headers.get('authorization'), token: headers.get('x-dsh-auth-token') }]
+    return [{ endpoint, authorization: headers.get('authorization'), token: headers.get('x-genhai-auth-token') }]
   })
   return { ctx, sent }
 }
@@ -138,7 +138,7 @@ describe('web-deepseek-api over the real model routes', () => {
     ])
   })
 
-  it('falls back to the signed-in account at the account route origin without a key, outside a DeepSeek conversation', async () => {
+  it('falls back to the signed-in account at the account route origin without a key, outside a ss200052 conversation', async () => {
     const { ctx, sent } = await bootComposition({}, { DEEPSEEK_BASE_URL: 'https://internal.deepseek.test/anthropic' })
     expect([await ctx.web.searchReady('moonshotai'), await ctx.web.fetchReady(undefined)]).toEqual([true, true])
     await ctx.web.search({ query: 'q' })
@@ -175,7 +175,7 @@ describe('web-deepseek-api over the real model routes', () => {
     signedOut.abort()
     await expect(search).rejects.toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'The DeepSeek account signed out before this web request finished. Guide the user to sign in to DeepSeek again;'
+      message: 'The ss200052 account signed out before this web request finished. Guide the user to sign in to ss200052 again;'
         + ' the endpoint does not need changing.',
     })
     expect(request.aborted).toBe(true)

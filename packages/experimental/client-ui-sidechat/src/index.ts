@@ -3,12 +3,12 @@
  * its source's latest event, records it on its source Session, and projects
  * the source's list of them, which the Client half lists in the Session panel.
  */
-import { Context, FiberState, Service, type Fiber } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, FiberState, Service, type Fiber } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-agent'
+import type {} from '@ss200052/genhai-api-session-controller'
+import type { SessionId } from '@ss200052/genhai-session'
+import type { ProjectionHandle } from '@ss200052/genhai-session-projection'
+import { Remote, RemoteError, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
 import { archiveUnusedSideConversation, isSideUsageEvent } from './archive.ts'
 import { forkSideConversation } from './fork.ts'
 import { recordSideConversation, sideConversationsProjection, type SideConversationsState } from './projection.ts'
@@ -22,7 +22,7 @@ import type {
 
 export type {} from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@ss200052/cordis' {
   interface Context {
     /** Host half of the side conversation plugin; its `fork` is the `sidechat` Remote namespace. */
     sidechat: SidechatController

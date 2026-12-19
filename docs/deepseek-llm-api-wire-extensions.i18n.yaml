@@ -14,22 +14,22 @@
 /official-deepseek-llm-api-wire-extensions/body-extension-transaction:
   en: 67ccc30c0a4a2c2f
   zh: 905b4463067a2cd2
-/official-deepseek-llm-api-wire-extensions/dsh-plugin-packages:
+/official-deepseek-llm-api-wire-extensions/genhai-plugin-packages:
   en: f89059050613f3e8
   zh: da5cf2a4eeb81b75
-/official-deepseek-llm-api-wire-extensions/dsh-session-log:
+/official-deepseek-llm-api-wire-extensions/genhai-session-log:
   en: 7a4c482eaca4c0be
   zh: e63824f348c7daf0
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/host-environment:
+/official-deepseek-llm-api-wire-extensions/genhai-session-log/host-environment:
   en: 6600560840ecc80c
   zh: f4a721d7c14e4920
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/wire-session-header:
+/official-deepseek-llm-api-wire-extensions/genhai-session-log/wire-session-header:
   en: 34fd244492ce64b5
   zh: ed4b9e9da5e198c4
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/canonical-event-envelopes:
+/official-deepseek-llm-api-wire-extensions/genhai-session-log/canonical-event-envelopes:
   en: 008a21df5e314154
   zh: 8855710a37542ec5
-/official-deepseek-llm-api-wire-extensions/dsh-session-log/acceptance-watermark-and-at-least-once-delivery:
+/official-deepseek-llm-api-wire-extensions/genhai-session-log/acceptance-watermark-and-at-least-once-delivery:
   en: 4d84cb1e61f9cf58
   zh: 8a63ce3069e2f0b3
 /official-deepseek-llm-api-wire-extensions/exposure-and-receiver-requirements:

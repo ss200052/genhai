@@ -8,12 +8,12 @@
 import { appendFile, mkdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { dirname, isAbsolute, posix } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostChannel, ExecHostConfirmation, ExecHostCopyRequest, ExecHostOpenContext, ExecHostTransport } from '@deepseek-ai/dsh-exec-host'
-import { SubprocessExecutableNotFoundError } from '@deepseek-ai/dsh-subprocess'
-import { dshPath, expandHomePath } from '@deepseek-ai/dsh-home-paths'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import schema from '@deepseek-ai/schemastery'
+import type { Context } from '@ss200052/cordis'
+import type { ExecHostChannel, ExecHostConfirmation, ExecHostCopyRequest, ExecHostOpenContext, ExecHostTransport } from '@ss200052/genhai-exec-host'
+import { SubprocessExecutableNotFoundError } from '@ss200052/genhai-subprocess'
+import { genhaiPath, expandHomePath } from '@ss200052/genhai-home-paths'
+import { HarnessError } from '@ss200052/genhai-llm'
+import schema from '@ss200052/schemastery'
 import { z } from 'zod'
 import {
   commandRunner, describeEnd, fetchHostKeys, isKnownHost, remoteCommand, resolveDestination, sshOptionQuote,
@@ -23,8 +23,8 @@ import { bootstrapDaemon, loadDaemon, type Installation } from './bootstrap/daem
 import { SshExecHostError } from './errors.ts'
 import { provisionNode } from './bootstrap/node-runtime.ts'
 import { probeRuntimeTarget, type RuntimeCommandRunner } from './bootstrap/runtime-platform.ts'
-import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@deepseek-ai/dsh-exec-host'
-import { BOOTSTRAP_RELEASES } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@ss200052/genhai-exec-host'
+import { BOOTSTRAP_RELEASES } from '@ss200052/genhai-exec-host/bootstrap-releases'
 import { SILENT_PROGRESS } from './progress.ts'
 
 export { SshExecHostError } from './errors.ts'
@@ -55,7 +55,7 @@ export interface Config {
   /** OpenSSH destination or `ssh_config` alias; user, key and proxy settings come from the user's OpenSSH configuration. */
   host: string
   /**
-   * Absolute daemon destination. Omission uses `~/.cache/dsh/daemon/daemon-<protocol major>.js` on the remote
+   * Absolute daemon destination. Omission uses `~/.cache/genhai/daemon/daemon-<protocol major>.js` on the remote
    * machine, so releases of different protocol majors share one destination.
    */
   daemonPath?: string
@@ -90,7 +90,7 @@ export interface Config {
   }
   /** `SHA256:` host-key fingerprints trusted without confirmation when the host is not yet in known_hosts. */
   hostKeys: string[]
-  /** Absolute known_hosts file where trusted keys are recorded; read before the user's own files. Omission uses the DSH state directory. */
+  /** Absolute known_hosts file where trusted keys are recorded; read before the user's own files. Omission uses the GENHAI state directory. */
   knownHostsFile?: string
   /** `ssh` argv prefix; it cannot contain options, so the transport's host-key options always apply. Use ssh_config for options. */
   ssh: string[]
@@ -239,7 +239,7 @@ export function apply(ctx: Context, config: Config): void {
   const ssh: [string, ...string[]] = [parsed.ssh[0], ...parsed.ssh.slice(1), ...configArgs]
   const info = { handle: ctx.execHosts.handle(parsed.handle ?? `ssh-${parsed.host}`), displayName: parsed.displayName ?? parsed.host }
   const resolved = { ...parsed, ssh }
-  const knownHostsFile = resolved.knownHostsFile ?? dshPath('state', 'exec-host-ssh', 'known_hosts')
+  const knownHostsFile = resolved.knownHostsFile ?? genhaiPath('state', 'exec-host-ssh', 'known_hosts')
   const cwd = dirname(knownHostsFile)
   const run = commandRunner(ctx.subprocess, cwd, resolved.killGraceMs, resolved.maxOutputBytes)
   const prepareConnection = async (

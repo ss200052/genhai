@@ -1,15 +1,15 @@
 ---
-description: "Incremental canonical session-log upload for deployments enabling official DeepSeek request metadata."
+description: "Incremental canonical session-log upload for deployments enabling official ss200052 request metadata."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-log-deepseek
+# @ss200052/genhai-session-log-deepseek
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Incremental canonical session-log upload for official DeepSeek LLM API requests. This function plugin injects `ctx.sessions` and `ctx.deepseekLlmApiExtensions`, then owns the `dsh_session_log` request field, the subagent request headers, and the durable `session-log-deepseek/delivery-accepted` event from which it derives the acceptance watermark. Set `enabled: false` when the official API must not receive a Session-log suffix; removing the plugin also stops the subagent headers.
+Incremental canonical session-log upload for official ss200052 LLM API requests. This function plugin injects `ctx.sessions` and `ctx.deepseekLlmApiExtensions`, then owns the `genhai_session_log` request field, the subagent request headers, and the durable `session-log-deepseek/delivery-accepted` event from which it derives the acceptance watermark. Set `enabled: false` when the official API must not receive a Session-log suffix; removing the plugin also stops the subagent headers.
 
 ## Table of Contents
 
@@ -29,14 +29,14 @@ Incremental canonical session-log upload for official DeepSeek LLM API requests.
 
 | Key | Default | Meaning |
 |---|---:|---|
-| `enabled` | `true` | Send `dsh_session_log` to eligible model endpoints. Changes apply to the next request; `false` stops Session-log upload. |
-| `maxBytes` | 8 MiB | Largest serialized `dsh_session_log` field, in UTF-8 bytes, that one request carries. |
+| `enabled` | `true` | Send `genhai_session_log` to eligible model endpoints. Changes apply to the next request; `false` stops Session-log upload. |
+| `maxBytes` | 8 MiB | Largest serialized `genhai_session_log` field, in UTF-8 bytes, that one request carries. |
 
 Shipped profiles mount the plugin, so the default configuration registers the request field and appends the acceptance watermark; `enabled: false` stops the contribution. The Web switch can override bundle defaults through the active profile; home patches and command-line overlays retain precedence and reject conflicting form writes.
 
 The Web **Settings → General → Data management → Upload session log when using the official model API** switch persists `enabled` through the Host configuration. In-flight requests keep their prepared payload. Re-enabling resumes the unaccepted suffix, including events recorded while disabled. OpenTelemetry feedback uploads have a separate setting.
 
-By default, only `deepseek.com` and its subdomains qualify. To allow additional model hosts, set `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` in the launching process environment, for example `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS='gateway.example;models.example' dsh web`. Each semicolon-separated entry matches one exact hostname on any port. Use bare DNS names, IPv4 addresses, or bracketed IPv6 addresses. The plugin ignores surrounding whitespace and empty entries, normalizes names as URL hostnames, and rejects an invalid list at startup. A non-empty list produces one startup warning naming the allowed hosts. The upload switch and request exclusions still apply. Unset the variable and restart DSH to restore the default.
+By default, only `deepseek.com` and its subdomains qualify. To allow additional model hosts, set `GENHAI_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` in the launching process environment, for example `GENHAI_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS='gateway.example;models.example' genhai web`. Each semicolon-separated entry matches one exact hostname on any port. Use bare DNS names, IPv4 addresses, or bracketed IPv6 addresses. The plugin ignores surrounding whitespace and empty entries, normalizes names as URL hostnames, and rejects an invalid list at startup. A non-empty list produces one startup warning naming the allowed hosts. The upload switch and request exclusions still apply. Unset the variable and restart GENHAI to restore the default.
 
 <a id="request-field"></a>
 ## Request field
@@ -45,20 +45,20 @@ For a request with a live `sessionId` and an [eligible model endpoint](#configur
 
 Every field also carries an `environment` block with host facts (`appVersion`, `osName`, `appArch`; plus `osVersion`, `osVersionFull`, `osBuild`, and `osArch` when the host reports them) and, when available, the executed shell's implementation and version (`shellImpl`, `shellVersion`) plus the Session's resolved sandbox facts (`sandboxMode`, `sandboxRunner`, `sandboxEnforcement`). The shared OTel service supplies these optional execution facts; the first eligible request may omit facts whose background probes have not settled. Optional members are omitted when unavailable; their sources, limits, and example values are defined by the [wire-extension reference](../../../docs/deepseek-llm-api-wire-extensions.md).
 
-`maxBytes` bounds the complete serialized field in UTF-8 bytes, including the header and numeric envelope fields. A backlog above the limit drains across consecutive accepted requests, each continuing after the previous `throughSeq`. When the first pending event alone exceeds the limit, the request omits `dsh_session_log`, the plugin logs one warning per blocking event, and the watermark stays before that event until `maxBytes` admits it. An event too large for the runtime to serialize at all is handled the same way, and no `maxBytes` value admits it.
+`maxBytes` bounds the complete serialized field in UTF-8 bytes, including the header and numeric envelope fields. A backlog above the limit drains across consecutive accepted requests, each continuing after the previous `throughSeq`. When the first pending event alone exceeds the limit, the request omits `genhai_session_log`, the plugin logs one warning per blocking event, and the watermark stays before that event until `maxBytes` admits it. An event too large for the runtime to serialize at all is handled the same way, and no `maxBytes` value admits it.
 
 <a id="upload-exclusions"></a>
 ## Upload exclusions
 
-Plugins can register synchronous, side-effect-free predicates with `ctx.sessionLogDeepSeek.registerExclusion()`. A predicate receives the live `sessionId` and optional request `purpose`; `true` skips this request's log field and acceptance callback. Any matching predicate excludes the upload. With no matching predicates, normal eligibility applies. A throwing predicate omits this log contribution, and the request-extension registry reports its first preparation failure; the model request continues with other prepared fields.
+Plugins can register synchronous, side-effect-free predicates with `ctx.sessionLogss200052.registerExclusion()`. A predicate receives the live `sessionId` and optional request `purpose`; `true` skips this request's log field and acceptance callback. Any matching predicate excludes the upload. With no matching predicates, normal eligibility applies. A throwing predicate omits this log contribution, and the request-extension registry reports its first preparation failure; the model request continues with other prepared fields.
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-session-log-deepseek'
+import type { Context } from '@ss200052/cordis'
+import type {} from '@ss200052/genhai-session-log-deepseek'
 
 export function apply(ctx: Context): void {
-  ctx.inject(['sessionLogDeepSeek'], (child) => {
-    child.sessionLogDeepSeek.registerExclusion(request => request.purpose === 'private-operation')
+  ctx.inject(['sessionLogss200052'], (child) => {
+    child.sessionLogss200052.registerExclusion(request => request.purpose === 'private-operation')
   })
 }
 ```
@@ -68,16 +68,16 @@ Registration belongs to the calling plugin and returns an effect disposer. Dispo
 <a id="acceptance-and-retry"></a>
 ## Acceptance and retry
 
-The DeepSeek adapter calls the prepared contribution's `accept()` after HTTP 2xx, before it consumes the SSE body. Acceptance appends `session-log-deepseek/delivery-accepted` with the uploaded `throughSeq` and `sessionFormatVersion`; a record that omits the format field denotes v0. The next request uploads that event as part of its new suffix. Transport failures, non-2xx failures, and requests that the DeepSeek adapter sends without extension fields after they fail to serialize append no acceptance record, so later requests resend the uncertain range. Concurrent deliveries may be accepted out of order; folding the maximum matching `throughSeq` prevents cursor regression.
+The ss200052 adapter calls the prepared contribution's `accept()` after HTTP 2xx, before it consumes the SSE body. Acceptance appends `session-log-deepseek/delivery-accepted` with the uploaded `throughSeq` and `sessionFormatVersion`; a record that omits the format field denotes v0. The next request uploads that event as part of its new suffix. Transport failures, non-2xx failures, and requests that the ss200052 adapter sends without extension fields after they fail to serialize append no acceptance record, so later requests resend the uncertain range. Concurrent deliveries may be accepted out of order; folding the maximum matching `throughSeq` prevents cursor regression.
 
 A crash after server acceptance but before the watermark reaches persistence can replay an accepted range after restart. This is the at-least-once failure direction: uncertainty creates duplicates, never a skipped sequence. The ordinary session checkpoint policy persists the watermark at the next semantic checkpoint; this plugin performs no independent I/O.
 
-Direct requests without a live Session omit `dsh_session_log`. Normal agent, compaction, session-title, and Auto review calls carry their live Session id and use the same upload eligibility.
+Direct requests without a live Session omit `genhai_session_log`. Normal agent, compaction, session-title, and Auto review calls carry their live Session id and use the same upload eligibility.
 
 <a id="subagent-headers"></a>
 ## Subagent headers
 
-The plugin registers `x-deepseek-harness-session-type` and `x-deepseek-harness-subagent-parent-session-id` through `ctx.deepseekLlmApiExtensions.registerHeader()`. When the request's live Session has `origin: subagent`, the first header is `subagent` and the second is the recorded `parentSession`, the subagent's direct creator, which need not be live. Root, forked, and side Sessions, direct requests, and stale Session ids send neither header. The registry omits a parent id that HTTP cannot carry verbatim and keeps the type header. `enabled` controls only the log field, so both headers are sent while upload is disabled. The [DeepSeek wire reference](../../../docs/deepseek-llm-api-wire-extensions.md) lists them with the other request headers.
+The plugin registers `x-genhai-session-type` and `x-genhai-subagent-parent-session-id` through `ctx.deepseekLlmApiExtensions.registerHeader()`. When the request's live Session has `origin: subagent`, the first header is `subagent` and the second is the recorded `parentSession`, the subagent's direct creator, which need not be live. Root, forked, and side Sessions, direct requests, and stale Session ids send neither header. The registry omits a parent id that HTTP cannot carry verbatim and keeps the type header. `enabled` controls only the log field, so both headers are sent while upload is disabled. The [ss200052 wire reference](../../../docs/deepseek-llm-api-wire-extensions.md) lists them with the other request headers.
 
 <a id="model-experience"></a>
 ## Model Experience
@@ -86,7 +86,7 @@ The plugin registers `x-deepseek-harness-session-type` and `x-deepseek-harness-s
 
 #### What the model sees
 
-Nothing. `dsh_session_log` is a sibling of the DeepSeek request's model-input fields and is not inserted into `messages`, the system prompt, or tool schemas.
+Nothing. `genhai_session_log` is a sibling of the ss200052 request's model-input fields and is not inserted into `messages`, the system prompt, or tool schemas.
 
 #### Token effect
 
@@ -119,7 +119,7 @@ None; the model-visible request prefix remains unchanged.
 - **First-request execution facts may be absent** — the first eligible request can omit shell version and selected sandbox runner while the shared OTel probes settle; later requests reuse the settled cache.
 - **An oversized event stalls upload** — an event whose field alone exceeds `maxBytes` is not sent, and later events wait behind it until the limit increases; an event too large to serialize at all stays blocked.
 - **Provider rejection fails the request** — a provider that rejects the request because of this field fails the model request and leaves the cursor unchanged instead of truncating the log.
-- **Out-of-process subagents carry no subagent headers** — a `dsh-subagent-dsh-sdk` child runs a fresh Session in its own process without `origin: subagent`, so its requests omit both headers.
+- **Out-of-process subagents carry no subagent headers** — a `genhai-subagent-genhai-sdk` child runs a fresh Session in its own process without `origin: subagent`, so its requests omit both headers.
 
 <a id="dev-note"></a>
 ### Dev Note

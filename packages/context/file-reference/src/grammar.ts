@@ -1,7 +1,7 @@
 /**
  * Browser-safe `@file` token grammar shared by terminal and web clients.
  *
- * @module @deepseek-ai/dsh-file-reference/grammar
+ * @module @ss200052/genhai-file-reference/grammar
  */
 
 import type { ActiveAtToken, FileReferenceCandidate } from './types.ts'

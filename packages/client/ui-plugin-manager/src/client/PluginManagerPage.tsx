@@ -9,7 +9,7 @@
  */
 
 import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
-import type { PluginInstallFailureKind, Registry } from '@deepseek-ai/dsh-api-remotes/client'
+import type { PluginInstallFailureKind, Registry } from '@ss200052/genhai-api-remotes/client'
 import {
   Button, focusWithoutRing, IconArrowBigUpOutlineRegular, IconCheckCircleFillRegular, IconChevronDownOutlineRegular,
   IconChevronLeftOutlineMedium,
@@ -20,16 +20,16 @@ import {
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
   SegmentedTabs, StateDot, Switch, Tag, TerminalBlock, Toast, Tooltip, useDismissOnOutsidePointer,
   type IconProps, type StateDotState, type TerminalBlockLabels,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ClientEntryState } from '@deepseek-ai/dsh-client-modules/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@ss200052/genhai-client-ui-primitives/client'
+import type { ClientEntryState } from '@ss200052/genhai-client-modules/client'
+import type { ObservableSnapshot } from '@ss200052/genhai-client-store'
 import type {
   GlobalStandardProps, InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import { CONNECTOR_BUNDLES, DESKTOP_ONLY_BUNDLES, EXTENSION_BUNDLES, HIDDEN_BUNDLES, MORE_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { localizedValues, TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+} from '@ss200052/genhai-client-ui-slots/client'
+import { CONNECTOR_BUNDLES, DESKTOP_ONLY_BUNDLES, EXTENSION_BUNDLES, HIDDEN_BUNDLES, MORE_BUNDLES } from '@ss200052/genhai-official-bundles'
+import { localizedValues, TextSearchIndex } from '@ss200052/genhai-util-text-search'
 // Type-only: the `useMediaQuery` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@ss200052/genhai-client-ui-responsive/client'
 import type { createNavigationStore } from './navigation-store.ts'
 import type { PluginSectionsFace } from './section-ledger.ts'
 import { rowConfigKey, type OfficialItem, type SettingsSectionItem } from './config-ledger.ts'
@@ -412,8 +412,8 @@ function PackageFacts({ pkg, t }: { readonly pkg: PackageView; readonly t: Trans
         <dt>{t('sourcePackageName')}</dt>
         <dd><code data-plugin-name>{pkg.name}</code></dd>
       </div>
-      {pkg.installTarget === undefined || pkg.name === '@deepseek-ai/dsh-subagent-codex'
-        || pkg.name === '@deepseek-ai/dsh-subagent-claude-code' ? null : (
+      {pkg.installTarget === undefined || pkg.name === '@ss200052/genhai-subagent-codex'
+        || pkg.name === '@ss200052/genhai-subagent-claude-code' ? null : (
           <>
             <div>
               <dt>{t('sourceTargetSpec')}</dt>
@@ -1151,7 +1151,7 @@ function InstallDialog({
   const registryShown = install.registryOpen && phase === 'idle'
   const specComposition = useInstallComposition(install.open && phase === 'idle')
   const registryComposition = useInstallComposition(install.open && registryShown)
-  const registryAnchorName = `--dsh-registry-${registryId.replace(/[^\w-]/g, '')}`
+  const registryAnchorName = `--genhai-registry-${registryId.replace(/[^\w-]/g, '')}`
   useEffect(() => {
     if (registryShown && install.registryError) registryCustomRef.current?.focus()
   }, [registryShown, install.registryError])
@@ -1713,7 +1713,7 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
 
   const noticeLine = state.notice === null || state.notice.kind === 'refresh-failed' ? null : noticeText(state.notice, t)
 
-  const desktop = 'dshDesktop' in globalThis
+  const desktop = 'genhaiDesktop' in globalThis
   const listed = useMemo(() => state.packages.filter(pkg => !HIDDEN_BUNDLES.has(pkg.name)
     && (desktop || !DESKTOP_ONLY_BUNDLES.has(pkg.name))
     && (pkg.listedByDefault !== false || pkg.enabled || pkg.installed || rowsRunning(pkg))

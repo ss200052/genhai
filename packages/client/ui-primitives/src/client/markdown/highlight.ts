@@ -177,7 +177,7 @@ const LAZY_GRAMMARS = new Map<string, () => Promise<LangModule>>([
  * a label like `constructor` or `__proto__` must miss instead of resolving an
  * inherited property and crashing the renderer inside shiki. Keys cover both
  * the markdown-fence aliases `CodeBlock` uses, the file-extension language ids
- * `@deepseek-ai/dsh-util-code-language` resolves, and the short ids
+ * `@ss200052/genhai-util-code-language` resolves, and the short ids
  * `readLangHintForPath` persists, so every caller resolves the same grammars.
  * A new short name in the shared table must be aliased here too. The JS family maps to the TypeScript grammar (see {@link LANGS} for
  * the JSX/TSX approximation). A value not in {@link LANGS} names a

@@ -1,12 +1,12 @@
 /** A real execution host daemon served in this process over a pair of streams, for file-tool tests. */
 import { PassThrough } from 'node:stream'
-import type { Context, Fiber } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { executeDefinitionFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolHostId, ToolHostTarget, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
+import type { Context, Fiber } from '@ss200052/cordis'
+import { brandString } from '@ss200052/genhai-brand'
+import ExecHostRegistry from '@ss200052/genhai-exec-host'
+import { serveConnection } from '@ss200052/genhai-exec-host/src/daemon.ts'
+import type { ToolCallId } from '@ss200052/genhai-llm'
+import { executeDefinitionFixture } from '@ss200052/genhai-tool-testkit'
+import type { ToolHostId, ToolHostTarget, ToolExecutionResult } from '@ss200052/genhai-tools'
 
 /** The exec host the helpers register. */
 export const buildHost = brandString<ToolHostId>('build-host')

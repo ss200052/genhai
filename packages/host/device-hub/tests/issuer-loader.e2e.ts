@@ -4,24 +4,24 @@ import { copyFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import type { DeviceId, DeviceLifecycleEvent } from '@deepseek-ai/dsh-device-hub/types'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
+import { Context } from '@ss200052/cordis'
+import Include from '@ss200052/cordis-plugin-include'
+import Loader from '@ss200052/cordis-plugin-loader'
+import { brandString } from '@ss200052/genhai-brand'
+import * as Connection from '@ss200052/genhai-client-connection'
+import type { DeviceId, DeviceLifecycleEvent } from '@ss200052/genhai-device-hub/types'
+import WebServer from '@ss200052/genhai-host-webserver'
 import { expect, it, onTestFinished } from 'vitest'
 import DeviceHub from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@ss200052/genhai-device-hub/types' {
   interface DeviceKindMap {
     sensor: true
   }
 }
 
 it('binds the Bearer issuer’s Peer to its sensor and withdraws the binding on issuer unload', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-device-hub-issuer-'))
+  const root = await mkdtemp(join(tmpdir(), 'genhai-device-hub-issuer-'))
   const ctx = new Context()
   onTestFinished(async () => {
     try { await ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) }

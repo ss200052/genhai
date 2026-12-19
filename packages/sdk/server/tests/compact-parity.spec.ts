@@ -4,19 +4,19 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import * as CommandCompact from '@deepseek-ai/dsh-command-compact'
-import BasicCompactionEngine from '@deepseek-ai/dsh-compaction-basic'
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { Context } from '@ss200052/cordis'
+import AgentLoop from '@ss200052/genhai-agent-loop'
+import { mountAgentLoopTestDependencies } from '@ss200052/genhai-agent-loop-testkit'
+import CommandRuntime from '@ss200052/genhai-commands'
+import * as CommandCompact from '@ss200052/genhai-command-compact'
+import BasicCompactionEngine from '@ss200052/genhai-compaction-basic'
+import { LlmAdapter } from '@ss200052/genhai-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@ss200052/genhai-llm'
+import type { SessionId } from '@ss200052/genhai-session'
+import TokenMeter from '@ss200052/genhai-token-meter'
+import { defineTool } from '@ss200052/genhai-tools'
 import { HarnessSdkJsonRpcServer } from '../src/server.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@ss200052/genhai-brand'
 
 const HISTORY = 'Preserve the migration requirement: keep the existing public file format and validate the result. '.repeat(80)
 const SUMMARY = 'Keep the existing public file format and validate the migration.'
@@ -113,7 +113,7 @@ async function compactAndContinue(path: 'sdk' | 'native', cwd: string) {
 }
 
 it('preserves native compact model inputs and turn boundaries through the SDK command entry', async () => {
-  const cwd = await mkdtemp(join(tmpdir(), 'dsh-sdk-compact-parity-'))
+  const cwd = await mkdtemp(join(tmpdir(), 'genhai-sdk-compact-parity-'))
   try {
     const native = await compactAndContinue('native', cwd)
     const sdk = await compactAndContinue('sdk', cwd)

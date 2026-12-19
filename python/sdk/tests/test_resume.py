@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from deepseek_harness import DeepSeekHarness, HarnessClient, ResumeSessionOptions
+from deepseek_harness import genhai, HarnessClient, ResumeSessionOptions
 from deepseek_harness.errors import JsonRpcError
 
 
@@ -50,7 +50,7 @@ for line in sys.stdin:
 """,
         encoding="utf-8",
     )
-    with DeepSeekHarness(
+    with genhai(
         _launch_args=(sys.executable, str(script)),
         env={"OUTCOME": outcome, "REQUESTS": str(requests)},
     ) as harness:

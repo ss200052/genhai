@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace DeepSeek.Cua.Protocol;
+namespace ss200052.Cua.Protocol;
 
 public readonly record struct TextMatch(int Start, int Length);
 
