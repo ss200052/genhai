@@ -1,7 +1,7 @@
 /** First-party Host inspect providers that the runner registers into its inspection registry. */
 
 import type { Context } from '@ss200052/cordis'
-import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { getGenhaiRuntimeVersion } from '@ss200052/genhai-app-boot'
 import { projectToolSchema } from '@ss200052/genhai-tools'
 import type { JsonValue } from '@ss200052/genhai-util-values'
 import { EVENT_API, queryEventApi, queryServiceApi } from './api-catalog.ts'
@@ -71,7 +71,7 @@ export function hostInspectProviders(ctx: Context): HostCordisInspectProviderReg
       'Runtime',
       'Running GENHAI version, the version that plugin engines.genhai ranges and GENHAI peer dependencies are checked against.',
       'getVersion',
-      () => ({ version: getDshRuntimeVersion() }),
+      () => ({ version: getGenhaiRuntimeVersion() }),
       undefined,
       RUNTIME_OUTPUT,
     ),

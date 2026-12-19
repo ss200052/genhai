@@ -7,7 +7,7 @@ import {
   DESKTOP_PACKAGES_DIR,
   DESKTOP_PACKAGE_SET_FILE,
   desktopCorePackageOverrides,
-  desktopDshPackageSpec,
+  desktopGenhaiPackageSpec,
   parseDesktopCorePackageSet,
   verifyDesktopCoreLockfile,
   verifyDesktopCorePackageSet,
@@ -60,7 +60,7 @@ describe('desktop core package set', () => {
   it('pins the direct genhai dependency and every internal package to local tarballs', () => {
     const { root } = packageSetProject()
     const packageSet = verifyDesktopCorePackageSet(root, '1.2.3')
-    expect(desktopDshPackageSpec(packageSet)).toBe('file:./desktop-packages/genhai.tgz')
+    expect(desktopGenhaiPackageSpec(packageSet)).toBe('file:./desktop-packages/genhai.tgz')
     expect(desktopCorePackageOverrides(packageSet)).toEqual({
       '@ss200052/genhai': 'file:./desktop-packages/genhai.tgz',
       '@ss200052/genhai-base': 'file:./desktop-packages/genhai-base.tgz',

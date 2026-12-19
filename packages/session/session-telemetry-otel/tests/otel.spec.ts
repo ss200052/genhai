@@ -58,15 +58,15 @@ const servers: Server[] = []
 // The backend resolves the harness home's anonymous user id at construction;
 // pin GENHAI_HOME to a temp dir so the suite never touches the ambient ~/.genhai.
 let tempHome: string
-let previousDshHome: string | undefined
+let previousGenhaiHome: string | undefined
 beforeAll(() => {
   tempHome = mkdtempSync(join(tmpdir(), 'genhai-otel-home-'))
-  previousDshHome = process.env.GENHAI_HOME
+  previousGenhaiHome = process.env.GENHAI_HOME
   process.env.GENHAI_HOME = tempHome
 })
 afterAll(() => {
-  if (previousDshHome === undefined) delete process.env.GENHAI_HOME
-  else process.env.GENHAI_HOME = previousDshHome
+  if (previousGenhaiHome === undefined) delete process.env.GENHAI_HOME
+  else process.env.GENHAI_HOME = previousGenhaiHome
   rmSync(tempHome, { recursive: true, force: true })
 })
 

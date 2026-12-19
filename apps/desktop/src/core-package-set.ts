@@ -117,7 +117,7 @@ export function desktopCorePackageOverrides(packageSet: DesktopCorePackageSet): 
 }
 
 /** Return the local direct dependency spec for the genhai package. */
-export function desktopDshPackageSpec(packageSet: DesktopCorePackageSet): string {
+export function desktopGenhaiPackageSpec(packageSet: DesktopCorePackageSet): string {
   const record = packageSet.packages.find(entry => entry.name === GENHAI_PACKAGE)
   if (record === undefined) throw new Error(`desktop package set: missing ${GENHAI_PACKAGE}`)
   return desktopCorePackageSpec(record)

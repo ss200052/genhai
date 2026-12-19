@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-`@ss200052/genhai-agent-instructions` removed its `genhaiHome` config field. The plugin resolves the harness home through `resolveDshHome()` from `@ss200052/genhai-home-paths`, like every other harness consumer: the home is `$GENHAI_HOME` when it is set and non-blank, otherwise `~/.genhai`, with tilde expansion.
+`@ss200052/genhai-agent-instructions` removed its `genhaiHome` config field. The plugin resolves the harness home through `resolveGenhaiHome()` from `@ss200052/genhai-home-paths`, like every other harness consumer: the home is `$GENHAI_HOME` when it is set and non-blank, otherwise `~/.genhai`, with tilde expansion.
 
 A `cordis.yml`, profile patch, or `--patch` overlay that still sets `genhaiHome` on the `agent-instructions` row has no effect: the row keeps the stray key and the plugin ignores it, so instruction loading follows the process home. Other providers, such as `genhai-skill-filesystem` and `genhai-shell-env`, keep their own home fields; this removal covers the instruction loader only.
 

@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { getGenhaiRuntimeVersion } from '@ss200052/genhai-app-boot'
 import type { ActionCardFields } from '@ss200052/genhai-action-cards'
 import type { BundleInfo, ChangeResult, ListBundlesOptions, PluginInstallFailureKind } from '@ss200052/genhai-plugin-manager/types'
 import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG } from '@ss200052/genhai-official-bundles'
@@ -12,7 +12,7 @@ const FEISHU = '@ss200052/genhai-feishu'
 const NOTION = '@ss200052/genhai-notion'
 const LINEAR = '@ss200052/genhai-linear'
 const BUILDS = ['@larksuite/cli@1.0.97']
-const version = getDshRuntimeVersion()
+const version = getGenhaiRuntimeVersion()
 const install = { saveExact: true, expected: { name: FEISHU, version } }
 /** An installed connector as the plugin manager lists it: a profile dependency, neither official nor optional. */
 const feishu: BundleInfo = {

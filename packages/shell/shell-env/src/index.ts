@@ -13,7 +13,7 @@ import { Service, type Context } from '@ss200052/cordis'
 import z from '@ss200052/schemastery'
 import { GENHAI_ENV_PREFIX } from '@ss200052/genhai-shell'
 import type { GenhaiEnvironment, GenhaiEnvironmentKey } from '@ss200052/genhai-shell'
-import { GENHAI_HOME_ENV, resolveDshHome } from '@ss200052/genhai-home-paths'
+import { GENHAI_HOME_ENV, resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 import { ShellEnvError } from './error.ts'
 import type { ToolExecution } from '@ss200052/genhai-tools'
 // Declares `Context.profileContext`, the launcher-provided profile the built-ins read.
@@ -110,7 +110,7 @@ export class ShellEnvRegistry extends Service {
    */
   constructor(ctx: Context, config: Config = {}) {
     super(ctx, 'shellEnv')
-    this.genhaiHome = resolveDshHome(config.genhaiHome)
+    this.genhaiHome = resolveGenhaiHome(config.genhaiHome)
   }
 
   /**

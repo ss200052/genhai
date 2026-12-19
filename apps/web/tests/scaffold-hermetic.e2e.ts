@@ -33,7 +33,7 @@ it('isolates replay skill discovery from every ambient host root', async () => {
     writeSkill(bundled, 'ambient-bundled'),
   ])
 
-  const originalDshHome = process.env.GENHAI_HOME
+  const originalGenhaiHome = process.env.GENHAI_HOME
   const originalAgentsHome = process.env.GENHAI_AGENTS_HOME
   const originalBundled = process.env.GENHAI_BUNDLED_SKILL_DIR
   process.env.GENHAI_HOME = genhaiHome
@@ -65,8 +65,8 @@ it('isolates replay skill discovery from every ambient host root', async () => {
     try {
       await scaffold?.close()
     } finally {
-      if (originalDshHome === undefined) delete process.env.GENHAI_HOME
-      else process.env.GENHAI_HOME = originalDshHome
+      if (originalGenhaiHome === undefined) delete process.env.GENHAI_HOME
+      else process.env.GENHAI_HOME = originalGenhaiHome
       if (originalAgentsHome === undefined) delete process.env.GENHAI_AGENTS_HOME
       else process.env.GENHAI_AGENTS_HOME = originalAgentsHome
       if (originalBundled === undefined) delete process.env.GENHAI_BUNDLED_SKILL_DIR

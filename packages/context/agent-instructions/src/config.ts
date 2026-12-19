@@ -6,7 +6,7 @@
 
 import { relative } from 'node:path'
 import z from '@ss200052/schemastery'
-import { resolveAgentsHome, resolveDshHome } from '@ss200052/genhai-home-paths'
+import { resolveAgentsHome, resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 
 const DEFAULT_PROJECT_ROOT_MARKERS = ['.git'] as const
 const DEFAULT_INSTRUCTION_FILE_CANDIDATES = ['AGENTS.md', 'CLAUDE.md'] as const
@@ -108,7 +108,7 @@ export function resolveConfig(config: Config): ResolvedConfig {
  * Resolve the subset of configuration used before instruction content is rendered.
  *
  * The harness home comes from the process environment through
- * {@link resolveDshHome}; the row cannot point instruction loading at a second
+ * {@link resolveGenhaiHome}; the row cannot point instruction loading at a second
  * root that other harness consumers would not share. An owner that already
  * resolved the homes passes them as `genhaiHome` and `agentsHome`, which are
  * normalized here so discovery and reconciliation use the same values.
@@ -120,7 +120,7 @@ export function resolveDiscoveryConfig(
     & { genhaiHome?: string; agentsHome?: string },
 ): ResolvedDiscoveryConfig {
   return {
-    genhaiHome: resolveDshHome(config.genhaiHome),
+    genhaiHome: resolveGenhaiHome(config.genhaiHome),
     agentsHome: resolveAgentsHome(config.agentsHome),
     projectRootMarkers: config.projectRootMarkers ?? [...DEFAULT_PROJECT_ROOT_MARKERS],
     instructionFileCandidates: resolveInstructionFileCandidates(

@@ -12,7 +12,7 @@ import { Context } from '@ss200052/cordis'
 import { afterAll, beforeAll, expect, it, onTestFinished, vi } from 'vitest'
 import {
   boot, composeEntries, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest,
-  reconcileProfilePatches, PluginPackages, readPluginMeta, getDshRuntimeVersion,
+  reconcileProfilePatches, PluginPackages, readPluginMeta, getGenhaiRuntimeVersion,
   type ProfileContext, type RuntimeResolution,
 } from '@ss200052/genhai-app-boot'
 import { OPTIONAL_BUNDLES, OFFICIAL_ON_DEMAND_CATALOG } from '@ss200052/genhai-official-bundles'
@@ -1698,7 +1698,7 @@ it('installs from the next registry after one is unreachable, restoring the file
 it('does not ask the next registry after the manager terminated a silent run', async () => {
   const { manager } = await fixture()
   const install = vi.spyOn(operations, 'runProfilePnpm').mockResolvedValue({
-    exitCode: 1, output: 'installing\ndsh: pnpm printed nothing for 600000ms and was terminated\n',
+    exitCode: 1, output: 'installing\ngenhai: pnpm printed nothing for 600000ms and was terminated\n',
     truncated: false, logPath: '/dev/null', timedOut: true,
   })
   onTestFinished(() => { install.mockRestore() })
@@ -1716,7 +1716,7 @@ it('drops the earlier registry failure once a later attempt is terminated for si
       truncated: false, logPath: '/dev/null',
     })
     .mockResolvedValueOnce({
-      exitCode: 1, output: 'installing\ndsh: pnpm printed nothing for 600000ms and was terminated\n',
+      exitCode: 1, output: 'installing\ngenhai: pnpm printed nothing for 600000ms and was terminated\n',
       truncated: false, logPath: '/dev/null', timedOut: true,
     })
   onTestFinished(() => { install.mockRestore() })
@@ -1790,7 +1790,7 @@ it.each(['live', 'startup'] as const)('requires exact risk acknowledgement and p
     const metadata = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>
     writeFileSync(file, JSON.stringify({ ...metadata, peerDependencies: { '@ss200052/genhai': '999.0.0' } }))
   })
-  const runtime = getDshRuntimeVersion()
+  const runtime = getGenhaiRuntimeVersion()
   const managed = () => [...ctx.loader.entries()].find(entry => entry.id === 'include:managed')
   // The bundle's own peers are incompatible, so its whole layer is skipped and contributes no row.
   expect(managed()).toBeUndefined()
@@ -1831,7 +1831,7 @@ it.each(['genhai-x', 'genhai-x@^2.0.0'])('retains the refused package identity f
   const { manager, ctx } = await fixture()
   const facts: PluginOperation[] = []
   ctx.on('plugin-manager/operation', (event) => { facts.push(event) })
-  const incompatible = [{ name: 'genhai-x', version: '2.0.0', runtimeVersion: getDshRuntimeVersion(), requirements: { '@ss200052/genhai': '999.0.0' } }]
+  const incompatible = [{ name: 'genhai-x', version: '2.0.0', runtimeVersion: getGenhaiRuntimeVersion(), requirements: { '@ss200052/genhai': '999.0.0' } }]
   const install = vi.spyOn(operations, 'runProfilePnpm').mockResolvedValue({
     exitCode: 1, output: 'genhai: installation rejected', truncated: false, logPath: 'pnpm.log', kind: 'unknown', incompatible,
   })
@@ -1845,7 +1845,7 @@ it.each(['genhai-x', 'genhai-x@^2.0.0'])('retains the refused package identity f
 
 it.each([false, true])('rechecks installed bundle peers before accepting a disabled installation (exempted=%s)', async (exempted) => {
   const { manager, dir, bundle } = await fixture()
-  if (exempted) await manager.setVersionExemption('incompatible@1.0.0', getDshRuntimeVersion(), true, true)
+  if (exempted) await manager.setVersionExemption('incompatible@1.0.0', getGenhaiRuntimeVersion(), true, true)
   const before = readFileSync(join(dir, 'package.json'), 'utf8')
   const install = vi.spyOn(operations, 'runProfilePnpm').mockImplementation(async () => {
     bundle('incompatible', [])
@@ -1880,7 +1880,7 @@ it('lists absent Official entries offline without resolving their packages or co
       removable: false, rows: [], overrides: [], meta: entry.meta,
       ...entry.platforms !== undefined && !entry.platforms.includes(process.platform)
         ? { listedByDefault: false, error: { code: 'unsupported-platform', platforms: [...entry.platforms] } } : {},
-      installTarget: { spec: `${entry.packageName}@${getDshRuntimeVersion()}`, version: getDshRuntimeVersion() },
+      installTarget: { spec: `${entry.packageName}@${getGenhaiRuntimeVersion()}`, version: getGenhaiRuntimeVersion() },
     }])
     expect(resolve.mock.calls.some(([name]) => name === entry.packageName)).toBe(false)
   }
@@ -1929,7 +1929,7 @@ it('distinguishes an unreadable profile dependency from an absent catalog select
 it('uses the generic exact installer and keeps an Official entry through on, off, and removal', async () => {
   const { manager, dir, bundle, profile } = await fixture()
   const name = OFFICIAL_ON_DEMAND_CATALOG[0]!.packageName
-  const version = getDshRuntimeVersion()
+  const version = getGenhaiRuntimeVersion()
   const pnpm = vi.spyOn(operations, 'runProfilePnpm').mockImplementation(async (_dir, args) => {
     const manifest = readProfileManifest('test', dir)
     if (args[0] === 'add') {
@@ -1970,7 +1970,7 @@ it('restores dependency and selection after an exact version is unavailable', as
     return { exitCode: 1, output: 'No matching version', truncated: false, logPath: '/install.log', kind: 'no-matching-version' }
   })
   onTestFinished(() => { pnpm.mockRestore() })
-  expect(await manager.installBundle(`${name}@${getDshRuntimeVersion()}`, { saveExact: true })).toMatchObject({ application: 'failed', stage: 'install' })
+  expect(await manager.installBundle(`${name}@${getGenhaiRuntimeVersion()}`, { saveExact: true })).toMatchObject({ application: 'failed', stage: 'install' })
   expect(readFileSync(join(dir, 'package.json'), 'utf8')).toBe(before)
 })
 
@@ -1980,14 +1980,14 @@ it('retains a successful installation and saved selection when Official activati
   const pnpm = vi.spyOn(operations, 'runProfilePnpm').mockImplementation(async () => {
     bundle(name, [{ id: 'official-probe', name: './plugin.mjs', config: { fail: true } }], profile.home)
     const manifest = readProfileManifest('test', dir)
-    manifest.dependencies = { ...manifest.dependencies, [name]: getDshRuntimeVersion() }
+    manifest.dependencies = { ...manifest.dependencies, [name]: getGenhaiRuntimeVersion() }
     writeFileSync(join(dir, 'package.json'), JSON.stringify(manifest))
     return { exitCode: 0, output: '', truncated: false, logPath: '/install.log' }
   })
   onTestFinished(() => { pnpm.mockRestore() })
-  expect(await manager.installBundle(`${name}@${getDshRuntimeVersion()}`, { saveExact: true })).toMatchObject({ application: 'failed', stage: 'enable' })
+  expect(await manager.installBundle(`${name}@${getGenhaiRuntimeVersion()}`, { saveExact: true })).toMatchObject({ application: 'failed', stage: 'enable' })
   expect(readProfileManifest('test', dir).genhai?.profile?.bundles).toContain(name)
-  expect(readProfileManifest('test', dir).dependencies?.[name]).toBe(getDshRuntimeVersion())
+  expect(readProfileManifest('test', dir).dependencies?.[name]).toBe(getGenhaiRuntimeVersion())
 })
 
 it('reports and removes a saved Official selection whose dependency is absent', async () => {
@@ -2016,7 +2016,7 @@ it('keeps a broken installation-carried catalog entry visible with offline metad
   writeFileSync(join(broken, 'package.json'), '{')
   expect((await manager.listBundles()).find(bundle => bundle.name === entry.packageName)).toMatchObject({
     official: true, availability: 'missing', enabled: false, installed: false, optional: false, removable: false,
-    meta: entry.meta, installTarget: { version: getDshRuntimeVersion() }, error: { code: 'operation-error' },
+    meta: entry.meta, installTarget: { version: getGenhaiRuntimeVersion() }, error: { code: 'operation-error' },
   })
 })
 
@@ -2024,7 +2024,7 @@ it('keeps a broken installation-carried catalog entry visible with offline metad
 it('offers checkout links beside stale registry and other-checkout dependencies at the same version', async () => {
   const { manager, dir, bundle, profile } = await fixture('live', false, undefined, {}, undefined, undefined, true)
   const name = OFFICIAL_ON_DEMAND_CATALOG[0]!.packageName
-  const version = getDshRuntimeVersion()
+  const version = getGenhaiRuntimeVersion()
   const source = join(profile.home, 'packages', 'native', 'provider')
   mkdirSync(join(source, 'lib'), { recursive: true })
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name, version, main: './lib/index.js', genhai: { bundle: { patch: './cordis.patch.yml' } } }))
@@ -2109,7 +2109,7 @@ it('lists newer registry versions with tags, times, deprecation, bundle declarat
     versions: [
       {
         version: '2.0.0', publishedAt: '2026-10-10T00:00:00.000Z', tags: ['latest'], prerelease: false, bundle: true,
-        incompatible: { name: 'extra', version: '2.0.0', runtimeVersion: getDshRuntimeVersion(), requirements: { '@ss200052/genhai': '>=999.0.0' } },
+        incompatible: { name: 'extra', version: '2.0.0', runtimeVersion: getGenhaiRuntimeVersion(), requirements: { '@ss200052/genhai': '>=999.0.0' } },
       },
       { version: '1.2.0', tags: [], prerelease: false, bundle: true },
       { version: '1.2.0-beta.1', tags: ['next'], prerelease: true, bundle: false },
@@ -2346,7 +2346,7 @@ it.each(['extra@^1.0.0', ' extra@1.0.0 ', 'https://user:secret@example.com/pkg']
   const { manager, ctx } = await fixture()
   const facts: PluginOperation[] = []
   ctx.on('plugin-manager/operation', (event) => { facts.push(event) })
-  expect(await manager.setVersionExemption(input, getDshRuntimeVersion(), true, true)).toMatchObject({ application: 'failed' })
+  expect(await manager.setVersionExemption(input, getGenhaiRuntimeVersion(), true, true)).toMatchObject({ application: 'failed' })
   expect(facts).toHaveLength(2)
   for (const fact of facts) {
     expect(fact.target).toBeNull()
@@ -2374,7 +2374,7 @@ it.each(['extra', '@scope/extra'])('records the exemption version independently 
   const { manager, ctx } = await fixture()
   const facts: PluginOperation[] = []
   ctx.on('plugin-manager/operation', (event) => { facts.push(event) })
-  await manager.setVersionExemption(`${name}@2.0.0`, getDshRuntimeVersion(), false)
+  await manager.setVersionExemption(`${name}@2.0.0`, getGenhaiRuntimeVersion(), false)
   expect(facts).toHaveLength(2)
   for (const fact of facts) expect(fact).toMatchObject({ target: name, version: '2.0.0', enabled: false })
 })

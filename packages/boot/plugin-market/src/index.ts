@@ -4,7 +4,7 @@ import { isAbsolute, join, resolve } from 'node:path'
 import type { Context, Volatile } from '@ss200052/cordis'
 import z from '@ss200052/schemastery'
 import semver from 'semver'
-import { evaluatePluginCompatibility, getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { evaluatePluginCompatibility, getGenhaiRuntimeVersion } from '@ss200052/genhai-app-boot'
 import { marketInstallTarget, type MarketIndex, type MarketPlugin, type MarketVersion } from '@ss200052/genhai-plugin-market-index'
 import { parseGitMarketIndexSource } from '@ss200052/genhai-plugin-market-index/source'
 import type { BundleInfo } from '@ss200052/genhai-plugin-manager/types'
@@ -377,7 +377,7 @@ export default class PluginMarket extends TypertRemoteService {
   private async annotator(names: readonly string[]): Promise<(plugin: MarketPlugin) => MarketListingEntry> {
     const bundles = await this.ctx.pluginManager.listBundles({ names })
     const { exemptions } = this.ctx.pluginManager.listVersionExemptions()
-    const runtimeVersion = getDshRuntimeVersion()
+    const runtimeVersion = getGenhaiRuntimeVersion()
     return plugin => listingOf(plugin, bundles, exemptions, runtimeVersion)
   }
 
@@ -546,7 +546,11 @@ function installationOf(bundle: BundleInfo | undefined, version: string): Market
 function compatibilityOf(
   name: string, version: MarketVersion, exemptions: Readonly<Record<string, readonly string[]>>, runtimeVersion: string,
 ): MarketCompatibility {
-  const manifest = { name, version: version.version, ...version.engines.genhai === undefined ? {} : { engines: { genhai: version.engines.genhai } } }
+  const manifest = {
+    name,
+    version: version.version,
+    ...(version.engines.genhai === undefined ? {} : { engines: { genhai: version.engines.genhai } }),
+  }
   const issue = evaluatePluginCompatibility(manifest, exemptions, runtimeVersion)
   if (issue === undefined) return { compatible: true }
   return { compatible: false, runtimeVersion: issue.runtimeVersion, requirements: issue.requirements, exempted: issue.exempted }

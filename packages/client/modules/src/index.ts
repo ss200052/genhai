@@ -21,7 +21,7 @@ import type { IndexInjection } from '@ss200052/genhai-host-webserver'
 import type { Principal } from '@ss200052/genhai-typert-protocol'
 import { PACKAGE_ASSET_SEGMENT, packageAssetMediaType } from './assets.ts'
 import { CLIENT_CHUNK_FILE } from './chunks.ts'
-import { exactPackageSpecifier, parseClientIsolation, parseDshClient, stripClientSuffix } from './protocol.ts'
+import { exactPackageSpecifier, parseClientIsolation, parseGenhaiClient, stripClientSuffix } from './protocol.ts'
 import { SyncedConfigPublisher } from './config-sync.ts'
 import type {
   ClientIsolation, ClientIsolationFlags, WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph, WebBootRelease,
@@ -916,7 +916,7 @@ export class ClientModuleRegistry extends Service {
     const { packageName, path: pkgPath } = located
     const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as Record<string, unknown>
     const genhai = pkg.genhai
-    const decl = parseDshClient(
+    const decl = parseGenhaiClient(
       packageName,
       genhai !== null && typeof genhai === 'object' ? (genhai as Record<string, unknown>).client : undefined,
     )

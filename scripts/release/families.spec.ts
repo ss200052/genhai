@@ -383,8 +383,8 @@ describe('release families', () => {
   })
 
   it('requires a staged documentation tree only for the family that publishes it', () => {
-    expect(releaseFamily('genhai').requiresStagedDshDocs).toBe(true)
-    expect(releaseFamily('vendor').requiresStagedDshDocs).toBe(false)
+    expect(releaseFamily('genhai').requiresStagedGenhaiDocs).toBe(true)
+    expect(releaseFamily('vendor').requiresStagedGenhaiDocs).toBe(false)
   })
 
   it('drives the installed entry only for the family that publishes one', () => {

@@ -8,11 +8,11 @@ import { parseEntryYaml, type PatchOptions } from '@ss200052/cordis-plugin-inclu
 import type { EntryOptions } from '@ss200052/cordis-plugin-loader'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import {
-  PROFILE_COMPATIBILITY_FILENAME, PluginPackages, boot, createRuntimeResolution, getDshRuntimeVersion,
+  PROFILE_COMPATIBILITY_FILENAME, PluginPackages, boot, createRuntimeResolution, getGenhaiRuntimeVersion,
   loadProfileDirectory, prepareProfileEntries, prepareProfilePatches, recomposeProfile, type ProfileContext,
 } from '../src/index.ts'
 
-const runtime = getDshRuntimeVersion()
+const runtime = getGenhaiRuntimeVersion()
 
 function fixture() {
   const temporary = mkdtempSync(join(tmpdir(), 'genhai-preflight-'))

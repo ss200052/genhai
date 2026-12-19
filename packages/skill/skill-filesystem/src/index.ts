@@ -20,7 +20,7 @@ import type Schema from '@ss200052/schemastery'
 import { parse as parseYaml } from 'yaml'
 import type { FileSystem, FsTarget } from '@ss200052/genhai-fs'
 import { errorMessage } from '@ss200052/genhai-error'
-import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, GENHAI_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@ss200052/genhai-home-paths'
+import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, GENHAI_HOME_DIR_NAME, resolveAgentsHome, resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 import {
   BUNDLED_SKILL_RANK,
   isSkillName,
@@ -187,7 +187,7 @@ export class FileSystemSkillProvider implements SkillProvider {
   ) {
     this.name = config.providerName ?? 'filesystem'
     this.includeDefaultRoots = config.includeDefaultRoots ?? true
-    this.genhaiHome = resolveDshHome(config.genhaiHome)
+    this.genhaiHome = resolveGenhaiHome(config.genhaiHome)
     this.agentsHome = resolveAgentsHome(config.agentsHome)
     this.customSkillDirs = (config.customSkillDirs ?? []).map(root => resolve(root))
     this.watchManager = new SkillWatchManager(ctx, control.invalidate, resolveWatchConfig(config))

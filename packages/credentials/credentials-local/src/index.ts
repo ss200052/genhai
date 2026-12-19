@@ -13,7 +13,7 @@ import { mkdir, readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { Document, isMap, isScalar, parseDocument, type YAMLError } from 'yaml'
 import { withFileLock, writeFileAtomic } from '@ss200052/genhai-atomic-write'
-import { canonicalizeWatchPath, resolveDshHome } from '@ss200052/genhai-home-paths'
+import { canonicalizeWatchPath, resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 import { launchEnvironmentOf } from '@ss200052/genhai-launch-environment'
 import { CredentialProvider, credentialRef, parseCredentialKey } from '@ss200052/genhai-credentials'
 import type {
@@ -58,7 +58,7 @@ interface ResolvedSpec {
  */
 export function resolveSpec(config: Config): ResolvedSpec {
   return {
-    filename: resolve(config.path ?? join(resolveDshHome(config.genhaiHome), CREDENTIALS_FILENAME)),
+    filename: resolve(config.path ?? join(resolveGenhaiHome(config.genhaiHome), CREDENTIALS_FILENAME)),
     watch: config.watch ?? true,
     debounceMs: config.debounceMs ?? 100,
   }

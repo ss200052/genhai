@@ -1156,8 +1156,8 @@ async function runScenario(scenario: CorpusScenario): Promise<{
 }
 
 /** Order logs parent-first, children by creation time (fixture layout order). */
-function orderLogs(logs: PersistedLog[], expectedCount: number, separateDshSdkChild: boolean): PersistedLog[] {
-  if (separateDshSdkChild) {
+function orderLogs(logs: PersistedLog[], expectedCount: number, separateGenhaiSdkChild: boolean): PersistedLog[] {
+  if (separateGenhaiSdkChild) {
     expect(logs).toHaveLength(expectedCount)
     return logs
   }

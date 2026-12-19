@@ -346,7 +346,7 @@ export abstract class ReleaseFamily {
    * Whether the family's installed package publishes `docs/`, a tree only a complete build
    * stages into `apps/cli/docs`; packing the package without one is refused.
    */
-  readonly requiresStagedDshDocs: boolean = false
+  readonly requiresStagedGenhaiDocs: boolean = false
 }
 
 /** Release packages and apps: one shared version across the whole family. */
@@ -434,7 +434,7 @@ class GenhaiFamily extends ReleaseFamily {
 
   readonly installedEntry = { packageName: '@ss200052/genhai', binPath: 'lib/bin.js' }
 
-  override readonly requiresStagedDshDocs: boolean = true
+  override readonly requiresStagedGenhaiDocs: boolean = true
 }
 
 /** `vendor/*` and `vendor/im/*`: every package keeps its own version line, so every package has its own tag. */

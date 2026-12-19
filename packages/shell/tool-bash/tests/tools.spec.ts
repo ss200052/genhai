@@ -1356,7 +1356,7 @@ describe('tool-owned UI presentation (presentCall / presentResult)', () => {
 })
 
 describe('the model-facing bash tool builds its request from named args only (no {...args} forward)', () => {
-  const recordingDshHome = join(spillDir, 'genhai-home')
+  const recordingGenhaiHome = join(spillDir, 'genhai-home')
 
   /**
    * Records every {@link ShellExecRequest} the consumer hands to `resolve()`, so a
@@ -1415,7 +1415,7 @@ describe('the model-facing bash tool builds its request from named args only (no
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(LocalJobRegistry)
     await ctx.plugin(ToolJobs)
-    await ctx.plugin(BashEnvPlugin, { genhaiHome: recordingDshHome })
+    await ctx.plugin(BashEnvPlugin, { genhaiHome: recordingGenhaiHome })
     await ctx.plugin(RecordingBashExecutor)
     await ctx.plugin(ToolBash)
     return { ctx, bash: ctx.shell as RecordingBashExecutor }
@@ -1441,7 +1441,7 @@ describe('the model-facing bash tool builds its request from named args only (no
     })
 
     expect(bash.requests[0]?.genhaiEnv).toEqual({
-      GENHAI_HOME: recordingDshHome,
+      GENHAI_HOME: recordingGenhaiHome,
       GENHAI_NODE_EXECUTABLE: process.execPath,
       GENHAI_SESSION_ID: 'request-fg',
       GENHAI_SHELL: '1',
@@ -1468,7 +1468,7 @@ describe('the model-facing bash tool builds its request from named args only (no
 
     expect(bash.requests[0]?.env).toBeUndefined()
     expect(bash.requests[0]?.genhaiEnv).toEqual({
-      GENHAI_HOME: recordingDshHome,
+      GENHAI_HOME: recordingGenhaiHome,
       GENHAI_NODE_EXECUTABLE: process.execPath,
       GENHAI_SESSION_ID: 'request-bg',
       GENHAI_SHELL: '1',
@@ -1492,13 +1492,13 @@ describe('the model-facing bash tool builds its request from named args only (no
 
     expect(bash.requests.map(request => request.genhaiEnv)).toEqual([
       {
-        GENHAI_HOME: recordingDshHome,
+        GENHAI_HOME: recordingGenhaiHome,
         GENHAI_NODE_EXECUTABLE: process.execPath,
         GENHAI_SESSION_ID: 'request-parent',
         GENHAI_SHELL: '1',
       },
       {
-        GENHAI_HOME: recordingDshHome,
+        GENHAI_HOME: recordingGenhaiHome,
         GENHAI_NODE_EXECUTABLE: process.execPath,
         GENHAI_SESSION_ID: 'request-child',
         GENHAI_SHELL: '1',

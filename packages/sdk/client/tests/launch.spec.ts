@@ -7,10 +7,10 @@ import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   DEFAULT_INITIALIZE_TIMEOUT_MS,
-  installedDshBin,
-  resolveDshNodeLaunchFromManifests,
-  resolveDshBinFromManifests,
-  resolveDshLaunch,
+  installedGenhaiBin,
+  resolveGenhaiNodeLaunchFromManifests,
+  resolveGenhaiBinFromManifests,
+  resolveGenhaiLaunch,
 } from '../src/launch.ts'
 
 const cleanups: string[] = []
@@ -34,9 +34,9 @@ function manifestPair(genhai: object, client: object): { genhaiUrl: string; clie
 
 describe('SDK genhai launch resolution', () => {
   it('resolves the same-version installed genhai entry by default', () => {
-    const bin = installedDshBin()
+    const bin = installedGenhaiBin()
     expect(bin.endsWith(join('apps', 'cli', 'lib', 'bin.js'))).toBe(true)
-    const launch = resolveDshLaunch()
+    const launch = resolveGenhaiLaunch()
     expect(launch.command).toBe(process.execPath)
     expect(launch.args).toEqual(existsSync(bin)
       ? [bin, '--profile', 'sdk']
@@ -51,7 +51,7 @@ describe('SDK genhai launch resolution', () => {
 
   it('makes every filesystem input absolute before spawn and preserves patch order', () => {
     const caller = resolve('/tmp', 'sdk-launch-caller')
-    const launch = resolveDshLaunch({
+    const launch = resolveGenhaiLaunch({
       genhaiBin: './bin/genhai',
       profile: 'custom-sdk',
       patches: ['./first.yml', '../second.yml'],
@@ -93,13 +93,13 @@ describe('SDK genhai launch resolution', () => {
     writeFileSync(sourcePatch, '[]\n')
     writeFileSync(sourceTsconfig, '{}\n')
 
-    expect(resolveDshNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl, 'file:///tsx-loader.mjs'))
+    expect(resolveGenhaiNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl, 'file:///tsx-loader.mjs'))
       .toEqual({
         nodeArgs: ['--import', 'file:///tsx-loader.mjs', sourceBin],
         patches: [sourcePatch],
         environment: { TSX_TSCONFIG_PATH: sourceTsconfig },
       })
-    expect(resolveDshNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl))
+    expect(resolveGenhaiNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl))
       .toEqual({
         nodeArgs: ['--import', import.meta.resolve('tsx/esm'), sourceBin],
         patches: [sourcePatch],
@@ -113,7 +113,7 @@ describe('SDK genhai launch resolution', () => {
     mkdirSync(join(pair.root, 'lib'))
     writeFileSync(bin, '')
 
-    expect(resolveDshNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl)).toEqual({
+    expect(resolveGenhaiNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl)).toEqual({
       nodeArgs: [bin],
       patches: [],
       environment: {},
@@ -125,17 +125,17 @@ describe('SDK genhai launch resolution', () => {
     mkdirSync(join(pair.root, 'src'))
     const sourceFiles = ['src/bin.ts', 'src/sdk-source.cordis.patch.yml', 'tsconfig.json']
     for (const source of sourceFiles.slice(0, presentCount)) writeFileSync(join(pair.root, source), '')
-    expect(() => resolveDshNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl, 'file:///tsx-loader.mjs'))
+    expect(() => resolveGenhaiNodeLaunchFromManifests(pair.genhaiUrl, pair.clientUrl, 'file:///tsx-loader.mjs'))
       .toThrow('is missing its built executable')
   })
 
   it('reads explicit and inherited environments when the child starts', () => {
     const explicit: NodeJS.ProcessEnv = { MARKER: 'before' }
-    const explicitLaunch = resolveDshLaunch({ genhaiBin: '/bin/genhai', env: explicit })
+    const explicitLaunch = resolveGenhaiLaunch({ genhaiBin: '/bin/genhai', env: explicit })
     explicit.MARKER = 'after'
     expect(explicitLaunch.environment().MARKER).toBe('after')
 
-    const inheritedLaunch = resolveDshLaunch({ genhaiBin: '/bin/genhai' })
+    const inheritedLaunch = resolveGenhaiLaunch({ genhaiBin: '/bin/genhai' })
     process.env.GENHAI_SDK_LATE_ENV_TEST = 'late'
     try {
       expect(inheritedLaunch.environment().GENHAI_SDK_LATE_ENV_TEST).toBe('late')
@@ -148,21 +148,21 @@ describe('SDK genhai launch resolution', () => {
     'rejects a genhai version that differs from the client (%j)',
     (version) => {
       const pair = manifestPair({ version, bin: 'bin.js' }, { version: '1.0.0' })
-      expect(() => resolveDshBinFromManifests(pair.genhaiUrl, pair.clientUrl))
+      expect(() => resolveGenhaiBinFromManifests(pair.genhaiUrl, pair.clientUrl))
         .toThrow(`requires the same genhai version, got ${String(version)}`)
     },
   )
 
   it('accepts the string npm bin form', () => {
     const pair = manifestPair({ version: '1.0.0', bin: './bin.js' }, { version: '1.0.0' })
-    expect(resolveDshBinFromManifests(pair.genhaiUrl, pair.clientUrl)).toBe(join(pair.root, 'bin.js'))
+    expect(resolveGenhaiBinFromManifests(pair.genhaiUrl, pair.clientUrl)).toBe(join(pair.root, 'bin.js'))
   })
 
   it.each([null, {}, ''])(
     'rejects a manifest without a usable genhai executable (%j)',
     (bin) => {
       const pair = manifestPair({ version: '1.0.0', bin }, { version: '1.0.0' })
-      expect(() => resolveDshBinFromManifests(pair.genhaiUrl, pair.clientUrl))
+      expect(() => resolveGenhaiBinFromManifests(pair.genhaiUrl, pair.clientUrl))
         .toThrow('declares no genhai executable')
     },
   )

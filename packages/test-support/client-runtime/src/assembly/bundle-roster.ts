@@ -10,7 +10,7 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { evaluate, isJsExpr, type EntryOptions } from '@ss200052/cordis-plugin-loader'
 import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@ss200052/cordis-plugin-include'
-import { exactPackageSpecifier, parseDshClient } from '@ss200052/genhai-client-modules/client'
+import { exactPackageSpecifier, parseGenhaiClient } from '@ss200052/genhai-client-modules/client'
 import { ClientRoster, type ClientRosterRow } from './roster.ts'
 
 /**
@@ -65,7 +65,7 @@ export function bundleRoster(
     if (manifest.name !== name) {
       throw new Error(`client-test-runtime: ${manifestPath} names ${JSON.stringify(manifest.name)}, expected ${name}`)
     }
-    const declaration = parseDshClient(name, manifest.genhai?.client)
+    const declaration = parseGenhaiClient(name, manifest.genhai?.client)
     if (declaration === undefined || declaration.platform !== 'web') continue
     if (disabled.some(value => value !== undefined && value !== null && typeof value !== 'boolean'
       && !(disabledContext !== undefined && isJsExpr(value)))) {

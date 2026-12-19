@@ -48,7 +48,7 @@ interface PluginInvocation {
 }
 
 /**
- * {@link parseDshArgs} has already printed help, the version, or usage
+ * {@link parseGenhaiArgs} has already printed help, the version, or usage
  * diagnostics. The caller sets `process.exitCode` and returns so Node drains
  * V8 background tasks instead of blocking in `process.exit`.
  */
@@ -143,7 +143,7 @@ function resolveBoot(program: Command, profile: string, options: BootOptions, ar
  * @param manageDesktopProfile - permit Desktop's installed carrier to manage its reserved profile's plugins.
  * @returns the resolved invocation.
  */
-export function parseDshArgs(argv: readonly string[], version: string, manageDesktopProfile = false): GenhaiInvocation {
+export function parseGenhaiArgs(argv: readonly string[], version: string, manageDesktopProfile = false): GenhaiInvocation {
   const first = argv[0]
   let resolved: GenhaiInvocation | undefined
   // Annotated, not inferred: the actions below call back into `program`, and an

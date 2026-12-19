@@ -8,7 +8,7 @@ import { execa } from 'execa'
 import { expect, it, onTestFinished } from 'vitest'
 import { stringifyEntryYaml } from '@ss200052/cordis-plugin-include'
 import type { BundleInfo, ChangeResult } from '@ss200052/genhai-plugin-manager'
-import { getDshRuntimeVersion } from '../../../../packages/boot/app-boot/src/plugin-compatibility.ts'
+import { getGenhaiRuntimeVersion } from '../../../../packages/boot/app-boot/src/plugin-compatibility.ts'
 import { generateOfficialBundleCatalog } from '../../../../scripts/gen-official-bundle-catalog.ts'
 import {
   REGISTRY_MANIFEST_FILE,
@@ -96,7 +96,7 @@ it.skipIf(!built)('installs the exported registry\'s local closure and switches 
   for (const name of packages) expect(artifacts.find(artifact => artifact.name === name), name).toMatchObject({ version })
   await writeRegistryManifest(join(runDirectory, REGISTRY_MANIFEST_FILE), createRegistryManifest({
     buildId: 'packed-e2e',
-    source: sourceEvidence(root, getDshRuntimeVersion()),
+    source: sourceEvidence(root, getGenhaiRuntimeVersion()),
     entries,
     workspaceNames: selection.workspaceNames,
     artifacts,

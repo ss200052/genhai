@@ -752,7 +752,7 @@ describe('headless runner', () => {
     expect(await test.run()).toMatchObject({
       code: 1,
       out: '\n',
-      err: 'genhai: reasoning:\ntrying recovery\ndsh: SERVER: provider unavailable\n',
+      err: 'genhai: reasoning:\ntrying recovery\ngenhai: SERVER: provider unavailable\n',
     })
     await test.ctx.fiber.dispose()
   })

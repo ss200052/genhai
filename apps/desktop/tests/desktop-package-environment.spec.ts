@@ -83,7 +83,7 @@ describe('Desktop local packaging configuration', () => {
         loadDesktopPackageEnvironment('win32', environment, directory, { unsigned: true }),
       ).compressionLevel
       expect(load(parent)).toBe(3)
-      await writeFile(path, `GENHAI_DESKTOP_AUTO_UPDATE_ENV=${preset}\nDSH_DESKTOP_WINDOWS_COMPRESSION_LEVEL=9\n`)
+      await writeFile(path, `GENHAI_DESKTOP_AUTO_UPDATE_ENV=${preset}\nGENHAI_DESKTOP_WINDOWS_COMPRESSION_LEVEL=9\n`)
       expect(load(parent)).toBe(9)
       expect(load({ ...parent, PACKAGE_WINDOWS_COMPRESSION_LEVEL: '3' })).toBe(3)
       expect(load({ ...parent, PACKAGE_WINDOWS_COMPRESSION_LEVEL: '7' })).toBe(7)
@@ -185,7 +185,7 @@ describe('Desktop local packaging configuration', () => {
 
   it('selects the platform file, preserves literal secrets, and excludes stale ambient release settings', async () => {
     await withDirectory(async (directory) => {
-      await writeFile(join(directory, '.env.windows'), '\uFEFFDSH_DESKTOP_APP_ID=com.example.windows\r\nDSH_DESKTOP_WINDOWS_TOKEN_PIN=" #!$%&literal "\r\nDSH_DESKTOP_WINDOWS_CER_FILE="keys/public certificate.cer"\r\n')
+      await writeFile(join(directory, '.env.windows'), '\uFEFFDSH_DESKTOP_APP_ID=com.example.windows\r\nGENHAI_DESKTOP_WINDOWS_TOKEN_PIN=" #!$%&literal "\r\nGENHAI_DESKTOP_WINDOWS_CER_FILE="keys/public certificate.cer"\r\n')
       await writeFile(join(directory, '.env.macos'), 'GENHAI_DESKTOP_APP_ID=com.example.mac\nAPPLE_KEYCHAIN_PROFILE=release\nCSC_LINK=keys/signing.p12\nCSC_KEY_PASSWORD=" # literal "\n')
       const parent = {
         PATH: 'build-tools', GENHAI_DESKTOP_APP_ID: 'com.stale.desktop',
@@ -338,7 +338,7 @@ describe('Desktop local packaging configuration', () => {
 
 it('owns macOS tuning in the local file and validates it before signing credentials', async () => {
   await withDirectory(async (directory) => {
-    await writeFile(join(directory, '.env.macos'), 'GENHAI_DESKTOP_MACOS_PACK_CONCURRENCY=2\nDSH_DESKTOP_MACOS_DOWNLOAD_PROXY=http://proxy.example:8080\nDSH_DESKTOP_MACOS_NOTARIZATION_PROXY=\n')
+    await writeFile(join(directory, '.env.macos'), 'GENHAI_DESKTOP_MACOS_PACK_CONCURRENCY=2\nGENHAI_DESKTOP_MACOS_DOWNLOAD_PROXY=http://proxy.example:8080\nGENHAI_DESKTOP_MACOS_NOTARIZATION_PROXY=\n')
     const env = loadDesktopPackageEnvironment('darwin', { GENHAI_DESKTOP_MACOS_PACK_CONCURRENCY: '99' }, directory)
     expect(env.GENHAI_DESKTOP_MACOS_PACK_CONCURRENCY).toBe('2')
     expect(env.GENHAI_DESKTOP_MACOS_NOTARIZATION_PROXY).toBe('')

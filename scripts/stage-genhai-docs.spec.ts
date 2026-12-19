@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { publishedDocuments, STAGED_DOCS_DIRECTORY, stageDshDocs, stagePublishedDshDocs } from './stage-genhai-docs.ts'
+import { publishedDocuments, STAGED_DOCS_DIRECTORY, stageGenhaiDocs, stagePublishedGenhaiDocs } from './stage-genhai-docs.ts'
 
 const roots: string[] = []
 
@@ -39,7 +39,7 @@ describe('documentation staging', () => {
     write(source, 'persistence-changes/v1/changes.md')
     write(source, 'i18n/terminology.md')
 
-    await stageDshDocs(source, destination, published)
+    await stageGenhaiDocs(source, destination, published)
 
     for (const copied of [
       'guide/index.md', 'guide/index.zh.md', 'images/diagram.png',
@@ -66,9 +66,9 @@ describe('documentation staging', () => {
     write(source, 'upgrade-guide/v0.10.0/c-item/guide.md', guide('Later change.', 'Later'))
     write(source, 'upgrade-guide/v0.10.0/c-item/guide.zh.md', guide('后续变更。', '后续'))
 
-    await stageDshDocs(source, destination, new Set())
+    await stageGenhaiDocs(source, destination, new Set())
     const index = readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')
-    await stageDshDocs(source, destination, new Set())
+    await stageGenhaiDocs(source, destination, new Set())
 
     expect(readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')).toBe(index)
     expect(index).toContain('upgrading from release vT to the release after it; vT is the release being left, not the target')
@@ -87,17 +87,17 @@ describe('documentation staging', () => {
     const source = join(temporaryRoot(), 'docs')
     const destination = join(temporaryRoot(), 'cli', 'docs')
     write(source, 'kept.md')
-    await stageDshDocs(source, destination, new Set(['kept.md']))
+    await stageGenhaiDocs(source, destination, new Set(['kept.md']))
     expect(readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')).not.toContain('## ')
 
     write(source, 'upgrade-guide/v0.1.0/change/guide.md', '# Untitled summary\n')
     write(source, 'upgrade-guide/v0.1.0/change/guide.zh.md', '# 无摘要\n')
-    await expect(stageDshDocs(source, destination, new Set())).rejects.toThrow(/needs a frontmatter description and a level-one title/)
+    await expect(stageGenhaiDocs(source, destination, new Set())).rejects.toThrow(/needs a frontmatter description and a level-one title/)
   })
 
   it('publishes the generated index for the repository guides', async () => {
     const destination = join(temporaryRoot(), 'cli', 'docs')
-    await stageDshDocs(join(import.meta.dirname, '..', 'docs'), destination)
+    await stageGenhaiDocs(join(import.meta.dirname, '..', 'docs'), destination)
     const index = readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')
     for (const file of readdirSync(join(import.meta.dirname, '..', 'docs/upgrade-guide'), { recursive: true, encoding: 'utf8' })) {
       if (file.endsWith('guide.md')) expect(index).toContain(`](${file.split('\\').join('/')})`)
@@ -110,7 +110,7 @@ describe('documentation staging', () => {
     write(source, 'kept.md')
     write(destination, 'removed.md')
 
-    await stageDshDocs(source, destination, new Set(['kept.md']))
+    await stageGenhaiDocs(source, destination, new Set(['kept.md']))
 
     expect(existsSync(join(destination, 'kept.md'))).toBe(true)
     expect(existsSync(join(destination, 'removed.md'))).toBe(false)
@@ -118,7 +118,7 @@ describe('documentation staging', () => {
 
   it('stages the published subset a complete build installs into the @ss200052/genhai package tree', async () => {
     const destination = join(temporaryRoot(), 'cli', 'docs')
-    await stagePublishedDshDocs(destination)
+    await stagePublishedGenhaiDocs(destination)
 
     expect(STAGED_DOCS_DIRECTORY.endsWith(join('apps', 'cli', 'docs'))).toBe(true)
     expect(readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')).toContain('Generated when `@ss200052/genhai` is packed')

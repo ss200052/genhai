@@ -10,14 +10,14 @@ import {
   agentsHomeDisplay,
   canonicalizeWatchPath,
   defaultAgentsHome,
-  defaultDshHome,
+  defaultGenhaiHome,
   genhaiCachePath,
   genhaiHomeDisplay,
   genhaiHomePath,
   genhaiPath,
   expandHomePath,
   resolveAgentsHome,
-  resolveDshHome,
+  resolveGenhaiHome,
 } from '@ss200052/genhai-home-paths'
 
 afterEach(() => {
@@ -28,7 +28,7 @@ describe('genhai path helpers', () => {
   it('owns the shared default GENHAI home directory name', () => {
     expect(GENHAI_HOME_DIR_NAME).toBe('.genhai')
     expect(DEFAULT_GENHAI_HOME_DISPLAY).toBe('~/.genhai')
-    expect(defaultDshHome()).toBe(join(homedir(), '.genhai'))
+    expect(defaultGenhaiHome()).toBe(join(homedir(), '.genhai'))
   })
 
   it('expands tilde paths without changing non-tilde paths', () => {
@@ -42,14 +42,14 @@ describe('genhai path helpers', () => {
   it('resolves explicit path before GENHAI_HOME and the default', () => {
     const envHome = join(homedir(), 'env-genhai')
 
-    expect(resolveDshHome('/tmp/explicit-genhai', { GENHAI_HOME: '~/env-genhai' })).toBe(resolve('/tmp/explicit-genhai'))
-    expect(resolveDshHome(undefined, { GENHAI_HOME: '~/env-genhai' })).toBe(envHome)
-    expect(resolveDshHome(undefined, {})).toBe(defaultDshHome())
+    expect(resolveGenhaiHome('/tmp/explicit-genhai', { GENHAI_HOME: '~/env-genhai' })).toBe(resolve('/tmp/explicit-genhai'))
+    expect(resolveGenhaiHome(undefined, { GENHAI_HOME: '~/env-genhai' })).toBe(envHome)
+    expect(resolveGenhaiHome(undefined, {})).toBe(defaultGenhaiHome())
   })
 
   it('treats an empty or whitespace-only GENHAI_HOME as unset', () => {
-    expect(resolveDshHome(undefined, { GENHAI_HOME: '' })).toBe(defaultDshHome())
-    expect(resolveDshHome(undefined, { GENHAI_HOME: '   ' })).toBe(defaultDshHome())
+    expect(resolveGenhaiHome(undefined, { GENHAI_HOME: '' })).toBe(defaultGenhaiHome())
+    expect(resolveGenhaiHome(undefined, { GENHAI_HOME: '   ' })).toBe(defaultGenhaiHome())
   })
 
   it('joins child segments onto the resolved GENHAI_HOME', () => {
@@ -59,7 +59,7 @@ describe('genhai path helpers', () => {
   })
 
   it('labels a resolved home by whether it is the default root', () => {
-    expect(genhaiHomeDisplay(resolve(defaultDshHome()))).toBe('~/.genhai')
+    expect(genhaiHomeDisplay(resolve(defaultGenhaiHome()))).toBe('~/.genhai')
     expect(genhaiHomeDisplay('/some/other/root')).toBe('$GENHAI_HOME')
   })
 

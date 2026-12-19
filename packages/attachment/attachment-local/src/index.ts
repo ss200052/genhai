@@ -15,7 +15,7 @@ import type {
   SaveImageAttachment,
   StoredImageAttachment,
 } from '@ss200052/genhai-attachment'
-import { genhaiCachePath, resolveDshHome } from '@ss200052/genhai-home-paths'
+import { genhaiCachePath, resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 import type { NormalizationPolicy } from './normalization.ts'
 import { CompressionLimiter, compressionFailure } from './compression-limiter.ts'
 import { commitPreparedImageFile, normalizedImagePath, prepareImageFile, readImageFile, validateImageFile } from './store.ts'
@@ -188,7 +188,7 @@ export class LocalAttachmentStore extends AttachmentStore {
 
   constructor(ctx: Context, config: Config) {
     super(ctx)
-    const genhaiHome = resolveDshHome(config.genhaiHome)
+    const genhaiHome = resolveGenhaiHome(config.genhaiHome)
     this.root = join(genhaiHome, 'attachments', 'v1')
     this.cacheRoot = genhaiCachePath({ genhaiHome }, 'attachments')
     this.imageLimits = Object.freeze({

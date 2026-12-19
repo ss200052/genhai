@@ -1,4 +1,4 @@
-# Agent Note：带自动选择的 ss200052 云端语音识别
+# Agent Note：带自动选择的 DeepSeek 云端语音识别
 
 Status: implemented
 Archived: 2026-12-13
@@ -7,7 +7,7 @@ Archived: 2026-12-13
 
 ## 问题
 
-实验性语音输入只在 Host 上识别，首次使用必须下载并准备本地模型。有 ss200052 凭据的用户应能免去这一步直接听写，没有凭据的用户仍可使用本地识别。ss200052 以 `POST /v1/tools/asr` 提供语音识别，它与其他 ss200052 接口一样接受账号登录和 API Key，而 ss200052 使用方如何鉴权由 [`ctx.deepseekAuth`](../architecture/2026-11-10-deepseek-request-authentication.zh.md) 负责。[语音输入决策](../architecture/2026-09-16-experimental-voice-input.zh.md)禁止本地失败后回退上传语音。
+实验性语音输入只在 Host 上识别，首次使用必须下载并准备本地模型。有 DeepSeek 凭据的用户应能免去这一步直接听写，没有凭据的用户仍可使用本地识别。DeepSeek 以 `POST /v1/tools/asr` 提供语音识别，它与其他 DeepSeek 接口一样接受账号登录和 API Key，而 DeepSeek 使用方如何鉴权由 [`ctx.deepseekAuth`](../architecture/2026-11-10-deepseek-request-authentication.zh.md) 负责。[语音输入决策](../architecture/2026-09-16-experimental-voice-input.zh.md)禁止本地失败后回退上传语音。
 
 ## 决策
 

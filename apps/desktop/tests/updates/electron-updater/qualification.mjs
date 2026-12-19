@@ -74,7 +74,7 @@ async function main() {
       channel,
       channelSource,
       clientVersion: adapter.version,
-      bundledDshVersion: '0.2.3-alpha.2',
+      bundledGenhaiVersion: '0.2.3-alpha.2',
     }))
     target.quitAndInstall = forbidden
     target.on('error', () => {}) // Awaited check/download promises report failures.
@@ -178,7 +178,7 @@ async function main() {
       channel: 'stable',
       channelSource: 'default',
       clientVersion: adapter.version,
-      bundledDshVersion: '0.2.3-alpha.2',
+      bundledGenhaiVersion: '0.2.3-alpha.2',
     }))
     recovered.quitAndInstall = forbidden
     recovered.on('error', () => {})

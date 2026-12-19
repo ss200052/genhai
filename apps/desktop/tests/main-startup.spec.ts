@@ -60,7 +60,7 @@ const harness = await vi.hoisted(async () => {
   let feedStateOnSwitch: {
     readonly configVersion: string
     readonly unlocked: boolean
-    readonly bundledDshVersion?: string
+    readonly bundledGenhaiVersion?: string
   } | undefined
   let preparing = deferred()
   let prepared = deferred()
@@ -267,7 +267,7 @@ const harness = await vi.hoisted(async () => {
     set feedStateOnSwitch(value: {
       readonly configVersion: string
       readonly unlocked: boolean
-      readonly bundledDshVersion?: string
+      readonly bundledGenhaiVersion?: string
     } | undefined) { feedStateOnSwitch = value },
     dialog: { showOpenDialog: vi.fn(), showErrorBox: vi.fn(), showMessageBox: vi.fn() },
     openExternal: vi.fn(async () => {}),
@@ -411,14 +411,14 @@ vi.mock('../src/update-coordinator.ts', () => ({ DesktopUpdateCoordinator: class
   feedState: (() => {
     readonly configVersion: string
     readonly unlocked: boolean
-    readonly bundledDshVersion?: string
+    readonly bundledGenhaiVersion?: string
   }) | undefined
   constructor(publish: (state: DesktopUpdateState) => DesktopUpdateState, beforeRestart: () => Promise<boolean>,
     _updater: unknown, _enabled: unknown, _version: unknown, _downloadResult: unknown, channel: 'nightly' | 'stable' | 'develop',
     _discard?: unknown, feedState?: () => {
       readonly configVersion: string
       readonly unlocked: boolean
-      readonly bundledDshVersion?: string
+      readonly bundledGenhaiVersion?: string
     }) {
     this.selectedChannel = channel
     this.feedState = feedState
@@ -667,7 +667,7 @@ describe('desktop main startup', () => {
         return { response: 0 }
       })
       await invoke(DESKTOP_IPC.updatesOpen, 'app')
-      expect(harness.feedStateOnSwitch).toEqual({ configVersion: '1', unlocked: true, bundledDshVersion: '1.0.0' })
+      expect(harness.feedStateOnSwitch).toEqual({ configVersion: '1', unlocked: true, bundledGenhaiVersion: '1.0.0' })
       const recovered = await invoke(DESKTOP_IPC.updatesChannelGet, 'app')
       expect(recovered).toMatchObject({ channel: 'nightly', unlocked: true, changing: false })
       expect(recovered).not.toHaveProperty('error')

@@ -52,7 +52,7 @@ function manifest(url: string): PackageManifest {
  * @param clientManifestUrl - resolved URL of the SDK client manifest.
  * @returns the absolute genhai executable path.
  */
-export function resolveDshBinFromManifests(genhaiManifestUrl: string, clientManifestUrl: string): string {
+export function resolveGenhaiBinFromManifests(genhaiManifestUrl: string, clientManifestUrl: string): string {
   const genhaiManifest = manifest(genhaiManifestUrl)
   const clientManifest = manifest(clientManifestUrl)
   if (typeof genhaiManifest.version !== 'string' || genhaiManifest.version !== clientManifest.version) {
@@ -69,8 +69,8 @@ export function resolveDshBinFromManifests(genhaiManifestUrl: string, clientMani
  * Resolve and version-check the built genhai executable installed with this SDK.
  * @returns the absolute built executable path, whether or not it exists in a source checkout.
  */
-export function installedDshBin(): string {
-  return resolveDshBinFromManifests(
+export function installedGenhaiBin(): string {
+  return resolveGenhaiBinFromManifests(
     import.meta.resolve('@ss200052/genhai/package.json'),
     new URL('../package.json', import.meta.url).href,
   )
@@ -83,12 +83,12 @@ export function installedDshBin(): string {
  * @param sourceLoaderUrl - optional absolute tsx loader URL for deterministic tests.
  * @returns built output, or the source entry plus its compatibility patch and tsx environment.
  */
-export function resolveDshNodeLaunchFromManifests(
+export function resolveGenhaiNodeLaunchFromManifests(
   genhaiManifestUrl: string,
   clientManifestUrl: string,
   sourceLoaderUrl?: string,
 ): GenhaiNodeLaunch {
-  const bin = resolveDshBinFromManifests(genhaiManifestUrl, clientManifestUrl)
+  const bin = resolveGenhaiBinFromManifests(genhaiManifestUrl, clientManifestUrl)
   if (existsSync(bin)) return { nodeArgs: [bin], patches: [], environment: {} }
 
   const packageDir = dirname(fileURLToPath(genhaiManifestUrl))
@@ -112,8 +112,8 @@ export function resolveDshNodeLaunchFromManifests(
  * Resolve the installed genhai package to a built or source Node launch.
  * @returns the launch descriptor for the current checkout or installed package.
  */
-function installedDshNodeLaunch(): GenhaiNodeLaunch {
-  return resolveDshNodeLaunchFromManifests(
+function installedGenhaiNodeLaunch(): GenhaiNodeLaunch {
+  return resolveGenhaiNodeLaunchFromManifests(
     import.meta.resolve('@ss200052/genhai/package.json'),
     new URL('../package.json', import.meta.url).href,
   )
@@ -125,13 +125,13 @@ function installedDshNodeLaunch(): GenhaiNodeLaunch {
  * @param callerCwd - parent-process directory used for lexical resolution.
  * @returns one generic subprocess spec for the JSON-RPC transport.
  */
-export function resolveDshLaunch(
+export function resolveGenhaiLaunch(
   options: HarnessClientOptions = {},
   callerCwd: string = process.cwd(),
 ): RuntimeProcessOptions {
   const profile = options.profile ?? 'sdk'
   const genhaiLaunch = options.genhaiBin === undefined
-    ? installedDshNodeLaunch()
+    ? installedGenhaiNodeLaunch()
     : { nodeArgs: [resolve(callerCwd, options.genhaiBin)], patches: [], environment: {} }
   const patches = [
     ...genhaiLaunch.patches,

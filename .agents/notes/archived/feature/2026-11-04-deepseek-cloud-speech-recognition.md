@@ -1,4 +1,4 @@
-# Agent Note: ss200052 cloud speech recognition with automatic selection
+# Agent Note: DeepSeek cloud speech recognition with automatic selection
 
 Status: implemented
 Archived: 2026-12-13
@@ -7,7 +7,7 @@ English | [中文](2026-11-04-deepseek-cloud-speech-recognition.zh.md)
 
 ## Problem
 
-Experimental voice input recognized speech only on the Host, so first use required downloading and preparing local models. Users with a ss200052 credential should dictate without that setup, while users without one keep the local option. ss200052 publishes speech recognition as `POST /v1/tools/asr`, which accepts the account sign-in and the API key like the other ss200052 APIs, and [`ctx.deepseekAuth`](../architecture/2026-11-10-deepseek-request-authentication.md) owns how ss200052 consumers authenticate. The [voice input decision](../architecture/2026-09-16-experimental-voice-input.md) forbids any fallback that uploads speech after a local failure.
+Experimental voice input recognized speech only on the Host, so first use required downloading and preparing local models. Users with a DeepSeek credential should dictate without that setup, while users without one keep the local option. DeepSeek publishes speech recognition as `POST /v1/tools/asr`, which accepts the account sign-in and the API key like the other DeepSeek APIs, and [`ctx.deepseekAuth`](../architecture/2026-11-10-deepseek-request-authentication.md) owns how DeepSeek consumers authenticate. The [voice input decision](../architecture/2026-09-16-experimental-voice-input.md) forbids any fallback that uploads speech after a local failure.
 
 ## Decision
 

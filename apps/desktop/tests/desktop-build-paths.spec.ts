@@ -25,7 +25,7 @@ describe('desktop build paths', () => {
       'genhai',
       'genhaiPnpm',
       'electron',
-      'packedDsh',
+      'packedGenhai',
       'packedVendor',
       'packedLandlock',
     ] as const

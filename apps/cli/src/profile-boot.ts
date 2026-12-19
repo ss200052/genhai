@@ -15,7 +15,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { FiberState, type Context } from '@ss200052/cordis'
 import {
-  boot, getDshRuntimeVersion,
+  boot, getGenhaiRuntimeVersion,
   readProfilePatches,
   createRuntimeResolution,
   initProfile,
@@ -31,7 +31,7 @@ import {
   type RuntimeResolution,
 } from '@ss200052/genhai-app-boot'
 import { PROFILE_TEMPLATES } from '@ss200052/genhai-official-bundles'
-import { resolveDshHome } from '@ss200052/genhai-home-paths'
+import { resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 import { installProxyFromEnvironment } from '@ss200052/genhai-http-proxy'
 import { GENHAI_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import { provideCmdline, type AppReady } from '@ss200052/genhai-cmdline'
@@ -70,7 +70,7 @@ function createAppReady(): { service: AppReady; commit(): void } {
  * @returns the absolute patch-file path.
  */
 export function homePatchPath(): string {
-  return join(resolveDshHome(), PROFILE_PATCH_FILENAME)
+  return join(resolveGenhaiHome(), PROFILE_PATCH_FILENAME)
 }
 
 /** Absolute path of this genhai installation's package.json (both anchors: src/ and lib/ sit one level under apps/cli). */
@@ -107,7 +107,7 @@ export const PROFILE_ROOT_FILENAME = 'cordis.yml'
 export function initializeProfileFromDefault(
   name: string,
   fromDefaultProfile: string,
-  home: string = resolveDshHome(),
+  home: string = resolveGenhaiHome(),
 ): void {
   const dir = resolveProfileDir(name, home)
   const template = Object.hasOwn(PROFILE_TEMPLATES, fromDefaultProfile)
@@ -324,12 +324,12 @@ export async function runProfile(options: RunProfileOptions): Promise<{ ctx: Con
 
     const rootConfig = join(composed.profile.dir, PROFILE_ROOT_FILENAME)
     const profileContext: ProfileContext = {
-      name: options.profile, runtimeVersion: getDshRuntimeVersion(),
+      name: options.profile, runtimeVersion: getGenhaiRuntimeVersion(),
       ...(options.packageManager === undefined ? {} : { packageManager: options.packageManager }),
       dir: composed.profile.dir, patchPath: composed.profile.patchPath,
       installAnchor: options.resolvedProfile?.installAnchor ?? INSTALL_ANCHOR,
       startedBundles: composed.profile.layers.map(layer => layer.packageName),
-      cwd: process.cwd(), home: resolveDshHome(),
+      cwd: process.cwd(), home: resolveGenhaiHome(),
       overlayPaths: composed.overlayPaths,
       telemetryDisabledEnv: process.env.GENHAI_TELEMETRY_DISABLED, telemetryModeEnv: process.env.GENHAI_TELEMETRY_MODE,
     }

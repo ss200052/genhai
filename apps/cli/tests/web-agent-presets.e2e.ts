@@ -1114,20 +1114,20 @@ describe('the standard preset documentation skill', () => {
     const agentsHome = join(root, 'agents-home')
     const workspace = join(root, 'workspace')
     const projectAgents = join(root, 'project-agents')
-    const projectDsh = join(root, 'project-genhai')
+    const projectGenhai = join(root, 'project-genhai')
     vi.stubEnv('GENHAI_HOME', home)
     vi.stubEnv('GENHAI_AGENTS_HOME', agentsHome)
     vi.stubEnv('GENHAI_BUNDLED_SKILL_DIR', join(root, 'bundled-skills'))
     let priorityCtx: Context | undefined
     try {
       await mkdir(workspace)
-      for (const project of [projectAgents, projectDsh]) await mkdir(join(project, '.git'), { recursive: true })
+      for (const project of [projectAgents, projectGenhai]) await mkdir(join(project, '.git'), { recursive: true })
       for (const [directory, description] of [
         [join(home, 'skills'), 'User GENHAI skill'],
         [join(agentsHome, 'skills'), 'User agents skill'],
         [join(projectAgents, '.agents/skills'), 'Project agents skill'],
-        [join(projectDsh, '.agents/skills'), 'Lower priority project skill'],
-        [join(projectDsh, '.genhai/skills'), 'Project GENHAI skill'],
+        [join(projectGenhai, '.agents/skills'), 'Lower priority project skill'],
+        [join(projectGenhai, '.genhai/skills'), 'Project GENHAI skill'],
       ] as const) {
         const skill = join(directory, 'genhai-doc')
         await mkdir(skill, { recursive: true })
@@ -1142,7 +1142,7 @@ describe('the standard preset documentation skill', () => {
       for (const [cwd, path] of [
         [workspace, join(REPO_ROOT, 'packages/preset/agent-preset/skills/genhai-doc/SKILL.md')],
         [projectAgents, join(projectAgents, '.agents/skills/genhai-doc/SKILL.md')],
-        [projectDsh, join(projectDsh, '.genhai/skills/genhai-doc/SKILL.md')],
+        [projectGenhai, join(projectGenhai, '.genhai/skills/genhai-doc/SKILL.md')],
       ] as const) {
         const skills = await testCtx.skills.list({ cwd, scope: handle.agent })
         expect(skills.filter(skill => skill.name === 'genhai-doc')).toHaveLength(1)

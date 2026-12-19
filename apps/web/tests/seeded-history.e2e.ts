@@ -630,7 +630,7 @@ describe('web e2e: seeded history renders through cold resume', () => {
 
   it.skipIf(MODE === 'record')('reports full feedback correlation ids in an expandable two-line row', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-seeded-feedback-row'))
-    const previousDshHome = process.env.GENHAI_HOME
+    const previousGenhaiHome = process.env.GENHAI_HOME
     process.env.GENHAI_HOME = scaffold.harnessHome
     try {
       const input = page.locator('[data-composer-input]').first()
@@ -664,8 +664,8 @@ describe('web e2e: seeded history renders through cold resume', () => {
         .split(userId).join('{{userId}}')
       await compareOrRefreshGolden(FEEDBACK_ROW_EXPECTED, snapshot, MODE)
     } finally {
-      if (previousDshHome === undefined) delete process.env.GENHAI_HOME
-      else process.env.GENHAI_HOME = previousDshHome
+      if (previousGenhaiHome === undefined) delete process.env.GENHAI_HOME
+      else process.env.GENHAI_HOME = previousGenhaiHome
     }
   }, 60_000)
 

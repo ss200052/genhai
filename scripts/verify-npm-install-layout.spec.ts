@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { resolveNpmPackageLock, type NpmPackageLock, type RegistryIndex } from './benchmark-npm-resolution.ts'
 import {
-  assertDualDshInstallLayout,
+  assertDualGenhaiInstallLayout,
   assertRequiredPeerDeclared,
   assertResolutionWorkBudget,
   assertSingleExternalInstallation,
-  buildDualDshRegistry,
+  buildDualGenhaiRegistry,
   MAX_RESOLUTION_WORK_UNITS,
   withNewerExternalRelease,
 } from './verify-npm-install-layout.ts'
@@ -60,7 +60,7 @@ describe('npm install layout verifier', () => {
       }]])],
     ])
 
-    const dual = buildDualDshRegistry(index, '0.1.1-rc.2')
+    const dual = buildDualGenhaiRegistry(index, '0.1.1-rc.2')
 
     expect([...dual.get('@ss200052/genhai')?.keys() ?? []]).toEqual(['0.1.0', '0.2.0'])
     expect(dual.get('@ss200052/genhai')?.get('0.1.0')).toMatchObject({
@@ -76,9 +76,9 @@ describe('npm install layout verifier', () => {
   })
 
   it('accepts isolated GENHAI releases with one shared Cordis installation', () => {
-    expect(assertDualDshInstallLayout(validLayout())).toEqual({
+    expect(assertDualGenhaiInstallLayout(validLayout())).toEqual({
       genhaiPackagesPerVersion: 3,
-      checkedDshEdges: 4,
+      checkedGenhaiEdges: 4,
     })
   })
 
@@ -90,7 +90,7 @@ describe('npm install layout verifier', () => {
   ])('rejects browser runtime %s installed at %s in the GENHAI-only consumer', (name, path) => {
     const layout = validLayout()
     const packages = { ...layout.packages, [path]: { version: '18.3.1' } }
-    expect(() => assertDualDshInstallLayout({ ...layout, packages })).toThrow(
+    expect(() => assertDualGenhaiInstallLayout({ ...layout, packages })).toThrow(
       `${path}: ${name} is a browser build input`,
     )
   })
@@ -100,7 +100,7 @@ describe('npm install layout verifier', () => {
     const packages = { ...layout.packages }
     Reflect.deleteProperty(packages, 'node_modules/genhai-previous/node_modules/@ss200052/genhai-leaf')
 
-    expect(() => assertDualDshInstallLayout({ ...layout, packages })).toThrow(
+    expect(() => assertDualGenhaiInstallLayout({ ...layout, packages })).toThrow(
       'node_modules/genhai-previous/node_modules/@ss200052/genhai-child: dependencies '
       + '@ss200052/genhai-leaf resolves to node_modules/@ss200052/genhai-leaf@0.2.0, expected 0.1.0',
     )
@@ -113,7 +113,7 @@ describe('npm install layout verifier', () => {
       'node_modules/genhai-previous/node_modules/@ss200052/cordis': { version: '4.0.1' },
     }
 
-    expect(() => assertDualDshInstallLayout({ ...layout, packages })).toThrow(
+    expect(() => assertDualGenhaiInstallLayout({ ...layout, packages })).toThrow(
       'expected one shared @ss200052/cordis',
     )
   })
@@ -264,12 +264,12 @@ describe('resolution work budget', () => {
     [377, 3740, 1_409_980],
     [377, 3744, 1_411_488],
   ])('accepts the measured dual-release graph with %i packages and %i edges', (packages, edges, units) => {
-    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: packages, checkedDshEdges: edges }))
+    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: packages, checkedGenhaiEdges: edges }))
       .toBe(units)
   })
 
   it('accepts the measured Office install graph', () => {
-    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: 317, checkedDshEdges: 2800 }))
+    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: 317, checkedGenhaiEdges: 2800 }))
       .toBe(887_600)
   })
 
@@ -278,18 +278,18 @@ describe('resolution work budget', () => {
     const edgesAtBudget = Math.floor(MAX_RESOLUTION_WORK_UNITS / packages)
 
     expect(packages * edgesAtBudget).toBe(MAX_RESOLUTION_WORK_UNITS)
-    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: packages, checkedDshEdges: edgesAtBudget }))
+    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: packages, checkedGenhaiEdges: edgesAtBudget }))
       .toBe(MAX_RESOLUTION_WORK_UNITS)
     expect(() => assertResolutionWorkBudget({
       genhaiPackagesPerVersion: packages,
-      checkedDshEdges: edgesAtBudget + 1,
+      checkedGenhaiEdges: edgesAtBudget + 1,
     })).toThrow(`= ${String(MAX_RESOLUTION_WORK_UNITS + packages)} unit(s), budget ${String(MAX_RESOLUTION_WORK_UNITS)} unit(s)`)
   })
 
   it('accepts the headroom and rejects a runaway graph with its own measured counts', () => {
-    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: 400, checkedDshEdges: 4400 }))
+    expect(assertResolutionWorkBudget({ genhaiPackagesPerVersion: 400, checkedGenhaiEdges: 4400 }))
       .toBe(1_760_000)
-    expect(() => assertResolutionWorkBudget({ genhaiPackagesPerVersion: 420, checkedDshEdges: 4300 }))
+    expect(() => assertResolutionWorkBudget({ genhaiPackagesPerVersion: 420, checkedGenhaiEdges: 4300 }))
       .toThrow(`420 package(s) per release x 4300 internal edge(s) = 1806000 unit(s), budget ${String(MAX_RESOLUTION_WORK_UNITS)} unit(s)`)
   })
 })

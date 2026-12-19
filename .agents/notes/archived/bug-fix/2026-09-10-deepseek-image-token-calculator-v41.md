@@ -1,4 +1,4 @@
-# Agent Note: ss200052 image-token estimator on the v41 calculator
+# Agent Note: DeepSeek image-token estimator on the v41 calculator
 
 Status: implemented
 Archived: 2026-09-30

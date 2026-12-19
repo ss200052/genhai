@@ -22,7 +22,7 @@ async function readDisplay(files: PackageFiles, manifest: Manifest, inlineBytes 
 
 describe('parseSources', () => {
   it('reads package names and repository URLs, ignoring comments, blanks, and repeats', () => {
-    expect(parseSources('# market\n\n@scope/genhai-a\ndsh-b\nhttps://github.com/o/r.git\nhttps://github.com/o/r/\ndsh-b\nhttps://gitlab.example.com/g/sub/r\n')).toEqual([
+    expect(parseSources('# market\n\n@scope/genhai-a\ngenhai-b\nhttps://github.com/o/r.git\nhttps://github.com/o/r/\ngenhai-b\nhttps://gitlab.example.com/g/sub/r\n')).toEqual([
       { kind: 'npm', line: '@scope/genhai-a', name: '@scope/genhai-a' },
       { kind: 'npm', line: 'genhai-b', name: 'genhai-b' },
       { kind: 'git', line: 'https://github.com/o/r.git', url: 'https://github.com/o/r' },

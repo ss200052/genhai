@@ -57,14 +57,14 @@ export function publishedDocuments(): ReadonlySet<string> {
  * Replace a package's `docs` directory with the documentation a reader needs.
  *
  * The copy follows the working tree, so a tarball publishes the `docs/` contents
- * the checkout holds rather than the committed tree. {@link stagePublishedDshDocs} runs it
+ * the checkout holds rather than the committed tree. {@link stagePublishedGenhaiDocs} runs it
  * once per complete build.
  * @param source - Documentation root to copy; defaults to the repository `docs`.
  * @param destination - Package directory to replace; defaults to `apps/cli/docs`.
  * @param published - Source-relative Markdown paths to keep; defaults to the website manifest.
  * @returns Resolves after the destination holds the filtered copy.
  */
-export async function stageDshDocs(
+export async function stageGenhaiDocs(
   source: string = DOCS_DIRECTORY,
   destination: string = STAGED_DOCS_DIRECTORY,
   published: ReadonlySet<string> = publishedDocuments(),
@@ -183,8 +183,8 @@ function isUpgradeGuide(path: string): boolean {
  * @param destination - Package directory to replace; defaults to `apps/cli/docs`.
  * @returns Resolves after the destination holds the current subset.
  */
-export async function stagePublishedDshDocs(destination: string = STAGED_DOCS_DIRECTORY): Promise<void> {
-  await stageDshDocs(DOCS_DIRECTORY, destination)
+export async function stagePublishedGenhaiDocs(destination: string = STAGED_DOCS_DIRECTORY): Promise<void> {
+  await stageGenhaiDocs(DOCS_DIRECTORY, destination)
 }
 
-if (import.meta.main) await stagePublishedDshDocs()
+if (import.meta.main) await stagePublishedGenhaiDocs()

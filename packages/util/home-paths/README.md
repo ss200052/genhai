@@ -29,9 +29,9 @@ Use these helpers wherever a package must agree with the rest of the harness abo
 ### Resolving the home
 
 ```ts
-import { resolveDshHome, genhaiHomePath, genhaiCachePath } from '@ss200052/genhai-home-paths'
+import { resolveGenhaiHome, genhaiHomePath, genhaiCachePath } from '@ss200052/genhai-home-paths'
 
-const home = resolveDshHome()                // configured path, else $GENHAI_HOME, else ~/.genhai
+const home = resolveGenhaiHome()                // configured path, else $GENHAI_HOME, else ~/.genhai
 const settings = genhaiHomePath('settings')     // join one child onto the resolved home
 const cache = genhaiCachePath('models')         // $GENHAI_HOME/cache/models, default ~/.genhai/cache/models
 ```
@@ -63,7 +63,7 @@ const agents = resolveAgentsHome()   // configured path, else $GENHAI_AGENTS_HOM
 agentsHomeDisplay(agents)            // ~/.agents, or $GENHAI_AGENTS_HOME for any configured root
 ```
 
-`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveDshHome`. The root is deliberately outside `$GENHAI_HOME` because other agent tools share it; `genhai-agent-instructions` reads its user-global `AGENTS.md`, and `genhai-skill-filesystem` scans its `skills/` directory.
+`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveGenhaiHome`. The root is deliberately outside `$GENHAI_HOME` because other agent tools share it; `genhai-agent-instructions` reads its user-global `AGENTS.md`, and `genhai-skill-filesystem` scans its `skills/` directory.
 
 ### Displaying a home
 
@@ -95,7 +95,7 @@ The package is built on one principle: harness user data lives under one root, a
 
 ### Resolution rules
 
-`resolveDshHome` reads the explicit override, then `$GENHAI_HOME`, then falls back to the operating-system home joined with `.genhai`. `resolveAgentsHome` reads the same three levels for `$GENHAI_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `genhaiHomePath` and `genhaiPath` join child segments with Node's platform path rules. `genhaiHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
+`resolveGenhaiHome` reads the explicit override, then `$GENHAI_HOME`, then falls back to the operating-system home joined with `.genhai`. `resolveAgentsHome` reads the same three levels for `$GENHAI_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `genhaiHomePath` and `genhaiPath` join child segments with Node's platform path rules. `genhaiHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
 
 ### Canonicalization mechanics
 

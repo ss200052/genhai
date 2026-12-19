@@ -24,7 +24,7 @@ const SHARED_EXTERNAL_PACKAGE = 'zod'
 
 /**
  * Resolution work accepted from the dual-release graph, in
- * `genhaiPackagesPerVersion * checkedDshEdges` units.
+ * `genhaiPackagesPerVersion * checkedGenhaiEdges` units.
  *
  * npm's hoisted placement re-checks every internal edge against the incoming
  * edges of its peer target (`canPlacePeers` calls `checkCanPlaceNoCurrent`,
@@ -73,10 +73,10 @@ interface MutableRegistryManifest {
 /** Summary of a verified two-release npm layout. */
 export interface GenhaiInstallLayoutSummary {
   readonly genhaiPackagesPerVersion: number
-  readonly checkedDshEdges: number
+  readonly checkedGenhaiEdges: number
 }
 
-function isDshPackage(name: string): boolean {
+function isGenhaiPackage(name: string): boolean {
   return name === GENHAI_PACKAGE || name.startsWith(`${GENHAI_PACKAGE}-`)
 }
 
@@ -87,7 +87,7 @@ function cloneForVersion(manifest: object, version: string): MutableRegistryMani
     const dependencies = cloned[field]
     if (dependencies === undefined) continue
     for (const name of Object.keys(dependencies)) {
-      if (isDshPackage(name)) dependencies[name] = `^${version}`
+      if (isGenhaiPackage(name)) dependencies[name] = `^${version}`
     }
   }
   return cloned
@@ -99,11 +99,11 @@ function cloneForVersion(manifest: object, version: string): MutableRegistryMani
  * @param sourceVersion - Workspace version copied into each synthetic release.
  * @returns Registry metadata containing both synthetic GENHAI releases and unchanged external packages.
  */
-export function buildDualDshRegistry(index: RegistryIndex, sourceVersion: string): RegistryIndex {
+export function buildDualGenhaiRegistry(index: RegistryIndex, sourceVersion: string): RegistryIndex {
   const output = new Map(index)
   let genhaiPackages = 0
   for (const [name, versions] of index) {
-    if (!isDshPackage(name)) {
+    if (!isGenhaiPackage(name)) {
       output.set(name, versions)
       continue
     }
@@ -155,7 +155,7 @@ function setDifference(left: ReadonlySet<string>, right: ReadonlySet<string>): s
  * @param packageLock - Metadata-only package lock produced by npm.
  * @returns Counts for the verified GENHAI packages and dependency edges.
  */
-export function assertDualDshInstallLayout(packageLock: NpmPackageLock): GenhaiInstallLayoutSummary {
+export function assertDualGenhaiInstallLayout(packageLock: NpmPackageLock): GenhaiInstallLayoutSummary {
   const [nestedVersion, rootVersion] = SYNTHETIC_GENHAI_VERSIONS
   const errors: string[] = []
   const namesByVersion = new Map<string, Set<string>>([
@@ -163,14 +163,14 @@ export function assertDualDshInstallLayout(packageLock: NpmPackageLock): GenhaiI
     [rootVersion, new Set()],
   ])
   const installed = Object.entries(packageLock.packages)
-  let checkedDshEdges = 0
+  let checkedGenhaiEdges = 0
 
   for (const [path, manifest] of installed) {
     const name = packageNameAtPath(path, manifest)
     if (name === 'react' || name === 'react-dom') {
       errors.push(`${path}: ${name} is a browser build input, not a dependency of the synthetic GENHAI-only consumer`)
     }
-    if (name === undefined || !isDshPackage(name)) continue
+    if (name === undefined || !isGenhaiPackage(name)) continue
     const version = manifest.version
     if (version !== nestedVersion && version !== rootVersion) {
       errors.push(`${path}: expected GENHAI version ${nestedVersion} or ${rootVersion}, got ${String(version)}`)
@@ -188,7 +188,7 @@ export function assertDualDshInstallLayout(packageLock: NpmPackageLock): GenhaiI
 
     for (const field of DEPENDENCY_FIELDS) {
       for (const dependency of Object.keys(manifest[field] ?? {})) {
-        if (!isDshPackage(dependency)) continue
+        if (!isGenhaiPackage(dependency)) continue
         const targetPath = resolvePackagePath(packageLock.packages, path, dependency)
         const optionalPeer = field === 'peerDependencies'
           && manifest.peerDependenciesMeta?.[dependency]?.optional === true
@@ -197,7 +197,7 @@ export function assertDualDshInstallLayout(packageLock: NpmPackageLock): GenhaiI
           errors.push(`${path}: ${field} ${dependency} does not resolve`)
           continue
         }
-        checkedDshEdges++
+        checkedGenhaiEdges++
         const targetVersion = packageLock.packages[targetPath]?.version
         if (targetVersion !== version) {
           errors.push(
@@ -224,21 +224,21 @@ export function assertDualDshInstallLayout(packageLock: NpmPackageLock): GenhaiI
   }
 
   if (errors.length > 0) throw new Error(`invalid npm install layout:\n${errors.map(error => `  - ${error}`).join('\n')}`)
-  return { genhaiPackagesPerVersion: rootNames.size, checkedDshEdges }
+  return { genhaiPackagesPerVersion: rootNames.size, checkedGenhaiEdges }
 }
 
 /**
  * Reject a verified dual-release graph that exceeds the resolution work budget.
- * @param summary - Counts returned by {@link assertDualDshInstallLayout}.
+ * @param summary - Counts returned by {@link assertDualGenhaiInstallLayout}.
  * @returns The verified resolution work units.
  */
 export function assertResolutionWorkBudget(summary: GenhaiInstallLayoutSummary): number {
-  const units = summary.genhaiPackagesPerVersion * summary.checkedDshEdges
+  const units = summary.genhaiPackagesPerVersion * summary.checkedGenhaiEdges
   if (units > MAX_RESOLUTION_WORK_UNITS) {
     throw new Error(
       'dual-release graph exceeds the resolution work budget: '
       + `${String(summary.genhaiPackagesPerVersion)} package(s) per release x `
-      + `${String(summary.checkedDshEdges)} internal edge(s) = ${String(units)} unit(s), `
+      + `${String(summary.checkedGenhaiEdges)} internal edge(s) = ${String(units)} unit(s), `
       + `budget ${String(MAX_RESOLUTION_WORK_UNITS)} unit(s)\n`
       + '  npm re-checks every internal edge against the incoming edges of its peer target, so the resolution\n'
       + '  cost grows with this product. Measure the new cost and raise MAX_RESOLUTION_WORK_UNITS in\n'
@@ -291,7 +291,7 @@ function requiresPeer(manifest: PeerDeclarations | undefined, name: string): boo
 export function assertRequiredPeerDeclared(index: RegistryIndex, name: string): void {
   const undeclared: string[] = []
   for (const [genhaiName, versions] of index) {
-    if (!isDshPackage(genhaiName)) continue
+    if (!isGenhaiPackage(genhaiName)) continue
     for (const manifest of versions.values()) {
       if (manifest.dependencies?.[name] !== undefined) continue
       for (const [dependency, range] of Object.entries({ ...manifest.optionalDependencies, ...manifest.dependencies })) {
@@ -353,18 +353,18 @@ async function main(): Promise<void> {
     'npm resolution hang guard',
   )
   assertSingleExternalInstallation(shared.packageLock, SHARED_EXTERNAL_PACKAGE)
-  const index = buildDualDshRegistry(release, version)
+  const index = buildDualGenhaiRegistry(release, version)
   const [nestedVersion, rootVersion] = SYNTHETIC_GENHAI_VERSIONS
   const result = await resolveNpmPackageLock(index, {
     [GENHAI_PACKAGE]: rootVersion,
     [NESTED_GENHAI_ALIAS]: `npm:${GENHAI_PACKAGE}@${nestedVersion}`,
   }, NPM_HANG_GUARD_MS, 'npm resolution hang guard')
   if (result.archiveRequests !== 0) throw new Error(`npm requested ${String(result.archiveRequests)} package archive(s)`)
-  const summary = assertDualDshInstallLayout(result.packageLock)
+  const summary = assertDualGenhaiInstallLayout(result.packageLock)
   const units = assertResolutionWorkBudget(summary)
   console.log(
     `verify-npm-install-layout: ${String(summary.genhaiPackagesPerVersion)} GENHAI package(s) per release and `
-    + `${String(summary.checkedDshEdges)} internal edge(s) verified in ${(result.durationMs / 1000).toFixed(2)} s; `
+    + `${String(summary.checkedGenhaiEdges)} internal edge(s) verified in ${(result.durationMs / 1000).toFixed(2)} s; `
     + `${String(units)} of ${String(MAX_RESOLUTION_WORK_UNITS)} budgeted resolution work unit(s); `
     + `both releases share one Cordis installation; one release installs ${SHARED_EXTERNAL_PACKAGE} once beside a `
     + `newer registry release; ${String(result.unknownPackages.length)} unavailable optional package name(s) `

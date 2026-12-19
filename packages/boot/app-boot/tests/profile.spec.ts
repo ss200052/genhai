@@ -15,7 +15,7 @@ import { afterAll, describe, expect, it, onTestFinished, vi } from 'vitest'
 import {
   composeEntries,
   createRuntimeResolution,
-  getDshRuntimeVersion,
+  getGenhaiRuntimeVersion,
   initProfile,
   loadProfile,
   loadProfileDirectory,
@@ -587,9 +587,9 @@ describe('loadProfile', () => {
     const denied = loadProfileDirectory('genhai', dir, anchor)
     expect(denied.layers.map(layer => layer.packageName)).toEqual(['kept'])
     expect(denied.skippedBundles).toEqual([{ packageName: 'guarded', reason: expect.stringContaining(
-      `Error: Plugin guarded@0.0.0 is incompatible with genhai ${getDshRuntimeVersion()}`,
+      `Error: Plugin guarded@0.0.0 is incompatible with genhai ${getGenhaiRuntimeVersion()}`,
     ) as string }])
-    writeFileSync(join(dir, PROFILE_COMPATIBILITY_FILENAME), JSON.stringify({ 'guarded@0.0.0': [getDshRuntimeVersion()] }))
+    writeFileSync(join(dir, PROFILE_COMPATIBILITY_FILENAME), JSON.stringify({ 'guarded@0.0.0': [getGenhaiRuntimeVersion()] }))
     expect(loadProfileDirectory('genhai', dir, anchor).layers.map(layer => layer.packageName)).toEqual(['guarded', 'kept'])
   })
 

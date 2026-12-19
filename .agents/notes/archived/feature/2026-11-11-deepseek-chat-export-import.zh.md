@@ -1,4 +1,4 @@
-# Agent Note: 导入 ss200052 官网会话导出
+# Agent Note: 导入 DeepSeek 官网会话导出
 
 Status: implemented
 Archived: 2026-12-13
@@ -7,33 +7,33 @@ Archived: 2026-12-13
 
 ## Problem
 
-ss200052 官网（chat.deepseek.com）的“导出全部会话”产物是一个 `deepseek_data-*.zip`。用户希望把这些历史会话带进 GENHAI 继续使用：在 Web GUI 里浏览原有的提问、思考与回答，并在任意一条会话上接着对话，模型能看到原有的上下文。没有导入功能时，GENHAI 只能从空白会话开始。
+DeepSeek 官网（chat.deepseek.com）的“导出全部会话”产物是一个 `deepseek_data-*.zip`。用户希望把这些历史会话带进 DSH 继续使用：在 Web GUI 里浏览原有的提问、思考与回答，并在任意一条会话上接着对话，模型能看到原有的上下文。没有导入功能时，DSH 只能从空白会话开始。
 
-导出格式（`export_format_version: 3`）与 GENHAI Session 有四点结构差异，导入必须逐一处理：
+导出格式（`export_format_version: 3`）与 DSH Session 有四点结构差异，导入必须逐一处理：
 
-- 每个官网会话的 `messages` 是一棵靠 `parent_id` 连接的消息树（重新生成、编辑提问都会产生分叉）；GENHAI Session 是线性的追加日志。
+- 每个官网会话的 `messages` 是一棵靠 `parent_id` 连接的消息树（重新生成、编辑提问都会产生分叉）；DSH Session 是线性的追加日志。
 - 消息 `id` 只在会话内自增，跨会话不可比较；`inserted_at` 在同一会话内也不单调（assistant 常比配对的 user 早几毫秒）。
-- 一条 assistant 消息的 `fragments` 交错记录思考、联网搜索、打开网页、正文等块；GENHAI 用 step 内的 `assistant/message` 加 `tool/call` / `tool/result` 表达同样的过程。
+- 一条 assistant 消息的 `fragments` 交错记录思考、联网搜索、打开网页、正文等块；DSH 用 step 内的 `assistant/message` 加 `tool/call` / `tool/result` 表达同样的过程。
 - 产物还包含模板回答、失败状态、加密的链接正文、提示条等**不能**进入模型上下文的内容。
 
 一个导出可能包含上千个会话和数百兆字节的图片；用户只需要最近的会话，并放进自己选择的工作区，而且 Host 在导入期间必须保持响应。
 
 ## Decision
 
-包 [`@ss200052/genhai-deepseek-chat-import`](../../../../packages/account/deepseek-chat-import/README.zh.md) 同时提供 Host 与 Client 两个编译面：
+包 [`@deepseek-ai/dsh-deepseek-chat-import`](../../../../packages/account/deepseek-chat-import/README.zh.md) 同时提供 Host 与 Client 两个编译面：
 
-- Host 面：一个 `TypertRemoteService`，在 `ctx.connection.fetch` 上注册精确上传路由 `POST /api/deepseek-chat-import/archive?workspaceId=…`，并提供 `@Remote limits()` 方法。路由把上传的 ZIP 暂存到暂存目录中一个没有文件名的文件，把最近的会话逐个写成所选工作区中的持久化 GENHAI Session，并以流式方式报告进度。
-- Client 面：在通用设置的“数据管理”分组中放一行“导入 ss200052 会话”。点击其操作后弹出对话框，包含文件区域（接收拖入的压缩包，或打开浏览器原生文件输入，`accept=.zip`）和工作区字段（渲染 ui-workspace 的 `workspace.picker` Factory）；浏览器上传文件，显示上传与导入进度以及结果。
+- Host 面：一个 `TypertRemoteService`，在 `ctx.connection.fetch` 上注册精确上传路由 `POST /api/deepseek-chat-import/archive?workspaceId=…`，并提供 `@Remote limits()` 方法。路由把上传的 ZIP 暂存到暂存目录中一个没有文件名的文件，把最近的会话逐个写成所选工作区中的持久化 DSH Session，并以流式方式报告进度。
+- Client 面：在通用设置的“数据管理”分组中放一行“导入 DeepSeek 会话”。点击其操作后弹出对话框，包含文件区域（接收拖入的压缩包，或打开浏览器原生文件输入，`accept=.zip`）和工作区字段（渲染 ui-workspace 的 `workspace.picker` Factory）；浏览器上传文件，显示上传与导入进度以及结果。
 
 该行是 order 为 92 的 `settings.general.group.data.item` 贡献，位于该分组的 Session Log 上传行（90）之后。不在 ui-settings-general 里写死这一行，因为那样设置外壳要直接调用导入插件的 Remote 命名空间，把业务逻辑放进了外壳。工作区字段复用新建会话的工作区菜单，即 `workspace.picker` Factory：列出已有工作区，并提供“添加工作区…”，通过 `workspace.picker.directoryFlow` 洞运行已组合的目录选择器。
 
-Web 组合挂载该能力：`genhai-web-app` 在每个 Web 和桌面端 profile 中插入 `deepseek-chat-import` 行，包本身不声明 bundle patch。包名列入 `RETIRED_BUNDLES`，因此曾把它选为可选 bundle 的 profile 在加载时去掉该选项；profile 用 `disabled: true` 覆盖项关闭这一行。
+Web 组合挂载该能力：`dsh-web-app` 在每个 Web 和桌面端 profile 中插入 `deepseek-chat-import` 行，包本身不声明 bundle patch。包名列入 `RETIRED_BUNDLES`，因此曾把它选为可选 bundle 的 profile 在加载时去掉该选项；profile 用 `disabled: true` 覆盖项关闭这一行。
 
 ### 用户流程
 
-1. 用户打开“设置 → 通用设置”，在“数据管理”下点击“导入 ss200052 会话”一行的“导入”。只有 owner 看得到这一行。
-2. 对话框需要 ss200052 官网导出的 ZIP 文件（`deepseek_data-*.zip`，拖入文件区域或经它选择）以及接收会话的工作区。文件名不以 `.zip` 结尾、浏览器也未报告为 ZIP 压缩包的文件会被直接拒绝，不上传。工作区字段预选当前会话所在的工作区；“添加工作区…”通过目录选择器添加新目录。
-3. 导入时，浏览器先调用 `limits()`；大于 `maxUploadBytes` 的文件在上传前就被拒绝。服务页面随后显示上传百分比、Host 读取压缩包时的不确定进度，以及写入会话时的“正在导入 n/K”。Host 跑在页面之外执行上下文中的页面经 `__GENHAI_TRANSPORT__.fetch` 携带压缩包，该载体不报告字节进度，因此对话框从读取阶段开始。关闭对话框会中止请求。
+1. 用户打开“设置 → 通用设置”，在“数据管理”下点击“导入 DeepSeek 会话”一行的“导入”。只有 owner 看得到这一行。
+2. 对话框需要 DeepSeek 官网导出的 ZIP 文件（`deepseek_data-*.zip`，拖入文件区域或经它选择）以及接收会话的工作区。文件名不以 `.zip` 结尾、浏览器也未报告为 ZIP 压缩包的文件会被直接拒绝，不上传。工作区字段预选当前会话所在的工作区；“添加工作区…”通过目录选择器添加新目录。
+3. 导入时，浏览器先调用 `limits()`；大于 `maxUploadBytes` 的文件在上传前就被拒绝。服务页面随后显示上传百分比、Host 读取压缩包时的不确定进度，以及写入会话时的“正在导入 n/K”。Host 跑在页面之外执行上下文中的页面经 `__DSH_TRANSPORT__.fetch` 携带压缩包，该载体不报告字节进度，因此对话框从读取阶段开始。关闭对话框会中止请求。
 4. 成功后对话框以单数或复数形式显示导入了多少个会话、导入到哪个工作区、多少个会话超出上限、多少个会话无法导入。
 5. 失败时对话框显示该失败原因的本地化说明，或意外错误的信息。
 6. 无论导入以何种方式结束，浏览器都会刷新会话列表，使失败或取消之前已写入的会话出现在列表中。
@@ -67,7 +67,7 @@ interface Config {
   maxSessions: number
   /** Largest export archive, in bytes, one upload may carry; default 5 GiB. */
   maxUploadBytes: number
-  /** Directory an archive is staged in while it is imported; default `genhai-deepseek-chat-import` in the system temporary directory. */
+  /** Directory an archive is staged in while it is imported; default `dsh-deepseek-chat-import` in the system temporary directory. */
   stagingDirectory: string
   /** Largest declared uncompressed size, in bytes, of one archive entry; default 256 MiB. */
   maxEntryBytes: number
@@ -86,11 +86,11 @@ interface Config {
 
 ### 账号导入
 
-对话框有第二个来源“从账号导入”：由 Host 从已登录的 ss200052 账号取得导出，浏览器不再上传。服务端在 Harness API 上提供两个请求：`GET /api/v0/chat_history/export`（发起导出）和 `GET /api/v0/chat_history/download`（读取最近一次导出任务，完成后带有 ZIP 的签名链接）。这个 ZIP 就是 `export_format_version` 3 的官网导出，因此账号来源在上传开始的地方结束：它产出压缩包字节，原样调用 `importDeepseekChatExport`。没有哪段对话是通过单独的 API 读取的。
+对话框有第二个来源“从账号导入”：由 Host 从已登录的 DeepSeek 账号取得导出，浏览器不再上传。服务端在 Harness API 上提供两个请求：`GET /api/v0/chat_history/export`（发起导出）和 `GET /api/v0/chat_history/download`（读取最近一次导出任务，完成后带有 ZIP 的签名链接）。这个 ZIP 就是 `export_format_version` 3 的官网导出，因此账号来源在上传开始的地方结束：它产出压缩包字节，原样调用 `importDeepseekChatExport`。没有哪段对话是通过单独的 API 读取的。
 
 `POST /api/deepseek-chat-import/account` 接收 JSON 形式的 `{ workspaceId, client }`，应答与上传相同的 NDJSON 流，前面多出 `{ type: 'export', state }` 和 `{ type: 'download', received, total }` 行。它与上传路由共用导入槽位。Host 每次导入都请求一次新的导出，由服务端决定：服务端因为已有不久前的导出而拒绝时，以那一次导出作答，结果随之带有 `reusedExportAt`，对话框据此说明这次导入反映的是哪个时刻。Host 不保存导出状态，因此关闭对话框即结束等待，下一次导入重新询问。
 
-这两个请求放在 `genhai-deepseek-account` 中，由仅供 Host 使用的方法 `openChatHistoryExport()` 提供，写法与已经使用 `harnessOrigin` 的通知请求相同。该方法返回的两个请求绑定调用时保存的授权，因此等待服务端的导入不会中途换到期间登录的另一个账号。账号服务因此保管 token、发送客户端身份请求头、删除被拒绝的授权，本包只拿到解释后的结果。代价是导出的路径、业务码和任务状态成为账号包的知识。备选做法是本包经 `ctx.deepseekAuth` 自己请求 Harness API；它需要账号服务对 `harnessOrigin` 放出 token，而现在只对 `inferenceOrigin` 放出，留到以后重构账号请求时再做。
+这两个请求放在 `dsh-deepseek-account` 中，由仅供 Host 使用的方法 `openChatHistoryExport()` 提供，写法与已经使用 `harnessOrigin` 的通知请求相同。该方法返回的两个请求绑定调用时保存的授权，因此等待服务端的导入不会中途换到期间登录的另一个账号。账号服务因此保管 token、发送客户端身份请求头、删除被拒绝的授权，本包只拿到解释后的结果。代价是导出的路径、业务码和任务状态成为账号包的知识。备选做法是本包经 `ctx.deepseekAuth` 自己请求 Harness API；它需要账号服务对 `harnessOrigin` 放出 token，而现在只对 `inferenceOrigin` 放出，留到以后重构账号请求时再做。
 
 浏览器读取 `limits().account` 得知 Host 是否有账号服务，并读取账号设置插件的可选服务 `accountUi`、`accountSignIn` 和 `remote.account`，分别取得登录状态、登录操作和账号卡片上的名称与头像。Host 服务或账号界面不存在时，对话框只保留上传一种来源。浏览器在用户点击该行的“导入”时调用 `limits()`，拿到应答后才显示对话框，因此对话框出现时来源已经确定，渲染通用设置不会向 Host 发请求。同一个应答带有 `maxSessions`，对话框在提示里写出它；问不到 Host 时，提示里不出现上限。
 
@@ -118,7 +118,7 @@ interface Config {
 
 ### 消息链到 Session 事件（`convertConversation`）
 
-链上的消息按“每个 USER 消息开一个 turn”分组：USER 消息与紧随其后的 ASSISTANT 消息组成一个 turn。没有前置 USER 的 ASSISTANT 消息（只可能来自异常数据）被丢弃。回答状态为 `CONTENT_FILTER` 的 USER 消息与该回答一起丢弃：两个节点都不产生事件，界面上什么都不显示，后续 turn 的编号不留空缺。链以 USER 结尾时最后一个 turn 只有提问。不要求 user / assistant 严格交替：被排除的回答不会产生 `assistant/message`，下一个提问直接跟在上一个提问之后，这与 GENHAI 中一个 turn 收到多条 steer 消息的历史形态一致。没有剩余 turn 的会话转换失败并记入 `skipped`。
+链上的消息按“每个 USER 消息开一个 turn”分组：USER 消息与紧随其后的 ASSISTANT 消息组成一个 turn。没有前置 USER 的 ASSISTANT 消息（只可能来自异常数据）被丢弃。回答状态为 `CONTENT_FILTER` 的 USER 消息与该回答一起丢弃：两个节点都不产生事件，界面上什么都不显示，后续 turn 的编号不留空缺。链以 USER 结尾时最后一个 turn 只有提问。不要求 user / assistant 严格交替：被排除的回答不会产生 `assistant/message`，下一个提问直接跟在上一个提问之后，这与 DSH 中一个 turn 收到多条 steer 消息的历史形态一致。没有剩余 turn 的会话转换失败并记入 `skipped`。
 
 一个 turn 的事件序列：
 
@@ -133,11 +133,11 @@ interface Config {
 
 空的 system 头不产生模型消息，也不渲染提示卡片。存储格式只接受作为 surface 节点 0 或位于这样的头之后的 `system/message`，每次读取存储的日志都会检查这一点；有了这个头，恢复的 Agent 会用真实的系统提示替换它，而不是在导入的历史之后追加一条系统消息。
 
-文本为空或只有空白、且没有附件的用户消息写入一个内容为空字符串的文本块：Turn 与它的行都存在，而 ss200052 请求序列化会跳过这条空用户消息，因此该轮提问不在模型上下文里；首轮没有文本时，请求会直接从它的 assistant 消息开始。
+文本为空或只有空白、且没有附件的用户消息写入一个内容为空字符串的文本块：Turn 与它的行都存在，而 DeepSeek 请求序列化会跳过这条空用户消息，因此该轮提问不在模型上下文里；首轮没有文本时，请求会直接从它的 assistant 消息开始。
 
 第 1 个 turn 结束后，会话标题追加 `session/title { title, messageSeqs: [], source: { kind: 'user' } }`。标题经 session-title 的 `normalizeSessionTitle` 规范化：空白折叠为单个空格，文本截断到 `maxTitleBytes` 个 UTF-8 字节。没有标题，或标题规范化后为空时，不写标题事件。`user` 来源会固定标题，导入后不会再触发标题生成。
 
-Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-export', model: 'deepseek-chat-export' }`，没有 `replayState`。ss200052 adapter 把这类外来历史的 reasoning 按无签名 thinking 发送，这是已有的跨模型历史路径。不写 `usage`、`request/header`、`request/context`、`model/selection`：恢复后的首个请求记 `initial` header，使用部署的默认模型，不出现“模型已切换”提示。
+Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-export', model: 'deepseek-chat-export' }`，没有 `replayState`。DeepSeek adapter 把这类外来历史的 reasoning 按无签名 thinking 发送，这是已有的跨模型历史路径。不写 `usage`、`request/header`、`request/context`、`model/selection`：恢复后的首个请求记 `initial` header，使用部署的默认模型，不出现“模型已切换”提示。
 
 `stream` 写空数组。导出不包含逐 token 的流记录，伪造的流无法满足“流精确重建内容”的校验；空数组能通过现有校验，Web 的 assistant 行从 `message.content` 渲染。
 
@@ -152,7 +152,7 @@ Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-expo
 | `FILE`（非图片） | USER | 伪造的文件卡片：`{ type: 'file', attachment }`，引用为 `attachmentId = sha256('deepseek-chat-export:' + file.id)`、`name = file_name`、`bytes = file_size`（缺失时 0）；本体不在导出里，因此不存在对应对象，句柄里的路径读不到内容 | 是，为文件句柄文本 |
 | `THINK` | ASSISTANT | 当前 step 的 `{ type: 'reasoning', text }`；空文本忽略 | 是（按 adapter 规则） |
 | `RESPONSE` | ASSISTANT | 当前 step 的 `{ type: 'text', text }`；空文本忽略 | 是 |
-| `TOOL_SEARCH` | ASSISTANT | `web_search` 调用：参数 `{"queries": [...]}`；结果正文由 `genhai-tool-web` 的 `formatSearchOutput` 生成；`meta` 为 `{ sources: [{ url, title, snippet, publishedAt }], truncated: false }`，渲染为标准搜索卡片。`WIP` 视为未完成并略去；`FAILED` 生成 `isError: true` 的结果，文本固定为 `Error: the export records this search as failed.`；缺少 `status` 时按 `FINISHED` 处理。查询全为空或空白时忽略 | 是 |
+| `TOOL_SEARCH` | ASSISTANT | `web_search` 调用：参数 `{"queries": [...]}`；结果正文由 `dsh-tool-web` 的 `formatSearchOutput` 生成；`meta` 为 `{ sources: [{ url, title, snippet, publishedAt }], truncated: false }`，渲染为标准搜索卡片。`WIP` 视为未完成并略去；`FAILED` 生成 `isError: true` 的结果，文本固定为 `Error: the export records this search as failed.`；缺少 `status` 时按 `FINISHED` 处理。查询全为空或空白时忽略 | 是 |
 | `TOOL_OPEN`（有 url） | ASSISTANT | `web_fetch` 调用：参数 `{"url": ...}`；结果正文为标题、URL 与“页面正文未包含在导出中”的说明；`status: FINISHED` 时 `meta` 为 `{ url, statusCode: 200, truncated: false }`，渲染为标准抓取卡片；`FAILED` 时结果为 `isError: true`；`WIP` 忽略 | 是 |
 | `TOOL_OPEN`（url 为 null 或空串） | ASSISTANT | 不生成任何内容：导出端会在一个 stage 的真实打开记录旁写一条全 null、只带 `stage_id` 和 `group_id` 的记录，它不指向任何页面 | 否 |
 | `TOOL_FIND` | ASSISTANT | 不生成任何内容：官网把它显示成单独一行，消息里没有对应的块 | 否 |
@@ -201,11 +201,11 @@ Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-expo
 
 ### Client
 
-- 插件的 client 面 `$mount` 自己的 `/remote` 贡献（与 `genhai-api-remote-access` 相同的自挂载方式，不进入 `genhai-api-remotes` 聚合），把 `ImportSessionsRow` 注册为 `settings.general.group.data.item` 条目。该行仅在 `useRemoteAccess('deepseekChatImport/limits')` 为真时渲染；对话框是该行的本地状态，通过 `Modal` portal 渲染，因此叠在设置面板之上，Escape 只关闭对话框。
+- 插件的 client 面 `$mount` 自己的 `/remote` 贡献（与 `dsh-api-remote-access` 相同的自挂载方式，不进入 `dsh-api-remotes` 聚合），把 `ImportSessionsRow` 注册为 `settings.general.group.data.item` 条目。该行仅在 `useRemoteAccess('deepseekChatImport/limits')` 为真时渲染；对话框是该行的本地状态，通过 `Modal` portal 渲染，因此叠在设置面板之上，Escape 只关闭对话框。
 - 对话框用同一个至少 108px 高的框承载空的文件区域、已选文件、账号卡片和登录提示，因此选择文件和切换来源都不改变对话框高度。文件区域和账号卡片都是一个图标加两行文字的纵向排列，一种来源的文字行与另一种来源的文字行位置相同；登录提示把登录操作放在一行文字的上方。账号卡片显示账号资料里的头像；账号没有头像或头像加载失败时显示占位图标。账号资料加载期间，卡片显示空的头像圆和两条骨架条，代替名称和联系方式。对话框打开期间，每次登录只读取一次账号资料，所以切回账号来源时卡片直接显示，不再重新加载。账号界面通报的凭据、可用性或连接变化也算作一次新的登录：卡片清空并重新读取资料，因为保存的账号可以在状态一直是已登录的情况下被替换。导入进行中，表单换成该文件或账号卡片、一行状态文字和进度条，只保留“取消”一个操作。进度条按阶段中可度量的部分填充；没有可度量的部分时（包括第一个会话写入之前的导入阶段），两段滑块沿轨道滑动；系统设置了减弱动态效果时，滑动换成轨道上固定的一段。
 - ui-sidebar 声明 HOC slot `sidebar.session.action`（`scope: 'root'`，owner `{ wide: boolean }`），包裹新建会话行的内容，占用方以 `children` 收到该内容，返回它（可再包裹）并附上自己的控件。随产品发布的组合不注册占用方。
-- 服务页面上的上传使用 `XMLHttpRequest`，因为 Fetch 不提供上传进度。Host 跑在页面之外执行上下文中的页面（静态 Cloudflare Pages 预览）提供 `__GENHAI_TRANSPORT__.fetch`：压缩包经该载体传输，没有字节进度，直接进入读取与导入阶段。URL 是相对 `document.baseURI` 解析的 `UPLOAD_ROUTE`，因此加路径前缀的代理仍然可用。非 200 应答、没有 outcome 行的应答、不是合法协议值的行或连接失败归为 `upload-failed` 结果；抛出的错误以未知失败文案显示。
-- 载体选择没有复用 `@ss200052/genhai-client-file-upload`。该包的服务会缓冲整个应答，流式 NDJSON 进度会丢失，而且它的 `post` 方法不在公开接口上；把选择留在本包内同时保住了进度行与包依赖边界。
+- 服务页面上的上传使用 `XMLHttpRequest`，因为 Fetch 不提供上传进度。Host 跑在页面之外执行上下文中的页面（静态 Cloudflare Pages 预览）提供 `__DSH_TRANSPORT__.fetch`：压缩包经该载体传输，没有字节进度，直接进入读取与导入阶段。URL 是相对 `document.baseURI` 解析的 `UPLOAD_ROUTE`，因此加路径前缀的代理仍然可用。非 200 应答、没有 outcome 行的应答、不是合法协议值的行或连接失败归为 `upload-failed` 结果；抛出的错误以未知失败文案显示。
+- 载体选择没有复用 `@deepseek-ai/dsh-client-file-upload`。该包的服务会缓冲整个应答，流式 NDJSON 进度会丢失，而且它的 `post` 方法不在公开接口上；把选择留在本包内同时保住了进度行与包依赖边界。
 - 文案走 8 种语言的 locale 字典，英文用 sentence case；摘要行有 `.one` / `.other` 两种形式，按 `count === 1` 选择。
 
 ### Realization
@@ -240,7 +240,7 @@ Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-expo
 
 **在所选工作区中列出导出文件。** 用户先把 ZIP 放进某个工作区目录，再从 Host 端列表中选择。用户否决了这一方案，选择直接从浏览器上传文件。
 
-**把压缩包保存在内存中。** 第一版实现把上传读进一个缓冲区，不需要清理，也不会在磁盘上留下压缩包的副本。在当时 512 MiB 的上限下这可以接受；上限跟随导出 API 的 5 GB 上限之后，本地用一份 4.49 GiB 的导出实测，Host 内存峰值到 5.14 GiB。现在压缩包暂存在一个没有文件名的文件里，同一份导出的峰值是 0.66 GiB。导入的 Session 本来就以明文保存在 `$GENHAI_HOME` 下，暂存文件没有增加新的副本类型；在文件打开期间删除文件名，覆盖了崩溃之后的清理。
+**把压缩包保存在内存中。** 第一版实现把上传读进一个缓冲区，不需要清理，也不会在磁盘上留下压缩包的副本。在当时 512 MiB 的上限下这可以接受；上限跟随导出 API 的 5 GB 上限之后，本地用一份 4.49 GiB 的导出实测，Host 内存峰值到 5.14 GiB。现在压缩包暂存在一个没有文件名的文件里，同一份导出的峰值是 0.66 GiB。导入的 Session 本来就以明文保存在 `$DSH_HOME` 下，暂存文件没有增加新的副本类型；在文件打开期间删除文件名，覆盖了崩溃之后的清理。
 
 **保留 fflate，在本包里读取 ZIP64 记录。** fflate 把 ZIP64 结束记录和目录的位置当作 32 位数值读取，列不出超过 4 GiB 的压缩包。在本包里读取这些记录用了约 110 行自有代码；给 fflate 打补丁、把四处读取改宽也可行。yauzl 已经实现了目录、ZIP64 和大小校验，并且经文件描述符读取，暂存到磁盘之后正好满足；它读不了超过 4 GiB 的 Buffer，所以压缩包还在内存里时无法选用。zip.js 和 unzipper 能从内存读取这样的压缩包；unzipper 还没有到 1.0，并带来五个依赖。
 
@@ -254,7 +254,7 @@ Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-expo
 
 **通过 `ctx.agents.create({ seed })` 创建 live Agent。** 它是现有的受支持入口，但 `createdAt` 只能是当前时间，导入的会话会全部挤在侧栏顶部；导入上千个会话还会同时创建上千个 live Agent。用自带 header 创建数据并交给 `agents.createFromData`，随后立即 dispose 该 Agent，既保留原始时间，也只同时持有一个 Agent。
 
-**每个分支一个 Session，或在 GENHAI 中表达分叉。** GENHAI Session 是线性日志；为分支各建 Session 会让一个官网会话变成多个难以区分的会话。需求明确只导入最新链。
+**每个分支一个 Session，或在 DSH 中表达分叉。** DSH Session 是线性日志；为分支各建 Session 会让一个官网会话变成多个难以区分的会话。需求明确只导入最新链。
 
 **保留被内容过滤回答的提问并写错误行。** 官网把这类轮次显示为已撤回，用户决定两个节点都不导入；剩下的轮次与用户在官网看到的一致。
 
@@ -266,11 +266,11 @@ Assistant 消息的 `source` 为 `{ kind: 'model', provider: 'deepseek-chat-expo
 
 **新增 Session 事件类型来展示 TIP / CONTENT_RISK 或记录导入来源。** 需要扩展 `SessionEventMap`、持久化目录和 Web 渲染器，超出小规模导入的范围；这些提示不影响回答内容。
 
-**把导入器作为可选 bundle 发布。** 用户要先在插件页找到并启用插件，入口才会出现，而对从 ss200052 官网过来的人来说，导入是第一步。
+**把导入器作为可选 bundle 发布。** 用户要先在插件页找到并启用插件，入口才会出现，而对从 DeepSeek 官网过来的人来说，导入是第一步。
 
 ## Consequences
 
-导入把官网历史带进 GENHAI，保留原始标题、时间、思考与搜索卡片，导入的会话通过普通恢复路径继续对话。Host 内存受一个条目（`maxEntryBytes`）、一个转换后的会话以及已保存图片的引用约束，压缩包则在暂存目录中占用最多 `maxUploadBytes` 的磁盘空间；事件循环在会话之间保持响应。代价是取消或导入中途失败时只有已写入的会话保留，而且补位的会话要按名读取，并再跑一次图片扫描。
+导入把官网历史带进 DSH，保留原始标题、时间、思考与搜索卡片，导入的会话通过普通恢复路径继续对话。Host 内存受一个条目（`maxEntryBytes`）、一个转换后的会话以及已保存图片的引用约束，压缩包则在暂存目录中占用最多 `maxUploadBytes` 的磁盘空间；事件循环在会话之间保持响应。代价是取消或导入中途失败时只有已写入的会话保留，而且补位的会话要按名读取，并再跑一次图片扫描。
 
 - **冷写入是 agent loop 之外的生产写入方。** 导入使用全新的 Session id 且写完即关闭句柄，不与 live Session 竞争所有权；如果持久化层以后假设所有写入都经过 agent loop（例如在创建时注册额外的派生状态），导入路径需要同步更新。
 - **已存储但未附加的会话会留在存储中。** `SessionPersistence` 不提供删除；导入在 `skipped` 中报告这样的会话及其 id。

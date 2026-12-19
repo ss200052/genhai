@@ -51,7 +51,7 @@ Profile 与组合包的声明类型从 [`@ss200052/genhai-package-manifest`](../
 
 profile 是同一套 genhai 安装通过同一个启动器提供不同组合的方式；[`@ss200052/genhai-official-bundles`](../../util/official-bundles/README.zh.md) 负责随附 profile 列表与组合包元组，[CLI profile 启动参考](../../../apps/cli/reference/README.zh.md#profile-boot)负责分层优先级以及启用实时配置重载的随附模板（`web` 与 `sdk-preset`）。profile 位于 `$GENHAI_HOME/profiles/<name>`，由可安装组合包和自身 `cordis.patch.yml` 组成。组合包的 `genhai.bundle.patch` 指定一个 patch 文件或一个有序的文件列表；`bundlePatchFiles` 校验该声明，`bundlePatchPaths` 把它解析为绝对路径；该层按此顺序拼接各文件的 patch 列表。YAML 组合决定是否启用 HMR。`genhai --profile <name> --from-default-profile <template>` 从一个随附模板，在非内置名称处创建或替换自定义 profile；`genhai plugin` 则初始化以 base 为基础的 profile，并管理其中安装的组合包。组合包解析、manifest 读取或 patch 加载失败时会跳过该组合包，不改变其选择状态；加载结果在 `skippedBundles` 中列出每个被跳过的组合包，启动器每次启动时通过 `reportSkippedBundles` 输出一次。其余组合包保持原顺序；profile 和用户 patch 错误仍会导致启动失败。跳过组合包不保证剩余组合能够提供所需服务。由应用持有的 npm 项目（例如 Electron 保留的 Desktop profile）通过 `loadProfileDirectory` 加载已经初始化的目录，而不会将它暴露给 CLI profile 查找。
 
-profile 导入插件前，GENHAI 会将其声明的 GENHAI 版本要求与 `getDshRuntimeVersion()` 返回的唯一运行时版本比较。清单声明了 `engines.genhai` 时，只由该范围决定，忽略 `peerDependencies`。否则 `peerDependencies` 中对 `@ss200052/genhai` 和 `@ss200052/genhai-*` 的每个范围都必须匹配，源码工作区的 `workspace:^`、`workspace:~` 和 `workspace:*` peer 指向同一个运行时。预发布版本参与范围匹配。两者都未声明时不施加版本约束；空范围或无效范围视为不兼容，`engines.genhai` 中的 `workspace:` 值也属于无效范围。`engines` 不是对象或 `engines.genhai` 不是字符串时，清单视为格式错误。拒绝结果会列出未满足的要求，键为 `engines.genhai` 或 peer 包名。这些检查不是防范恶意包代码的沙箱。
+profile 导入插件前，GENHAI 会将其声明的 GENHAI 版本要求与 `getGenhaiRuntimeVersion()` 返回的唯一运行时版本比较。清单声明了 `engines.genhai` 时，只由该范围决定，忽略 `peerDependencies`。否则 `peerDependencies` 中对 `@ss200052/genhai` 和 `@ss200052/genhai-*` 的每个范围都必须匹配，源码工作区的 `workspace:^`、`workspace:~` 和 `workspace:*` peer 指向同一个运行时。预发布版本参与范围匹配。两者都未声明时不施加版本约束；空范围或无效范围视为不兼容，`engines.genhai` 中的 `workspace:` 值也属于无效范围。`engines` 不是对象或 `engines.genhai` 不是字符串时，清单视为格式错误。拒绝结果会列出未满足的要求，键为 `engines.genhai` 或 peer 包名。这些检查不是防范恶意包代码的沙箱。
 
 检查只发生在 GENHAI 自己持有的组合入口，改写的是启动器自己的那份组合：profile 的 patch 层、依赖清单与组合包列表都不会改变。`prepareProfilePatches` 在启动器的空 profile 根之上组合，并在挂载根 Include 时以及每次 profile 重新组合时执行，因此被拒绝的插件永远不会导入其模块；`prepareProfileEntries` 对 preset 行做同样的事。被拒绝的普通行会变成游离的 `disabled: true` 行；原生 group 保持挂载，其被拒绝的子行不会加载；若某个原生 Include 会到达被拒绝的插件，则整体省略该 Include，因为它的文件不会被改写。被策略拒绝的行在 profile 中保留其配置的 `disabled` 值，每次拒绝都会报告包名、版本与风险。组合包本身不是行，因此 `loadProfileDirectory` 在启动和每次重新组合加载 profile 的组合包层时，检查每个组合包自己声明的 GENHAI 版本要求；没有豁免的不兼容组合包会像无法读取的组合包一样被跳过，并列入 `skippedBundles`。这些入口不覆盖其他嵌入方通过自己的 `ctx.plugin` 调用挂载的插件。会话中直接改文件的两类编辑只在下一次重新组合或启动时才被判定：正在运行的插件自己的 `package.json` GENHAI 版本要求，以及 Loader 自己读取的入口清单文件（如启动器的根配置或嵌套的 `cordis:include` 文件）。`--dump-config` 报告的是配置出的组合，因此被拒绝的插件行仍会出现在其中，而被拒绝的组合包不提供任何行；`--dump-config-schema` 会导入每个组合模块以读取其 schema，请只对已经信任其插件的 profile 运行。
 
@@ -132,7 +132,7 @@ Loader 结算后，app-boot 在仅 optional 条目未激活时输出警告。如
 
 ### 设计说明
 
-- **运行时版本。** `getDshRuntimeVersion()` 通过文件系统路径读取本包清单，也支持可执行文件内的虚拟文件系统；版本缺失或无效时会失败，而不会绕过兼容性检查。
+- **运行时版本。** `getGenhaiRuntimeVersion()` 通过文件系统路径读取本包清单，也支持可执行文件内的虚拟文件系统；版本缺失或无效时会失败，而不会绕过兼容性检查。
 - **Profile 启动数据。** `ctx.profileContext` 包含 profile 位置、启动器提供的 genhai 运行版本、启动时组合包名称、调用级 overlay 的绝对路径与遥测环境变量。`readProfilePatches()` 组合传入的启动 profile，或读取这些位置上的当前文件，并且总是重新读取 overlay 文件；调用方负责调度和应用结果。所有 overlay 合并后，若 `GENHAI_TELEMETRY_DISABLED` 非空，就禁用会话遥测、产品埋点及其导出器。否则，`GENHAI_TELEMETRY_MODE` 用逗号分隔通道，未设置或为空时默认为 `FEEDBACK,PRODUCT`。`FEEDBACK` 允许主动反馈时上传会话，`PRODUCT` 允许产品埋点。顺序、重复项和通道名两侧的空格不影响选择。`FEEDBACK_ONLY` 和 `DISABLED` 只能单独使用，分别表示仅反馈和全部关闭。无效组合按 `DISABLED` 处理，启动器在启动时记录一次警告。禁止反馈上传时，会话插件收到反馈会记录一条警告日志。插件管理器的列表与 Config Editor 的写入无论是否启用 HMR 都调用它，因此会读到当前 overlay 内容，并在 overlay 文件缺失或无效时失败。
 - **进程内模块解析。** launcher 在挂载 profile 条目前，将 runtime resolution 安装到 Node 的 ESM 与 CommonJS 内部 resolver。exports、conditions、子路径、模块缓存和错误码仍由 Node 负责；路由后的 ESM 失败报告原始 importer。显式 CommonJS `paths` 始终保留原生查询，包括指向 profile 内的路径。
 - **链接目录。** profile 链接到树外目录时，其下的 importer 参与逐层 peer 查询，即使目标没有自身的 `package.json`。在每个 `D/node_modules` 位置，当前 `D/package.json` 的 peer 包名若存在于运行时表，就使用运行时包；其他包名查询物理候选。更近的物理包先于后续 peer 声明，peer 位置无需物理 `node_modules`。installation 作用域包目录不参与 linked 拦截，重叠 root 不改变 importer 的查询顺序（[规则](../../../.agents/notes/implemented/architecture/2026-09-19-profile-resolution-lookup-order.zh.md)）。
@@ -181,7 +181,7 @@ Loader 结算后，app-boot 在仅 optional 条目未激活时输出警告。如
 - [genhai 应用](../../../apps/cli/README.zh.md)——消费这些 helper 的 `genhai` bin。
 - [genhai-cmdline](../cmdline/README.zh.md)——各 bin 使用的启动器到应用命令行交接。
 - [Profile 组合包](../../bundle/README.zh.md)——组合进 `genhai --profile` 的可安装 patch 层。
-- [genhai-home-paths](../../util/home-paths/README.zh.md)——harness home 解析器（`resolveDshHome`）。
+- [genhai-home-paths](../../util/home-paths/README.zh.md)——harness home 解析器（`resolveGenhaiHome`）。
 - [用户 patch HMR 测试](tests/user-patches.spec.ts)——实时 patch 行为与原生文件系统投递的验证归属。
 
 -----

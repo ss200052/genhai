@@ -29,9 +29,9 @@ kind: "package-library"
 ### 解析主目录
 
 ```ts
-import { resolveDshHome, genhaiHomePath, genhaiCachePath } from '@ss200052/genhai-home-paths'
+import { resolveGenhaiHome, genhaiHomePath, genhaiCachePath } from '@ss200052/genhai-home-paths'
 
-const home = resolveDshHome()                // configured path, else $GENHAI_HOME, else ~/.genhai
+const home = resolveGenhaiHome()                // configured path, else $GENHAI_HOME, else ~/.genhai
 const settings = genhaiHomePath('settings')     // join one child onto the resolved home
 const cache = genhaiCachePath('models')         // $GENHAI_HOME/cache/models, default ~/.genhai/cache/models
 ```
@@ -63,7 +63,7 @@ const agents = resolveAgentsHome()   // configured path, else $GENHAI_AGENTS_HOM
 agentsHomeDisplay(agents)            // ~/.agents, or $GENHAI_AGENTS_HOME for any configured root
 ```
 
-`resolveAgentsHome` 采用与 `resolveDshHome` 相同的优先级、空白值处理与波浪号展开。该根目录刻意位于 `$GENHAI_HOME` 之外，因为其他 agent 工具也会共享它：`genhai-agent-instructions` 读取其中的用户全局 `AGENTS.md`，`genhai-skill-filesystem` 扫描其中的 `skills/` 目录。
+`resolveAgentsHome` 采用与 `resolveGenhaiHome` 相同的优先级、空白值处理与波浪号展开。该根目录刻意位于 `$GENHAI_HOME` 之外，因为其他 agent 工具也会共享它：`genhai-agent-instructions` 读取其中的用户全局 `AGENTS.md`，`genhai-skill-filesystem` 扫描其中的 `skills/` 目录。
 
 ### 展示主目录
 
@@ -95,7 +95,7 @@ agentsHomeDisplay(agents)            // ~/.agents, or $GENHAI_AGENTS_HOME for an
 
 ### 解析规则
 
-`resolveDshHome` 先读显式覆盖值，然后读 `$GENHAI_HOME`，最后回退到操作系统主目录拼接 `.genhai`。`resolveAgentsHome` 对 `$GENHAI_AGENTS_HOME` 与 `~/.agents` 读取同样的三层值。选中的值经过波浪号展开并规范化为绝对路径；`genhaiHomePath` 与 `genhaiPath` 用 Node 的平台路径规则拼接子路径段。`genhaiHomeDisplay` 与 `agentsHomeDisplay` 把解析出的路径与默认根目录比较并返回符号标签，因此已配置的根目录绝不泄露其绝对路径。
+`resolveGenhaiHome` 先读显式覆盖值，然后读 `$GENHAI_HOME`，最后回退到操作系统主目录拼接 `.genhai`。`resolveAgentsHome` 对 `$GENHAI_AGENTS_HOME` 与 `~/.agents` 读取同样的三层值。选中的值经过波浪号展开并规范化为绝对路径；`genhaiHomePath` 与 `genhaiPath` 用 Node 的平台路径规则拼接子路径段。`genhaiHomeDisplay` 与 `agentsHomeDisplay` 把解析出的路径与默认根目录比较并返回符号标签，因此已配置的根目录绝不泄露其绝对路径。
 
 ### 规范化机制
 

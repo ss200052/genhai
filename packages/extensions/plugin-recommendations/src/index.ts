@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { Service, type Context } from '@ss200052/cordis'
 import { Remote, TypertRemoteService } from '@ss200052/genhai-typert-protocol'
 import type { Agent } from '@ss200052/genhai-agent'
-import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { getGenhaiRuntimeVersion } from '@ss200052/genhai-app-boot'
 import { CONNECTOR_BUNDLES } from '@ss200052/genhai-official-bundles'
 import { assertNever } from '@ss200052/genhai-util-values'
 import { isPluginStopping } from '@ss200052/genhai-action-cards'
@@ -204,7 +204,7 @@ export class PluginRecommendations extends TypertRemoteService {
     const { packageName: name } = target.connector
     return this.settle(record, name, async () => {
       // Each release publishes the connectors at the GENHAI version; any other package or version is undone.
-      const version = getDshRuntimeVersion()
+      const version = getGenhaiRuntimeVersion()
       const result = await this.ctx.pluginManager.installBundle(`${name}@${version}`, {
         saveExact: true, expected: { name, version }, ...approvedBuilds === undefined ? {} : { approvedBuilds },
       })

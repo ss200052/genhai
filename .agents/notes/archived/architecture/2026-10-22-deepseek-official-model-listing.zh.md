@@ -1,4 +1,4 @@
-# Agent Note: ss200052 官方路由在目录未自定义时跟随官方模型列表
+# Agent Note: DeepSeek 官方路由在目录未自定义时跟随官方模型列表
 
 Status: implemented
 Archived: 2026-12-13
@@ -7,7 +7,7 @@ Archived: 2026-12-13
 
 ## 问题
 
-`deepseek-official` 路由提供的是 `models` 设置里的内容，而这个设置默认是每个构建自带的目录。ss200052 API 新增的模型只能随发版到达 API key 用户，而账号路由已经在同一个 origin 上跟随服务端的 `GET /models` 列表。与账号路由不同，官方路由的目录可以由用户编辑：模型页把编辑后的目录存进 `models`，`baseURL` 后面的网关也在这里声明自己的模型。
+`deepseek-official` 路由提供的是 `models` 设置里的内容，而这个设置默认是每个构建自带的目录。DeepSeek API 新增的模型只能随发版到达 API key 用户，而账号路由已经在同一个 origin 上跟随服务端的 `GET /models` 列表。与账号路由不同，官方路由的目录可以由用户编辑：模型页把编辑后的目录存进 `models`，`baseURL` 后面的网关也在这里声明自己的模型。
 
 ## 决策
 

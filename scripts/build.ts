@@ -49,7 +49,7 @@ import {
 import type { TypeScriptCompiler } from './typescript-compiler.ts'
 import { runAggregate } from './run-gates.ts'
 import type { Gate } from './run-gates.ts'
-import { stagePublishedDshDocs } from './stage-genhai-docs.ts'
+import { stagePublishedGenhaiDocs } from './stage-genhai-docs.ts'
 
 /**
  * Steps one build invocation runs: every artifact and check, only artifacts, only aggregate checks,
@@ -65,7 +65,7 @@ export interface BuildArguments {
   /** Run build steps without overlap, including when a concurrency override is set. */
   readonly serial: boolean
   /** Install the published documentation subset for `@ss200052/genhai` as a final artifact step. */
-  readonly stageDshDocs: boolean
+  readonly stageGenhaiDocs: boolean
   /** Type-check with the official compiler of the other TypeScript major; `typecheck` scope only. */
   readonly crossCheck: boolean
 }
@@ -108,7 +108,7 @@ export function parseBuildArguments(args: readonly string[]): BuildArguments {
     scope,
     profile: values.profile,
     serial: values.serial,
-    stageDshDocs: values['stage-genhai-docs'],
+    stageGenhaiDocs: values['stage-genhai-docs'],
     crossCheck: values['cross-check'],
   }
 }
@@ -273,7 +273,7 @@ async function main(): Promise<number> {
   if (!process.features.typescript) {
     throw new Error('build: Node.js TypeScript type stripping is unavailable in this Node.js process; remove --no-experimental-strip-types from NODE_OPTIONS or use a Node.js build with TypeScript support')
   }
-  const { scope, profile, serial, stageDshDocs, crossCheck } = parseBuildArguments(process.argv.slice(2))
+  const { scope, profile, serial, stageGenhaiDocs, crossCheck } = parseBuildArguments(process.argv.slice(2))
   const root = resolve(import.meta.dirname, '..')
   const name = scope === 'complete' ? 'build' : scope === 'typecheck' ? 'typecheck' : `build:${scope}`
   // Resolved once, before any step starts; each compiler step starts the result.
@@ -298,9 +298,9 @@ async function main(): Promise<number> {
   const gates = buildGates(root, scope, compiler, environment, serial, animator.build)
   const exitCode = await runAggregate(name, gates, workers(gates))
   if (exitCode !== 0) return exitCode
-  if (stageDshDocs) {
+  if (stageGenhaiDocs) {
     const started = performance.now()
-    await stagePublishedDshDocs()
+    await stagePublishedGenhaiDocs()
     console.log(`build: staged published docs into apps/cli/docs in ${((performance.now() - started) / 1000).toFixed(1)}s`)
   }
   const record = writeClientBuildRecord(root, clientEnvironment)

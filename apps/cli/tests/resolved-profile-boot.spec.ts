@@ -6,7 +6,7 @@ import { join, relative } from 'node:path'
 import { Context } from '@ss200052/cordis'
 import { createLaunchEnvironmentSnapshot } from '@ss200052/genhai-launch-environment'
 import {
-  boot, composeEntries, createRuntimeResolution, getDshRuntimeVersion,
+  boot, composeEntries, createRuntimeResolution, getGenhaiRuntimeVersion,
   PluginPackages, type Profile,
 } from '@ss200052/genhai-app-boot'
 import { installProxyFromEnvironment } from '@ss200052/genhai-http-proxy'
@@ -167,7 +167,7 @@ describe('runProfile with an application-owned profile', () => {
       expect(rows.find(row => row.id === 'target')?.config).toEqual({ overlay: true, priority: 'overlay' })
       expect(rows.find(row => row.id === 'session-telemetry-otel')?.disabled).toBe(true)
       expect(ctx.profileContext).toMatchObject({
-        runtimeVersion: getDshRuntimeVersion(), telemetryModeEnv: 'FEEDBACK_ONLY',
+        runtimeVersion: getGenhaiRuntimeVersion(), telemetryModeEnv: 'FEEDBACK_ONLY',
         dir: home, patchPath: profilePatch, installAnchor: runtime.installAnchor, overlayPaths: [overlay],
       })
       await shutdown.shutdown(0)

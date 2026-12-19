@@ -23,7 +23,7 @@ import { brandString } from '@ss200052/genhai-brand'
 import { type SessionId, SessionSeq } from '@ss200052/genhai-session/types'
 import { errorMessage } from '@ss200052/genhai-error'
 import { disposeRuntimeProcess } from './dispose.ts'
-import { resolveDshLaunch, type RuntimeProcessOptions } from './launch.ts'
+import { resolveGenhaiLaunch, type RuntimeProcessOptions } from './launch.ts'
 import type { HarnessClientOptions, HarnessNotification, NotificationFilter } from './types.ts'
 
 /** Retained stderr lines used to diagnose an unexpected runtime death. */
@@ -205,7 +205,7 @@ export class HarnessClient {
   constructor(options?: HarnessClientOptions)
   constructor(options: HarnessClientOptions = {}, runtime?: RuntimeProcessOptions) {
     this.options = options
-    this.runtime = runtime ?? resolveDshLaunch(options)
+    this.runtime = runtime ?? resolveGenhaiLaunch(options)
   }
 
   /**

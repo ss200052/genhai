@@ -1,6 +1,6 @@
 import { Context, Service } from '@ss200052/cordis'
 import { updateVolatile } from '@ss200052/cosmokit'
-import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { getGenhaiRuntimeVersion } from '@ss200052/genhai-app-boot'
 import { DetailFailure } from '@ss200052/genhai-plugin-detail'
 import type { BundleInfo, ListBundlesOptions } from '@ss200052/genhai-plugin-manager/types'
 import { remoteErrorOf } from '@ss200052/genhai-typert-protocol'
@@ -205,7 +205,7 @@ it('refuses a malformed Git URL without including the raw address in the error',
 })
 
 it('reads an index with installation status, compatibility, and install arguments', async () => {
-  const runtime = getDshRuntimeVersion()
+  const runtime = getGenhaiRuntimeVersion()
   const fetch = serve(json(index([
     entry('absent', { icon: 'a.svg', author: 'Jane' }),
     entry('same', {}, [release('1.0.0', { engines: { genhai: runtime } })]),

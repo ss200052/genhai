@@ -14,7 +14,7 @@ export interface DesktopTargetBuildPaths {
   readonly genhai: string
   readonly genhaiPnpm: string
   readonly electron: string
-  readonly packedDsh: string
+  readonly packedGenhai: string
   readonly packedVendor: string
   readonly packedLandlock: string
   readonly downloads: string

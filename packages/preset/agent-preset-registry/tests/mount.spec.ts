@@ -6,7 +6,7 @@ import { Context, FiberState } from '@ss200052/cordis'
 import Group from '@ss200052/cordis-plugin-group'
 import Loader from '@ss200052/cordis-plugin-loader'
 import {
-  createRuntimeResolution, getDshRuntimeVersion, loadProfileDirectory, PluginPackages, type ProfileContext, type RuntimeResolution,
+  createRuntimeResolution, getGenhaiRuntimeVersion, loadProfileDirectory, PluginPackages, type ProfileContext, type RuntimeResolution,
 } from '@ss200052/genhai-app-boot'
 import { createScope } from '@ss200052/genhai-scope'
 import { expect, it, onTestFinished } from 'vitest'
@@ -142,7 +142,7 @@ it('mounts a profile-denied row disabled and the same row active once exempted',
     scopes.push(deniedScope)
     mounts.push(await mountPreset(deniedScope.ctx, 'denied', [row]))
     loadedWhileDenied.push(existsSync(loaded))
-    writeFileSync(compatibilityPath, JSON.stringify({ 'incompatible-preset-plugin@1.0.0': [getDshRuntimeVersion()] }))
+    writeFileSync(compatibilityPath, JSON.stringify({ 'incompatible-preset-plugin@1.0.0': [getGenhaiRuntimeVersion()] }))
     const exemptedScope = createScope(owner, {})
     scopes.push(exemptedScope)
     mounts.push(await mountPreset(exemptedScope.ctx, 'exempted', [row]))

@@ -978,7 +978,7 @@ describe('FileSystemSkillProvider', () => {
   })
 
   it('uses default home root resolution without exposing builtin skills', async () => {
-    const previousDshHome = process.env.GENHAI_HOME
+    const previousGenhaiHome = process.env.GENHAI_HOME
     const previousAgentsHome = process.env.GENHAI_AGENTS_HOME
     const previousBundledSkillDir = process.env.GENHAI_BUNDLED_SKILL_DIR
     const envHome = await tempDir('skill-env-home')
@@ -1024,10 +1024,10 @@ describe('FileSystemSkillProvider', () => {
         invalidate() {},
       }, { genhaiHome: join(envHome, 'empty-genhai') }).name).toBe('filesystem')
     } finally {
-      if (previousDshHome === undefined) {
+      if (previousGenhaiHome === undefined) {
         delete process.env.GENHAI_HOME
       } else {
-        process.env.GENHAI_HOME = previousDshHome
+        process.env.GENHAI_HOME = previousGenhaiHome
       }
       if (previousAgentsHome === undefined) {
         delete process.env.GENHAI_AGENTS_HOME

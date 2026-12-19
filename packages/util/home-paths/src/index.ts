@@ -67,7 +67,7 @@ export async function canonicalizeWatchPath(path: string): Promise<string> {
  * Resolve the default genhai home using Node's platform path rules.
  * @returns the absolute default harness home path.
  */
-export function defaultDshHome(): string {
+export function defaultGenhaiHome(): string {
   return join(homedir(), GENHAI_HOME_DIR_NAME)
 }
 
@@ -132,8 +132,8 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
  * @param env - environment mapping used to read `GENHAI_HOME`.
  * @returns the normalized absolute harness home path.
  */
-export function resolveDshHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
-  return resolveRoot(configured, env, GENHAI_HOME_ENV, defaultDshHome)
+export function resolveGenhaiHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
+  return resolveRoot(configured, env, GENHAI_HOME_ENV, defaultGenhaiHome)
 }
 
 /**
@@ -159,7 +159,7 @@ export function resolveAgentsHome(configured?: string, env: Record<string, strin
  * @returns the normalized absolute joined path.
  */
 export function genhaiHomePath(...segments: string[]): string {
-  return join(resolveDshHome(), ...segments)
+  return join(resolveGenhaiHome(), ...segments)
 }
 
 /**
@@ -196,7 +196,7 @@ export type GenhaiHomeCategory = 'config' | 'data' | 'state' | 'cache' | 'backup
 export interface GenhaiPathLocation {
   /** Category directory to join under. */
   category: GenhaiHomeCategory
-  /** Explicit harness-home override, resolved by {@link resolveDshHome}; omission uses `$GENHAI_HOME`, then `~/.genhai`. */
+  /** Explicit harness-home override, resolved by {@link resolveGenhaiHome}; omission uses `$GENHAI_HOME`, then `~/.genhai`. */
   genhaiHome?: string | undefined
 }
 
@@ -210,7 +210,7 @@ export interface GenhaiPathLocation {
  */
 export function genhaiPath(location: GenhaiHomeCategory | GenhaiPathLocation, ...segments: string[]): string {
   const { category, genhaiHome } = typeof location === 'string' ? { category: location, genhaiHome: undefined } : location
-  return join(resolveDshHome(genhaiHome), category, ...segments)
+  return join(resolveGenhaiHome(genhaiHome), category, ...segments)
 }
 
 /**
@@ -218,11 +218,11 @@ export function genhaiPath(location: GenhaiHomeCategory | GenhaiPathLocation, ..
  *
  * It never returns an absolute machine path: the default home is labelled
  * `~/.genhai`, and any configured home is labelled `$GENHAI_HOME`.
- * @param resolvedHome - the absolute path returned by {@link resolveDshHome}.
+ * @param resolvedHome - the absolute path returned by {@link resolveGenhaiHome}.
  * @returns `~/.genhai` for the default home, otherwise `$GENHAI_HOME`.
  */
 export function genhaiHomeDisplay(resolvedHome: string): string {
-  return rootDisplay(resolvedHome, defaultDshHome(), DEFAULT_GENHAI_HOME_DISPLAY, GENHAI_HOME_ENV)
+  return rootDisplay(resolvedHome, defaultGenhaiHome(), DEFAULT_GENHAI_HOME_DISPLAY, GENHAI_HOME_ENV)
 }
 
 /**

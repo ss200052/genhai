@@ -15,7 +15,7 @@ import type { BootManifest, ClientIsolationFlags } from '../protocol.ts'
 
 export {
   NO_ISOLATION, exactPackageSpecifier, isClientIsolation, optionalStringArray, parseBootManifest, parseClientIsolation,
-  parseDshClient, readRelease, stripClientSuffix,
+  parseGenhaiClient, readRelease, stripClientSuffix,
 } from '../protocol.ts'
 export type {
   BootManifest, BootModuleRow, BootPluginRow, ClientIsolation, ClientIsolationFlags, WebBootBatch, WebBootBatchPhase,

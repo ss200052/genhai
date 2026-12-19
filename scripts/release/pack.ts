@@ -55,7 +55,7 @@ function validatePackedMember(family: ReleaseFamily, member: ReleaseMember, dest
  * @returns The member, or `undefined` for a family without a staged payload.
  */
 function stagedDocsMember(family: ReleaseFamily, members: readonly ReleaseMember[]): ReleaseMember | undefined {
-  if (!family.requiresStagedDshDocs) return undefined
+  if (!family.requiresStagedGenhaiDocs) return undefined
   return members.find(member => member.name === family.installedEntry?.packageName)
 }
 

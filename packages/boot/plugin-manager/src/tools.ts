@@ -7,7 +7,7 @@ import type {} from '@ss200052/genhai-user-approval'
 import { approveEscalation } from '@ss200052/genhai-sandbox'
 import type { ChangeResult, ManagementError, PluginEntryId, PluginInstallFailureKind, RestartReason } from './types.ts'
 import { defineTool, ToolArgsError } from '@ss200052/genhai-tools'
-import { getDshRuntimeVersion } from '@ss200052/genhai-app-boot'
+import { getGenhaiRuntimeVersion } from '@ss200052/genhai-app-boot'
 
 /** What the model does next for each refusal the manager reports. */
 const ERROR_STEPS: Record<ManagementError['code'], string> = {
@@ -113,7 +113,7 @@ export function apply(ctx: Context): void {
       const manager = ctx.pluginManager
       switch (args.action) {
         case 'list_version_exemptions':
-          return JSON.stringify({ runtimeVersion: getDshRuntimeVersion(), ...manager.listVersionExemptions() })
+          return JSON.stringify({ runtimeVersion: getGenhaiRuntimeVersion(), ...manager.listVersionExemptions() })
         case 'set_version_exemption':
           if (args.target === undefined || args.runtimeVersion === undefined || args.enabled === undefined) {
             throw new ToolArgsError(['target package-name@version, runtimeVersion, and enabled are required'])

@@ -1,7 +1,7 @@
 /** Harness home and persistent Electron browser data for unpackaged Desktop launches. */
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, renameSync, rmdirSync, rmSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
-import { defaultDshHome, GENHAI_HOME_ENV, resolveDshHome } from '@ss200052/genhai-home-paths'
+import { defaultGenhaiHome, GENHAI_HOME_ENV, resolveGenhaiHome } from '@ss200052/genhai-home-paths'
 
 /** Development state locations selected for one launch. */
 export interface DevelopmentState {
@@ -94,7 +94,7 @@ function selectHome(local: string, home: string, userDataDirs: readonly string[]
 export function prepareDevelopmentState(
   appRoot: string,
   environment: NodeJS.ProcessEnv = process.env,
-  defaultHome: string = defaultDshHome(),
+  defaultHome: string = defaultGenhaiHome(),
 ): DevelopmentState {
   const legacyRoot = join(appRoot, '.desktop-build', 'development')
   const select = (override: string | undefined, name: string): string => {
@@ -118,7 +118,7 @@ export function prepareDevelopmentState(
     return path
   }
   const userData = select(environment.GENHAI_DESKTOP_USER_DATA_DIR, 'electron-user-data')
-  if (environment[GENHAI_HOME_ENV]?.trim()) return { home: resolveDshHome(undefined, environment), userData }
+  if (environment[GENHAI_HOME_ENV]?.trim()) return { home: resolveGenhaiHome(undefined, environment), userData }
   // A launch with its own browser data must not move the local home from under a running default Harness Dev.
   const userDataDirs = [...new Set([join(appRoot, '.desktop-dev', 'electron-user-data'), userData])]
   return { home: selectHome(select(undefined, 'home'), defaultHome, userDataDirs), userData }

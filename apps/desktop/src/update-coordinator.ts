@@ -72,7 +72,7 @@ export class DesktopUpdateCoordinator {
     private readonly feedState?: () => {
       readonly configVersion: DesktopUpdateConfigVersion
       readonly unlocked: boolean
-      readonly bundledDshVersion?: string
+      readonly bundledGenhaiVersion?: string
     },
   ) {
     if (updater === autoUpdater) {
@@ -91,7 +91,7 @@ export class DesktopUpdateCoordinator {
           channel: this.channel,
           channelSource: state?.unlocked === true ? 'explicit' : 'default',
           clientVersion,
-          bundledDshVersion: state?.bundledDshVersion ?? clientVersion,
+          bundledGenhaiVersion: state?.bundledGenhaiVersion ?? clientVersion,
         }
       })
     }
